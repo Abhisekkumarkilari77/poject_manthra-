@@ -1,0 +1,14 @@
+{
+  "synthetic": false,
+  "seeds": [
+    11
+  ],
+  "stages": [
+    "cross_benchmark"
+  ],
+  "experiments": [
+    "E1-FE2"
+  ],
+  "feature_set": "extended",
+  "baseline_hyperparameters_reused": true
+}

@@ -1,0 +1,25 @@
+# Core scientific & ML stack
+numpy>=1.24.0
+pandas>=2.0.0
+stream-unzip>=0.0.99
+pyarrow>=14.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+pyyaml>=6.0
+tqdm>=4.66.0
+
+# Explainability, plotting & statistics
+shap>=0.44.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+statsmodels>=0.14.0
+
+# Deep learning (CPU build sufficient)
+torch>=2.1.0
+
+# Optional local experiment tracking
+# mlflow>=2.10.0
+
+# Testing
+pytest>=7.4.0

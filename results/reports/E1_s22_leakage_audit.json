@@ -1,0 +1,55 @@
+{
+  "n_events": 8,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1795635531.0414364,
+      "event": "preprocessing_fit",
+      "split": "E1_cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1795635531.331301,
+      "event": "train_random_forest",
+      "split": "E1_cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1795635584.9486947,
+      "event": "probability_calibration",
+      "split": "E1_cic_val",
+      "role": "source_val"
+    },
+    {
+      "t": 1795635586.33971,
+      "event": "domain_ref_fit",
+      "split": "E1_cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1795635586.33971,
+      "event": "domain_norm_fit",
+      "split": "E1_cic_val",
+      "role": "source_val"
+    },
+    {
+      "t": 1795635587.8269806,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_val",
+      "role": "source_val"
+    },
+    {
+      "t": 1795635587.9444065,
+      "event": "explanation_trigger_selection",
+      "split": "E1_cic_val",
+      "role": "source_val"
+    },
+    {
+      "t": 1795635588.6070187,
+      "event": "final_evaluation",
+      "split": "unsw_test",
+      "role": "target_test"
+    }
+  ]
+}

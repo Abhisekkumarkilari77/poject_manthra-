@@ -1,0 +1,9 @@
+gap,name,module,solution,evidence
+1,Cross-benchmark generalisation,scripts/run_pair.py,Train on one dataset test on another,Six source-target experiments
+2,Three-signal risk engine,src/defense/risk_fusion.py,Fuse U D V,Ablation A1-A7
+3,Selective prediction,src/defense/selective_gate.py,Risk-based accept/abstain,Risk-coverage curves FPR
+4,Black-box robustness,src/attacks/,Transfer/score/label-only attacks,Attack success vs query budget
+5,SHAP reliability,src/explainability/reliability.py,Fidelity stability consistency robustness,Reliability measurements
+6,Risk-triggered explanation,src/explainability/explanation_trigger.py,SHAP only when needed,Latency and compute comparison
+7,Leakage-free calibration,src/utils/leakage.py,Source-only calibration,Leakage audit
+8,Feature semantic compatibility,src/data/feature_mapping.py,Semantic mapping + validation,Mapping table + compatibility tests

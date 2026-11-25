@@ -1,0 +1,62 @@
+# Pre-registered Research Hypotheses (Phase 2)
+H1:
+  gap: 1
+  rq: "How well does the system generalise across datasets?"
+  claim: "Cross-benchmark performance differs significantly from within-dataset performance."
+  metric: macro_f1
+  test: paired_wilcoxon
+  alpha: 0.05
+  correction: holm
+  decision_rule: "Supported if Holm-adjusted p < 0.05 and cross-benchmark Macro-F1 differs meaningfully from within-dataset Macro-F1 across the 6 pairs."
+
+H2:
+  gap: 2
+  rq: "Does combining U, D, V improve risk assessment?"
+  claim: "Combined engine beats individual signals at comparable coverage."
+  metric: selective_risk@coverage
+  coverages: [0.5, 0.7, 0.8, 0.9]
+  test: paired_wilcoxon
+  alpha: 0.05
+  decision_rule: "Supported if A7 achieves lower selective risk than A1, A2, A3 at target coverages (Holm-adjusted p < 0.05)."
+
+H3:
+  gap: 3
+  rq: "Can selective prediction cut accepted errors without excessive coverage loss?"
+  claim: "Selective prediction reduces accepted error at a fixed coverage."
+  metric: selective_risk@coverage
+  baseline: rf_no_abstention
+  test: paired_wilcoxon
+  alpha: 0.05
+  decision_rule: "Supported if selective risk and accepted FPR at 70-90% coverage are significantly lower than un-gated RF (coverage 100%)."
+
+H4:
+  gap: 4
+  rq: "How does the system behave under query-limited black-box attacks?"
+  claim: "Attack success and defence performance vary with query budget and perturbation constraints."
+  metric: attack_success_rate
+  budgets: [25, 50, 100, 250]
+  split_by: perturbation_validity
+  decision_rule: "Supported if valid-only evasion rate varies systematically across Q and attack types, and QACS inspection flags invalid/borderline flows."
+
+H5:
+  gap: 5
+  rq: "How reliable are SHAP explanations under adversarial perturbation?"
+  claim: "SHAP reliability changes under adversarial perturbations."
+  metrics: [fidelity, stability, consistency, robustness]
+  test: paired_wilcoxon
+  alpha: 0.05
+  decision_rule: "Supported if reliability metrics show measurable degradation between clean and valid adversarial inputs."
+
+H6:
+  gap: 6
+  rq: "Can risk-triggered explanations cut cost while keeping useful quality?"
+  claim: "Risk-triggered SHAP reduces computation and latency versus always-on SHAP."
+  metric: [shap_time_total, latency_ms, pct_explained, explanation_fidelity]
+  decision_rule: "Supported if risk-triggered SHAP achieves substantial compute/latency savings while covering Inspect events and preserving fidelity."
+
+H7:
+  gap: "7,8"
+  rq: "Can the evaluation run without target-domain leakage?"
+  claim: "Methodological requirement."
+  verified_by: leakage_audit
+  decision_rule: "Satisfied iff every experiment's leakage audit JSON reports passed=true and repeatability tests match."

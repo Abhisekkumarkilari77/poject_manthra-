@@ -1,0 +1,41 @@
+{
+  "source": "CIC-IDS2017",
+  "target": "UNSW-NB15 official testing-set CSV",
+  "seed": 11,
+  "source_train_rows": 160000,
+  "source_validation_rows": 40000,
+  "target_test_rows": 82332,
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 400,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 11,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "archive_extracted": false,
+  "target_labels_used_for_selection": false,
+  "experiment": "E1",
+  "feature_set": "legacy"
+}

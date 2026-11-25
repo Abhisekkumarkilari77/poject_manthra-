@@ -1,0 +1,22 @@
+archive_member,attack_category,sampled_rows
+MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,DDoS,9124
+MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,BENIGN,6980
+MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,PortScan,11054
+MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,BENIGN,8998
+MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv,BENIGN,13354
+MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv,Bot,144
+MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv,BENIGN,37610
+MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,BENIGN,20167
+MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Infiltration,2
+MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,BENIGN,11672
+MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Web Attack � Brute Force,107
+MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Web Attack � XSS,32
+MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Web Attack � Sql Injection,3
+MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,BENIGN,30412
+MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,FTP-Patator,549
+MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,SSH-Patator,444
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,BENIGN,31309
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,DoS Hulk,16490
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,DoS GoldenEye,734
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,DoS Slowhttptest,432
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,DoS slowloris,383

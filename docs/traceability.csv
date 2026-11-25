@@ -1,0 +1,8 @@
+gap,hypothesis,rq,experiment_ids,required_evidence
+1,H1,"How well does the system generalise across datasets?","E1,E2,E3,E4,E5,E6 + within-dataset baselines","results/tables/main_results.csv, results/graphs/cross_benchmark_heatmap.png"
+2,H2,"Does combining U, D, V improve risk assessment?","A1-A7 across E1-E6","results/tables/ablation_results.csv"
+3,H3,"Can selective prediction cut accepted errors without excessive coverage loss?","Selective vs RF baseline vs U-only across E1-E6","results/tables/selective_results.csv, results/graphs/risk_coverage_*.png"
+4,H4,"How does the system behave under query-limited black-box attacks?","Transfer, Score, Label-only x Q={25,50,100,250}","results/tables/attack_results.csv, results/graphs/attack_vs_budget.png"
+5,H5,"How reliable are SHAP explanations under adversarial perturbation?","4 conditions x 4 dimensions","results/tables/shap_reliability.csv"
+6,H6,"Can risk-triggered explanations cut cost while keeping useful quality?","Always-on vs Risk-triggered vs Event-triggered","results/tables/xai_latency.csv, results/graphs/xai_latency.png"
+"7,8",H7,"Can the evaluation run without target-domain leakage?","Leakage audit + Semantic feature compat + Repeatability","results/reports/*_leakage_audit.json, results/tables/feature_compatibility.csv"

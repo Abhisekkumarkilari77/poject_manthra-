@@ -1,0 +1,9 @@
+archive_member,original_rows,sampled_rows,sampled_normal,sampled_attack,sampled_duplicate_feature_label_rows,sampled_missing_feature_values
+MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,225745,16104,6980,9124,2236,0
+MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,286467,20052,8998,11054,15218,0
+MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv,191033,13498,13354,144,6311,0
+MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv,529918,37610,37610,0,15460,0
+MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,288602,20169,20167,2,11315,0
+MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,170366,11814,11672,142,5029,0
+MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,445909,31405,30412,993,13550,0
+MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,692703,49348,31309,18039,17969,0

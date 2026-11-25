@@ -1,0 +1,50 @@
+{
+  "experiment": "E1",
+  "source": "cic",
+  "target": "unsw",
+  "seed": 22,
+  "feature_count": 6,
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "decision_threshold": 0.5,
+  "source_fpr_cap": 0.05,
+  "target_rows": 82332,
+  "source_member_counts": {
+    "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv": 49348,
+    "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv": 31405,
+    "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 11814,
+    "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 20169,
+    "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv": 37610,
+    "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv": 13498,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 20052,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 16104
+  },
+  "target_member_counts": {
+    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_testing-set.csv": 82332
+  },
+  "accuracy": 0.501251032405383,
+  "precision": 0.8273270970710014,
+  "recall": 0.11901085326039001,
+  "f1": 0.20808824947447593,
+  "macro_f1": 0.4220450289043848,
+  "attack_recall": 0.11901085326039001,
+  "fpr": 0.030432432432432432,
+  "fnr": 0.88098914673961,
+  "roc_auc": 0.7081427274689319,
+  "pr_auc": 0.7444133600646563,
+  "coverage": 0.6258319972793082,
+  "selective_risk": 0.35665489267554246,
+  "fpr_accepted": 0.02716041204332417,
+  "fpr_all": 0.030432432432432432,
+  "attack_recall_accepted": 0.17707991563159128,
+  "n_accepted": 51526,
+  "n_inspect": 30806,
+  "mean_psi": 2.1201354464633453,
+  "mean_ks": 0.40796666666666664
+}

@@ -1,0 +1,18 @@
+{
+  "source": "unsw",
+  "artifact_tag": "E3_unsw",
+  "seed": 22,
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "source_group_count": 77319,
+  "source_split_strategy": "duplicate_grouped",
+  "shift_validation_applied": false,
+  "git_commit": "unknown",
+  "cross_split_dups_train_val": 0
+}
