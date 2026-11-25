@@ -1,0 +1,7 @@
+feature,importance
+num__fwd_bwd_pkt_ratio,0.28780257007076526
+num__flow_duration_s,0.20906819975858204
+num__packet_rate,0.1948969350404675
+num__bwd_packets,0.13997460469937972
+num__total_packets,0.09980114287587308
+num__fwd_packets,0.0684565475549325

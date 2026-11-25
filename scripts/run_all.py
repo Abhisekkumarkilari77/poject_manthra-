@@ -37,6 +37,12 @@ def main() -> None:
     ap.add_argument("--synthetic", action="store_true", help="Use synthetic multi-domain data")
     ap.add_argument("--synthetic-rows", type=int, default=2000)
     ap.add_argument("--tune", action="store_true", help="Run RF randomized tuning on source_val")
+    ap.add_argument(
+        "--threshold-objective",
+        choices=["macro_f1", "attack_recall"],
+        default="macro_f1",
+        help="Select the operating threshold using source-validation Macro-F1 or attack recall under the FPR cap.",
+    )
     ap.add_argument("--feature-set", choices=["legacy", "extended"])
     ap.add_argument(
         "--experiment",
@@ -54,6 +60,7 @@ def main() -> None:
         ap.error("E1-FE2 reuses the frozen baseline hyperparameters; omit --tune.")
 
     exp_cfg = load_yaml("configs/experiment_config.yaml")
+    exp_cfg["threshold_objective"] = args.threshold_objective
     run_cfg = exp_cfg
     if args.experiment:
         run_cfg = dict(exp_cfg)
@@ -228,6 +235,7 @@ def main() -> None:
                 exp_cfg=run_cfg,
                 stages=stages,
                 make_plots=(i == 0),
+                attack_categories=data[tgt_key][2],
             )
             all_main.append(res["main_row"])
             all_ablations.extend(res["ablation_rows"])
@@ -332,6 +340,7 @@ def main() -> None:
             },
             "archive_members_by_dataset": archive_members_by_dataset,
             "source_fpr_cap": exp_cfg.get("source_fpr_cap"),
+            "threshold_objective": exp_cfg.get("threshold_objective", "macro_f1"),
             "baseline_hyperparameters_reused": args.experiment == "E1-FE2",
         },
         "results/runs/last_run_meta.json",

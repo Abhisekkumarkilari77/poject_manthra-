@@ -29,7 +29,11 @@ class KNNDomainScore:
         X = np.asarray(s_train.X, dtype=np.float32)
         n_ref = min(self.max_ref, len(X))
         idx = rng.choice(len(X), n_ref, replace=False)
-        self.nn = NearestNeighbors(n_neighbors=min(self.k, n_ref), n_jobs=-1).fit(X[idx])
+        # A tree index keeps the bounded laptop workflow practical and avoids
+        # joblib worker creation in restricted environments.
+        self.nn = NearestNeighbors(
+            n_neighbors=min(self.k, n_ref), algorithm="kd_tree", n_jobs=1
+        ).fit(X[idx])
         d_val = self._raw(np.asarray(s_val.X, dtype=np.float32))
         self.scale = float(np.quantile(d_val, 0.99) + 1e-12)
         return self

@@ -74,9 +74,13 @@ UNSW-NB15 target experiments use its official testing-set CSV. Source
 train/validation/within-test splits keep identical harmonised feature rows
 together to prevent exact duplicate leakage. Source shift augmentation is
 disabled when it would mix those groups. Target labels remain evaluation-only.
-The deployment threshold maximizes source-validation Macro-F1 subject to a
-5% source-validation FPR cap. Per-target threshold tables are saved only as
-post-evaluation diagnostics and never drive model or threshold selection.
+By default, the deployment threshold maximizes source-validation Macro-F1
+subject to a 5% source-validation FPR cap. The runner also supports
+`--threshold-objective attack_recall`, which maximizes source-validation attack
+recall under the same FPR cap. The latest seed-11 E1 run used the latter
+objective; target labels were not used for selection. Per-target threshold
+tables remain post-evaluation diagnostics only. See
+`results/reports/results_driven_model_improvement.md` for controlled results.
 
 The current ToN-IoT ZIP fails the system archive check as truncated: only 23
 configured processed-network CSV members were listed before the read error.
@@ -93,32 +97,32 @@ and `results/tables/`.
 only, selects the best Macro-F1 operating point under a 5% validation-FPR
 limit, and evaluates only that frozen choice on the full UNSW test set.
 
-## E1 Accuracy History
+## Cross-Dataset Accuracy History
 
-| Result | UNSW rows | Accuracy | Macro-F1 | Attack recall | Notes |
-|---|---:|---:|---:|---:|---|
-| Original E1 report | 39,888 | 59.6% | 39.8% | 3.2% | Earlier evaluation accidentally removed duplicate-feature rows; not comparable with the corrected full-test results. |
-| Corrected E1 baseline | 82,332 | 53.27% | 47.93% | 19.29% | Preserved full UNSW test set. |
-| E1-FE2 | 82,332 | 53.30% | 47.96% | 19.33% | Added derived features; change was negligible. |
-| E1-CW | 82,332 | 53.28% | 47.93% | 19.29% | Selected `balanced_subsample` on CIC validation; no meaningful UNSW improvement. |
-| Pairwise/grouped E1 run (seed 22) | 82,332 | 50.13% | 42.20% | 11.90% | Source FPR cap was 5%; target FPR was 3.04%. New split/seed differs from earlier runs, so this is not a controlled comparison. |
+Results below come from different run records. Historical runs with different sampling or split artifacts are not controlled comparisons. The controlled seed-11 threshold comparison isolates the threshold objective while keeping the source sample, features, model, and preprocessing fixed.
+
+| Result | Target rows | Accuracy | Macro-F1 | Attack recall | FPR | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| Original E1 report | 39,888 | 59.60% | 39.80% | 3.20% | n/a | Earlier evaluation accidentally removed duplicate-feature rows; do not compare directly with full-test results. |
+| Corrected E1 baseline (historical seed 11) | 82,332 | 53.27% | 47.93% | 19.29% | 5.09% | Preserved the full UNSW test set. |
+| E1-FE2 (historical seed 11) | 82,332 | 53.30% | 47.96% | 19.33% | 5.09% | Derived-feature change was negligible; not a controlled comparison with the latest rerun. |
+| E1-CW (historical seed 11) | 82,332 | 53.28% | 47.93% | 19.29% | 5.09% | Class-weight choice did not meaningfully improve target results. |
+| Pairwise/grouped E1 (seed 22, Macro-F1 threshold) | 82,332 | 50.13% | 42.20% | 11.90% | 3.04% | Different sampling/split from seed-11 runs. |
+| Controlled E1 seed 11, Macro-F1 threshold | 82,332 | 50.06% | 42.17% | 11.91% | 3.19% | New reproducible run; source validation only selected threshold. |
+| Controlled E1 seed 11, attack-recall threshold | 82,332 | 52.22% | 46.19% | 17.01% | 4.64% | Threshold selected on CIC validation by attack recall under the 5% source-FPR cap; target FPR stayed below 5%. |
+| E3 UNSW → CIC (seed 11) | 200,000 | 66.04% | 44.79% | 10.14% | 20.24% | Reverse transfer direction; CIC rows capped at 200,000. |
+
+The controlled E1 threshold change reduces false negatives from 39,935 to 37,619 and increases false positives from 1,179 to 1,716. It improves the decision trade-off for this direction and seed; ROC-AUC and PR-AUC are unchanged. It does not establish a general model improvement or reliable cross-dataset performance.
 
 ### Latest E1 Run Record
 
-- Seed: `22`; feature set: `legacy`.
-- Features: `flow_duration_s`, `fwd_packets`, `bwd_packets`,
-  `total_packets`, `packet_rate`, `fwd_bwd_pkt_ratio`.
-- Source members: `MachineLearningCVE/*.csv` from CIC-IDS2017.
-- Target member: `*UNSW_NB15_testing-set.csv`; all 82,332 rows were evaluated.
-- Threshold selection: source-validation Macro-F1 with a 5% source FPR cap.
-- Saved files: [run metrics](results/runs/E1_s22_summary.json),
-  [run configuration](results/runs/E1_s22_meta.json), and
-  [target threshold diagnostics](results/tables/target_threshold_diagnostics_E1_s22.csv).
+- Seed: `11`; feature set: `legacy`; source: CIC-IDS2017; target: the full 82,332-row official UNSW-NB15 testing CSV.
+- Features: `flow_duration_s`, `fwd_packets`, `bwd_packets`, `total_packets`, `packet_rate`, `fwd_bwd_pkt_ratio`.
+- Threshold objective: maximize attack recall on CIC source validation subject to a 5% source FPR cap; selected threshold `0.36`.
+- Target metrics: accuracy `52.22%`, Macro-F1 `46.19%`, attack recall `17.01%`, FPR `4.64%`.
+- Saved evidence: `results/reports/controlled_model_comparison.csv`, `results/reports/classification_E1_s11.json`, `results/reports/attack_categories_E1_s11.csv`, and `results/predictions/E1_s11.csv`.
 
-The original 59.6% accuracy was measured on a different, incorrectly reduced
-test population. It should not be presented as an improvement or compared
-directly with the corrected results. The corrected baseline and feature
-ablation are recorded in [the E1 feature comparison](results/tables/feature_ablation.csv).
+The previous 59.60% accuracy came from a reduced test population. Historical seed-11 results and the new controlled seed-11 rerun have different split/sampling artifacts, so compare only within the controlled threshold ablation when attributing changes to threshold selection. The full diagnosis, bidirectional results, category recall, and data limitations are in `results/reports/results_driven_model_improvement.md`.
 
 ## Next Accuracy-Improvement Steps
 

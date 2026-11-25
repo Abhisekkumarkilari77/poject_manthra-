@@ -7,8 +7,39 @@
     "cross_benchmark"
   ],
   "experiments": [
-    "E1-FE2"
+    "E1"
   ],
-  "feature_set": "extended",
-  "baseline_hyperparameters_reused": true
+  "feature_set": "legacy",
+  "pair_base_features": {
+    "E1": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets"
+    ]
+  },
+  "pair_model_features": {
+    "E1": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "total_packets",
+      "packet_rate",
+      "fwd_bwd_pkt_ratio"
+    ]
+  },
+  "dataset_roles": {
+    "unsw_train": "official training-set member",
+    "unsw_test": "official testing-set member"
+  },
+  "archive_members_by_dataset": {
+    "cic": [
+      "MachineLearningCVE/*.csv"
+    ],
+    "unsw_test": [
+      "*UNSW_NB15_testing-set.csv"
+    ]
+  },
+  "source_fpr_cap": 0.05,
+  "baseline_hyperparameters_reused": false,
+  "threshold_objective": "attack_recall"
 }

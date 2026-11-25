@@ -83,13 +83,18 @@ THRESHOLD_GRID = (
 
 
 def select_source_threshold(
-    y_val: np.ndarray, p_val: np.ndarray, max_fpr: float | None = None
+    y_val: np.ndarray,
+    p_val: np.ndarray,
+    max_fpr: float | None = None,
+    objective: str = "macro_f1",
 ) -> float:
-    """Choose a probability threshold by source-validation Macro-F1 and optional FPR cap."""
-    from sklearn.metrics import f1_score
+    """Choose a threshold on source validation using a declared metric and optional FPR cap."""
+    from sklearn.metrics import f1_score, recall_score
 
     if max_fpr is not None and not 0.0 <= max_fpr <= 1.0:
         raise ValueError("max_fpr must be between 0 and 1.")
+    if objective not in {"macro_f1", "attack_recall"}:
+        raise ValueError("objective must be 'macro_f1' or 'attack_recall'.")
     candidates = np.round(np.arange(0.05, 0.951, 0.01), 2)
     labels = np.asarray(y_val, dtype=int)
     probabilities = np.asarray(p_val, dtype=float)
@@ -102,9 +107,10 @@ def select_source_threshold(
         fpr = fp / max(tn + fp, 1)
         if max_fpr is None or fpr <= max_fpr:
             eligible.append(threshold)
-            scores.append(
-                f1_score(labels, predicted, average="macro", zero_division=0)
-            )
+            if objective == "macro_f1":
+                scores.append(f1_score(labels, predicted, average="macro", zero_division=0))
+            else:
+                scores.append(recall_score(labels, predicted, zero_division=0))
     if not eligible:
         raise ValueError("No source-validation threshold satisfies the FPR cap.")
     best_score = max(scores)
@@ -160,7 +166,12 @@ def baseline_rf_parameters(required: bool = True) -> dict | None:
         return None
     with details_path.open("r", encoding="utf-8") as file:
         details = json.load(file)
-    return details["random_forest_parameters"]
+    # Worker count is an execution setting, not a learned/model hyperparameter.
+    # Reuse the frozen estimator settings while respecting the current laptop's
+    # bounded, portable n_jobs configuration.
+    params = dict(details["random_forest_parameters"])
+    params.pop("n_jobs", None)
+    return params
 
 
 def _write_cic_sampling_report(
@@ -452,6 +463,7 @@ def prepare_source_system(
         s_val.y,
         p_val,
         max_fpr=exp_cfg.get("source_fpr_cap"),
+        objective=exp_cfg.get("threshold_objective", "macro_f1"),
     )
     if save_models:
         Path("results/tables").mkdir(parents=True, exist_ok=True)
@@ -503,6 +515,47 @@ def prepare_source_system(
     system = QACSIDS(pipe, rf, cal, uncertainty, dom, val_checker, qcfg)
 
     if save_models:
+        from sklearn.metrics import classification_report, confusion_matrix
+
+        report_dir = Path("results/reports")
+        report_dir.mkdir(parents=True, exist_ok=True)
+        save_json(
+            {
+                "experiment": artifact_tag or src,
+                "source": src,
+                "seed": seed,
+                "role": "source_validation",
+                "threshold": decision_threshold,
+                "source_fpr_cap": exp_cfg.get("source_fpr_cap"),
+                "threshold_objective": exp_cfg.get("threshold_objective", "macro_f1"),
+                "metrics": classification_metrics(
+                    s_val.y, p_val, thr=decision_threshold
+                ),
+                "classification_report": classification_report(
+                    s_val.y,
+                    (p_val >= decision_threshold).astype(int),
+                    labels=[0, 1],
+                    target_names=["Benign", "Attack"],
+                    output_dict=True,
+                    zero_division=0,
+                ),
+                "confusion_matrix": confusion_matrix(
+                    s_val.y, (p_val >= decision_threshold).astype(int), labels=[0, 1]
+                ).tolist(),
+            },
+            report_dir / f"source_validation_{artifact_tag or src}_s{seed}.json",
+        )
+
+        importances = getattr(rf, "feature_importances_", None)
+        if importances is not None:
+            names = pipe.inner.get_feature_names_out()
+            pd.DataFrame({"feature": names, "importance": importances}).sort_values(
+                "importance", ascending=False
+            ).to_csv(
+                report_dir / f"feature_importance_{artifact_tag or src}_s{seed}.csv",
+                index=False,
+            )
+
         system.save_bundle(
             f"models/{artifact_tag or src}_s{seed}",
             metadata={
@@ -514,6 +567,7 @@ def prepare_source_system(
                 "source_split_strategy": "duplicate_grouped",
                 "shift_validation_applied": False,
                 "source_fpr_cap": exp_cfg.get("source_fpr_cap"),
+                "threshold_objective": exp_cfg.get("threshold_objective", "macro_f1"),
                 "decision_threshold": decision_threshold,
                 "source_member_counts": X_raw.attrs.get(
                     "source_member_counts", {}
@@ -576,6 +630,7 @@ def evaluate_target_pair(
     exp_cfg: dict,
     stages: set[str],
     make_plots: bool = True,
+    attack_categories: pd.Series | None = None,
 ) -> dict:
     """Evaluate a frozen source bundle on one target dataset across requested stages."""
     system: QACSIDS = src_bundle["system"]
@@ -583,6 +638,67 @@ def evaluate_target_pair(
     audit("final_evaluation", t_test)
 
     dec = system.decide(t_test.raw)
+    if attack_categories is not None:
+        from sklearn.metrics import classification_report, confusion_matrix
+
+        pred_dir = Path("results/predictions")
+        report_dir = Path("results/reports")
+        pred_dir.mkdir(parents=True, exist_ok=True)
+        report_dir.mkdir(parents=True, exist_ok=True)
+        categories = pd.Series(attack_categories).reset_index(drop=True).astype(str)
+        if len(categories) != len(t_test.y):
+            raise ValueError("Target attack categories and target rows must align.")
+        pd.DataFrame(
+            {
+                "actual_label": t_test.y,
+                "attack_probability": dec["p"],
+                "predicted_label": dec["label"],
+                "attack_category": categories,
+            }
+        ).to_csv(pred_dir / f"{exp_id}_s{seed}.csv", index=False)
+        attack_mask = (t_test.y == 1)
+        category_rows = []
+        for category in sorted(categories[attack_mask].unique()):
+            mask = attack_mask & (categories.to_numpy() == category)
+            n = int(mask.sum())
+            tp = int((dec["label"][mask] == 1).sum())
+            category_rows.append(
+                {
+                    "experiment": exp_id,
+                    "source": src,
+                    "target": tgt,
+                    "seed": seed,
+                    "attack_category": category,
+                    "support": n,
+                    "detected": tp,
+                    "missed": n - tp,
+                    "attack_recall": tp / n if n else float("nan"),
+                }
+            )
+        pd.DataFrame(category_rows).to_csv(
+            report_dir / f"attack_categories_{exp_id}_s{seed}.csv", index=False
+        )
+        save_json(
+            {
+                "experiment": exp_id,
+                "source": src,
+                "target": tgt,
+                "seed": seed,
+                "threshold": system.cfg.threshold,
+                "classification_report": classification_report(
+                    t_test.y,
+                    dec["label"],
+                    labels=[0, 1],
+                    target_names=["Benign", "Attack"],
+                    output_dict=True,
+                    zero_division=0,
+                ),
+                "confusion_matrix": confusion_matrix(
+                    t_test.y, dec["label"], labels=[0, 1]
+                ).tolist(),
+            },
+            report_dir / f"classification_{exp_id}_s{seed}.json",
+        )
     cls_m = classification_metrics(
         t_test.y,
         dec["p"],
