@@ -1,0 +1,71 @@
+experiment,role,dataset,class_type,category,count,percent_of_cohort,category_taxonomies_directly_comparable
+E1,source_train,cic,Benign,BENIGN,128890,80.30279430547336,False
+E1,source_train,cic,Attack,Bot,112,0.06977975763994891,False
+E1,source_train,cic,Attack,DDoS,7075,4.407962368773559,False
+E1,source_train,cic,Attack,DoS GoldenEye,606,0.37755833151615215,False
+E1,source_train,cic,Attack,DoS Hulk,13319,8.29818385720071,False
+E1,source_train,cic,Attack,DoS Slowhttptest,305,0.19002523285878944,False
+E1,source_train,cic,Attack,DoS slowloris,348,0.21681567552412698,False
+E1,source_train,cic,Attack,FTP-Patator,463,0.2884645338151459,False
+E1,source_train,cic,Attack,Heartbleed,2,0.0012460671007133734,False
+E1,source_train,cic,Attack,PortScan,8931,5.5643126382355685,False
+E1,source_train,cic,Attack,SSH-Patator,334,0.20809320581913335,False
+E1,source_train,cic,Attack,Web Attack � Brute Force,83,0.051711784679604994,False
+E1,source_train,cic,Attack,Web Attack � Sql Injection,4,0.002492134201426747,False
+E1,source_train,cic,Attack,Web Attack � XSS,33,0.02056010716177066,False
+E1,source_validation,cic,Benign,BENIGN,31687,80.23040891252057,False
+E1,source_validation,cic,Attack,Bot,23,0.05823521964805672,False
+E1,source_validation,cic,Attack,DDoS,1823,4.615774148626408,False
+E1,source_validation,cic,Attack,DoS GoldenEye,135,0.34181541967337636,False
+E1,source_validation,cic,Attack,DoS Hulk,3053,7.730092416761615,False
+E1,source_validation,cic,Attack,DoS Slowhttptest,83,0.2101531839473351,False
+E1,source_validation,cic,Attack,DoS slowloris,76,0.19242942144575262,False
+E1,source_validation,cic,Attack,FTP-Patator,118,0.2987719964552475,False
+E1,source_validation,cic,Attack,PortScan,2375,6.01341942017977,False
+E1,source_validation,cic,Attack,SSH-Patator,87,0.22028104823395367,False
+E1,source_validation,cic,Attack,Web Attack � Brute Force,28,0.07089505000632991,False
+E1,source_validation,cic,Attack,Web Attack � XSS,7,0.017723762501582477,False
+E1,target_test,unsw,Attack,Analysis,677,0.8222805227615022,False
+E1,target_test,unsw,Attack,Backdoor,583,0.7081086333381917,False
+E1,target_test,unsw,Attack,DoS,4089,4.9664771899140066,False
+E1,target_test,unsw,Attack,Exploits,11132,13.520866734683963,False
+E1,target_test,unsw,Attack,Fuzzers,6062,7.362872273235194,False
+E1,target_test,unsw,Attack,Generic,18871,22.92061409901375,False
+E1,target_test,unsw,Benign,Normal,37000,44.939999028324344,False
+E1,target_test,unsw,Attack,Reconnaissance,3496,4.246222610892484,False
+E1,target_test,unsw,Attack,Shellcode,378,0.45911674682990816,False
+E1,target_test,unsw,Attack,Worms,44,0.053442161006655976,False
+E2,source_train,unsw,Attack,Analysis,1661,1.176445590276794,False
+E2,source_train,unsw,Attack,Backdoor,1422,1.0071677479672494,False
+E2,source_train,unsw,Attack,DoS,10125,7.171289344703516,False
+E2,source_train,unsw,Attack,Exploits,27046,19.156018925121113,False
+E2,source_train,unsw,Attack,Fuzzers,14776,10.465478652576707,False
+E2,source_train,unsw,Attack,Generic,31553,22.34821656231408,False
+E2,source_train,unsw,Benign,Normal,45051,31.90851913760376,False
+E2,source_train,unsw,Attack,Reconnaissance,8522,6.035923732895147,False
+E2,source_train,unsw,Attack,Shellcode,923,0.6537382780406267,False
+E2,source_train,unsw,Attack,Worms,109,0.07720202850100576,False
+E2,source_validation,unsw,Attack,Analysis,339,0.9925921588147454,False
+E2,source_validation,unsw,Attack,Backdoor,324,0.9486721517875443,False
+E2,source_validation,unsw,Attack,DoS,2139,6.26299300207888,False
+E2,source_validation,unsw,Attack,Exploits,6347,18.584018973443037,False
+E2,source_validation,unsw,Attack,Fuzzers,3408,9.978625596580095,False
+E2,source_validation,unsw,Attack,Generic,8447,24.732819957251195,False
+E2,source_validation,unsw,Benign,Normal,10949,32.05867712938834,False
+E2,source_validation,unsw,Attack,Reconnaissance,1969,5.765232922437267,False
+E2,source_validation,unsw,Attack,Shellcode,210,0.6148800983808157,False
+E2,source_validation,unsw,Attack,Worms,21,0.06148800983808157,False
+E2,target_test,cic,Benign,BENIGN,160577,80.2885,False
+E2,target_test,cic,Attack,Bot,135,0.0675,False
+E2,target_test,cic,Attack,DDoS,8898,4.449,False
+E2,target_test,cic,Attack,DoS GoldenEye,741,0.3705,False
+E2,target_test,cic,Attack,DoS Hulk,16372,8.186,False
+E2,target_test,cic,Attack,DoS Slowhttptest,388,0.194,False
+E2,target_test,cic,Attack,DoS slowloris,424,0.212,False
+E2,target_test,cic,Attack,FTP-Patator,581,0.2905,False
+E2,target_test,cic,Attack,Heartbleed,2,0.001,False
+E2,target_test,cic,Attack,PortScan,11306,5.653,False
+E2,target_test,cic,Attack,SSH-Patator,421,0.2105,False
+E2,target_test,cic,Attack,Web Attack � Brute Force,111,0.0555,False
+E2,target_test,cic,Attack,Web Attack � Sql Injection,4,0.002,False
+E2,target_test,cic,Attack,Web Attack � XSS,40,0.02,False

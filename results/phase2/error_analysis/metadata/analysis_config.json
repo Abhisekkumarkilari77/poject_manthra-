@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "analysis": "Phase 2 Step 2 saved-prediction error analysis",
+  "started_utc": "2026-11-26T05:59:49.239209+00:00",
+  "experiments": {
+    "E1": {
+      "run_id": "20261126T051221890637Z",
+      "seed": 11,
+      "source": "cic",
+      "target": "unsw",
+      "threshold": 0.49,
+      "repository_experiment": "E1",
+      "prediction_path": "D:\\final_year_sample\\results\\phase2\\predictions\\E1_seed11_20261126T051221890637Z.csv"
+    },
+    "E2": {
+      "run_id": "20261126T050313943120Z",
+      "seed": 11,
+      "source": "unsw",
+      "target": "cic",
+      "threshold": 0.89,
+      "repository_experiment": "E3",
+      "prediction_path": "D:\\final_year_sample\\results\\phase2\\predictions\\E2_seed11_20261126T050313943120Z.csv"
+    }
+  },
+  "policies": {
+    "retraining_performed": false,
+    "saved_predictions_used_as_source_of_truth": true,
+    "target_labels_used_for_fit_or_threshold_selection": false,
+    "target_labels_used_for_posthoc_error_analysis": true,
+    "dataset_archives_extracted_or_modified": false,
+    "category_taxonomies_merged": false,
+    "thresholds_changed": false
+  },
+  "parameters": {
+    "seed": 11,
+    "permutation_count": 499,
+    "permutation_test_sample_per_group_max": 2000,
+    "shap_samples_per_error_type_max": 50,
+    "shap_background_max": 100,
+    "confidence_bands": {
+      "low": "< 0.60",
+      "medium": "0.60 <= confidence < 0.90",
+      "high": ">= 0.90"
+    },
+    "sample_id": "archive member + zero-based original data-row offset within that member",
+    "feature_set": "saved legacy six-feature mapping",
+    "command": "python -B scripts/run_phase2_error_analysis.py --experiments E1 E2 --permutations 499 --test-sample-size 2000 --shap-samples-per-error 50"
+  },
+  "artifact_audit": {
+    "selected_runs_passed": 2,
+    "selected_runs_total": 2,
+    "excluded_historical_runs": 1,
+    "excluded_incomplete_runs": 0
+  },
+  "archive_provenance": {
+    "E1:cic": {
+      "path": "D:\\final_year_sample\\Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "sha256_source": "recorded Phase 2 baseline configuration",
+      "rehashed_for_analysis": false,
+      "integrity_check_at_baseline": "crc_passed"
+    },
+    "E1:unsw": {
+      "path": "D:\\final_year_sample\\Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "sha256_source": "recorded Phase 2 baseline configuration",
+      "rehashed_for_analysis": false,
+      "integrity_check_at_baseline": "stream_listing_passed"
+    },
+    "E2:unsw": {
+      "path": "D:\\final_year_sample\\Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "sha256_source": "recorded Phase 2 baseline configuration",
+      "rehashed_for_analysis": false,
+      "integrity_check_at_baseline": "stream_listing_passed"
+    },
+    "E2:cic": {
+      "path": "D:\\final_year_sample\\Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "sha256_source": "recorded Phase 2 baseline configuration",
+      "rehashed_for_analysis": false,
+      "integrity_check_at_baseline": "crc_passed"
+    }
+  },
+  "input_sha256": {
+    "D:\\final_year_sample\\results\\phase2\\baseline_results.csv": "8f33a102292a1a79ea8cb7c9aeef715770fe705d28238f3d9381f57f64b32023",
+    "D:\\final_year_sample\\results\\phase2\\per_class_metrics.csv": "3069049637c220b81f8ee5ef043d7d8bb75fc641db76bd603095b3efd2cd3d96",
+    "D:\\final_year_sample\\results\\phase2\\attack_category_recall.csv": "8296d7bfcba75e5e5404f93bd254ce9a06fdf046949658bbd6b697baea197949",
+    "D:\\final_year_sample\\configs\\dataset_config.yaml": "c241a22b1acf6009b16872d930a828328311736d93ee0f9abe20e3af2b0bb1ca",
+    "D:\\final_year_sample\\configs\\feature_mapping.yaml": "046d9eeabbb3e1e220353818d363cb06e7b60057302aae49fa6b967119cfc580",
+    "D:\\final_year_sample\\results\\phase2\\experiment_configs\\E1_seed11_20261126T051221890637Z.json": "cb3c0cb3a56ba6287d93339eb9ff5dd2b40642d2dd343b6c8d02d64668e06a47",
+    "D:\\final_year_sample\\results\\phase2\\predictions\\E1_seed11_20261126T051221890637Z.csv": "af9444f6a616b69abb086987a0fe1bd71b83baf9ed142913e544961059729b0d",
+    "D:\\final_year_sample\\results\\phase2\\confusion_matrices\\E1_seed11_20261126T051221890637Z.csv": "70f8cbfc6caef8ee65c93c51f37be8e93a9134d1b055ccf5806cf0ab2cdfb815",
+    "D:\\final_year_sample\\results\\phase2\\models\\E1_seed11_20261126T051221890637Z.joblib": "9b0e8fd68f4f056152cae5aea229c8cdad99f07184321344d03275cf9ca9e859",
+    "D:\\final_year_sample\\results\\phase2\\run_logs\\E1_seed11_20261126T051221890637Z_leakage_audit.json": "e4f53a1fc8978bdce0b3d0f7a126cbc1bac4b9309f46986fed91369f5e8f3424",
+    "D:\\final_year_sample\\results\\phase2\\experiment_configs\\E2_seed11_20261126T050313943120Z.json": "7383d3945f0c77fd97ea3e8f7879e21c2d7208b5585246aa0eb4173fecc62f57",
+    "D:\\final_year_sample\\results\\phase2\\predictions\\E2_seed11_20261126T050313943120Z.csv": "9d56d5571f76c9c1aa2559c07451c0552d932869e0a6ce54af359fc858d7ecfe",
+    "D:\\final_year_sample\\results\\phase2\\confusion_matrices\\E2_seed11_20261126T050313943120Z.csv": "5d0ca6ef2afd81a7c608cb45b3b1ea411f3cb8516b286af2acaccad25e74aaa9",
+    "D:\\final_year_sample\\results\\phase2\\models\\E2_seed11_20261126T050313943120Z.joblib": "d516eeb8cdd6e3cff998359d8a2916170f4758c78dd9d1ada2bfe1c07feb579d",
+    "D:\\final_year_sample\\results\\phase2\\run_logs\\E2_seed11_20261126T050313943120Z_leakage_audit.json": "adc34778012222e8e0222857f5ab405aff7517259104c28751e095dedc16b485",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\artifact_audit.csv": "56fcf78328de0efef9b54f29d71ef1a5ea25b4e42b5916cdc5a3ce6b61c48827",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\artifact_audit.json": "108b9c0e9204dae12cd2290c6ce1b9ca5e313d1a9e8185bb6dbd4e674d10995e"
+  },
+  "outputs": [
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\artifact_audit.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\artifact_audit.json",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\attack_category_comparison.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\attack_representation.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\class_imbalance_report.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\confusion_matrix_analysis.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_negative_by_category.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_negative_confidence.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_negative_feature_profiles.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_negative_summary.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_negatives.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_positive_by_member.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_positive_confidence.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_positive_feature_profiles.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_positive_summary.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\false_positives.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\feature_distribution_statistics.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\feature_drift_scores.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\feature_error_comparison.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\feature_importance.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\lowest_recall_attacks.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\attack_class_distribution.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\class_distribution_comparison.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\confusion_matrix_E1.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\confusion_matrix_E2.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\confusion_matrix_comparison.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\feature_distribution_comparison.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\feature_drift_heatmap.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\plots\\feature_error_distribution.png",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\root_cause_analysis.csv",
+    "D:\\final_year_sample\\results\\phase2\\error_analysis\\root_cause_analysis.md",
+    "D:\\final_year_sample\\docs\\phase2_error_analysis.md"
+  ],
+  "elapsed_seconds": 88.53914619999705
+}

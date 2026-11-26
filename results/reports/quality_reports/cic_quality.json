@@ -1,0 +1,383 @@
+{
+  "dataset": "cic",
+  "shape": [
+    200000,
+    81
+  ],
+  "audit_scope": "sample",
+  "rows_returned": 200000,
+  "rows_scanned_by_member": {
+    "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv": 692703,
+    "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv": 445909,
+    "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 170366,
+    "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 288602,
+    "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv": 529918,
+    "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv": 191033,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 286467,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 225745
+  },
+  "sampled_rows_by_member": {
+    "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv": 48783,
+    "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv": 31530,
+    "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 11868,
+    "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 20431,
+    "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv": 37652,
+    "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv": 13281,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 20435,
+    "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 16020
+  },
+  "sampling_limit": 200000,
+  "missing_per_col": {
+    "Flow Bytes/s": 102
+  },
+  "duplicate_rows": 7533,
+  "inf_per_col": {
+    "Flow Bytes/s": 100,
+    "Flow Packets/s": 202
+  },
+  "nan_per_col": {
+    "Flow Bytes/s": 102
+  },
+  "label_values": {
+    "BENIGN": 160460,
+    "DoS Hulk": 16242,
+    "PortScan": 11349,
+    "DDoS": 9180,
+    "DoS GoldenEye": 684,
+    "FTP-Patator": 555,
+    "SSH-Patator": 440,
+    "DoS slowloris": 425,
+    "DoS Slowhttptest": 355,
+    "Bot": 136,
+    "Web Attack \ufffd Brute Force": 123,
+    "Web Attack \ufffd XSS": 47,
+    "Web Attack \ufffd Sql Injection": 2,
+    "Heartbleed": 1,
+    "Infiltration": 1
+  },
+  "feature_ranges": {
+    "Destination Port": [
+      0.0,
+      65529.0
+    ],
+    "Flow Duration": [
+      -1.0,
+      119999997.0
+    ],
+    "Total Fwd Packets": [
+      1.0,
+      209916.0
+    ],
+    "Total Backward Packets": [
+      0.0,
+      280292.0
+    ],
+    "Total Length of Fwd Packets": [
+      0.0,
+      1246041.0
+    ],
+    "Total Length of Bwd Packets": [
+      0.0,
+      617658527.0
+    ],
+    "Fwd Packet Length Max": [
+      0.0,
+      24820.0
+    ],
+    "Fwd Packet Length Min": [
+      0.0,
+      2065.0
+    ],
+    "Fwd Packet Length Mean": [
+      0.0,
+      3893.333251953125
+    ],
+    "Fwd Packet Length Std": [
+      0.0,
+      5796.50048828125
+    ],
+    "Bwd Packet Length Max": [
+      0.0,
+      13032.0
+    ],
+    "Bwd Packet Length Min": [
+      0.0,
+      1460.0
+    ],
+    "Bwd Packet Length Mean": [
+      0.0,
+      3867.0
+    ],
+    "Bwd Packet Length Std": [
+      0.0,
+      6694.37646484375
+    ],
+    "Flow Bytes/s": [
+      -12000000.0,
+      2071000064.0
+    ],
+    "Flow Packets/s": [
+      -2000000.0,
+      3000000.0
+    ],
+    "Flow IAT Mean": [
+      -1.0,
+      119000000.0
+    ],
+    "Flow IAT Std": [
+      0.0,
+      84800000.0
+    ],
+    "Flow IAT Max": [
+      -1.0,
+      120000000.0
+    ],
+    "Flow IAT Min": [
+      -12.0,
+      119000000.0
+    ],
+    "Fwd IAT Total": [
+      0.0,
+      120000000.0
+    ],
+    "Fwd IAT Mean": [
+      0.0,
+      120000000.0
+    ],
+    "Fwd IAT Std": [
+      0.0,
+      83400000.0
+    ],
+    "Fwd IAT Max": [
+      0.0,
+      120000000.0
+    ],
+    "Fwd IAT Min": [
+      -8.0,
+      120000000.0
+    ],
+    "Bwd IAT Total": [
+      0.0,
+      120000000.0
+    ],
+    "Bwd IAT Mean": [
+      0.0,
+      120000000.0
+    ],
+    "Bwd IAT Std": [
+      0.0,
+      82900000.0
+    ],
+    "Bwd IAT Max": [
+      0.0,
+      120000000.0
+    ],
+    "Bwd IAT Min": [
+      0.0,
+      120000000.0
+    ],
+    "Fwd PSH Flags": [
+      0.0,
+      1.0
+    ],
+    "Bwd PSH Flags": [
+      0.0,
+      0.0
+    ],
+    "Fwd URG Flags": [
+      0.0,
+      1.0
+    ],
+    "Bwd URG Flags": [
+      0.0,
+      0.0
+    ],
+    "Fwd Header Length": [
+      -83885093.0,
+      4401888.0
+    ],
+    "Bwd Header Length": [
+      -83885093.0,
+      5605840.0
+    ],
+    "Fwd Packets/s": [
+      0.0,
+      3000000.0
+    ],
+    "Bwd Packets/s": [
+      0.0,
+      2000000.0
+    ],
+    "Min Packet Length": [
+      0.0,
+      1306.0
+    ],
+    "Max Packet Length": [
+      0.0,
+      24820.0
+    ],
+    "Packet Length Mean": [
+      0.0,
+      2920.0
+    ],
+    "Packet Length Std": [
+      0.0,
+      4731.5224609375
+    ],
+    "Packet Length Variance": [
+      0.0,
+      22400000.0
+    ],
+    "FIN Flag Count": [
+      0.0,
+      1.0
+    ],
+    "SYN Flag Count": [
+      0.0,
+      1.0
+    ],
+    "RST Flag Count": [
+      0.0,
+      1.0
+    ],
+    "PSH Flag Count": [
+      0.0,
+      1.0
+    ],
+    "ACK Flag Count": [
+      0.0,
+      1.0
+    ],
+    "URG Flag Count": [
+      0.0,
+      1.0
+    ],
+    "CWE Flag Count": [
+      0.0,
+      1.0
+    ],
+    "ECE Flag Count": [
+      0.0,
+      1.0
+    ],
+    "Down/Up Ratio": [
+      0.0,
+      29.0
+    ],
+    "Average Packet Size": [
+      0.0,
+      3337.142822265625
+    ],
+    "Avg Fwd Segment Size": [
+      0.0,
+      3893.333251953125
+    ],
+    "Avg Bwd Segment Size": [
+      0.0,
+      3867.0
+    ],
+    "Fwd Header Length.1": [
+      -83885093.0,
+      4401888.0
+    ],
+    "Fwd Avg Bytes/Bulk": [
+      0.0,
+      0.0
+    ],
+    "Fwd Avg Packets/Bulk": [
+      0.0,
+      0.0
+    ],
+    "Fwd Avg Bulk Rate": [
+      0.0,
+      0.0
+    ],
+    "Bwd Avg Bytes/Bulk": [
+      0.0,
+      0.0
+    ],
+    "Bwd Avg Packets/Bulk": [
+      0.0,
+      0.0
+    ],
+    "Bwd Avg Bulk Rate": [
+      0.0,
+      0.0
+    ],
+    "Subflow Fwd Packets": [
+      1.0,
+      209916.0
+    ],
+    "Subflow Fwd Bytes": [
+      0.0,
+      1246041.0
+    ],
+    "Subflow Bwd Packets": [
+      0.0,
+      280292.0
+    ],
+    "Subflow Bwd Bytes": [
+      0.0,
+      617658527.0
+    ],
+    "Init_Win_bytes_forward": [
+      -1.0,
+      65535.0
+    ],
+    "Init_Win_bytes_backward": [
+      -1.0,
+      65535.0
+    ],
+    "act_data_pkt_fwd": [
+      0.0,
+      200511.0
+    ],
+    "min_seg_size_forward": [
+      -83885313.0,
+      60.0
+    ],
+    "Active Mean": [
+      0.0,
+      79200000.0
+    ],
+    "Active Std": [
+      0.0,
+      20600000.0
+    ],
+    "Active Max": [
+      0.0,
+      79200000.0
+    ],
+    "Active Min": [
+      0.0,
+      79200000.0
+    ],
+    "Idle Mean": [
+      0.0,
+      120000000.0
+    ],
+    "Idle Std": [
+      0.0,
+      75600000.0
+    ],
+    "Idle Max": [
+      0.0,
+      120000000.0
+    ],
+    "Idle Min": [
+      0.0,
+      120000000.0
+    ]
+  },
+  "negative_in_nonneg_candidates": {
+    "Flow Duration": 8,
+    "Flow Bytes/s": 4,
+    "Flow Packets/s": 8,
+    "Fwd Header Length": 2,
+    "Bwd Header Length": 2,
+    "Fwd Header Length.1": 2,
+    "Init_Win_bytes_forward": 70841,
+    "Init_Win_bytes_backward": 101888
+  },
+  "leakage_suspects": []
+}

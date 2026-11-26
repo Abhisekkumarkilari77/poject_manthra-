@@ -1,0 +1,196 @@
+{
+  "dataset": "unsw",
+  "shape": [
+    200000,
+    47
+  ],
+  "audit_scope": "sample",
+  "rows_returned": 200000,
+  "rows_scanned_by_member": {
+    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_testing-set.csv": 82332,
+    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_training-set.csv": 175341
+  },
+  "sampled_rows_by_member": {
+    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_testing-set.csv": 63897,
+    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_training-set.csv": 136103
+  },
+  "sampling_limit": 200000,
+  "missing_per_col": {},
+  "duplicate_rows": 0,
+  "inf_per_col": {},
+  "nan_per_col": {},
+  "label_values": {
+    "1": 127712,
+    "0": 72288
+  },
+  "feature_ranges": {
+    "id": [
+      1.0,
+      175341.0
+    ],
+    "dur": [
+      0.0,
+      59.9999885559082
+    ],
+    "spkts": [
+      1.0,
+      10200.0
+    ],
+    "dpkts": [
+      0.0,
+      11018.0
+    ],
+    "sbytes": [
+      24.0,
+      13677393.0
+    ],
+    "dbytes": [
+      0.0,
+      14657531.0
+    ],
+    "rate": [
+      0.0,
+      1000000.0
+    ],
+    "sttl": [
+      0.0,
+      255.0
+    ],
+    "dttl": [
+      0.0,
+      254.0
+    ],
+    "sload": [
+      0.0,
+      5988000256.0
+    ],
+    "dload": [
+      0.0,
+      22422730.0
+    ],
+    "sloss": [
+      0.0,
+      5096.0
+    ],
+    "dloss": [
+      0.0,
+      5507.0
+    ],
+    "sinpkt": [
+      0.0,
+      60009.9921875
+    ],
+    "dinpkt": [
+      0.0,
+      57739.23828125
+    ],
+    "sjit": [
+      0.0,
+      1483830.875
+    ],
+    "djit": [
+      0.0,
+      463199.25
+    ],
+    "swin": [
+      0.0,
+      255.0
+    ],
+    "stcpb": [
+      0.0,
+      4294958913.0
+    ],
+    "dtcpb": [
+      0.0,
+      4294881924.0
+    ],
+    "dwin": [
+      0.0,
+      255.0
+    ],
+    "tcprtt": [
+      0.0,
+      3.821465015411377
+    ],
+    "synack": [
+      0.0,
+      3.22678804397583
+    ],
+    "ackdat": [
+      0.0,
+      1.7506300210952759
+    ],
+    "smean": [
+      24.0,
+      1504.0
+    ],
+    "dmean": [
+      0.0,
+      1500.0
+    ],
+    "trans_depth": [
+      0.0,
+      163.0
+    ],
+    "response_body_len": [
+      0.0,
+      6558056.0
+    ],
+    "ct_srv_src": [
+      1.0,
+      63.0
+    ],
+    "ct_state_ttl": [
+      0.0,
+      6.0
+    ],
+    "ct_dst_ltm": [
+      1.0,
+      59.0
+    ],
+    "ct_src_dport_ltm": [
+      1.0,
+      59.0
+    ],
+    "ct_dst_sport_ltm": [
+      1.0,
+      46.0
+    ],
+    "ct_dst_src_ltm": [
+      1.0,
+      65.0
+    ],
+    "is_ftp_login": [
+      0.0,
+      4.0
+    ],
+    "ct_ftp_cmd": [
+      0.0,
+      4.0
+    ],
+    "ct_flw_http_mthd": [
+      0.0,
+      30.0
+    ],
+    "ct_src_ltm": [
+      1.0,
+      60.0
+    ],
+    "ct_srv_dst": [
+      1.0,
+      62.0
+    ],
+    "is_sm_ips_ports": [
+      0.0,
+      1.0
+    ],
+    "label": [
+      0.0,
+      1.0
+    ]
+  },
+  "negative_in_nonneg_candidates": {},
+  "leakage_suspects": [
+    "attack_cat"
+  ]
+}

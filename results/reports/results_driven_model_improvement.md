@@ -24,6 +24,28 @@ The large archives remain compressed; no dataset was extracted to disk. `python 
 
 Saved prior E1 seed-11 reports (`experiments/E1_baseline_v2`) show accuracy 53.27%, Macro-F1 47.93%, attack recall 19.29%, and FPR 5.09%. Its confusion matrix is TN=35,117, FP=1,883, FN=36,587, TP=8,745. That run is retained as historical evidence, but it is not the controlled comparator for the new threshold experiment: the current rerun changed source sampling/split artifacts and now explicitly logs target predictions and categories.
 
+### All saved real-data accuracy records
+
+These records are not all one controlled experiment. In particular, seed, sampling, RF parameters, threshold objective, and source FPR constraint differ across runs. Use the paired seed-11 rows below only for attributing the threshold-objective change.
+
+| Saved run | Direction / seed | Accuracy | Macro-F1 | Attack recall | FPR | Interpretation |
+|---|---|---:|---:|---:|---:|---|
+| Original reduced E1 report | CIC → UNSW / earlier | 59.60% | 39.80% | 3.20% | n/a | Reduced target population; invalid for comparison with corrected full-test runs. |
+| Corrected frozen E1 baseline | CIC → UNSW / 11 | 53.27% | 47.93% | 19.29% | 5.09% | Historical corrected full-test run. |
+| E1-FE2 | CIC → UNSW / 11 | 53.30% | 47.96% | 19.33% | 5.09% | Historical 11-feature run; negligible change vs its historical 6-feature comparator. |
+| E1-CW | CIC → UNSW / 11 | 53.28% | 47.93% | 19.29% | 5.08% | Balanced-subsample selected on CIC validation; essentially unchanged target outcome. |
+| Pairwise/grouped E1 | CIC → UNSW / 22 | 50.13% | 42.20% | 11.90% | 3.04% | Source-FPR-capped run. |
+| Default RF source-cap run | CIC → UNSW / 22 | 50.24% | 42.07% | 11.53% | 2.34% | Separate saved configuration; not paired with the unconstrained run. |
+| Unconstrained-threshold run | CIC → UNSW / 22 | 62.39% | 61.58% | 69.84% | 46.74% | Higher recall/accuracy at an operationally unacceptable false-alarm rate. |
+| E1 source-cap baseline | CIC → UNSW / 11 | 50.06% | 42.17% | 11.91% | 3.19% | Controlled comparator for the next row. |
+| E1 recall-objective threshold | CIC → UNSW / 11 | 52.22% | 46.19% | 17.01% | 4.64% | Same source sample/model as comparator; source validation chose threshold. |
+| E3 source-cap run | UNSW → CIC / 11 | 66.04% | 44.79% | 10.14% | 20.24% | Target FPR greatly exceeds source cap; target ROC-AUC 44.96%. |
+| E3 saved run | UNSW → CIC / 22 | 65.32% | 44.94% | 11.36% | 21.41% | Separate seed/config; target ROC-AUC 43.49%. |
+
+The E1 seed-22 unconstrained row demonstrates why accuracy must be read alongside FPR: the threshold produces 46.74% false positives on benign UNSW flows. The target-threshold diagnostic CSVs are hindsight analyses and must not be used to select a deployment threshold.
+
+The separate E1-CW target confusion matrix is TN=35,120, FP=1,880, FN=36,589, TP=8,743. Its source-validation class-weight comparison favors `balanced_subsample` slightly (Macro-F1 87.43% vs 86.88%), but the target metrics show no meaningful benefit. This is direct evidence that a source-validation gain did not transfer in that experiment.
+
 The controlled comparator is the new E1 run at the original Macro-F1-under-FPR-cap threshold (same seed, source sample, and model as the alternative threshold run):
 
 | E1 CIC → UNSW, seed 11 | Source threshold | Accuracy | Precision | Attack recall | Macro-F1 | FPR | FNR |
@@ -94,7 +116,7 @@ The currently supported empirical contribution is narrower: under CIC-only valid
 
 - Newly rerun E1 and E3 leakage audits pass and identify source-only preprocessing, model fitting, calibration, risk fitting, and target-only final evaluation.
 - Per-target predictions, per-attack-category detection counts, source-validation reports, confusion matrices, and E1 source feature importances are saved with the run outputs.
-- Only seed 11 was rerun due laptop runtime. No confidence intervals, paired significance tests, or claims of consistency across seeds are justified.
+- The newly controlled threshold ablation was run only with seed 11. Existing seed-22 E1/E3 artifacts are available but use different run configurations and do not form a paired multi-seed study. No confidence intervals, paired significance tests, or claims of consistency across seeds are justified.
 - E1/E3 source validation is not a separately held-out in-domain test in the single-pair run configuration; do not label it as within-dataset test performance.
 - Inference latency and memory were not measured for these cross-benchmark runs. Feature importances do not replace SHAP reliability analysis.
 - The current shared feature space is deliberately small. Byte and protocol feature compatibility cannot be asserted from the available CIC archive. No domain adaptation was evaluated; target-label threshold diagnostics remain diagnostic only and were not used to select the reported thresholds.
@@ -108,3 +130,50 @@ The currently supported empirical contribution is narrower: under CIC-only valid
 - Classification reports: `results/reports/classification_E1_s11.json`, `results/reports/classification_E3_s11.json`
 - CIC-source feature importance: `results/reports/feature_importance_E1_cic_s11.csv`
 - Leakage audits: `results/reports/E1_s11_leakage_audit.json`, `results/reports/E3_s11_leakage_audit.json`
+
+## Whole-project implementation audit
+
+| Component | Existing implementation | Evidence and current status |
+|---|---|---|
+| Data ingestion and validation | Streams CSVs from compressed archives; supports row caps and schema checks. | CIC and UNSW configured members loaded in the seed-11 runs. ToN-IoT archive listing/extraction fails on truncation. No archives were extracted to disk. |
+| Harmonization and preprocessing | Pair-specific semantic mapping, derived packet features, source-fitted imputation/scaling, duplicate-aware split helpers. | E1/E3 use six mapped/derived features; protocol and bytes are excluded. ToN pair feature support is currently more restricted and packet semantics need verification. |
+| Models | Random Forest, decision tree, logistic regression, calibrated linear SVM, MLP and ensemble code; RF tuning code exists. | The saved real-data cross-transfer results are RF runs. No controlled real-data comparison validates MLP, ensemble, tuning, or feature selection as an improvement. |
+| Calibration and threshold | Source-validation probability calibration and threshold selection under a source FPR cap. | E1/E3 leakage audits pass. Added a recall-focused threshold objective; controlled E1 seed-11 result is reported above. Target threshold sweeps are diagnostics only. |
+| Risk and selective gate | Predictive uncertainty U, source-reference unfamiliarity D, constraint validity V, risk fusion, Accept/Inspect gate. | Implemented, but current results do not include real-data A1-A7 evidence across the six directions. The selective gate does not remove the need to report full-model FPR and attack recall. |
+| Attacks and explanations | Transfer, score-based and label-only attacks; SHAP reliability and conditional explanation code. | Components and synthetic/unit coverage exist. Real-data attack-budget, SHAP reliability and triggered-explanation result tables are absent. |
+| Drift, metrics and outputs | PSI/KS drift reports, classification metrics, threshold diagnostics, leakage audit, saved model and prediction artifacts. | E1/E3 metrics and per-category recalls are now saved. Cross-run confidence intervals, latency/memory, and all-six-direction summaries remain unmeasured. |
+
+### Main verified causes and unresolved causes
+
+- **Verified operating-point effect:** a source-only recall objective at the same 5% source FPR cap moved E1's target operating point: attack recall rose, with a corresponding increase in false positives. The classifier's ROC-AUC/PR-AUC did not change.
+- **Verified generalization failure:** source-validation metrics are substantially higher than target metrics in both measured directions; E3 target ROC-AUC is below 0.5, and E3 target FPR exceeds its source cap. E1/E3 feature-distribution drift is measurable in the saved compatibility report.
+- **Verified category failures:** the saved attack-category tables identify weak UNSW categories for E1 and weak CIC categories for E3. Rare categories have small supports and should not be ranked as stable findings.
+- **Verified target prevalence differences:** CIC validation and UNSW testing have materially different attack proportions; CIC target and UNSW source validation also differ. This contributes to changes in threshold behavior, but aggregate results cannot separate prior shift from class-conditional shift or label-definition differences.
+- **Not established:** a single feature-mapping bug, a particular data-cleaning defect, model under/overfitting as the unique transfer cause, or a benefit from domain adaptation. These require targeted controlled experiments; do not state them as root causes yet.
+
+## Step-by-step implementation plan
+
+This order prioritizes cross-dataset evidence and keeps runs bounded for laptop storage and compute.
+
+1. **Archive gate.** Record archive byte size and SHA-256, list readable members, and save per-member read status. Recheck the existing ToN-IoT archive without downloading another dataset. If it is still truncated, report all ToN directions as blocked; do not train on a partial set as though it were the full benchmark.
+2. **Schema and label audit.** For each readable member, save row count, columns, types, missing/invalid values, duplicates, label counts and category counts. Keep target labels sealed from all fitting and selection steps.
+3. **Semantic feature gate.** Verify units, directionality and extraction meaning for duration, packet counts, bytes and protocol in every dataset. Build one comparable shared-feature experiment where verified semantics allow it. If a pair must use fewer features, label that feature-space difference in every result.
+4. **Freeze split policy.** For UNSW, preserve official training/test roles. For CIC and ToN, use grouped/time-aware source validation where dataset metadata permits. Keep identical or related flows in a single partition. Fit preprocessing on source training only; select model and threshold on source validation only.
+5. **Reproduce the simple baseline first.** Run each available direction independently with the current RF, fixed row cap and at least three pilot seeds. Save config, sample/member counts, model, predictions, category metrics, confusion matrix, leakage audit and runtime. Expand to five seeds only after the pilot fits the time budget.
+6. **Establish compact-model comparisons.** Compare RF with ExtraTrees and HistGradientBoosting using the same source rows, features, splits, and validation objective. Include source validation Macro-F1 and attack recall under the declared FPR cap. Do not choose a winner using target labels.
+7. **Test imbalance and threshold changes separately.** Compare class weights before resampling. Any oversampling is training-only; probability calibration uses untouched, natural-prevalence source validation. Compare the existing Macro-F1 and attack-recall threshold objectives under the same FPR cap and report the FP/FN cost.
+8. **Test feature additions by ablation.** Add only verified features, one group at a time. Keep primitive and derived feature definitions consistent across domains. Retain a feature change only when the multi-seed target results improve without unacceptable FPR or category-recall regressions.
+9. **Diagnose and then test generalization methods.** Use feature and class-conditional distribution summaries to locate likely mismatch. Test source-only robust training or multi-source training as separately named experiments. If unlabeled target features are used for adaptation, label it unsupervised adaptation; keep target labels locked and report it separately from zero-shot transfer. Common feature sets and cross-evaluation already have prior literature, so novelty must be in the measured protocol or validated method, not merely reusing those ideas.
+10. **Close risk, selective, attack and XAI gaps.** After the base model is stable, run U/D/V ablations, selective risk at matched coverages, validity-audited query-budget attacks, SHAP reliability conditions, and triggered-versus-always-on XAI cost. Save real-data outputs for each registered hypothesis.
+11. **Measure resources.** Run pairs sequentially, stream archive members, cap rows deterministically, use one worker by default, and avoid materializing duplicate datasets. Record wall time, peak memory, serialized model size and per-flow latency for the selected models. Increase compute only if the laptop can accommodate it.
+12. **Final selection and reporting.** Use group-aware confidence intervals across seeds/splits; report all six directions when data allows, all metrics and per-category failures, ablations, resource use, and audit status. Do not call performance consistent across all three datasets until every direction has complete data and repeated results.
+
+### Completion gates
+
+- **Gate A: dataset completeness:** all three current archives pass member-level read checks; otherwise explicitly scope claims to the readable datasets.
+- **Gate B: comparable features:** all reported pair spaces have documented feature definitions and units.
+- **Gate C: baseline coverage:** six directions have saved source/target metrics and confusion/category outputs.
+- **Gate D: improvement evidence:** proposed changes beat the fixed baseline across repeated runs without using target labels for selection.
+- **Gate E: full project gaps:** risk, selective, attacks, SHAP reliability and efficiency outputs exist for the real-data protocol before claiming those contributions.
+
+The project cannot pass Gate A or report complete three-dataset transfer while the current ToN-IoT archive remains truncated. This is the current external-data-integrity limit; it is not a result about model quality.

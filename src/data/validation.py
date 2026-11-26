@@ -55,9 +55,26 @@ def run_quality_checks(
         and c != label_col
     ]
 
+    ingestion = df.attrs.get("ingestion", {})
+    rows_seen = ingestion.get("rows_seen_by_member", {})
+    sampled_rows = ingestion.get("sampled_rows_by_member", {})
+    complete_rows_loaded = bool(rows_seen) and all(
+        int(rows_seen.get(member, 0)) == int(sampled_rows.get(member, 0))
+        for member in rows_seen
+    )
+    if not ingestion:
+        audit_scope = "untracked_input"
+    else:
+        audit_scope = "complete_loaded_rows" if complete_rows_loaded else "sample"
+
     rep = {
         "dataset": name,
         "shape": list(df.shape),
+        "audit_scope": audit_scope,
+        "rows_returned": int(len(df)),
+        "rows_scanned_by_member": rows_seen,
+        "sampled_rows_by_member": sampled_rows,
+        "sampling_limit": ingestion.get("max_rows"),
         "missing_per_col": {k: int(v) for k, v in df.isnull().sum()[lambda s: s > 0].items()},
         "duplicate_rows": int(
             df.drop(columns=["__source_file"], errors="ignore").duplicated().sum()
@@ -100,7 +117,10 @@ def plot_class_distribution(
     out_path.mkdir(parents=True, exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 4))
     df[label_col].value_counts().plot(kind="bar", log=True, ax=ax)
-    ax.set_title(f"{name} class distribution (log scale)")
+    ingestion = df.attrs.get("ingestion", {})
+    rows_seen = sum(ingestion.get("rows_seen_by_member", {}).values())
+    scope = "sampled" if rows_seen > len(df) else "loaded"
+    ax.set_title(f"{name} {scope} class distribution (log scale)")
     ax.set_ylabel("Count (log)")
     plt.tight_layout()
     target = out_path / f"{name}_class_dist.png"

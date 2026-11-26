@@ -2,6 +2,7 @@
 raw_root: Data_sets
 processed_root: results/processed
 quality_reports_root: results/reports/quality_reports
+dataset_audit_root: results/dataset_audit
 manifest_path: results/reports/dataset_manifest.json
 
 datasets:

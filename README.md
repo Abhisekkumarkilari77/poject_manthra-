@@ -35,9 +35,13 @@ python scripts/run_all.py --experiment E1-FE2 --stage cross_benchmark --seeds 1
 # 6. Compare class weights on CIC validation, then evaluate the selected model on UNSW
 python scripts/run_e1_class_weight_ablation.py
 
-# 7. Run the full real-data experiment matrix stored as ZIPs in Data_sets/
-python -m src.data.validation_cli --all
+# 7. Audit the existing archives before any real-data training (no extraction)
+python -m src.data.validation_cli --all --archive-only
+# 8. Run bounded quality scans only after archive verification passes
+python -m src.data.validation_cli --all --max-rows 200000
+# Use --skip-sha256 to skip the default streaming checksums for a faster audit.
 python -m src.data.feature_mapping_cli --check
+# Run the real-data matrix only after every required archive is verified
 python scripts/run_all.py --stage all --seeds 5
 python scripts/make_tables.py
 python scripts/check_outputs.py
@@ -82,10 +86,19 @@ objective; target labels were not used for selection. Per-target threshold
 tables remain post-evaluation diagnostics only. See
 `results/reports/results_driven_model_improvement.md` for controlled results.
 
-The current ToN-IoT ZIP fails the system archive check as truncated: only 23
-configured processed-network CSV members were listed before the read error.
+Archive checks are saved under `results/dataset_audit/`. The quality-check CLI
+keeps at most 200,000 rows per dataset in memory by default and records how many
+rows were scanned versus sampled; use `--archive-only` to avoid reading CSVs.
+The default audit computes streaming SHA-256 checksums; `--skip-sha256` omits
+this full-file read when a faster structural check is preferred.
+
+The current ToN-IoT ZIP fails the streaming archive listing as truncated: only
+1,127 internal entries were listed before the reader reported missing data.
 Do not treat ToN-IoT pair results as complete until the existing archive is
-replaced with a complete copy; it does not need to be extracted.
+replaced with a complete copy; it does not need to be extracted. The UNSW
+archive uses a streaming ZIP layout without a conventional central directory;
+the pipeline reads it through `tar`/`bsdtar`, so its archive report distinguishes
+a successful stream listing from ZIP CRC validation.
 
 `E1-FE2` adds documented packet asymmetry, packet ratios, and log features to
 the frozen E1 feature set, reuses the baseline Random Forest hyperparameters,
@@ -99,20 +112,23 @@ limit, and evaluates only that frozen choice on the full UNSW test set.
 
 ## Cross-Dataset Accuracy History
 
-Results below come from different run records. Historical runs with different sampling or split artifacts are not controlled comparisons. The controlled seed-11 threshold comparison isolates the threshold objective while keeping the source sample, features, model, and preprocessing fixed.
+These saved runs use different seeds, sampling, model settings, and threshold objectives. Only the paired E1 seed-11 threshold rows isolate threshold selection; do not interpret the other rows as controlled comparisons.
 
-| Result | Target rows | Accuracy | Macro-F1 | Attack recall | FPR | Notes |
-|---|---:|---:|---:|---:|---:|---|
-| Original E1 report | 39,888 | 59.60% | 39.80% | 3.20% | n/a | Earlier evaluation accidentally removed duplicate-feature rows; do not compare directly with full-test results. |
-| Corrected E1 baseline (historical seed 11) | 82,332 | 53.27% | 47.93% | 19.29% | 5.09% | Preserved the full UNSW test set. |
-| E1-FE2 (historical seed 11) | 82,332 | 53.30% | 47.96% | 19.33% | 5.09% | Derived-feature change was negligible; not a controlled comparison with the latest rerun. |
-| E1-CW (historical seed 11) | 82,332 | 53.28% | 47.93% | 19.29% | 5.09% | Class-weight choice did not meaningfully improve target results. |
-| Pairwise/grouped E1 (seed 22, Macro-F1 threshold) | 82,332 | 50.13% | 42.20% | 11.90% | 3.04% | Different sampling/split from seed-11 runs. |
-| Controlled E1 seed 11, Macro-F1 threshold | 82,332 | 50.06% | 42.17% | 11.91% | 3.19% | New reproducible run; source validation only selected threshold. |
-| Controlled E1 seed 11, attack-recall threshold | 82,332 | 52.22% | 46.19% | 17.01% | 4.64% | Threshold selected on CIC validation by attack recall under the 5% source-FPR cap; target FPR stayed below 5%. |
-| E3 UNSW → CIC (seed 11) | 200,000 | 66.04% | 44.79% | 10.14% | 20.24% | Reverse transfer direction; CIC rows capped at 200,000. |
+| Saved run | Direction / seed | Target rows | Accuracy | Macro-F1 | Attack recall | FPR | Notes |
+|---|---|---:|---:|---:|---:|---:|---|
+| Original reduced E1 report | CIC → UNSW / earlier | 39,888 | 59.60% | 39.80% | 3.20% | n/a | Reduced test population; invalid for comparison with corrected full-test runs. |
+| Corrected frozen E1 baseline | CIC → UNSW / 11 | 82,332 | 53.27% | 47.93% | 19.29% | 5.09% | Historical corrected full-test run. |
+| E1-FE2 | CIC → UNSW / 11 | 82,332 | 53.30% | 47.96% | 19.33% | 5.09% | Derived features; negligible target change. |
+| E1-CW | CIC → UNSW / 11 | 82,332 | 53.28% | 47.93% | 19.29% | 5.08% | `balanced_subsample` selected on CIC validation; no meaningful target gain. |
+| Pairwise/grouped E1 | CIC → UNSW / 22 | 82,332 | 50.13% | 42.20% | 11.90% | 3.04% | Source-FPR-capped run. |
+| Default RF source-cap E1 | CIC → UNSW / 22 | 82,332 | 50.24% | 42.07% | 11.53% | 2.34% | Separate saved configuration. |
+| Unconstrained-threshold E1 | CIC → UNSW / 22 | 82,332 | 62.39% | 61.58% | 69.84% | 46.74% | High recall and accuracy with an unacceptable false-alarm rate. |
+| Controlled E1, Macro-F1 threshold | CIC → UNSW / 11 | 82,332 | 50.06% | 42.17% | 11.91% | 3.19% | Paired comparator; threshold selected on CIC validation. |
+| Controlled E1, attack-recall threshold | CIC → UNSW / 11 | 82,332 | 52.22% | 46.19% | 17.01% | 4.64% | Same source sample and model as comparator; source FPR cap 5%. |
+| E3 source-cap run | UNSW → CIC / 11 | 200,000 | 66.04% | 44.79% | 10.14% | 20.24% | CIC target sample capped at 200,000 rows. |
+| E3 saved run | UNSW → CIC / 22 | 200,000 | 65.32% | 44.94% | 11.36% | 21.41% | Different saved seed/configuration. |
 
-The controlled E1 threshold change reduces false negatives from 39,935 to 37,619 and increases false positives from 1,179 to 1,716. It improves the decision trade-off for this direction and seed; ROC-AUC and PR-AUC are unchanged. It does not establish a general model improvement or reliable cross-dataset performance.
+The controlled E1 threshold change reduces false negatives from 39,935 to 37,619 and increases false positives from 1,179 to 1,716. It improves this one direction and seed's decision trade-off; ROC-AUC and PR-AUC are unchanged. It does not establish a general model improvement or reliable cross-dataset performance. The full diagnosis, confusion matrices, attack-category results, and limitations are in `results/reports/results_driven_model_improvement.md`.
 
 ### Latest E1 Run Record
 

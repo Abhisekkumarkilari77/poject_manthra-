@@ -5,7 +5,8 @@ import zipfile
 
 import pytest
 
-from src.data.ingestion import load_dataset
+from src.data.ingestion import audit_archive, load_dataset
+from src.data.validation import run_quality_checks
 
 
 class _NonSeekableBuffer:
@@ -64,6 +65,86 @@ def test_max_rows_samples_across_all_zip_members(tmp_path):
     assert sorted(path.name for path in tmp_path.iterdir()) == ["multiple-members.zip"]
 
 
+def test_source_row_provenance_preserves_seeded_sample_and_original_rows(tmp_path):
+    archive = tmp_path / "source-row.zip"
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(
+            "first.csv",
+            "value,label\n" + "\n".join(f"{i},0" for i in range(100)),
+        )
+        zf.writestr(
+            "second.csv",
+            "value,label\n" + "\n".join(f"{i},1" for i in range(100, 200)),
+        )
+
+    baseline = load_dataset(archive, chunksize=17, max_rows=50, seed=7)
+    with_rows = load_dataset(
+        archive,
+        chunksize=17,
+        max_rows=50,
+        seed=7,
+        include_source_row=True,
+    )
+
+    assert baseline[["value", "__source_member"]].equals(
+        with_rows[["value", "__source_member"]]
+    )
+    expected_rows = with_rows["value"].astype(int) % 100
+    assert with_rows["__source_row_number"].tolist() == expected_rows.tolist()
+    assert not with_rows.duplicated(["__source_member", "__source_row_number"]).any()
+
+
+def test_archive_audit_reports_crc_and_selected_csv_members(tmp_path):
+    archive = tmp_path / "source.zip"
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("dataset/flows.csv", "feature,label\n1,0\n")
+        zf.writestr("other/ignored.csv", "feature,label\n2,1\n")
+
+    report = audit_archive(archive, members=["dataset/*.csv"])
+
+    assert report["status"] == "valid"
+    assert report["integrity_check"] == "crc_passed"
+    assert report["member_count"] == 2
+    assert report["selected_csv_members"] == ["dataset/flows.csv"]
+    assert len(report["sha256"]) == 64
+
+
+def test_archive_audit_marks_truncated_zip_incomplete(tmp_path):
+    archive = tmp_path / "truncated.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("flows.csv", "feature,label\n1,0\n")
+    archive.write_bytes(archive.read_bytes()[:-20])
+
+    report = audit_archive(archive)
+
+    assert report["status"] == "incomplete"
+    assert report["integrity_check"] == "central_directory_unreadable"
+
+
+def test_archive_audit_blocks_missing_configured_members(tmp_path):
+    archive = tmp_path / "source.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("actual/flows.csv", "feature,label\n1,0\n")
+
+    report = audit_archive(archive, members=["expected/*.csv"])
+
+    assert report["status"] == "missing_expected_members"
+    assert report["missing_csv_patterns"] == ["expected/*.csv"]
+
+
+def test_quality_report_labels_bounded_ingestion_as_sample(tmp_path):
+    archive = tmp_path / "sample.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("flows.csv", "feature,label\n1,0\n2,1\n3,0\n")
+    df = load_dataset(archive, max_rows=2, seed=3)
+
+    report = run_quality_checks(df, "label", "sample", tmp_path)
+
+    assert report["audit_scope"] == "sample"
+    assert report["rows_returned"] == 2
+    assert report["rows_scanned_by_member"] == {"flows.csv": 3}
+
+
 def test_load_dataset_streams_stored_data_descriptor_zip_without_extracting(tmp_path):
     tar_command = shutil.which("bsdtar") or shutil.which("tar")
     if not tar_command:
@@ -83,6 +164,11 @@ def test_load_dataset_streams_stored_data_descriptor_zip_without_extracting(tmp_
     )
     if listing.returncode != 0:
         pytest.skip("The available tar command cannot read ZIP archives.")
+
+    report = audit_archive(archive, members=["dataset/*.csv"])
+    assert report["status"] == "valid"
+    assert report["integrity_check"] == "stream_listing_passed"
+    assert report["selected_csv_members"] == ["dataset/flows.csv"]
 
     df = load_dataset(
         archive,

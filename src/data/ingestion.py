@@ -9,6 +9,7 @@ import pathlib
 import shutil
 import struct
 import subprocess
+import zipfile
 import numpy as np
 import pandas as pd
 from stream_unzip import stream_unzip
@@ -123,6 +124,101 @@ def dataset_source_exists(path: str | pathlib.Path) -> bool:
     return source.is_dir() or (source.is_file() and source.suffix.lower() == ".zip")
 
 
+def audit_archive(
+    path: str | pathlib.Path,
+    members: list[str] | None = None,
+    compute_sha256: bool = True,
+) -> dict:
+    """Inspect an archive without extracting it and report structural integrity."""
+    archive = pathlib.Path(path)
+    report = {
+        "archive": str(archive),
+        "bytes": archive.stat().st_size if archive.is_file() else None,
+        "format": "zip",
+        "status": "missing",
+        "integrity_check": "not_run",
+        "member_count": 0,
+        "csv_members": [],
+        "selected_csv_members": [],
+        "sha256": None,
+        "error": None,
+    }
+    if not archive.is_file():
+        report["error"] = "Configured archive does not exist."
+        return report
+
+    if compute_sha256:
+        report["sha256"] = sha256(archive)
+
+    names = []
+    if _needs_tar_reader(archive):
+        report["format"] = "streaming_zip"
+        tar_command = shutil.which("bsdtar") or shutil.which("tar")
+        if not tar_command:
+            report["status"] = "unsupported"
+            report["integrity_check"] = "unavailable"
+            report["error"] = "The archive requires bsdtar or tar for inspection."
+            return report
+        listing = subprocess.run(
+            [tar_command, "-tf", str(archive)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        names = listing.stdout.decode("utf-8", errors="replace").splitlines()
+        report["status"] = "valid" if listing.returncode == 0 else "incomplete"
+        report["integrity_check"] = (
+            "stream_listing_passed" if listing.returncode == 0 else "stream_listing_failed"
+        )
+        if listing.returncode != 0:
+            report["error"] = listing.stderr.decode(
+                "utf-8", errors="replace"
+            ).strip()[-2000:]
+    else:
+        try:
+            with zipfile.ZipFile(archive) as zipped:
+                infos = zipped.infolist()
+                names = [info.filename for info in infos]
+                corrupt_member = zipped.testzip()
+            report["status"] = "valid" if corrupt_member is None else "corrupt"
+            report["integrity_check"] = "crc_passed" if corrupt_member is None else "crc_failed"
+            if corrupt_member is not None:
+                report["error"] = f"CRC validation failed for member '{corrupt_member}'."
+        except (OSError, zipfile.BadZipFile, zipfile.LargeZipFile) as exc:
+            report["status"] = "incomplete"
+            report["integrity_check"] = "central_directory_unreadable"
+            report["error"] = str(exc)
+
+    report["member_count"] = len(names)
+    report["csv_members"] = [
+        name for name in names if name.lower().endswith(".csv")
+    ]
+    report["selected_csv_members"] = [
+        name for name in report["csv_members"]
+        if not members or any(fnmatch.fnmatchcase(name, pattern) for pattern in members)
+    ]
+    report["expected_csv_patterns"] = members or []
+    report["missing_csv_patterns"] = [
+        pattern
+        for pattern in members or []
+        if not any(
+            fnmatch.fnmatchcase(name, pattern)
+            for name in report["csv_members"]
+        )
+    ]
+    if report["status"] == "valid" and (
+        not report["selected_csv_members"] or report["missing_csv_patterns"]
+    ):
+        report["status"] = "missing_expected_members"
+        report["error"] = (
+            "No configured CSV members matched."
+            if not report["selected_csv_members"]
+            else "Configured CSV patterns did not all match archive members: "
+            + ", ".join(report["missing_csv_patterns"])
+        )
+    return report
+
+
 def _matches_member(name: str, patterns: list[str] | None) -> bool:
     return name.lower().endswith(".csv") and (
         not patterns or any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns)
@@ -219,8 +315,13 @@ def load_dataset(
     max_rows: int | None = None,
     seed: int = 42,
     members: list[str] | None = None,
+    include_source_row: bool = False,
 ) -> pd.DataFrame:
-    """Load CSV files from a directory or ZIP without extracting the archive."""
+    """Load CSV files from a directory or ZIP without extracting the archive.
+
+    When requested, ``__source_row_number`` is the zero-based data-row offset
+    within each CSV member. It is assigned before reservoir sampling.
+    """
     ds_path = pathlib.Path(ds_dir)
     if max_rows is not None and max_rows < 1:
         raise ValueError("max_rows must be a positive integer or None.")
@@ -250,6 +351,16 @@ def load_dataset(
                     encoding_errors="replace",
                 ):
                     chunk.columns = chunk.columns.str.strip()
+                    if include_source_row:
+                        if "__source_row_number" in chunk.columns:
+                            raise ValueError(
+                                "Input CSV uses reserved column '__source_row_number'."
+                            )
+                        chunk["__source_row_number"] = np.arange(
+                            member_rows,
+                            member_rows + len(chunk),
+                            dtype=np.int64,
+                        )
                     chunk = _downcast_chunk(chunk)
                     member_rows += len(chunk)
                     chunk["__source_file"] = pathlib.PurePosixPath(name).name
