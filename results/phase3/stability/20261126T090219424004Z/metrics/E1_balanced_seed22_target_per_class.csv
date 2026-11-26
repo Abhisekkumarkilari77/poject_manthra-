@@ -1,0 +1,3 @@
+cohort,experiment,class_weight_candidate,class_label,precision,recall,f1,support
+target_test_exploratory,E1,balanced,Benign,0.5409686408917647,0.9128918918918919,0.6793579919145598,37000
+target_test_exploratory,E1,balanced,Attack,0.8379913541771389,0.36775346333715697,0.5111765246987398,45332

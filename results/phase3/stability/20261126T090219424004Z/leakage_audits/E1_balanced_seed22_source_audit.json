@@ -1,0 +1,31 @@
+{
+  "n_events": 4,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1795684187.8765233,
+      "event": "preprocessing_fit",
+      "split": "E1_source_train_seed22",
+      "role": "source_train"
+    },
+    {
+      "t": 1795684189.8938262,
+      "event": "random_forest_fit",
+      "split": "E1_source_train_seed22",
+      "role": "source_train"
+    },
+    {
+      "t": 1795684290.3304405,
+      "event": "probability_calibration",
+      "split": "E1_source_calibration_seed22",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1795684291.4996781,
+      "event": "threshold_selection",
+      "split": "E1_source_threshold_validation_seed22",
+      "role": "source_val"
+    }
+  ]
+}

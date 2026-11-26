@@ -48,6 +48,17 @@ def test_target_split_rejected():
         require_source(t_split, "calibration")
 
 
+def test_source_calibration_split_allowed_for_calibration():
+    split = DataSplit(
+        "source_calibration",
+        "source_calibration",
+        np.array([[0.1], [0.9]]),
+        np.array([0, 1]),
+    )
+
+    require_source(split, "probability_calibration")
+
+
 def test_source_val_rejected_for_preprocessing_fit():
     df = pd.DataFrame({"a": [1.0, 2.0], "protocol": ["tcp", "udp"]})
     s_val = DataSplit("src_val", "source_val", None, np.array([0, 1]), df)

@@ -1,0 +1,5 @@
+dataset,role,rows,duplicate_feature_rows,unique_feature_rows
+cic,source,200000,87629,112371
+unsw,target,82332,41642,40690
+unsw,source,175341,98022,77319
+cic,target,200000,87629,112371

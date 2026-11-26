@@ -1,0 +1,3 @@
+experiment,dataset,grouping,unique_groups,feasible,train_rows,validation_rows,train_groups,validation_groups,error,train_attack_rate,validation_attack_rate
+E1,cic,archive_member_capture_day,8,True,152521,47479,6,2,,0.19356678752434092,0.20851323743128541
+E2,unsw,archive_member_capture_day,1,False,0,0,0,0,Only one configured archive member; group holdout is not feasible.,,

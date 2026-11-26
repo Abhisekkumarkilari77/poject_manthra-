@@ -244,6 +244,8 @@ def load_harmonised_data(
     features_by_dataset: dict[str, list[str]] | None = None,
     archive_members_by_dataset: dict[str, list[str]] | None = None,
     dataset_aliases: dict[str, str] | None = None,
+    include_source_row: bool = False,
+    write_sampling_report: bool = True,
 ) -> dict[str, tuple[pd.DataFrame, np.ndarray, pd.Series | None]]:
     """Load and harmonise datasets once, keeping raw memory low."""
     aliases = dataset_aliases or {}
@@ -276,11 +278,12 @@ def load_harmonised_data(
                 members=(archive_members_by_dataset or {}).get(
                     ds, ds_info.get("archive_members")
                 ),
+                include_source_row=include_source_row,
             )
 
         X_harm = harmonise(raw_df, canonical_ds, mp, feats, feature_set=feature_set)
         y = make_labels(raw_df, canonical_ds, mp)
-        if canonical_ds == "cic" and not synthetic:
+        if canonical_ds == "cic" and not synthetic and write_sampling_report:
             _write_cic_sampling_report(
                 raw_df, X_harm, y, ds_cfg["datasets"][canonical_ds], seed
             )
@@ -291,6 +294,18 @@ def load_harmonised_data(
         X_harm.attrs["source_member_counts"] = raw_df.attrs.get(
             "ingestion", {}
         ).get("sampled_rows_by_member", {})
+        if include_source_row and not synthetic:
+            X_harm.attrs["source_sample_ids"] = (
+                raw_df["__source_member"].astype(str)
+                + "::row="
+                + raw_df["__source_row_number"].astype(str)
+            ).to_numpy()
+            X_harm.attrs["source_member_names"] = (
+                raw_df["__source_member"].astype(str).to_numpy()
+            )
+            X_harm.attrs["source_row_numbers"] = raw_df[
+                "__source_row_number"
+            ].to_numpy(dtype=np.int64)
 
         cat_col = ds_cfg["datasets"][canonical_ds].get("attack_cat_col")
         atk_cats = (

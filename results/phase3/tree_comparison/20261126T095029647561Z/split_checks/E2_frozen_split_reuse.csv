@@ -1,0 +1,4 @@
+experiment,seed,source_train_rows,source_calibration_rows,source_threshold_validation_rows,same_frozen_manifest
+E2,11,141188,12672,21481,True
+E2,22,141700,16658,16983,True
+E2,42,140394,18436,16511,True

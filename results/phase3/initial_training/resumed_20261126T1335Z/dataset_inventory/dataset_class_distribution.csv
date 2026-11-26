@@ -1,0 +1,9 @@
+dataset,role,class_label,count,percentage
+cic,source,Benign,160577,80.2885
+cic,source,Attack,39423,19.7115
+unsw,target,Benign,37000,44.939999028324344
+unsw,target,Attack,45332,55.06000097167566
+unsw,source,Benign,56000,31.93776697977085
+unsw,source,Attack,119341,68.06223302022916
+cic,target,Benign,160577,80.2885
+cic,target,Attack,39423,19.7115

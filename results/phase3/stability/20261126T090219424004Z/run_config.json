@@ -1,0 +1,194 @@
+{
+  "status": "completed",
+  "phase": "Phase 3 multi-seed Random Forest stability",
+  "started_utc": "2026-11-26T09:02:19.487774+00:00",
+  "completed_utc": "2026-11-26T09:26:09.433526+00:00",
+  "command": "python -B scripts\\run_phase3_stability.py --experiments E1 E2 --seeds 11 22 42",
+  "experiments": [
+    {
+      "experiment": "E1",
+      "status": "selected_stable_source_candidate",
+      "selected_candidate": "balanced",
+      "selection_rule": "Require source-threshold-validation FPR <= cap in every seed; maximize mean Macro-F1; tie-break by mean attack recall, lower mean FPR, then lower Macro-F1 standard deviation.",
+      "fpr_cap": 0.05,
+      "seed_count": 3,
+      "aggregates": [
+        {
+          "experiment": "E1",
+          "class_weight_candidate": "unweighted",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.8493766049103776,
+          "std_macro_f1": 0.018875523999187026,
+          "mean_attack_recall": 0.6447024234215435,
+          "std_attack_recall": 0.06023158447846972,
+          "mean_fpr": 0.01814049165821945,
+          "std_fpr": 0.009234335447645837,
+          "all_seed_fprs_within_cap": true,
+          "seed_fpr_values": "{\"11\": 0.0077455919395466, \"22\": 0.021280638419152575, \"42\": 0.02539524461595917}",
+          "selected": false
+        },
+        {
+          "experiment": "E1",
+          "class_weight_candidate": "balanced",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.8545327935647408,
+          "std_macro_f1": 0.019947804889874982,
+          "mean_attack_recall": 0.7100186399859975,
+          "std_attack_recall": 0.1111988394757805,
+          "mean_fpr": 0.03616129863109729,
+          "std_fpr": 0.023124370807684556,
+          "all_seed_fprs_within_cap": true,
+          "seed_fpr_values": "{\"11\": 0.04974811083123426, \"22\": 0.04927481157768066, \"42\": 0.009460973484376946}",
+          "selected": true
+        },
+        {
+          "experiment": "E1",
+          "class_weight_candidate": "balanced_subsample",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.8530586301287476,
+          "std_macro_f1": 0.020221538636975116,
+          "mean_attack_recall": 0.6946884104788397,
+          "std_attack_recall": 0.10549671538175152,
+          "mean_fpr": 0.03219344564741045,
+          "std_fpr": 0.020499529283828755,
+          "all_seed_fprs_within_cap": true,
+          "seed_fpr_values": "{\"11\": 0.03929471032745592, \"22\": 0.04819811261004497, \"42\": 0.009087514004730486}",
+          "selected": false
+        }
+      ]
+    },
+    {
+      "experiment": "E2",
+      "status": "no_candidate_met_fpr_cap_for_every_seed",
+      "selected_candidate": null,
+      "selection_rule": "Require source-threshold-validation FPR <= cap in every seed; maximize mean Macro-F1; tie-break by mean attack recall, lower mean FPR, then lower Macro-F1 standard deviation.",
+      "fpr_cap": 0.05,
+      "seed_count": 3,
+      "aggregates": [
+        {
+          "experiment": "E2",
+          "class_weight_candidate": "unweighted",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.5165159974526269,
+          "std_macro_f1": 0.25709029404500294,
+          "mean_attack_recall": 0.354457792540543,
+          "std_attack_recall": 0.3584187369158651,
+          "mean_fpr": 0.026717586937761124,
+          "std_fpr": 0.03970766461446356,
+          "all_seed_fprs_within_cap": false,
+          "seed_fpr_values": "{\"11\": 0.004194018964259664, \"22\": 0.07256571640133284, \"42\": 0.0033930254476908575}",
+          "selected": false
+        },
+        {
+          "experiment": "E2",
+          "class_weight_candidate": "balanced",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.5210853718126045,
+          "std_macro_f1": 0.2544382524417441,
+          "mean_attack_recall": 0.35999676144611353,
+          "std_attack_recall": 0.35634679739762737,
+          "mean_fpr": 0.027454774012805213,
+          "std_fpr": 0.03971573889614393,
+          "all_seed_fprs_within_cap": false,
+          "seed_fpr_values": "{\"11\": 0.005288110867979577, \"22\": 0.07330618289522399, \"42\": 0.003770028275212064}",
+          "selected": false
+        },
+        {
+          "experiment": "E2",
+          "class_weight_candidate": "balanced_subsample",
+          "seed_count": 3,
+          "all_seeds_present": true,
+          "mean_macro_f1": 0.5225078522543355,
+          "std_macro_f1": 0.2557022326813483,
+          "mean_attack_recall": 0.36342654280737713,
+          "std_attack_recall": 0.35719333690817034,
+          "mean_fpr": 0.03215890006682113,
+          "std_fpr": 0.036383336380545445,
+          "all_seed_fprs_within_cap": false,
+          "seed_fpr_values": "{\"11\": 0.005835156819839533, \"22\": 0.07367641614216956, \"42\": 0.016965127238454288}",
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    11,
+    22,
+    42
+  ],
+  "candidate_class_weights": {
+    "unweighted": null,
+    "balanced": "balanced",
+    "balanced_subsample": "balanced_subsample"
+  },
+  "sampling": {
+    "source_sample_seed_fixed": 11,
+    "target_sample_seed_fixed": 11,
+    "max_rows_per_dataset": 200000
+  },
+  "source_partition": {
+    "source_train_fraction": 0.8,
+    "calibration_fraction": 0.09999999999999998,
+    "threshold_validation_fraction": 0.09999999999999998,
+    "grouping": "identical harmonized feature rows remain in one partition"
+  },
+  "selection": {
+    "fpr_cap": 0.05,
+    "objective": "macro_f1",
+    "selection_scope": "source threshold-validation across all requested seeds",
+    "target_metrics_used_for_selection": false,
+    "stable_fpr_rule": "candidate must meet the cap in every requested seed"
+  },
+  "target_evaluation": {
+    "status": "exploratory_only",
+    "previously_examined": true,
+    "target_evaluated_only_after_all_source_selections": true,
+    "not_a_fresh_blind_test": true
+  },
+  "dataset_scope": [
+    "CIC-IDS2017",
+    "UNSW-NB15"
+  ],
+  "ToN-IoT": {
+    "status": "not_used",
+    "reason": "Existing manifest records truncated input."
+  },
+  "archives_extracted_or_modified": false,
+  "archive_records": {
+    "cic": {
+      "archive": "D:\\final_year_sample\\Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "integrity_check": "crc_passed",
+      "manifest_status": "valid"
+    },
+    "unsw": {
+      "archive": "D:\\final_year_sample\\Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "integrity_check": "stream_listing_passed",
+      "manifest_status": "valid"
+    },
+    "ton": {
+      "archive": "D:\\final_year_sample\\Data_sets\\OneDrive_2026-11-21 (1).zip",
+      "bytes": 21456651324,
+      "sha256": "240cb3bacddacf47217ca9bfc007ed425d7016cd68be60b42adddf191e2508cf",
+      "integrity_check": "stream_listing_failed",
+      "manifest_status": "incomplete"
+    }
+  },
+  "phase2_comparison_path": "D:\\final_year_sample\\results\\phase3\\stability\\20261126T090219424004Z\\metrics\\selected_target_phase2_comparison.csv",
+  "git_commit": "501b04e",
+  "package_versions": {
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "report_path": "D:\\final_year_sample\\docs\\phase3_stability_report.md"
+}

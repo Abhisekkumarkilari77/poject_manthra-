@@ -1,0 +1,52 @@
+{
+  "experiment": "E3",
+  "seed": 42,
+  "role": "final_source_validation",
+  "threshold": 0.5,
+  "metrics": {
+    "accuracy": 0.9950124688279302,
+    "precision": 0.9856115107913669,
+    "recall": 1.0,
+    "f1": 0.9927536231884058,
+    "macro_f1": 0.9944756709097922,
+    "attack_recall": 1.0,
+    "fpr": 0.007575757575757576,
+    "fnr": 0.0,
+    "roc_auc": 0.9999170537491705,
+    "pr_auc": 0.9998401562915251
+  },
+  "split_manifest": {
+    "tag": "E3_unsw",
+    "seed": 42,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 1200,
+        "attack": 412,
+        "normal": 788,
+        "attack_prevalence": 0.3433333333333333
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 199,
+        "attack": 68,
+        "normal": 131,
+        "attack_prevalence": 0.3417085427135678
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 200,
+        "attack": 69,
+        "normal": 131,
+        "attack_prevalence": 0.345
+      },
+      "final_validation": {
+        "role": "source_val",
+        "rows": 401,
+        "attack": 137,
+        "normal": 264,
+        "attack_prevalence": 0.341645885286783
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "tag": "E3_unsw",
+  "seed": 22,
+  "partitions": {
+    "train": {
+      "role": "source_train",
+      "rows": 1200,
+      "attack": 431,
+      "normal": 769,
+      "attack_prevalence": 0.3591666666666667
+    },
+    "calibration": {
+      "role": "source_calibration",
+      "rows": 199,
+      "attack": 72,
+      "normal": 127,
+      "attack_prevalence": 0.36180904522613067
+    },
+    "selection": {
+      "role": "source_val",
+      "rows": 200,
+      "attack": 72,
+      "normal": 128,
+      "attack_prevalence": 0.36
+    },
+    "final_validation": {
+      "role": "source_val",
+      "rows": 401,
+      "attack": 144,
+      "normal": 257,
+      "attack_prevalence": 0.35910224438902744
+    }
+  }
+}

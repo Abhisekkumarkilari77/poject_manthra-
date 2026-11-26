@@ -1,0 +1,44 @@
+{
+  "experiment": "E3",
+  "source": "unsw",
+  "target": "cic",
+  "seed": 22,
+  "threshold": 0.5,
+  "classification_report": {
+    "Benign": {
+      "precision": 0.9623865110246433,
+      "recall": 1.0,
+      "f1-score": 0.9808327825512227,
+      "support": 1484.0
+    },
+    "Attack": {
+      "precision": 1.0,
+      "recall": 0.8875968992248062,
+      "f1-score": 0.9404517453798767,
+      "support": 516.0
+    },
+    "accuracy": 0.971,
+    "macro avg": {
+      "precision": 0.9811932555123217,
+      "recall": 0.9437984496124031,
+      "f1-score": 0.9606422639655497,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.9720907911802853,
+      "recall": 0.971,
+      "f1-score": 0.9704144749610154,
+      "support": 2000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1484,
+      0
+    ],
+    [
+      58,
+      458
+    ]
+  ]
+}

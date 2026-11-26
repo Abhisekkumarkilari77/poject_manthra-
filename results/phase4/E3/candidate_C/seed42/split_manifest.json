@@ -1,0 +1,13 @@
+{
+  "tag": "E3_unsw",
+  "seed": 42,
+  "train_rows": 49851,
+  "train_attack": 27309,
+  "train_normal": 22542,
+  "cal_rows": 16297,
+  "cal_attack": 8855,
+  "cal_normal": 7442,
+  "tval_rows": 16184,
+  "tval_attack": 9168,
+  "tval_normal": 7016
+}

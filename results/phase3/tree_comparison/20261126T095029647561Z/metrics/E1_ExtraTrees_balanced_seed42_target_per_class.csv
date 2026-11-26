@@ -1,0 +1,3 @@
+experiment,candidate,seed,class_label,precision,recall,f1,support
+E1,ExtraTrees_balanced,42,Benign,0.44939999028324346,1.0,0.6201186605436932,37000
+E1,ExtraTrees_balanced,42,Attack,0.0,0.0,0.0,45332

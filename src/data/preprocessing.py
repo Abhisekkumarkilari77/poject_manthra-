@@ -165,6 +165,103 @@ def build_source(
     return pipe, s_train, s_val
 
 
+def build_source_four_way(
+    X_raw: pd.DataFrame,
+    y: np.ndarray,
+    num_cols: list[str],
+    cat_cols: list[str],
+    seed: int = 42,
+    train_size: float = 0.6,
+    cal_size: float = 0.1,
+    sel_size: float = 0.1,
+    groups: np.ndarray | None = None,
+    save_dir: str | pathlib.Path | None = "results/processed",
+    tag: str = "cic",
+) -> tuple:
+    """Four-way source split: training / calibration / parameter-selection / final-validation.
+
+    Partition roles (Gap 7):
+      source_train      — fit preprocessing and model
+      source_calibration — fit probability calibration only
+      source_selection  — select threshold, risk weights, tau_e (treated as source_val)
+      source_val        — final source check; never used for any selection decision
+
+    Returns (pipe, s_train, s_cal, s_sel, s_fval).
+    """
+    y = np.asarray(y)
+    X_raw = X_raw.reset_index(drop=True)
+    n = len(X_raw)
+
+    # Split 1: training vs rest
+    rest_size = 1.0 - train_size
+    tr, rest = source_splits(X_raw, y, seed=seed, val_size=rest_size, groups=groups)
+
+    # Split 2: calibration vs (selection + final-val) from rest
+    rest_X = X_raw.iloc[rest].reset_index(drop=True)
+    rest_y = y[rest]
+    rest_groups = groups[rest] if groups is not None else None
+    sel_fval_size = (sel_size + (1.0 - train_size - cal_size - sel_size)) / rest_size
+    sel_fval_size = float(np.clip(sel_fval_size, 0.05, 0.95))
+    cal_local, sel_fval_local = source_splits(
+        rest_X, rest_y, seed=seed + 1, val_size=sel_fval_size, groups=rest_groups
+    )
+    cal = rest[cal_local]
+    sel_fval = rest[sel_fval_local]
+
+    # Split 3: selection vs final-val from sel_fval
+    sf_X = X_raw.iloc[sel_fval].reset_index(drop=True)
+    sf_y = y[sel_fval]
+    sf_groups = groups[sel_fval] if groups is not None else None
+    fval_fraction = (1.0 - train_size - cal_size - sel_size) / (sel_size + (1.0 - train_size - cal_size - sel_size))
+    fval_fraction = float(np.clip(fval_fraction, 0.05, 0.95))
+    sel_local, fval_local = source_splits(
+        sf_X, sf_y, seed=seed + 2, val_size=fval_fraction, groups=sf_groups
+    )
+    sel = sel_fval[sel_local]
+    fval = sel_fval[fval_local]
+
+    raw_tr = X_raw.iloc[tr].reset_index(drop=True)
+    raw_cal = X_raw.iloc[cal].reset_index(drop=True)
+    raw_sel = X_raw.iloc[sel].reset_index(drop=True)
+    raw_fval = X_raw.iloc[fval].reset_index(drop=True)
+
+    s_train_raw = DataSplit(f"{tag}_train", "source_train", None, y[tr], raw_tr)
+    pipe = FrozenPipeline(make_preprocessor(num_cols, cat_cols)).fit(s_train_raw).freeze()
+
+    s_train = DataSplit(f"{tag}_train", "source_train", pipe.transform(raw_tr), y[tr], raw_tr)
+    s_cal = DataSplit(f"{tag}_cal", "source_calibration", pipe.transform(raw_cal), y[cal], raw_cal)
+    s_sel = DataSplit(f"{tag}_sel", "source_val", pipe.transform(raw_sel), y[sel], raw_sel)
+    s_fval = DataSplit(f"{tag}_fval", "source_val", pipe.transform(raw_fval), y[fval], raw_fval)
+
+    if save_dir is not None:
+        sd = pathlib.Path(save_dir)
+        sd.mkdir(parents=True, exist_ok=True)
+        for name, idx in (("train", tr), ("cal", cal), ("sel", sel), ("fval", fval)):
+            np.save(sd / f"{tag}_s{seed}_4way_{name}_idx.npy", idx)
+        joblib.dump(pipe.inner, sd / f"{tag}_s{seed}_4way_preprocessor.joblib")
+
+    return pipe, s_train, s_cal, s_sel, s_fval
+
+
+def split_manifest(
+    tag: str,
+    seed: int,
+    partitions: dict,  # name -> DataSplit
+) -> dict:
+    """Record partition sizes and class counts for leakage audit evidence."""
+    manifest = {"tag": tag, "seed": seed, "partitions": {}}
+    for name, split in partitions.items():
+        y = np.asarray(split.y)
+        manifest["partitions"][name] = {
+            "role": split.role,
+            "rows": int(len(y)),
+            "attack": int((y == 1).sum()),
+            "normal": int((y == 0).sum()),
+            "attack_prevalence": float((y == 1).mean()),
+        }
+    return manifest
+
+
 def apply_target(
     pipe: FrozenPipeline,
     X_raw_target: pd.DataFrame,

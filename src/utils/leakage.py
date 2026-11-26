@@ -11,7 +11,7 @@ class LeakageError(RuntimeError):
     """Raised whenever target-domain data is accessed outside final evaluation."""
 
 
-ALLOWED_FOR_TUNING = {"source_train", "source_val"}
+ALLOWED_FOR_TUNING = {"source_train", "source_calibration", "source_val"}
 
 
 @dataclass(frozen=True)
@@ -19,7 +19,7 @@ class DataSplit:
     """Immutable split descriptor tagging every matrix with its domain role."""
 
     name: str
-    role: str  # source_train | source_val | target_test
+    role: str  # source_train | source_calibration | source_val | target_test
     X: object
     y: np.ndarray
     raw: object = None
@@ -51,6 +51,15 @@ def require_source(split: DataSplit, purpose: str) -> None:
     if split.role not in ALLOWED_FOR_TUNING:
         raise LeakageError(
             f"'{purpose}' attempted on {split.role} data ({split.name})"
+        )
+
+
+def require_calibration_partition(split: DataSplit, purpose: str) -> None:
+    """Enforce that probability calibration is fit on source_calibration only."""
+    audit(purpose, split)
+    if split.role != "source_calibration":
+        raise LeakageError(
+            f"'{purpose}' must use source_calibration partition, got {split.role} ({split.name})"
         )
 
 

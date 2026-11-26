@@ -1,0 +1,13 @@
+{
+  "n_events": 1,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1795687186.3684645,
+      "event": "final_evaluation",
+      "split": "E1_HistGradientBoosting_unweighted_target_test_seed42",
+      "role": "target_test"
+    }
+  ]
+}

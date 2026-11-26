@@ -1,0 +1,5 @@
+Started: 2026-11-26T06:34:12.341369+00:00
+Experiment: E1
+Seed: 11
+Candidates: unweighted, balanced, balanced_subsample
+Target labels are reserved for post-training final evaluation.

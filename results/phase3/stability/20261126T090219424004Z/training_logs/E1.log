@@ -1,0 +1,24 @@
+2026-11-26T09:02:45.625508+00:00 Starting E1 source-only candidate fits for seeds [11, 22, 42].
+2026-11-26T09:02:49.968128+00:00 Fitting E1/unweighted with seed 11.
+2026-11-26T09:04:31.100056+00:00 Finished E1/unweighted/seed11: Macro-F1=0.8365, attack recall=0.5855, FPR=0.0077.
+2026-11-26T09:04:31.101065+00:00 Fitting E1/balanced with seed 11.
+2026-11-26T09:06:10.027215+00:00 Finished E1/balanced/seed11: Macro-F1=0.8574, attack recall=0.7551, FPR=0.0497.
+2026-11-26T09:06:10.028221+00:00 Fitting E1/balanced_subsample with seed 11.
+2026-11-26T09:08:01.136008+00:00 Finished E1/balanced_subsample/seed11: Macro-F1=0.8541, attack recall=0.7158, FPR=0.0393.
+2026-11-26T09:08:05.434688+00:00 Fitting E1/unweighted with seed 22.
+2026-11-26T09:09:46.686198+00:00 Finished E1/unweighted/seed22: Macro-F1=0.8710, attack recall=0.7059, FPR=0.0213.
+2026-11-26T09:09:46.687214+00:00 Fitting E1/balanced with seed 22.
+2026-11-26T09:11:38.679509+00:00 Finished E1/balanced/seed22: Macro-F1=0.8729, attack recall=0.7916, FPR=0.0493.
+2026-11-26T09:11:38.679509+00:00 Fitting E1/balanced_subsample with seed 22.
+2026-11-26T09:13:26.546426+00:00 Finished E1/balanced_subsample/seed22: Macro-F1=0.8727, attack recall=0.7881, FPR=0.0482.
+2026-11-26T09:13:30.710260+00:00 Fitting E1/unweighted with seed 42.
+2026-11-26T09:15:13.764220+00:00 Finished E1/unweighted/seed42: Macro-F1=0.8406, attack recall=0.6427, FPR=0.0254.
+2026-11-26T09:15:13.765223+00:00 Fitting E1/balanced with seed 42.
+2026-11-26T09:16:48.396440+00:00 Finished E1/balanced/seed42: Macro-F1=0.8333, attack recall=0.5834, FPR=0.0095.
+2026-11-26T09:16:48.398450+00:00 Fitting E1/balanced_subsample with seed 42.
+2026-11-26T09:18:38.048736+00:00 Finished E1/balanced_subsample/seed42: Macro-F1=0.8323, attack recall=0.5802, FPR=0.0091.
+2026-11-26T09:18:38.090767+00:00 E1 source-only candidate selection: balanced.
+2026-11-26T09:25:39.634813+00:00 Source selection is complete; loading held-out target rows for E1.
+2026-11-26T09:25:57.950401+00:00 Exploratory target result E1/balanced/seed11: Macro-F1=0.3770, attack recall=0.0688, FPR=0.0214.
+2026-11-26T09:26:03.738619+00:00 Exploratory target result E1/balanced/seed22: Macro-F1=0.5953, attack recall=0.3678, FPR=0.0871.
+2026-11-26T09:26:09.396146+00:00 Exploratory target result E1/balanced/seed42: Macro-F1=0.4214, attack recall=0.1186, FPR=0.0316.

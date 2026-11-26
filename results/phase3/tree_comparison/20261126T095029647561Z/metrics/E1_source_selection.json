@@ -1,0 +1,18 @@
+{
+  "experiment": "E1",
+  "models": {
+    "ExtraTrees": "ExtraTrees_balanced",
+    "HistGradientBoosting": "HistGradientBoosting_unweighted"
+  },
+  "best_accuracy_candidate": {
+    "candidate": "HistGradientBoosting_unweighted",
+    "model_family": "HistGradientBoosting",
+    "mean_source_accuracy_under_fpr_cap": 0.9170241166895966,
+    "selection_role": "source-only supplemental accuracy leaderboard"
+  },
+  "overall": {
+    "candidate": "HistGradientBoosting_unweighted",
+    "model_family": "HistGradientBoosting",
+    "mean_macro_f1": 0.8548795723039669
+  }
+}

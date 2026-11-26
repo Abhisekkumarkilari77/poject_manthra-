@@ -6,18 +6,22 @@
     "flow_duration_s",
     "fwd_packets",
     "bwd_packets",
+    "fwd_bytes",
+    "bwd_bytes",
+    "protocol",
     "total_packets",
+    "total_bytes",
     "packet_rate",
+    "byte_rate",
     "fwd_bwd_pkt_ratio"
   ],
-  "source_group_count": 77319,
+  "source_group_count": 2000,
   "source_split_strategy": "duplicate_grouped",
   "shift_validation_applied": false,
   "source_fpr_cap": 0.05,
-  "decision_threshold": 0.89,
-  "source_member_counts": {
-    "UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_training-set.csv": 175341
-  },
-  "git_commit": "51087ae",
+  "threshold_objective": "macro_f1",
+  "decision_threshold": 0.5,
+  "source_member_counts": {},
+  "git_commit": "501b04e",
   "cross_split_dups_train_val": 0
 }

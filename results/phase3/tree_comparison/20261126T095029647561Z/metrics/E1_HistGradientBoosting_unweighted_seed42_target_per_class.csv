@@ -1,0 +1,3 @@
+experiment,candidate,seed,class_label,precision,recall,f1,support
+E1,HistGradientBoosting_unweighted,42,Benign,0.4936267332701748,0.9294324324324325,0.6447977799861249,37000
+E1,HistGradientBoosting_unweighted,42,Attack,0.793857571451129,0.2218079943527751,0.34673609434808095,45332

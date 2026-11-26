@@ -1,0 +1,13 @@
+{
+  "tag": "E1_cic",
+  "seed": 42,
+  "train_rows": 119814,
+  "train_attack": 23623,
+  "train_normal": 96191,
+  "cal_rows": 40149,
+  "cal_attack": 7876,
+  "cal_normal": 32273,
+  "tval_rows": 40037,
+  "tval_attack": 8041,
+  "tval_normal": 31996
+}

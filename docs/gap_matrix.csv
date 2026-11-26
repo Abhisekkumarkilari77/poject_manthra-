@@ -1,9 +1,9 @@
-gap,name,module,solution,evidence
-1,Cross-benchmark generalisation,scripts/run_pair.py,Train on one dataset test on another,Six source-target experiments
-2,Three-signal risk engine,src/defense/risk_fusion.py,Fuse U D V,Ablation A1-A7
-3,Selective prediction,src/defense/selective_gate.py,Risk-based accept/abstain,Risk-coverage curves FPR
-4,Black-box robustness,src/attacks/,Transfer/score/label-only attacks,Attack success vs query budget
-5,SHAP reliability,src/explainability/reliability.py,Fidelity stability consistency robustness,Reliability measurements
-6,Risk-triggered explanation,src/explainability/explanation_trigger.py,SHAP only when needed,Latency and compute comparison
-7,Leakage-free calibration,src/utils/leakage.py,Source-only calibration,Leakage audit
-8,Feature semantic compatibility,src/data/feature_mapping.py,Semantic mapping + validation,Mapping table + compatibility tests
+gap,name,module,solution,evidence,status
+1,Cross-benchmark generalisation,scripts/run_pair.py,Train on one dataset test on another,results/tables/main_results.csv,partial — E1/E3 complete; E2/E4/E5/E6 blocked (ToN-IoT truncated)
+2,Three-signal risk engine,src/defense/risk_fusion.py,Fuse U D V with source-calibrated weights,results/tables/ablation_results.csv (A1-A7 x E1/E3 x seeds 11/22/42),pending run_gap_evidence.py
+3,Selective prediction,src/defense/selective_gate.py,Risk-based accept/abstain vs RF and U-only,results/tables/selective_results.csv + results/graphs/risk_coverage_E1.png + risk_coverage_E3.png,pending run_gap_evidence.py
+4,Black-box robustness,src/attacks/,Transfer/score/label-only attacks at budgets 25/50/100/250,results/tables/attack_results.csv + results/graphs/attack_vs_budget.png,pending run_gap_evidence.py
+5,SHAP reliability,src/explainability/reliability.py,Fidelity/stability/consistency under 4 conditions,results/tables/shap_reliability.csv + results/tables/shap_reliability_summary.csv,pending run_gap_evidence.py
+6,Risk-triggered explanation,src/explainability/explanation_trigger.py,SHAP only when R(x)>tau_e vs always-on vs event-triggered,results/tables/xai_latency.csv + results/tables/xai_latency_summary.csv + results/graphs/xai_latency.png,pending run_gap_evidence.py
+7,Leakage-free calibration,src/utils/leakage.py + src/data/preprocessing.py,Four-way source split — train/calibration/selection/final-val,results/reports/*_leakage_audit.json + results/processed/*_4way_split_manifest.json + results/tables/leakage_audit_summary.csv,pending run_gap_evidence.py
+8,Feature semantic compatibility,src/data/feature_mapping.py,Semantic mapping + compatibility checks,results/tables/feature_compatibility.csv,complete

@@ -1,0 +1,24 @@
+Started: 2026-11-26T08:14:45.735210+00:00
+Experiment: E2
+Seed: 11
+Candidates: unweighted, balanced, balanced_subsample
+Target labels are reserved for post-training final evaluation.
+2026-11-26T08:14:45.736226+00:00 Loading archive members for E2: unsw -> cic.
+2026-11-26T08:15:19.709160+00:00 Archive read and feature harmonization completed in 34.0s.
+2026-11-26T08:15:29.053270+00:00 Prepared 141,188 source-train and 34,153 source-validation rows; target sample has 200,000 rows.
+2026-11-26T08:15:43.235682+00:00 Training E2/unweighted Random Forest.
+2026-11-26T08:16:33.993158+00:00 Fitted E2/unweighted in 50.8s; calculating source-validation metrics.
+2026-11-26T08:16:36.785602+00:00 Training E2/balanced Random Forest.
+2026-11-26T08:17:34.010865+00:00 Fitted E2/balanced in 57.2s; calculating source-validation metrics.
+2026-11-26T08:17:36.683666+00:00 Training E2/balanced_subsample Random Forest.
+2026-11-26T08:18:34.062807+00:00 Fitted E2/balanced_subsample in 57.4s; calculating source-validation metrics.
+2026-11-26T08:18:37.206194+00:00 Selected E2/balanced from source validation only; beginning one-time candidate target evaluation.
+2026-11-26T08:18:37.208242+00:00 Evaluating held-out target for E2/unweighted.
+2026-11-26T08:19:03.777920+00:00 Finished target evaluation for E2/unweighted: Macro-F1=0.4480, attack recall=0.0961, FPR=0.1950.
+2026-11-26T08:19:03.779298+00:00 Evaluating held-out target for E2/balanced.
+2026-11-26T08:19:27.852725+00:00 Finished target evaluation for E2/balanced: Macro-F1=0.4479, attack recall=0.1014, FPR=0.2024.
+2026-11-26T08:19:27.852725+00:00 Evaluating held-out target for E2/balanced_subsample.
+2026-11-26T08:19:52.095719+00:00 Finished target evaluation for E2/balanced_subsample: Macro-F1=0.4467, attack recall=0.1012, FPR=0.2048.
+Completed: 2026-11-26T08:19:52.304651+00:00
+Source-validation selected candidate: balanced
+Target evaluation completed after candidate training and selection.

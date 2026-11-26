@@ -1,0 +1,3 @@
+experiment,source,target,seed,attack_category,support,detected,missed,attack_recall
+E1,cic,unsw,42,DoS_Flood,343,343,0,1.0
+E1,cic,unsw,42,Exfil_C2,343,343,0,1.0

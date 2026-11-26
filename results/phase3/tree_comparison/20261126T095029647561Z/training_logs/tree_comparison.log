@@ -1,0 +1,60 @@
+2026-11-26T09:50:29.941009+00:00 Starting tree comparison using frozen RF run D:\final_year_sample\results\phase3\stability\20261126T090219424004Z.
+2026-11-26T09:50:29.942008+00:00 Loading fixed source sample for E1.
+2026-11-26T09:50:55.277309+00:00 Fitting E1/ExtraTrees/unweighted/seed11.
+2026-11-26T09:51:21.899434+00:00 Finished E1/ExtraTrees/unweighted/seed11: Macro-F1=0.8040, accuracy=0.8939, FPR=0.0283.
+2026-11-26T09:51:21.900433+00:00 Fitting E1/ExtraTrees/balanced/seed11.
+2026-11-26T09:51:52.400758+00:00 Finished E1/ExtraTrees/balanced/seed11: Macro-F1=0.7987, accuracy=0.8862, FPR=0.0443.
+2026-11-26T09:51:52.400758+00:00 Fitting E1/HistGradientBoosting/unweighted/seed11.
+2026-11-26T09:52:03.450141+00:00 Finished E1/HistGradientBoosting/unweighted/seed11: Macro-F1=0.8525, accuracy=0.9138, FPR=0.0363.
+2026-11-26T09:52:03.453239+00:00 Fitting E1/HistGradientBoosting/balanced/seed11.
+2026-11-26T09:52:24.834691+00:00 Finished E1/HistGradientBoosting/balanced/seed11: Macro-F1=0.8315, accuracy=0.9127, FPR=0.0062.
+2026-11-26T09:52:25.515416+00:00 Fitting E1/ExtraTrees/unweighted/seed22.
+2026-11-26T09:52:49.377119+00:00 Finished E1/ExtraTrees/unweighted/seed22: Macro-F1=0.8291, accuracy=0.8996, FPR=0.0352.
+2026-11-26T09:52:49.379394+00:00 Fitting E1/ExtraTrees/balanced/seed22.
+2026-11-26T09:53:16.524322+00:00 Finished E1/ExtraTrees/balanced/seed22: Macro-F1=0.8417, accuracy=0.9034, FPR=0.0443.
+2026-11-26T09:53:16.525371+00:00 Fitting E1/HistGradientBoosting/unweighted/seed22.
+2026-11-26T09:53:29.566714+00:00 Finished E1/HistGradientBoosting/unweighted/seed22: Macro-F1=0.8804, accuracy=0.9262, FPR=0.0333.
+2026-11-26T09:53:29.567717+00:00 Fitting E1/HistGradientBoosting/balanced/seed22.
+2026-11-26T09:53:51.182945+00:00 Finished E1/HistGradientBoosting/balanced/seed22: Macro-F1=0.8808, accuracy=0.9267, FPR=0.0322.
+2026-11-26T09:53:51.865139+00:00 Fitting E1/ExtraTrees/unweighted/seed42.
+2026-11-26T09:54:15.803911+00:00 Finished E1/ExtraTrees/unweighted/seed42: Macro-F1=0.6847, accuracy=0.8614, FPR=0.0018.
+2026-11-26T09:54:15.804913+00:00 Fitting E1/ExtraTrees/balanced/seed42.
+2026-11-26T09:54:44.523047+00:00 Finished E1/ExtraTrees/balanced/seed42: Macro-F1=0.6831, accuracy=0.8607, FPR=0.0021.
+2026-11-26T09:54:44.523047+00:00 Fitting E1/HistGradientBoosting/unweighted/seed42.
+2026-11-26T09:54:54.935929+00:00 Finished E1/HistGradientBoosting/unweighted/seed42: Macro-F1=0.8318, accuracy=0.9105, FPR=0.0115.
+2026-11-26T09:54:54.936925+00:00 Fitting E1/HistGradientBoosting/balanced/seed42.
+2026-11-26T09:55:16.426280+00:00 Finished E1/HistGradientBoosting/balanced/seed42: Macro-F1=0.8392, accuracy=0.9046, FPR=0.0438.
+2026-11-26T09:55:16.507275+00:00 E1 source selections: ExtraTrees=ExtraTrees_balanced; HistGradientBoosting=HistGradientBoosting_unweighted.
+2026-11-26T09:55:16.508276+00:00 Loading fixed source sample for E2.
+2026-11-26T09:55:31.413400+00:00 Fitting E2/ExtraTrees/unweighted/seed11.
+2026-11-26T09:55:53.020634+00:00 Finished E2/ExtraTrees/unweighted/seed11: Macro-F1=0.8142, accuracy=0.8385, FPR=0.0656.
+2026-11-26T09:55:53.022128+00:00 Fitting E2/ExtraTrees/balanced/seed11.
+2026-11-26T09:56:16.860940+00:00 Finished E2/ExtraTrees/balanced/seed11: Macro-F1=0.8228, accuracy=0.8470, FPR=0.0646.
+2026-11-26T09:56:16.861942+00:00 Fitting E2/HistGradientBoosting/unweighted/seed11.
+2026-11-26T09:56:29.063485+00:00 Finished E2/HistGradientBoosting/unweighted/seed11: Macro-F1=0.3169, accuracy=0.3371, FPR=0.0029.
+2026-11-26T09:56:29.064488+00:00 Fitting E2/HistGradientBoosting/balanced/seed11.
+2026-11-26T09:56:51.352626+00:00 Finished E2/HistGradientBoosting/balanced/seed11: Macro-F1=0.3168, accuracy=0.3371, FPR=0.0026.
+2026-11-26T09:56:52.152848+00:00 Fitting E2/ExtraTrees/unweighted/seed22.
+2026-11-26T09:57:13.238665+00:00 Finished E2/ExtraTrees/unweighted/seed22: Macro-F1=0.7914, accuracy=0.8005, FPR=0.0698.
+2026-11-26T09:57:13.239649+00:00 Fitting E2/ExtraTrees/balanced/seed22.
+2026-11-26T09:57:35.568204+00:00 Finished E2/ExtraTrees/balanced/seed22: Macro-F1=0.7959, accuracy=0.8051, FPR=0.0681.
+2026-11-26T09:57:35.570629+00:00 Fitting E2/HistGradientBoosting/unweighted/seed22.
+2026-11-26T09:57:45.063344+00:00 Finished E2/HistGradientBoosting/unweighted/seed22: Macro-F1=0.8021, accuracy=0.8116, FPR=0.0683.
+2026-11-26T09:57:45.065350+00:00 Fitting E2/HistGradientBoosting/balanced/seed22.
+2026-11-26T09:58:05.644673+00:00 Finished E2/HistGradientBoosting/balanced/seed22: Macro-F1=0.7963, accuracy=0.8055, FPR=0.0679.
+2026-11-26T09:58:06.354695+00:00 Fitting E2/ExtraTrees/unweighted/seed42.
+2026-11-26T09:58:27.136105+00:00 Finished E2/ExtraTrees/unweighted/seed42: Macro-F1=0.7567, accuracy=0.7622, FPR=0.0469.
+2026-11-26T09:58:27.137050+00:00 Fitting E2/ExtraTrees/balanced/seed42.
+2026-11-26T09:58:51.323991+00:00 Finished E2/ExtraTrees/balanced/seed42: Macro-F1=0.7621, accuracy=0.7679, FPR=0.0477.
+2026-11-26T09:58:51.324984+00:00 Fitting E2/HistGradientBoosting/unweighted/seed42.
+2026-11-26T09:59:00.678779+00:00 Finished E2/HistGradientBoosting/unweighted/seed42: Macro-F1=0.8088, accuracy=0.8169, FPR=0.0486.
+2026-11-26T09:59:00.679762+00:00 Fitting E2/HistGradientBoosting/balanced/seed42.
+2026-11-26T09:59:21.038748+00:00 Finished E2/HistGradientBoosting/balanced/seed42: Macro-F1=0.8082, accuracy=0.8162, FPR=0.0481.
+2026-11-26T09:59:21.104295+00:00 E2 source selections: ExtraTrees=none; HistGradientBoosting=none.
+2026-11-26T09:59:21.121902+00:00 All source selections complete; loading target diagnostics for E1.
+2026-11-26T09:59:35.712451+00:00 Exploratory target E1/ExtraTrees_balanced/seed11: accuracy=0.5182, Macro-F1=0.4668, FPR=0.0781.
+2026-11-26T09:59:38.837273+00:00 Exploratory target E1/ExtraTrees_balanced/seed22: accuracy=0.6199, Macro-F1=0.6049, FPR=0.0930.
+2026-11-26T09:59:41.832750+00:00 Exploratory target E1/ExtraTrees_balanced/seed42: accuracy=0.4494, Macro-F1=0.3101, FPR=0.0000.
+2026-11-26T09:59:43.978169+00:00 Exploratory target E1/HistGradientBoosting_unweighted/seed11: accuracy=0.4674, Macro-F1=0.3727, FPR=0.0475.
+2026-11-26T09:59:45.612517+00:00 Exploratory target E1/HistGradientBoosting_unweighted/seed22: accuracy=0.6333, Macro-F1=0.6240, FPR=0.1211.
+2026-11-26T09:59:47.222607+00:00 Exploratory target E1/HistGradientBoosting_unweighted/seed42: accuracy=0.5398, Macro-F1=0.4958, FPR=0.0706.

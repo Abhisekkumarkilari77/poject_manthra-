@@ -1,0 +1,89 @@
+{
+  "status": "trained_waiting_for_final_evaluation",
+  "phase": "Phase 3 initial class-weight comparison",
+  "experiment": "E2",
+  "source": "unsw",
+  "target": "cic",
+  "class_weight_candidate": "balanced_subsample",
+  "model_parameters": {
+    "n_estimators": 200,
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "n_jobs": 1,
+    "random_state": 11
+  },
+  "seed": 11,
+  "source_train_rows": 141188,
+  "source_validation_rows": 34153,
+  "target_rows": 200000,
+  "source_feature_columns": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "base_common_features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets"
+  ],
+  "feature_set": "legacy; six model columns derived from three common inputs",
+  "threshold": 0.91,
+  "threshold_objective": "macro_f1",
+  "source_fpr_cap": 0.05,
+  "validation_metrics": {
+    "rows": 34153,
+    "threshold": 0.91,
+    "accuracy": 0.8343337334933973,
+    "macro_f1": 0.8255176249365368,
+    "weighted_f1": 0.8395910143287899,
+    "benign_precision": 0.6703806272943904,
+    "benign_recall": 0.9506804274362955,
+    "attack_precision": 0.9710082680124557,
+    "attack_recall": 0.7794345802447854,
+    "fpr": 0.04931957256370445,
+    "fnr": 0.22056541975521463,
+    "roc_auc": 0.9616071592621155,
+    "pr_auc": 0.9712651111518943,
+    "tn": 10409,
+    "fp": 540,
+    "fn": 5118,
+    "tp": 18086,
+    "experiment": "E2",
+    "source": "unsw",
+    "target": "cic",
+    "class_weight_candidate": "balanced_subsample",
+    "seed": 11,
+    "source_train_rows": 141188,
+    "source_validation_rows": 34153,
+    "training_time_seconds": 57.37894729999243,
+    "validation_fpr_cap": 0.05,
+    "selected_by_source_validation": false
+  },
+  "training_time_seconds": 57.37894729999243,
+  "archive_checksums": {
+    "unsw": {
+      "archive": "D:\\final_year_sample\\Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "integrity_check": "stream_listing_passed",
+      "manifest_status": "valid"
+    },
+    "cic": {
+      "archive": "D:\\final_year_sample\\Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "integrity_check": "crc_passed",
+      "manifest_status": "valid"
+    }
+  },
+  "preprocessing_fit_scope": "source_train only",
+  "target_labels_used_for_selection": false,
+  "archive_extracted_or_modified": false,
+  "model_path": "D:\\final_year_sample\\results\\phase3\\initial_training\\resumed_20261126T1335Z\\trained_models\\E2_balanced_subsample_seed11.joblib",
+  "git_commit": "501b04e"
+}

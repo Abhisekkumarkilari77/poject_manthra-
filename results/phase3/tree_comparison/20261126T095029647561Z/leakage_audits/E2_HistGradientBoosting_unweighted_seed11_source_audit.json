@@ -1,0 +1,31 @@
+{
+  "n_events": 4,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1795686977.9054797,
+      "event": "preprocessing_fit",
+      "split": "E2_HistGradientBoosting_unweighted_source_train_seed11",
+      "role": "source_train"
+    },
+    {
+      "t": 1795686980.1129448,
+      "event": "histgradientboosting_fit",
+      "split": "E2_HistGradientBoosting_unweighted_source_train_seed11",
+      "role": "source_train"
+    },
+    {
+      "t": 1795686983.7862906,
+      "event": "probability_calibration",
+      "split": "E2_HistGradientBoosting_unweighted_source_calibration_seed11",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1795686984.0597963,
+      "event": "threshold_selection",
+      "split": "E2_HistGradientBoosting_unweighted_source_threshold_validation_seed11",
+      "role": "source_val"
+    }
+  ]
+}

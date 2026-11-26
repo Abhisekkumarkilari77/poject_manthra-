@@ -1,0 +1,12 @@
+feature,importance
+num__total_packets,0.293416413808689
+num__fwd_bytes,0.25890074183318174
+num__fwd_packets,0.2391713458763691
+num__total_bytes,0.05909360981432261
+num__fwd_bwd_pkt_ratio,0.0582979641539988
+num__bwd_bytes,0.036249301740057596
+num__packet_rate,0.019470458782313394
+num__flow_duration_s,0.01367085484659294
+num__byte_rate,0.010810835032243477
+num__bwd_packets,0.010790616670878168
+cat__protocol,0.00012785744135313925

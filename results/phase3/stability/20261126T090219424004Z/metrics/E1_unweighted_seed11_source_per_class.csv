@@ -1,0 +1,3 @@
+cohort,experiment,class_weight_candidate,class_label,precision,recall,f1,support
+source_threshold_validation,E1,unweighted,Benign,0.9099676599676599,0.9922544080604534,0.9493312447282806,15880
+source_threshold_validation,E1,unweighted,Attack,0.9470967741935484,0.5854825844190374,0.7236279986855078,3761

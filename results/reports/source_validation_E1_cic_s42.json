@@ -1,0 +1,58 @@
+{
+  "experiment": "E1_cic",
+  "source": "cic",
+  "seed": 42,
+  "role": "source_validation",
+  "threshold": 0.5,
+  "source_fpr_cap": 0.05,
+  "threshold_objective": "macro_f1",
+  "metrics": {
+    "accuracy": 0.9925,
+    "precision": 0.9901960784313726,
+    "recall": 0.9805825242718447,
+    "f1": 0.9853658536585366,
+    "macro_f1": 0.990161918425907,
+    "attack_recall": 0.9805825242718447,
+    "fpr": 0.003367003367003367,
+    "fnr": 0.019417475728155338,
+    "roc_auc": 0.9991010427903632,
+    "pr_auc": 0.996585352587637
+  },
+  "classification_report": {
+    "Benign": {
+      "precision": 0.9932885906040269,
+      "recall": 0.9966329966329966,
+      "f1-score": 0.9949579831932773,
+      "support": 297.0
+    },
+    "Attack": {
+      "precision": 0.9901960784313726,
+      "recall": 0.9805825242718447,
+      "f1-score": 0.9853658536585366,
+      "support": 103.0
+    },
+    "accuracy": 0.9925,
+    "macro avg": {
+      "precision": 0.9917423345176997,
+      "recall": 0.9886077604524206,
+      "f1-score": 0.990161918425907,
+      "support": 400.0
+    },
+    "weighted avg": {
+      "precision": 0.9924922687195683,
+      "recall": 0.9925,
+      "f1-score": 0.9924880098380817,
+      "support": 400.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      296,
+      1
+    ],
+    [
+      2,
+      101
+    ]
+  ]
+}

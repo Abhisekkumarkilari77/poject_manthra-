@@ -1,70 +1,64 @@
 {
-  "n_events": 11,
+  "n_events": 10,
   "violations": [],
   "passed": true,
   "events": [
     {
-      "t": 1795635248.9518468,
+      "t": 1795688280.9238462,
       "event": "preprocessing_fit",
       "split": "E3_unsw_train",
       "role": "source_train"
     },
     {
-      "t": 1795635249.178423,
-      "event": "train_decision_tree",
+      "t": 1795688281.193643,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1795688281.5258589,
+      "event": "preprocessing_fit",
       "split": "E3_unsw_train",
       "role": "source_train"
     },
     {
-      "t": 1795635249.626457,
+      "t": 1795688281.558896,
       "event": "train_random_forest",
       "split": "E3_unsw_train",
       "role": "source_train"
     },
     {
-      "t": 1795635263.369013,
-      "event": "train_logreg",
-      "split": "E3_unsw_train",
-      "role": "source_train"
-    },
-    {
-      "t": 1795635263.9107265,
-      "event": "train_linear_svm",
-      "split": "E3_unsw_train",
-      "role": "source_train"
-    },
-    {
-      "t": 1795635265.252146,
+      "t": 1795688282.002666,
       "event": "probability_calibration",
       "split": "E3_unsw_val",
       "role": "source_val"
     },
     {
-      "t": 1795635265.8249142,
+      "t": 1795688282.308693,
       "event": "domain_ref_fit",
       "split": "E3_unsw_train",
       "role": "source_train"
     },
     {
-      "t": 1795635265.8249142,
+      "t": 1795688282.308693,
       "event": "domain_norm_fit",
       "split": "E3_unsw_val",
       "role": "source_val"
     },
     {
-      "t": 1795635267.8021343,
+      "t": 1795688282.340589,
       "event": "risk_weight_calibration",
       "split": "E3_unsw_val",
       "role": "source_val"
     },
     {
-      "t": 1795635267.8755176,
+      "t": 1795688282.350147,
       "event": "explanation_trigger_selection",
       "split": "E3_unsw_val",
       "role": "source_val"
     },
     {
-      "t": 1795635269.6464567,
+      "t": 1795688282.5181236,
       "event": "final_evaluation",
       "split": "cic_test",
       "role": "target_test"

@@ -1,0 +1,3 @@
+experiment,model_family,seed,class_label,precision,recall,f1,support
+E2,HistGradientBoosting,22,Benign,0.6316647848450634,0.9320621991854868,0.7530097958573244,5402
+E2,HistGradientBoosting,22,Attack,0.9592765201952952,0.7464813055867369,0.8396056912543097,11581

@@ -1,0 +1,9 @@
+{
+  "experiment": "E2",
+  "models": {
+    "ExtraTrees": null,
+    "HistGradientBoosting": null
+  },
+  "best_accuracy_candidate": null,
+  "overall": null
+}

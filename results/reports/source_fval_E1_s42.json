@@ -1,0 +1,52 @@
+{
+  "experiment": "E1",
+  "seed": 42,
+  "role": "final_source_validation",
+  "threshold": 0.5,
+  "metrics": {
+    "accuracy": 0.9975062344139651,
+    "precision": 0.9903846153846154,
+    "recall": 1.0,
+    "f1": 0.9951690821256038,
+    "macro_f1": 0.9967442049283481,
+    "attack_recall": 1.0,
+    "fpr": 0.003355704697986577,
+    "fnr": 0.0,
+    "roc_auc": 0.999967420342738,
+    "pr_auc": 0.9999066467513069
+  },
+  "split_manifest": {
+    "tag": "E1_cic",
+    "seed": 42,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 1200,
+        "attack": 308,
+        "normal": 892,
+        "attack_prevalence": 0.25666666666666665
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 199,
+        "attack": 51,
+        "normal": 148,
+        "attack_prevalence": 0.2562814070351759
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 200,
+        "attack": 51,
+        "normal": 149,
+        "attack_prevalence": 0.255
+      },
+      "final_validation": {
+        "role": "source_val",
+        "rows": 401,
+        "attack": 103,
+        "normal": 298,
+        "attack_prevalence": 0.256857855361596
+      }
+    }
+  }
+}

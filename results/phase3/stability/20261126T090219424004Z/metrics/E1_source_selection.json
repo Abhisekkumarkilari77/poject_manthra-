@@ -1,0 +1,55 @@
+{
+  "experiment": "E1",
+  "status": "selected_stable_source_candidate",
+  "selected_candidate": "balanced",
+  "selection_rule": "Require source-threshold-validation FPR <= cap in every seed; maximize mean Macro-F1; tie-break by mean attack recall, lower mean FPR, then lower Macro-F1 standard deviation.",
+  "fpr_cap": 0.05,
+  "seed_count": 3,
+  "aggregates": [
+    {
+      "experiment": "E1",
+      "class_weight_candidate": "unweighted",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.8493766049103776,
+      "std_macro_f1": 0.018875523999187026,
+      "mean_attack_recall": 0.6447024234215435,
+      "std_attack_recall": 0.06023158447846972,
+      "mean_fpr": 0.01814049165821945,
+      "std_fpr": 0.009234335447645837,
+      "all_seed_fprs_within_cap": true,
+      "seed_fpr_values": "{\"11\": 0.0077455919395466, \"22\": 0.021280638419152575, \"42\": 0.02539524461595917}",
+      "selected": false
+    },
+    {
+      "experiment": "E1",
+      "class_weight_candidate": "balanced",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.8545327935647408,
+      "std_macro_f1": 0.019947804889874982,
+      "mean_attack_recall": 0.7100186399859975,
+      "std_attack_recall": 0.1111988394757805,
+      "mean_fpr": 0.03616129863109729,
+      "std_fpr": 0.023124370807684556,
+      "all_seed_fprs_within_cap": true,
+      "seed_fpr_values": "{\"11\": 0.04974811083123426, \"22\": 0.04927481157768066, \"42\": 0.009460973484376946}",
+      "selected": true
+    },
+    {
+      "experiment": "E1",
+      "class_weight_candidate": "balanced_subsample",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.8530586301287476,
+      "std_macro_f1": 0.020221538636975116,
+      "mean_attack_recall": 0.6946884104788397,
+      "std_attack_recall": 0.10549671538175152,
+      "mean_fpr": 0.03219344564741045,
+      "std_fpr": 0.020499529283828755,
+      "all_seed_fprs_within_cap": true,
+      "seed_fpr_values": "{\"11\": 0.03929471032745592, \"22\": 0.04819811261004497, \"42\": 0.009087514004730486}",
+      "selected": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+2026-11-26T09:18:58.326059+00:00 Starting E2 source-only candidate fits for seeds [11, 22, 42].
+2026-11-26T09:19:02.273388+00:00 Fitting E2/unweighted with seed 11.
+2026-11-26T09:19:40.026961+00:00 Finished E2/unweighted/seed11: Macro-F1=0.3212, attack recall=0.1157, FPR=0.0042.
+2026-11-26T09:19:40.028961+00:00 Fitting E2/balanced with seed 11.
+2026-11-26T09:20:26.350630+00:00 Finished E2/balanced/seed11: Macro-F1=0.3293, attack recall=0.1246, FPR=0.0053.
+2026-11-26T09:20:26.351624+00:00 Fitting E2/balanced_subsample with seed 11.
+2026-11-26T09:21:12.433382+00:00 Finished E2/balanced_subsample/seed11: Macro-F1=0.3283, attack recall=0.1236, FPR=0.0058.
+2026-11-26T09:21:16.426330+00:00 Fitting E2/unweighted with seed 22.
+2026-11-26T09:21:55.622032+00:00 Finished E2/unweighted/seed22: Macro-F1=0.8078, attack recall=0.7666, FPR=0.0726.
+2026-11-26T09:21:55.623031+00:00 Fitting E2/balanced with seed 22.
+2026-11-26T09:22:42.693330+00:00 Finished E2/balanced/seed22: Macro-F1=0.8097, attack recall=0.7700, FPR=0.0733.
+2026-11-26T09:22:42.694312+00:00 Fitting E2/balanced_subsample with seed 22.
+2026-11-26T09:23:25.357355+00:00 Finished E2/balanced_subsample/seed22: Macro-F1=0.8122, attack recall=0.7739, FPR=0.0737.
+2026-11-26T09:23:31.457732+00:00 Fitting E2/unweighted with seed 42.
+2026-11-26T09:24:09.770754+00:00 Finished E2/unweighted/seed42: Macro-F1=0.4205, attack recall=0.1811, FPR=0.0034.
+2026-11-26T09:24:09.771770+00:00 Fitting E2/balanced with seed 42.
+2026-11-26T09:24:56.323191+00:00 Finished E2/balanced/seed42: Macro-F1=0.4242, attack recall=0.1854, FPR=0.0038.
+2026-11-26T09:24:56.324191+00:00 Fitting E2/balanced_subsample with seed 42.
+2026-11-26T09:25:39.577338+00:00 Finished E2/balanced_subsample/seed42: Macro-F1=0.4271, attack recall=0.1928, FPR=0.0170.
+2026-11-26T09:25:39.634813+00:00 E2 source-only candidate selection: none met the cap in every seed.

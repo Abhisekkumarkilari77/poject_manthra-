@@ -1,0 +1,4 @@
+feature,cic_column,unsw_column,unit,cic_status,unsw_status,cic_scale,unsw_scale,compatibility,notes
+flow_duration_s,Flow Duration,dur,seconds,transformable,equivalent,1e-06,1.0,verified or transformable for CIC/UNSW pair,CIC-IDS2017 Flow Duration is in microseconds; UNSW/ToN are in seconds (verify on raw files).
+fwd_packets,Total Fwd Packets,spkts,packets,transformable,equivalent,1.0,1.0,verified or transformable for CIC/UNSW pair,Directional packet counts; CIC forward is aligned to UNSW source-to-destination packets. No unit conversion.
+bwd_packets,Total Backward Packets,dpkts,packets,transformable,equivalent,1.0,1.0,verified or transformable for CIC/UNSW pair,Directional packet counts; CIC backward is aligned to UNSW destination-to-source packets. No unit conversion.

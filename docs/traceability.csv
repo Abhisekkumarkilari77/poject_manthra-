@@ -1,8 +1,8 @@
-gap,hypothesis,rq,experiment_ids,required_evidence
-1,H1,"How well does the system generalise across datasets?","E1,E2,E3,E4,E5,E6 + within-dataset baselines","results/tables/main_results.csv, results/graphs/cross_benchmark_heatmap.png"
-2,H2,"Does combining U, D, V improve risk assessment?","A1-A7 across E1-E6","results/tables/ablation_results.csv"
-3,H3,"Can selective prediction cut accepted errors without excessive coverage loss?","Selective vs RF baseline vs U-only across E1-E6","results/tables/selective_results.csv, results/graphs/risk_coverage_*.png"
-4,H4,"How does the system behave under query-limited black-box attacks?","Transfer, Score, Label-only x Q={25,50,100,250}","results/tables/attack_results.csv, results/graphs/attack_vs_budget.png"
-5,H5,"How reliable are SHAP explanations under adversarial perturbation?","4 conditions x 4 dimensions","results/tables/shap_reliability.csv"
-6,H6,"Can risk-triggered explanations cut cost while keeping useful quality?","Always-on vs Risk-triggered vs Event-triggered","results/tables/xai_latency.csv, results/graphs/xai_latency.png"
-"7,8",H7,"Can the evaluation run without target-domain leakage?","Leakage audit + Semantic feature compat + Repeatability","results/reports/*_leakage_audit.json, results/tables/feature_compatibility.csv"
+gap,hypothesis,rq,experiment_ids,required_evidence,status
+1,H1,How well does the system generalise across datasets?,"E1,E3 (verified); E2/E4/E5/E6 blocked","results/tables/main_results.csv, results/graphs/cross_benchmark_heatmap.png",partial — E1/E3 only until ToN-IoT verified
+2,H2,Does combining U+D+V improve risk assessment?,"A1-A7 across E1/E3 x seeds 11/22/42",results/tables/ablation_results.csv,pending run_gap_evidence.py
+3,H3,Can selective prediction cut accepted errors without excessive coverage loss?,"RF/U-only/QACS across E1/E3 x seeds 11/22/42","results/tables/selective_results.csv, results/graphs/risk_coverage_E1.png, results/graphs/risk_coverage_E3.png",pending run_gap_evidence.py
+4,H4,How does the system behave under query-limited black-box attacks?,"transfer/score/label x budgets 25/50/100/250 x E1/E3","results/tables/attack_results.csv, results/graphs/attack_vs_budget.png",pending run_gap_evidence.py
+5,H5,How reliable are SHAP explanations under adversarial perturbation?,"4 conditions x E1/E3 x seeds 11/22/42","results/tables/shap_reliability.csv, results/tables/shap_reliability_summary.csv",pending run_gap_evidence.py
+6,H6,Can risk-triggered explanations cut cost while keeping useful quality?,"always-on/risk-triggered/event-triggered x E1/E3 x seeds 11/22/42","results/tables/xai_latency.csv, results/tables/xai_latency_summary.csv, results/graphs/xai_latency.png",pending run_gap_evidence.py
+"7,8",H7,Can the evaluation run without target-domain leakage?,"Four-way split audit x E1/E3 x seeds 11/22/42","results/reports/*_leakage_audit.json, results/processed/*_4way_split_manifest.json, results/tables/leakage_audit_summary.csv, results/tables/feature_compatibility.csv",pending run_gap_evidence.py

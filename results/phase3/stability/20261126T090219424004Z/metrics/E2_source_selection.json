@@ -1,0 +1,55 @@
+{
+  "experiment": "E2",
+  "status": "no_candidate_met_fpr_cap_for_every_seed",
+  "selected_candidate": null,
+  "selection_rule": "Require source-threshold-validation FPR <= cap in every seed; maximize mean Macro-F1; tie-break by mean attack recall, lower mean FPR, then lower Macro-F1 standard deviation.",
+  "fpr_cap": 0.05,
+  "seed_count": 3,
+  "aggregates": [
+    {
+      "experiment": "E2",
+      "class_weight_candidate": "unweighted",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.5165159974526269,
+      "std_macro_f1": 0.25709029404500294,
+      "mean_attack_recall": 0.354457792540543,
+      "std_attack_recall": 0.3584187369158651,
+      "mean_fpr": 0.026717586937761124,
+      "std_fpr": 0.03970766461446356,
+      "all_seed_fprs_within_cap": false,
+      "seed_fpr_values": "{\"11\": 0.004194018964259664, \"22\": 0.07256571640133284, \"42\": 0.0033930254476908575}",
+      "selected": false
+    },
+    {
+      "experiment": "E2",
+      "class_weight_candidate": "balanced",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.5210853718126045,
+      "std_macro_f1": 0.2544382524417441,
+      "mean_attack_recall": 0.35999676144611353,
+      "std_attack_recall": 0.35634679739762737,
+      "mean_fpr": 0.027454774012805213,
+      "std_fpr": 0.03971573889614393,
+      "all_seed_fprs_within_cap": false,
+      "seed_fpr_values": "{\"11\": 0.005288110867979577, \"22\": 0.07330618289522399, \"42\": 0.003770028275212064}",
+      "selected": false
+    },
+    {
+      "experiment": "E2",
+      "class_weight_candidate": "balanced_subsample",
+      "seed_count": 3,
+      "all_seeds_present": true,
+      "mean_macro_f1": 0.5225078522543355,
+      "std_macro_f1": 0.2557022326813483,
+      "mean_attack_recall": 0.36342654280737713,
+      "std_attack_recall": 0.35719333690817034,
+      "mean_fpr": 0.03215890006682113,
+      "std_fpr": 0.036383336380545445,
+      "all_seed_fprs_within_cap": false,
+      "seed_fpr_values": "{\"11\": 0.005835156819839533, \"22\": 0.07367641614216956, \"42\": 0.016965127238454288}",
+      "selected": false
+    }
+  ]
+}
