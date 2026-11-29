@@ -34,10 +34,9 @@ def run_ablations(
     step: float = 0.1,
     threshold: float = 0.5,
 ) -> tuple[list[dict], dict]:
-    """Calibrate A1-A7 on source_val and evaluate target at matched coverage points."""
+    """Calibrate A1-A7 and coverage cutoffs on source_val, then evaluate target."""
     rows = []
     calibrated = {}
-    correct_tgt = (np.asarray(p_tgt) >= threshold).astype(int) == np.asarray(y_tgt, dtype=int)
 
     for name, mask in ABLATIONS.items():
         cal = calibrate_weights_and_tau(
@@ -77,9 +76,15 @@ def run_ablations(
             }
         )
 
-        # Evaluate at matched coverage points for fair A1-A7 comparison
+        # Freeze coverage thresholds on source validation before target evaluation.
         for cov in coverages:
-            _, tau_cov, _ = selective_risk_at_coverage(R_tgt, hard_eff, correct_tgt, cov)
+            source_hard = hard_val if mask[2] else np.zeros_like(hard_val, dtype=bool)
+            _, tau_cov, source_coverage = selective_risk_at_coverage(
+                w[0] * U_val + w[1] * D_val + w[2] * V_val,
+                source_hard,
+                correct_val,
+                cov,
+            )
             res_cov = evaluate_selective(
                 y_tgt,
                 p_tgt,
@@ -94,8 +99,10 @@ def run_ablations(
                     "wu": w[0],
                     "wd": w[1],
                     "wv": w[2],
-                    "mode": "matched_coverage",
+                    "mode": "source_calibrated_coverage",
                     "target_coverage": cov,
+                    "source_coverage": source_coverage,
+                    "source_threshold": tau_cov,
                     **res_cov,
                 }
             )

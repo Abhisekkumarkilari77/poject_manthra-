@@ -733,7 +733,10 @@ def evaluate_target_pair(
         threshold=system.cfg.threshold,
     )
 
-    drift = WindowDriftMonitor(src_bundle["s_train"].X, list(t_test.raw.columns)).evaluate(t_test.X)
+    transformed_names = system.pre.inner.get_feature_names_out().tolist()
+    drift = WindowDriftMonitor(
+        src_bundle["s_train"].X, transformed_names
+    ).evaluate(t_test.X)
     main_row = {
         "experiment": exp_id,
         "source": src,
@@ -785,6 +788,13 @@ def evaluate_target_pair(
             dec["hard_invalid"],
             coverages=covs,
             threshold=system.cfg.threshold,
+            source_U=src_bundle["U_val"],
+            source_R=(
+                system.cfg.weights[0] * src_bundle["U_val"]
+                + system.cfg.weights[1] * src_bundle["D_val"]
+                + system.cfg.weights[2] * src_bundle["V_val"]
+            ),
+            source_hard=src_bundle["hard_val"],
         )
         for r in selective_rows:
             r.update({"experiment": exp_id, "source": src, "target": tgt, "seed": seed})
@@ -811,7 +821,7 @@ def evaluate_target_pair(
                     "Uncertainty only U(x)": (c_u, r_u),
                     "QACS three-signal R(x)": (c_q, r_q),
                 },
-                f"results/graphs/risk_coverage_{exp_id}.png",
+                f"results/graphs/risk_coverage_{exp_id}_s{seed}.png",
                 title=f"Risk-Coverage: {exp_id} ({src} -> {tgt})",
             )
 
@@ -830,27 +840,51 @@ def evaluate_target_pair(
         if n_atk_flows > 0 and ctrl:
             chosen = rng.choice(flagged_idx, n_atk_flows, replace=False)
             validator_fn = lambda df_row: is_valid_flow(system.val, df_row)
-            # Disjoint attacker data from target remainder for substitute training
-            rem_mask = np.ones(len(t_test.raw), dtype=bool)
-            rem_mask[chosen] = False
-            attacker_pool = t_test.raw.iloc[rem_mask] if rem_mask.any() else t_test.raw
+            # Transfer attacker rows come exclusively from the source training partition.
+            attacker_pool = src_bundle["s_train"].raw
 
             cols_num = [c for c in t_test.raw.columns if c != "protocol"]
             collected_adv = []
+            collected_adv_clean = []
 
             if stages & {"attacks", "all"}:
                 for budget in acfg.get("budgets", [25, 50, 100, 250]):
                     for atype in acfg.get("types", ["transfer", "score", "label"]):
+                        attack_dir = Path("results/runs/gap_evidence") / f"{exp_id}_s{seed}" / "attacks"
+                        ensure_dir(attack_dir)
+                        checkpoint = attack_dir / f"{atype}_q{budget}.json"
+                        if checkpoint.exists():
+                            try:
+                                saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+                                attack_rows.append(saved)
+                                continue
+                            except json.JSONDecodeError:
+                                checkpoint.unlink()
                         sub_bundle = None
+                        surrogate_training_queries = 0
                         if atype == "transfer":
+                            if budget < 2:
+                                raise ValueError(
+                                    "Transfer attack budgets must allow training and verification queries."
+                                )
                             try:
                                 sub_bundle = train_substitute(
-                                    attacker_pool, system, budget, cols_num, seed=seed
+                                    attacker_pool,
+                                    system,
+                                    budget - 1,
+                                    cols_num,
+                                    seed=seed,
+                                    epochs=int(acfg.get("substitute_epochs", 60)),
                                 )
-                            except ImportError:
-                                continue
+                                surrogate_training_queries = int(sub_bundle[3])
+                            except ImportError as exc:
+                                raise RuntimeError(
+                                    "Transfer-attack evidence requires PyTorch."
+                                ) from exc
 
                         n_succ = n_flagged_ins = total_valid = total_invalid = total_q = 0
+                        max_queries = 0
+                        perturbation_distances = []
                         for idx_row in chosen:
                             x0 = t_test.raw.iloc[idx_row]
                             if atype == "transfer":
@@ -870,11 +904,39 @@ def evaluate_target_pair(
                             total_valid += int(res["valid"])
                             total_invalid += int(res["invalid"])
                             total_q += int(res["queries"])
+                            max_queries = max(max_queries, int(res["queries"]))
+                            if "x" in res:
+                                common_numeric = [
+                                    name for name in res["x"].index
+                                    if name in x0.index
+                                    and pd.api.types.is_numeric_dtype(res["x"][name])
+                                    and pd.api.types.is_numeric_dtype(x0[name])
+                                ]
+                                perturbation_distances.append(
+                                    float(
+                                        np.linalg.norm(
+                                            res["x"][common_numeric].to_numpy(dtype=float)
+                                            - x0[common_numeric].to_numpy(dtype=float)
+                                        )
+                                    )
+                                )
                             if res["valid"] > 0 and len(collected_adv) < 200:
-                                collected_adv.append(recompute_derived(res["x"].to_frame().T))
+                                adv_frame = recompute_derived(res["x"].to_frame().T)
+                                adv_clean_frame = recompute_derived(x0.to_frame().T)
+                                adv_frame.attrs = {}
+                                adv_clean_frame.attrs = {}
+                                collected_adv.append(adv_frame)
+                                collected_adv_clean.append(adv_clean_frame)
 
                         denom = max(n_atk_flows, 1)
                         tot_cand = max(total_valid + total_invalid, 1)
+                        total_queries = total_q + surrogate_training_queries
+                        mean_queries = float(total_queries / denom)
+                        if mean_queries > budget:
+                            raise RuntimeError(
+                                f"{atype} attack exceeded query budget {budget}: "
+                                f"mean queries={mean_queries:.3f}"
+                            )
                         attack_rows.append(
                             {
                                 "experiment": exp_id,
@@ -889,11 +951,30 @@ def evaluate_target_pair(
                                 "valid_perturbation_rate": float(total_valid / tot_cand),
                                 "valid_count": int(total_valid),
                                 "invalid_count": int(total_invalid),
-                                "mean_queries": float(total_q / denom),
+                                "surrogate_training_queries": surrogate_training_queries,
+                                "total_queries": int(total_queries),
+                                "query_budget_scope": "per_flow_amortized",
+                                "mean_queries": mean_queries,
+                                "max_queries": int(max_queries),
+                                "mean_perturbation_magnitude": (
+                                    float(np.mean(perturbation_distances))
+                                    if perturbation_distances else 0.0
+                                ),
                             }
+                        )
+                        save_json(
+                            attack_rows[-1],
+                            checkpoint,
                         )
             if collected_adv:
                 adv_valid_raw = pd.concat(collected_adv, ignore_index=True)
+                adv_clean_raw = pd.concat(collected_adv_clean, ignore_index=True)
+            else:
+                adv_clean_raw = None
+        else:
+            adv_clean_raw = None
+    else:
+        adv_clean_raw = None
 
     xai_rel_rows = []
     xai_lat_rows = []
@@ -913,35 +994,78 @@ def evaluate_target_pair(
             bg_mean = shap_exp.bg.mean(axis=0)
             k_top = int(xcfg.get("top_k", 5))
 
-            # Condition (a) clean source val & (d) cross-benchmark shifted target
-            X_clean_src = src_bundle["s_val"].X[: min(n_eval, len(src_bundle["s_val"].X))]
+            # Use valid source rows as the clean baseline for perturbation stability.
+            source_val_raw = src_bundle["s_val"].raw
+            source_v, source_hard = system.val.score(source_val_raw)
+            valid_source = (~source_hard) & (source_v == 0.0)
+            clean_source_idx = np.flatnonzero(valid_source)[:n_eval]
+            raw_clean_src = source_val_raw.iloc[clean_source_idx].reset_index(drop=True)
+            if len(raw_clean_src) < 2:
+                raise RuntimeError(
+                    "At least two valid source rows are required for SHAP reliability."
+                )
+            X_clean_src = system.pre.transform(raw_clean_src)
             phi_clean_src = shap_exp.phi(X_clean_src)
 
-            # Condition (b) small random perturbation on source val
-            raw_noisy = src_bundle["s_val"].raw.iloc[: len(X_clean_src)].copy()
-            ctrl = active_controllable(raw_noisy.columns)
+            # Condition (b) small valid perturbation on matched clean source rows.
+            ctrl = active_controllable(raw_clean_src.columns)
             bounds_s = bounds_from_source(src_bundle["s_train"].raw, ctrl)
-            noisy_list = [
-                recompute_derived(perturb(raw_noisy.iloc[i], ctrl, bounds_s, 0.05, rng_x).to_frame().T)
-                for i in range(len(raw_noisy))
-            ]
-            X_noisy = system.pre.transform(pd.concat(noisy_list, ignore_index=True))
+            clean_noise_raw = []
+            noisy_raw = []
+            for _, clean_row in raw_clean_src.iterrows():
+                for _ in range(25):
+                    candidate = recompute_derived(
+                        perturb(clean_row, ctrl, bounds_s, 0.05, rng_x).to_frame().T
+                    )
+                    candidate.attrs = {}
+                    if is_valid_flow(system.val, candidate):
+                        clean_frame = clean_row.to_frame().T
+                        clean_frame.attrs = {}
+                        clean_noise_raw.append(clean_frame)
+                        noisy_raw.append(candidate)
+                        break
+            if len(noisy_raw) < 2:
+                raise RuntimeError(
+                    "At least two valid source perturbations are required for SHAP reliability."
+                )
+            X_clean_noise = system.pre.transform(
+                pd.concat(clean_noise_raw, ignore_index=True)
+            )
+            X_noisy = system.pre.transform(pd.concat(noisy_raw, ignore_index=True))
             phi_noisy = shap_exp.phi(X_noisy)
+            phi_clean_noise = shap_exp.phi(X_clean_noise)
 
-            # Condition (d) cross-benchmark target
+            # Compare target explanations with matched nearest source examples.
             X_tgt_sub = t_test.X[sub_idx]
             raw_tgt_sub = t_test.raw.iloc[sub_idx].reset_index(drop=True)
             phi_tgt = shap_exp.phi(X_tgt_sub)
+            from sklearn.neighbors import NearestNeighbors
+
+            nearest_source = NearestNeighbors(n_neighbors=1).fit(src_bundle["s_train"].X)
+            source_match_idx = nearest_source.kneighbors(
+                X_tgt_sub, return_distance=False
+            )[:, 0]
+            phi_source_match = shap_exp.phi(src_bundle["s_train"].X[source_match_idx])
 
             cond_map = {
                 "clean_source": (X_clean_src, phi_clean_src, phi_clean_src),
-                "small_noise": (X_noisy, phi_noisy, phi_clean_src),
-                "cross_benchmark": (X_tgt_sub, phi_tgt, phi_tgt),
+                "small_noise": (X_noisy, phi_noisy, phi_clean_noise),
+                "cross_benchmark": (X_tgt_sub, phi_tgt, phi_source_match),
             }
-            if adv_valid_raw is not None and len(adv_valid_raw) >= 10:
+            if (
+                adv_valid_raw is not None
+                and adv_clean_raw is not None
+                and len(adv_valid_raw) >= 10
+            ):
                 X_adv = system.pre.transform(adv_valid_raw)
                 phi_adv = shap_exp.phi(X_adv)
-                cond_map["valid_adversarial"] = (X_adv, phi_adv, phi_adv)
+                X_adv_clean = system.pre.transform(adv_clean_raw)
+                phi_adv_clean = shap_exp.phi(X_adv_clean)
+                cond_map["valid_adversarial"] = (X_adv, phi_adv, phi_adv_clean)
+            elif "attacks" in stages and not exp_cfg.get("_synthetic", False):
+                raise RuntimeError(
+                    "At least 10 valid adversarial examples are required for SHAP reliability."
+                )
 
             for cond, (Xc, phic, phi_ref) in cond_map.items():
                 fid = deletion_fidelity(system.clf, Xc, phic, bg_mean, k=min(3, Xc.shape[1]), seed=seed)
@@ -954,8 +1078,14 @@ def evaluate_target_pair(
                         "target": tgt,
                         "seed": seed,
                         "condition": cond,
+                        "n_samples": int(len(Xc)),
+                        "n_matched_pairs": int(
+                            len(Xc) if cond in {"small_noise", "valid_adversarial"} else int(len(Xc))
+                        ),
+                        "invalid_pair_count": 0,
                         "fidelity_gap": fid["fidelity_gap"],
                         "top_drop": fid["top_drop"],
+                        "random_drop": fid["random_drop"],
                         "stability_overlap": stab["overlap"],
                         "stability_cosine": stab["cosine"],
                         "stability_spearman": stab["spearman"],
@@ -979,8 +1109,10 @@ def evaluate_target_pair(
                         "speedup_vs_always_on": strat["speedup_vs_always_on"],
                     }
                 )
-        except ImportError:
-            pass
+        except ImportError as exc:
+            raise RuntimeError(
+                "SHAP reliability and latency evidence requires SHAP dependencies."
+            ) from exc
 
     ensure_dir("results/reports")
     passed = leakage_report(f"results/reports/{exp_id}_s{seed}_leakage_audit.json")

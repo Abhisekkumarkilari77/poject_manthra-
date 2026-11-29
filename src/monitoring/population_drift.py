@@ -36,6 +36,16 @@ class WindowDriftMonitor:
 
     def evaluate(self, X_win: np.ndarray) -> dict:
         X_win = np.asarray(X_win, dtype=np.float32)
+        if self.X_ref.ndim != 2 or X_win.ndim != 2:
+            raise ValueError("Reference and window features must be 2D matrices.")
+        if self.X_ref.shape[1] != X_win.shape[1]:
+            raise ValueError(
+                "Reference and window feature matrices must have matching columns."
+            )
+        if len(self.feature_names) != self.X_ref.shape[1]:
+            raise ValueError(
+                "Feature-name count must match the reference feature dimension."
+            )
         per_feature = []
         for j, name in enumerate(self.feature_names):
             ref_col = self.X_ref[:, j]

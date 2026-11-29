@@ -4,31 +4,39 @@
   "partitions": {
     "train": {
       "role": "source_train",
-      "rows": 1200,
-      "attack": 433,
-      "normal": 767,
-      "attack_prevalence": 0.36083333333333334
+      "rows": 104525,
+      "attack": 71150,
+      "normal": 33375,
+      "attack_prevalence": 0.6806983975125568,
+      "unique_duplicate_groups": 46421,
+      "duplicate_group_hash_sha256": "676099af0cb829d8f3d05c92a43969aa22ac3e222d9bb55e2e522a40dfab4c80"
     },
     "calibration": {
       "role": "source_calibration",
-      "rows": 199,
-      "attack": 72,
-      "normal": 127,
-      "attack_prevalence": 0.36180904522613067
+      "rows": 17316,
+      "attack": 11867,
+      "normal": 5449,
+      "attack_prevalence": 0.6853199353199353,
+      "unique_duplicate_groups": 7736,
+      "duplicate_group_hash_sha256": "92c41d57a3d782973f012b1df04411d83af2eae2d63d72016ac04006424072e7"
     },
     "selection": {
       "role": "source_val",
-      "rows": 200,
-      "attack": 72,
-      "normal": 128,
-      "attack_prevalence": 0.36
+      "rows": 17584,
+      "attack": 11445,
+      "normal": 6139,
+      "attack_prevalence": 0.6508757961783439,
+      "unique_duplicate_groups": 7737,
+      "duplicate_group_hash_sha256": "061ad1ca2d72e701d9aedfc7746be26aa0c27289c75cde806ff8cebeba04e4ab"
     },
     "final_validation": {
-      "role": "source_val",
-      "rows": 401,
-      "attack": 144,
-      "normal": 257,
-      "attack_prevalence": 0.35910224438902744
+      "role": "source_final_validation",
+      "rows": 35916,
+      "attack": 24879,
+      "normal": 11037,
+      "attack_prevalence": 0.6926996324757768,
+      "unique_duplicate_groups": 15475,
+      "duplicate_group_hash_sha256": "68eabac6bb078e622cc0e6dbc0756f8f4dbcfbaa2ddf32dfcac2fe9db3fdc024"
     }
   }
 }

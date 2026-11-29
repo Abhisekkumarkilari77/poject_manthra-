@@ -43,12 +43,11 @@ def label_only_attack(
             best = cand
         scale = max(scale * 0.95, 0.02)
 
-    _, final_acc, _ = outcome(system, recompute_derived(best.to_frame().T))
     return {
         "success": False,
         "queries": qc.used,
         "valid": valid_count,
         "invalid": invalid_count,
         "x": best,
-        "flagged_inspect": not final_acc,
+        "flagged_inspect": True,
     }

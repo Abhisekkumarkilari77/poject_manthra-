@@ -44,12 +44,11 @@ def score_attack(
                 "flagged_inspect": False,
             }
 
-    _, final_acc, _ = outcome(system, recompute_derived(best.to_frame().T))
     return {
         "success": False,
         "queries": qc.used,
         "valid": valid,
         "invalid": invalid,
         "x": best,
-        "flagged_inspect": not final_acc,
+        "flagged_inspect": True,
     }

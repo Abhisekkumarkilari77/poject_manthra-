@@ -11,7 +11,7 @@
 6. **Risk-Triggered Lightweight Explanation (Gap 6):** Running SHAP on every high-throughput flow is computationally prohibitive. Triggering SHAP conditionally (`R(x) > τ_e` or Inspect events) reduces latency and compute while targeting explanations where predictions are least reliable.
 
 ## Supporting Methodological Contributions (Gaps 7–8)
-- **Gap 7 (Leakage-Free Cross-Domain Calibration):** Enforces programmatic separation (`DataSplit`, `FrozenPipeline`, `require_source`) so that preprocessing, probability calibration, risk weights, thresholds (`τ`, `τ_e`), and normalisation constants never touch target-domain data.
+- **Gap 7 (Leakage-Free Cross-Domain Calibration):**  Enforces programmatic separation (`DataSplit`, `FrozenPipeline`, `require_source`) so that preprocessing, probability calibration, risk weights, thresholds (`τ`, `τ_e`), and normalisation constants never touch target-domain data.
 - **Gap 8 (Feature Semantic Compatibility):** Formalises semantic, unit, and directionality verification (`equivalent` / `transformable` / `incompatible`) before constructing the shared feature space, avoiding silent unit mismatches (e.g., microseconds vs. seconds).
 
 *Gaps 7 and 8 are framed strictly as supporting methodological contributions rather than novel standalone algorithms.*

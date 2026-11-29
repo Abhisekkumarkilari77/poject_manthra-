@@ -25,6 +25,7 @@ from src.data.synthetic import generate_synthetic_datasets
 from src.data.feature_mapping import load_mapping, resolve_common_features, harmonise, make_labels
 from src.models.calibration import ProbCalibrator
 from src.utils.leakage import DataSplit, LeakageError
+from src.defense.selective_gate import compare_selective_methods
 
 
 # ---------------------------------------------------------------------------
@@ -64,7 +65,7 @@ def test_four_way_split_roles():
     assert s_tr.role == "source_train"
     assert s_cal.role == "source_calibration"
     assert s_sel.role == "source_val"
-    assert s_fval.role == "source_val"
+    assert s_fval.role == "source_final_validation"
 
 
 def test_four_way_split_both_classes_in_every_partition():
@@ -95,6 +96,101 @@ def test_split_manifest_records_all_partitions():
     }
     total = sum(p["rows"] for p in manifest["partitions"].values())
     assert total == len(y)
+
+
+def test_four_way_split_keeps_duplicate_feature_rows_together():
+    X, y = _make_source_data(400)
+    X = pd.concat([X, X.iloc[[0]]], ignore_index=True)
+    y = np.append(y, y[0])
+    groups = pd.util.hash_pandas_object(X, index=False).to_numpy()
+    _, s_tr, s_cal, s_sel, s_fval = build_source_four_way(
+        X,
+        y,
+        [c for c in X.columns if c != "protocol"],
+        ["protocol"] if "protocol" in X.columns else [],
+        seed=11,
+        groups=groups,
+        save_dir=None,
+        tag="duplicate_test",
+    )
+    duplicate_hash = pd.util.hash_pandas_object(X.iloc[[0]], index=False).iloc[0]
+    duplicate_counts = [
+        int(
+            pd.util.hash_pandas_object(split.raw, index=False)
+            .eq(duplicate_hash)
+            .sum()
+        )
+        for split in (s_tr, s_cal, s_sel, s_fval)
+    ]
+    assert len({split.role for split in (s_tr, s_cal, s_sel, s_fval)}) == 4
+    assert sum(duplicate_counts) == 2
+    assert sum(count > 0 for count in duplicate_counts) == 1
+
+
+def test_split_manifest_validates_partition_group_alignment():
+    X, y = _make_source_data(200)
+    _, s_tr, s_cal, s_sel, s_fval = build_source_four_way(
+        X,
+        y,
+        [c for c in X.columns if c != "protocol"],
+        ["protocol"] if "protocol" in X.columns else [],
+        seed=11,
+        save_dir=None,
+        tag="manifest_test",
+    )
+    with pytest.raises(ValueError, match="align"):
+        split_manifest(
+            "manifest_test",
+            11,
+            {"train": s_tr},
+            groups={"train": np.array([1])},
+        )
+
+
+def test_selective_coverage_cutoffs_are_frozen_from_source_scores():
+    source_u = np.array([0.05, 0.1, 0.2, 0.3])
+    source_r = np.array([0.1, 0.2, 0.3, 0.4])
+    source_hard = np.zeros(4, dtype=bool)
+    target_y = np.array([0, 1, 0, 1])
+    target_p = np.array([0.1, 0.9, 0.2, 0.8])
+    common = {
+        "y": target_y,
+        "p": target_p,
+        "hard": np.zeros(4, dtype=bool),
+        "coverages": [0.5],
+        "source_U": source_u,
+        "source_R": source_r,
+        "source_hard": source_hard,
+    }
+    first = compare_selective_methods(
+        U=np.array([0.1, 0.2, 0.3, 0.4]),
+        R=np.array([0.2, 0.3, 0.4, 0.5]),
+        **common,
+    )
+    second = compare_selective_methods(
+        U=np.array([0.9, 0.8, 0.7, 0.6]),
+        R=np.array([0.9, 0.8, 0.7, 0.6]),
+        **common,
+    )
+    first_calibrated = [
+        row["source_threshold"] for row in first if "source_threshold" in row
+    ]
+    second_calibrated = [
+        row["source_threshold"] for row in second if "source_threshold" in row
+    ]
+    assert first_calibrated == second_calibrated
+
+
+def test_selective_comparison_requires_source_calibration_arrays():
+    with pytest.raises(ValueError, match="Source U, R"):
+        compare_selective_methods(
+            np.array([0, 1]),
+            np.array([0.1, 0.9]),
+            np.array([0.1, 0.2]),
+            np.array([0.1, 0.2]),
+            np.zeros(2, dtype=bool),
+            coverages=[0.5],
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -220,11 +316,54 @@ def test_attack_results_has_all_attack_types():
         f"Missing attack types: {REQUIRED_ATTACK_TYPES - set(df['attack_type'])}"
 
 
+def test_attack_results_has_supported_experiment_seed_budget_grid():
+    p = Path("results/tables/attack_results.csv")
+    if not p.exists():
+        pytest.skip("attack_results.csv not generated yet")
+    df = pd.read_csv(p)
+    grid = {
+        (exp, seed, attack_type, budget)
+        for exp in ("E1", "E3")
+        for seed in (11, 22, 42)
+        for attack_type in REQUIRED_ATTACK_TYPES
+        for budget in REQUIRED_BUDGETS
+    }
+    actual = set(
+        zip(
+            df["experiment"].astype(str),
+            df["seed"].astype(int),
+            df["attack_type"].astype(str),
+            df["budget"].astype(int),
+        )
+    )
+    assert grid <= actual, f"Missing attack grid combinations: {grid - actual}"
+
+
+@pytest.mark.parametrize("csv_path", [
+    "results/tables/attack_results.csv",
+    "results/tables/shap_reliability.csv",
+    "results/tables/xai_latency.csv",
+])
+def test_gap_evidence_tables_mark_real_data(csv_path):
+    p = Path(csv_path)
+    if not p.exists():
+        pytest.skip(f"{csv_path} not generated yet")
+    df = pd.read_csv(p)
+    if "data_mode" in df:
+        assert set(df["data_mode"].dropna().astype(str)) <= {"real"}, \
+            f"{csv_path} contains non-real data"
+
+
 # ---------------------------------------------------------------------------
 # Gap 5 — SHAP reliability completeness
 # ---------------------------------------------------------------------------
 
-REQUIRED_SHAP_CONDITIONS = {"clean_source", "small_noise", "cross_benchmark"}
+REQUIRED_SHAP_CONDITIONS = {
+    "clean_source",
+    "small_noise",
+    "cross_benchmark",
+    "valid_adversarial",
+}
 REQUIRED_SHAP_COLS = {
     "fidelity_gap", "stability_overlap", "stability_cosine",
     "stability_spearman", "consistency_cosine",

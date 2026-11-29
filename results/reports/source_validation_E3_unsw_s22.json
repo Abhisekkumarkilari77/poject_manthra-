@@ -23,36 +23,36 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 256.0
+      "support": 205.0
     },
     "Attack": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 144.0
+      "support": 115.0
     },
     "accuracy": 1.0,
     "macro avg": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 400.0
+      "support": 320.0
     },
     "weighted avg": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 400.0
+      "support": 320.0
     }
   },
   "confusion_matrix": [
     [
-      256,
+      205,
       0
     ],
     [
       0,
-      144
+      115
     ]
   ]
 }

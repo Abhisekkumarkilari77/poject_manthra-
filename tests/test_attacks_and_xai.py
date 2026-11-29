@@ -73,3 +73,9 @@ def test_reliability_metrics_shapes_and_drift():
     mon = WindowDriftMonitor(X)
     rep = mon.evaluate(X + 3.0)
     assert rep["mean_psi"] > 0.1
+
+
+def test_window_drift_rejects_mismatched_feature_dimensions():
+    mon = WindowDriftMonitor(np.zeros((10, 2)), ["a", "b"])
+    with pytest.raises(ValueError, match="matching columns"):
+        mon.evaluate(np.zeros((5, 3)))

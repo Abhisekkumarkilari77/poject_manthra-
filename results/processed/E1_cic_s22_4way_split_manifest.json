@@ -4,31 +4,39 @@
   "partitions": {
     "train": {
       "role": "source_train",
-      "rows": 1200,
-      "attack": 310,
-      "normal": 890,
-      "attack_prevalence": 0.25833333333333336
+      "rows": 120269,
+      "attack": 23701,
+      "normal": 96568,
+      "attack_prevalence": 0.19706657575933947,
+      "unique_duplicate_groups": 67422,
+      "duplicate_group_hash_sha256": "d47ff6f3f7d94d1f40d1b74b0240e7019fabf45dedc67748d4234879a4065e52"
     },
     "calibration": {
       "role": "source_calibration",
-      "rows": 199,
-      "attack": 51,
-      "normal": 148,
-      "attack_prevalence": 0.2562814070351759
+      "rows": 19819,
+      "attack": 3876,
+      "normal": 15943,
+      "attack_prevalence": 0.19556990766436247,
+      "unique_duplicate_groups": 11237,
+      "duplicate_group_hash_sha256": "af92579555db679c485603ad5c1994392c969fedc4b29c24bf86f20313432fb8"
     },
     "selection": {
       "role": "source_val",
-      "rows": 200,
-      "attack": 52,
-      "normal": 148,
-      "attack_prevalence": 0.26
+      "rows": 20036,
+      "attack": 3984,
+      "normal": 16052,
+      "attack_prevalence": 0.19884208424835295,
+      "unique_duplicate_groups": 11237,
+      "duplicate_group_hash_sha256": "f8a71a57e8e25e60671a8c2e1fd40995fc1d2463848d0127aca410005a38684e"
     },
     "final_validation": {
-      "role": "source_val",
-      "rows": 401,
-      "attack": 103,
-      "normal": 298,
-      "attack_prevalence": 0.256857855361596
+      "role": "source_final_validation",
+      "rows": 39876,
+      "attack": 7862,
+      "normal": 32014,
+      "attack_prevalence": 0.1971611997191293,
+      "unique_duplicate_groups": 22475,
+      "duplicate_group_hash_sha256": "52865e411c25f610fd0481bdff0f21b290a5e9e2c79df8fbc968d7202a616c91"
     }
   }
 }

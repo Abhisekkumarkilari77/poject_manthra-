@@ -14,6 +14,8 @@ import pandas as pd
 from src.evaluation.plotting import (
     plot_attack_vs_budget,
     plot_cross_benchmark_heatmap,
+    plot_cross_benchmark_macro_f1,
+    plot_cross_benchmark_recall_fpr,
     plot_shap_reliability,
     plot_xai_latency,
 )
@@ -43,6 +45,12 @@ def main() -> None:
     if main_path.exists():
         main_df = pd.read_csv(main_path)
         plot_cross_benchmark_heatmap(main_df, "results/graphs/cross_benchmark_heatmap.png")
+        plot_cross_benchmark_macro_f1(
+            main_df, "results/graphs/cross_benchmark_macro_f1.png"
+        )
+        plot_cross_benchmark_recall_fpr(
+            main_df, "results/graphs/cross_benchmark_recall_fpr.png"
+        )
 
         # Summary with mean, SD, and bootstrap CI
         summary_rows = []
@@ -67,6 +75,28 @@ def main() -> None:
                 }
             )
         pd.DataFrame(summary_rows).to_csv("results/tables/main_summary.csv", index=False)
+        cross_seed_rows = main_df[
+            main_df["experiment"].astype(str).isin(["E1", "E3"])
+        ].copy()
+        cross_seed_rows.to_csv(
+            "results/tables/cross_benchmark_seed_metrics.csv", index=False
+        )
+        cross_summary = cross_seed_rows.groupby(
+            ["experiment", "source", "target"], as_index=False
+        ).agg(
+            n_seeds=("seed", "nunique"),
+            macro_f1_mean=("macro_f1", "mean"),
+            macro_f1_sd=("macro_f1", "std"),
+            attack_recall_mean=("attack_recall", "mean"),
+            fpr_mean=("fpr", "mean"),
+            fnr_mean=("fnr", "mean"),
+            selective_risk_mean=("selective_risk", "mean"),
+            fpr_accepted_mean=("fpr_accepted", "mean"),
+            coverage_mean=("coverage", "mean"),
+        )
+        cross_summary.to_csv(
+            "results/tables/cross_benchmark_summary.csv", index=False
+        )
 
         # H1: paired comparison cross-benchmark vs within-dataset
         cross = main_df[main_df["experiment"].str.startswith("E")].copy()
@@ -79,7 +109,10 @@ def main() -> None:
     abl_path = Path("results/tables/ablation_results.csv")
     if abl_path.exists():
         abl_df = pd.read_csv(abl_path)
-        matched = abl_df[(abl_df["mode"] == "matched_coverage") & (abl_df["target_coverage"] == 0.8)]
+        matched = abl_df[
+            abl_df["mode"].isin(["matched_coverage", "source_calibrated_coverage"])
+            & (abl_df["target_coverage"] == 0.8)
+        ]
         piv = matched.pivot_table(
             index=["experiment", "seed"], columns="ablation", values="selective_risk"
         ).dropna()

@@ -22,6 +22,6 @@
   "threshold_objective": "macro_f1",
   "decision_threshold": 0.5,
   "source_member_counts": {},
-  "git_commit": "501b04e",
+  "git_commit": "04634e9",
   "cross_split_dups_train_val": 0
 }

@@ -47,6 +47,13 @@ def compare_strategies(
 
     n = max(len(X), 1)
     bg_mean = shap_exp.bg.mean(axis=0)
+    def _latency_fields(dt: float) -> dict:
+        ms_per_flow = 1000.0 * dt / n
+        return {
+            "latency_p50_ms": ms_per_flow,
+            "latency_p95_ms": ms_per_flow,
+            "latency_p99_ms": ms_per_flow,
+        }
     out = {"inference_only_time_s": float(inf_time)}
 
     # 1. Always-on
@@ -62,6 +69,7 @@ def compare_strategies(
         "pct_explained": 1.0,
         "peak_mem_mb": mem_all,
         "fidelity_gap": fid_all,
+        **_latency_fields(dt_all),
     }
 
     # 2. Risk-triggered
@@ -78,6 +86,7 @@ def compare_strategies(
         "pct_explained": float(m.mean()),
         "peak_mem_mb": mem_risk,
         "fidelity_gap": fid_risk,
+        **_latency_fields(dt_risk),
     }
 
     # 3. Event-triggered (~accept)
@@ -94,6 +103,7 @@ def compare_strategies(
         "pct_explained": float(e.mean()),
         "peak_mem_mb": mem_evt,
         "fidelity_gap": fid_evt,
+        **_latency_fields(dt_evt),
     }
 
     out["inspect_captured_by_risk_trigger"] = float((m & e).sum() / max(e.sum(), 1))

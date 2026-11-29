@@ -1,5 +1,6 @@
 """Source-fitted frozen preprocessing & leakage-safe splitting (Phase 4 & Gap 7)."""
 
+import hashlib
 import pathlib
 import joblib
 import numpy as np
@@ -184,13 +185,25 @@ def build_source_four_way(
       source_train      — fit preprocessing and model
       source_calibration — fit probability calibration only
       source_selection  — select threshold, risk weights, tau_e (treated as source_val)
-      source_val        — final source check; never used for any selection decision
+      source_final_validation — final source check; never used for selection
 
     Returns (pipe, s_train, s_cal, s_sel, s_fval).
     """
     y = np.asarray(y)
     X_raw = X_raw.reset_index(drop=True)
     n = len(X_raw)
+    if len(y) != n:
+        raise ValueError("Source features and labels must have the same length.")
+    if not 0 < train_size < 1 or not 0 < cal_size < 1 or not 0 < sel_size < 1:
+        raise ValueError("All four-way split fractions must be between zero and one.")
+    if train_size + cal_size + sel_size >= 1:
+        raise ValueError("Four-way split fractions must leave rows for final validation.")
+    if groups is not None:
+        groups = np.asarray(groups)
+        if len(groups) != n:
+            raise ValueError("Source rows and split groups must have the same length.")
+    else:
+        groups = pd.util.hash_pandas_object(X_raw, index=False).to_numpy()
 
     # Split 1: training vs rest
     rest_size = 1.0 - train_size
@@ -219,6 +232,30 @@ def build_source_four_way(
     )
     sel = sel_fval[sel_local]
     fval = sel_fval[fval_local]
+    split_indices = {
+        "train": np.asarray(tr, dtype=np.int64),
+        "calibration": np.asarray(cal, dtype=np.int64),
+        "selection": np.asarray(sel, dtype=np.int64),
+        "final_validation": np.asarray(fval, dtype=np.int64),
+    }
+    all_indices = np.concatenate(list(split_indices.values()))
+    if len(all_indices) != n or len(np.unique(all_indices)) != n:
+        raise RuntimeError("Four-way source split is not a full disjoint partition.")
+    if groups is not None:
+        group_sets = {
+            name: set(groups[indices].tolist())
+            for name, indices in split_indices.items()
+        }
+        names = list(group_sets)
+        for i, name in enumerate(names):
+            for other in names[i + 1 :]:
+                if group_sets[name] & group_sets[other]:
+                    raise RuntimeError(
+                        f"Duplicate-feature groups crossed {name} and {other} splits."
+                    )
+    for name, indices in split_indices.items():
+        if set(np.unique(y[indices])) != set(np.unique(y)):
+            raise RuntimeError(f"Four-way {name} split does not contain every class.")
 
     raw_tr = X_raw.iloc[tr].reset_index(drop=True)
     raw_cal = X_raw.iloc[cal].reset_index(drop=True)
@@ -231,7 +268,13 @@ def build_source_four_way(
     s_train = DataSplit(f"{tag}_train", "source_train", pipe.transform(raw_tr), y[tr], raw_tr)
     s_cal = DataSplit(f"{tag}_cal", "source_calibration", pipe.transform(raw_cal), y[cal], raw_cal)
     s_sel = DataSplit(f"{tag}_sel", "source_val", pipe.transform(raw_sel), y[sel], raw_sel)
-    s_fval = DataSplit(f"{tag}_fval", "source_val", pipe.transform(raw_fval), y[fval], raw_fval)
+    s_fval = DataSplit(
+        f"{tag}_fval",
+        "source_final_validation",
+        pipe.transform(raw_fval),
+        y[fval],
+        raw_fval,
+    )
 
     if save_dir is not None:
         sd = pathlib.Path(save_dir)
@@ -247,18 +290,35 @@ def split_manifest(
     tag: str,
     seed: int,
     partitions: dict,  # name -> DataSplit
+    groups: dict[str, np.ndarray] | None = None,
 ) -> dict:
     """Record partition sizes and class counts for leakage audit evidence."""
     manifest = {"tag": tag, "seed": seed, "partitions": {}}
     for name, split in partitions.items():
         y = np.asarray(split.y)
-        manifest["partitions"][name] = {
+        part = {
             "role": split.role,
             "rows": int(len(y)),
             "attack": int((y == 1).sum()),
             "normal": int((y == 0).sum()),
             "attack_prevalence": float((y == 1).mean()),
         }
+        if groups is not None:
+            if name not in groups:
+                raise ValueError(f"No duplicate-group values supplied for partition {name}.")
+            group_values = np.asarray(groups[name])
+            if len(group_values) != len(y):
+                raise ValueError(f"Duplicate-group values do not align with partition {name}.")
+            part["unique_duplicate_groups"] = int(np.unique(group_values).size)
+            unique_groups = np.sort(
+                pd.util.hash_pandas_object(
+                    pd.Series(pd.unique(group_values)), index=False
+                ).to_numpy(dtype=np.uint64)
+            )
+            part["duplicate_group_hash_sha256"] = hashlib.sha256(
+                unique_groups.tobytes()
+            ).hexdigest()
+        manifest["partitions"][name] = part
     return manifest
 
 
@@ -273,5 +333,14 @@ def apply_target(
     if len(X_raw_target) != len(y_clean):
         raise ValueError("Target feature rows and labels must have the same length.")
     X_clean = X_raw_target.reset_index(drop=True)
+    required_columns = getattr(pipe.inner, "feature_names_in_", None)
+    if required_columns is not None:
+        required_columns = list(required_columns)
+        missing = [column for column in required_columns if column not in X_clean.columns]
+        if missing:
+            X_clean = X_clean.copy()
+            for column in missing:
+                X_clean[column] = np.nan
+        X_clean = X_clean.reindex(columns=required_columns)
     Xt = pipe.transform(X_clean)
     return DataSplit(f"{tag}_test", "target_test", Xt, y_clean, X_clean)

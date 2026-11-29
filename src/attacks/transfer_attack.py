@@ -49,7 +49,7 @@ def train_substitute(
         loss.backward()
         opt.step()
     m.eval()
-    return m, mu, sd
+    return m, mu, sd, int(n_pick)
 
 
 def fgsm_on_substitute(
@@ -84,7 +84,7 @@ def transfer_attack(
     eps: float = 0.5,
 ) -> dict:
     """Craft adversarial example on substitute, project/validate, then query target ONCE."""
-    m, mu, sd = sub_bundle
+    m, mu, sd = sub_bundle[:3]
     cand = fgsm_on_substitute(m, mu, sd, x0, cols_all, controllable, eps=eps)
     cand = project_and_round(cand, controllable, bounds)
     cdf = recompute_derived(cand.to_frame().T)

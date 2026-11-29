@@ -3,42 +3,42 @@
   "source": "unsw",
   "target": "cic",
   "seed": 22,
-  "threshold": 0.5,
+  "threshold": 0.91,
   "classification_report": {
     "Benign": {
-      "precision": 0.9623865110246433,
-      "recall": 1.0,
-      "f1-score": 0.9808327825512227,
-      "support": 1484.0
+      "precision": 0.8014665887709261,
+      "recall": 0.9910261120832996,
+      "f1-score": 0.8862232097857896,
+      "support": 160577.0
     },
     "Attack": {
-      "precision": 1.0,
-      "recall": 0.8875968992248062,
-      "f1-score": 0.9404517453798767,
-      "support": 516.0
+      "precision": 0.002077562326869806,
+      "recall": 7.609770945894529e-05,
+      "f1-score": 0.00014681772579342746,
+      "support": 39423.0
     },
-    "accuracy": 0.971,
+    "accuracy": 0.795695,
     "macro avg": {
-      "precision": 0.9811932555123217,
-      "recall": 0.9437984496124031,
-      "f1-score": 0.9606422639655497,
-      "support": 2000.0
+      "precision": 0.401772075548898,
+      "recall": 0.49555110489637927,
+      "f1-score": 0.4431850137557915,
+      "support": 200000.0
     },
     "weighted avg": {
-      "precision": 0.9720907911802853,
-      "recall": 0.971,
-      "f1-score": 0.9704144749610154,
-      "support": 2000.0
+      "precision": 0.643895020823406,
+      "recall": 0.795695,
+      "f1-score": 0.7115642617648834,
+      "support": 200000.0
     }
   },
   "confusion_matrix": [
     [
-      1484,
-      0
+      159136,
+      1441
     ],
     [
-      58,
-      458
+      39420,
+      3
     ]
   ]
 }

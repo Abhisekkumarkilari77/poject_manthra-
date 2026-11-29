@@ -3,42 +3,42 @@
   "source": "cic",
   "target": "unsw",
   "seed": 11,
-  "threshold": 0.5,
+  "threshold": 0.42,
   "classification_report": {
     "Benign": {
-      "precision": 1.0,
-      "recall": 0.8756841282251759,
-      "f1-score": 0.9337223843268029,
-      "support": 1279.0
+      "precision": 0.5,
+      "recall": 0.958891891891892,
+      "f1-score": 0.6572741251227329,
+      "support": 37000.0
     },
     "Attack": {
-      "precision": 0.8193181818181818,
-      "recall": 1.0,
-      "f1-score": 0.9006870705808869,
-      "support": 721.0
+      "precision": 0.8662739581501671,
+      "recall": 0.2173519809406159,
+      "f1-score": 0.34751172715409306,
+      "support": 45332.0
     },
-    "accuracy": 0.9205,
+    "accuracy": 0.5506000097167566,
     "macro avg": {
-      "precision": 0.9096590909090909,
-      "recall": 0.937842064112588,
-      "f1-score": 0.9172047274538448,
-      "support": 2000.0
+      "precision": 0.6831369790750835,
+      "recall": 0.5881219364162539,
+      "f1-score": 0.502392926138413,
+      "support": 82332.0
     },
     "weighted avg": {
-      "precision": 0.9348642045454545,
-      "recall": 0.9205,
-      "f1-score": 0.9218131537214002,
-      "support": 2000.0
+      "precision": 0.7016704449164768,
+      "recall": 0.5506000097167566,
+      "f1-score": 0.48671894579131403,
+      "support": 82332.0
     }
   },
   "confusion_matrix": [
     [
-      1120,
-      159
+      35479,
+      1521
     ],
     [
-      0,
-      721
+      35479,
+      9853
     ]
   ]
 }

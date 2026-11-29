@@ -76,11 +76,12 @@ def compare_selective_methods(
     hard: np.ndarray,
     coverages: list[float] = (0.5, 0.7, 0.8, 0.9),
     threshold: float = 0.5,
+    source_U: np.ndarray | None = None,
+    source_R: np.ndarray | None = None,
+    source_hard: np.ndarray | None = None,
 ) -> list[dict]:
-    """Compare RF (no abstention), U-only abstention, and QACS 3-signal abstention."""
+    """Compare selective methods using source-fitted coverage cutoffs when provided."""
     y = np.asarray(y, dtype=int)
-    yhat = (np.asarray(p, dtype=float) >= threshold).astype(int)
-    correct = yhat == y
     no_hard = np.zeros_like(hard, dtype=bool)
     rows = []
 
@@ -95,12 +96,43 @@ def compare_selective_methods(
     )
     rows.append({"method": "rf_no_abstention", "target_coverage": 1.0, **base})
 
-    for cov in coverages:
-        _, tau_u, _ = selective_risk_at_coverage(U, no_hard, correct, cov)
-        res_u = evaluate_selective(y, p, U, no_hard, tau_u, threshold=threshold)
-        rows.append({"method": "uncertainty_only", "target_coverage": cov, **res_u})
+    if source_U is None or source_R is None or source_hard is None:
+        raise ValueError("Source U, R, and hard-invalid arrays are required for calibration.")
+    U_reference = np.asarray(source_U, dtype=float)
+    R_reference = np.asarray(source_R, dtype=float)
+    hard_reference = np.asarray(source_hard, dtype=bool)
+    if not (
+        len(U_reference) == len(R_reference) == len(hard_reference)
+    ):
+        raise ValueError("Source risk arrays and hard-invalid flags must align.")
 
-        _, tau_r, _ = selective_risk_at_coverage(R, hard, correct, cov)
+    for cov in coverages:
+        source_correct = np.ones(len(U_reference), dtype=bool)
+        _, tau_u, source_cov_u = selective_risk_at_coverage(
+            U_reference, np.zeros_like(hard_reference), source_correct, cov
+        )
+        res_u = evaluate_selective(y, p, U, no_hard, tau_u, threshold=threshold)
+        rows.append(
+            {
+                "method": "uncertainty_only",
+                "target_coverage": cov,
+                "source_calibrated_coverage": source_cov_u,
+                "source_threshold": tau_u,
+                **res_u,
+            }
+        )
+
+        _, tau_r, source_cov_r = selective_risk_at_coverage(
+            R_reference, hard_reference, source_correct, cov
+        )
         res_r = evaluate_selective(y, p, R, hard, tau_r, threshold=threshold)
-        rows.append({"method": "qacs_three_signal", "target_coverage": cov, **res_r})
+        rows.append(
+            {
+                "method": "qacs_three_signal",
+                "target_coverage": cov,
+                "source_calibrated_coverage": source_cov_r,
+                "source_threshold": tau_r,
+                **res_r,
+            }
+        )
     return rows

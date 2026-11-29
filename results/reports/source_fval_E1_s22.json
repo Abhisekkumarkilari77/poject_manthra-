@@ -1,52 +1,34 @@
 {
   "experiment": "E1",
   "seed": 22,
-  "role": "final_source_validation",
-  "threshold": 0.5,
-  "metrics": {
-    "accuracy": 0.9925187032418953,
-    "precision": 1.0,
-    "recall": 0.970873786407767,
-    "f1": 0.9852216748768473,
-    "macro_f1": 0.9901066638157192,
-    "attack_recall": 0.970873786407767,
-    "fpr": 0.0,
-    "fnr": 0.02912621359223301,
-    "roc_auc": 0.9853880237179904,
-    "pr_auc": 0.9783550831658717
+  "role": "source_final_validation",
+  "threshold": 0.44,
+  "risk_weights": [
+    0.9,
+    0.1,
+    0.0
+  ],
+  "risk_threshold": 0.39424240589141846,
+  "explanation_threshold": 0.39424240589141846,
+  "classification_metrics": {
+    "accuracy": 0.9064600260808506,
+    "precision": 0.9183880113406238,
+    "recall": 0.5768252353090817,
+    "f1": 0.70859375,
+    "macro_f1": 0.8264410977267296,
+    "attack_recall": 0.5768252353090817,
+    "fpr": 0.012588242643843318,
+    "fnr": 0.42317476469091836,
+    "roc_auc": 0.9545929624372393,
+    "pr_auc": 0.8243299736855689
   },
-  "split_manifest": {
-    "tag": "E1_cic",
-    "seed": 22,
-    "partitions": {
-      "train": {
-        "role": "source_train",
-        "rows": 1200,
-        "attack": 310,
-        "normal": 890,
-        "attack_prevalence": 0.25833333333333336
-      },
-      "calibration": {
-        "role": "source_calibration",
-        "rows": 199,
-        "attack": 51,
-        "normal": 148,
-        "attack_prevalence": 0.2562814070351759
-      },
-      "selection": {
-        "role": "source_val",
-        "rows": 200,
-        "attack": 52,
-        "normal": 148,
-        "attack_prevalence": 0.26
-      },
-      "final_validation": {
-        "role": "source_val",
-        "rows": 401,
-        "attack": 103,
-        "normal": 298,
-        "attack_prevalence": 0.256857855361596
-      }
-    }
+  "selective_metrics": {
+    "coverage": 0.7506269435249273,
+    "selective_risk": 0.010356808766537485,
+    "fpr_accepted": 0.005185959208947715,
+    "fpr_all": 0.012588242643843318,
+    "attack_recall_accepted": 0.95699975568043,
+    "n_accepted": 29932,
+    "n_inspect": 9944
   }
 }
