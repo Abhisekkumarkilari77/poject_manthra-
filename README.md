@@ -1,5 +1,18 @@
 # Extended QACS-IDS
 
+## Current Evidence Status
+
+- **Gap 1 — Cross-benchmark generalisation:** Partial. Verified E1 and E3 evidence exists; E2, E4, E5, and E6 remain blocked by the truncated ToN-IoT archive.
+- **Gap 2 — Three-signal risk engine:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
+- **Gap 3 — Selective prediction:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
+- **Gap 4 — Black-box robustness:** Implementation complete, but real evidence is incomplete. The strict gate requires all 72 E1/E3 configurations: 3 attack types x 4 budgets x 2 directions x 3 seeds, with exactly 200 flows per configuration.
+- **Gap 5 — SHAP reliability:** Implementation complete, but real evidence is incomplete. All four conditions require at least 100 matched pairs per E1/E3 seed result.
+- **Gap 6 — Risk-triggered explanation:** Implementation complete, but real evidence is incomplete. Always-on, risk-triggered, and event-triggered strategies require real E1/E3 seed evidence with per-flow latency measurements.
+- **Gap 7 — Leakage-free calibration:** Filled for supported E1 and E3 runs; passing leakage audits are required for every reported run.
+- **Gap 8 — Feature semantic compatibility:** Filled. Feature mappings and compatibility checks are recorded.
+
+Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
+
 **Quality-Aware Cross-Benchmark Selective Intrusion Detection System** (ML/DL Research Implementation — Phases 1–14).
 
 This repository implements a strictly leakage-free, reproducible ML/DL pipeline for cross-benchmark network intrusion detection across **CIC-IDS2017**, **UNSW-NB15**, and **ToN-IoT (network subset)**, integrating:

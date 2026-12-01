@@ -1,9 +1,13 @@
 """Strict evidence-artifact completeness checker for supported E1/E3 runs."""
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.evaluation.evidence_validator import run_all_validations
 
 
 SUPPORTED = {"E1", "E3"}
@@ -138,7 +142,7 @@ def main() -> None:
                                 f"Missing attack evidence: {exp} seed={seed} "
                                 f"{attack_type} budget={budget}"
                             )
-        violations = atk[atk["mean_queries"] > atk["budget"] * 1.05]
+        violations = atk[atk["mean_queries"] > atk["budget"]]
         if len(violations):
             errors.append(f"{len(violations)} attack rows exceed their query budget")
 
@@ -166,6 +170,11 @@ def main() -> None:
         audits = pd.read_csv(audit_path)
         if "passed" in audits and not audits["passed"].fillna(False).all():
             errors.append("Leakage audit summary contains failed audits")
+
+    validator = run_all_validations(Path("results"))
+    if not validator["passed"]:
+        for key in ("gap4_issues", "gap5_issues", "gap6_issues", "gap7_issues"):
+            errors.extend(f"Evidence validator: {issue}" for issue in validator[key])
 
     if errors:
         print("Evidence completeness FAILED:")

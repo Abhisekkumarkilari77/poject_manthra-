@@ -33,12 +33,15 @@ def test_label_and_score_attacks_respect_budget_and_constraints():
     validator_fn = lambda df_row: is_valid_flow(sys.val, df_row)
     rng = np.random.default_rng(7)
 
-    r_lbl = label_only_attack(sys, x0, ctrl, bounds, validator_fn, budget=15, rng=rng)
-    r_scr = score_attack(sys, x0, ctrl, bounds, validator_fn, budget=15, rng=rng)
-    assert r_lbl["queries"] <= 15
-    assert r_scr["queries"] <= 15
-    assert r_lbl["valid"] + r_lbl["invalid"] == r_lbl["queries"]
-    assert r_scr["valid"] + r_scr["invalid"] == r_scr["queries"]
+    r_lbl = label_only_attack(sys, x0, ctrl, bounds, validator_fn, budget=25, rng=rng)
+    r_scr = score_attack(sys, x0, ctrl, bounds, validator_fn, budget=25, rng=rng)
+    assert r_lbl["queries"] <= 25
+    assert r_scr["queries"] <= 25
+    # valid + invalid == attempted (total budget slots consumed), not deployed queries
+    lbl_acc = r_lbl["budget_accounting"]
+    scr_acc = r_scr["budget_accounting"]
+    assert lbl_acc["valid"] + lbl_acc["invalid"] == lbl_acc["attempted"]
+    assert scr_acc["valid"] + scr_acc["invalid"] == scr_acc["attempted"]
 
 
 def test_recompute_derived_preserves_rate_consistency():

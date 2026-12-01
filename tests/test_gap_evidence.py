@@ -302,9 +302,23 @@ def test_attack_results_query_count_within_budget():
     if not p.exists():
         pytest.skip("attack_results.csv not generated yet")
     df = pd.read_csv(p)
-    violations = df[df["mean_queries"] > df["budget"] * 1.05]  # 5% tolerance
+    violations = df[df["mean_queries"] > df["budget"]]
     assert len(violations) == 0, \
         f"Query budget exceeded in {len(violations)} rows:\n{violations[['experiment','seed','attack_type','budget','mean_queries']]}"
+
+
+def test_attack_results_require_exact_real_flow_count():
+    p = Path("results/tables/attack_results.csv")
+    if not p.exists():
+        pytest.skip("attack_results.csv not generated yet")
+    df = pd.read_csv(p)
+    if "data_mode" in df:
+        df = df[df["data_mode"].astype(str) == "real"]
+    if df.empty:
+        pytest.skip("No real attack evidence generated yet")
+    bad = df[df["n_flows"] != 200]
+    assert len(bad) == 0, \
+        f"Real attack rows must contain exactly 200 flows: {bad[['experiment','seed','attack_type','budget','n_flows']]}"
 
 
 def test_attack_results_has_all_attack_types():

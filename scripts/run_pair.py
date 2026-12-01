@@ -25,7 +25,7 @@ from src.attacks.attack_evaluation import (
 )
 from src.attacks.label_attack import label_only_attack
 from src.attacks.score_attack import score_attack
-from src.attacks.transfer_attack import train_substitute, transfer_attack
+from src.attacks.transfer_attack import train_substitute_on_source, transfer_attack
 from src.data.feature_mapping import (
     harmonise,
     load_mapping,
@@ -863,16 +863,12 @@ def evaluate_target_pair(
                         sub_bundle = None
                         surrogate_training_queries = 0
                         if atype == "transfer":
-                            if budget < 2:
-                                raise ValueError(
-                                    "Transfer attack budgets must allow training and verification queries."
-                                )
                             try:
-                                sub_bundle = train_substitute(
-                                    attacker_pool,
-                                    system,
-                                    budget - 1,
-                                    cols_num,
+                                src_X_num = attacker_pool[cols_num].to_numpy(dtype=float)
+                                src_y = src_bundle["s_train"].y.astype(np.float32)
+                                sub_bundle = train_substitute_on_source(
+                                    src_X_num,
+                                    src_y,
                                     seed=seed,
                                     epochs=int(acfg.get("substitute_epochs", 60)),
                                 )
@@ -888,8 +884,11 @@ def evaluate_target_pair(
                         for idx_row in chosen:
                             x0 = t_test.raw.iloc[idx_row]
                             if atype == "transfer":
+                                from src.attacks.query_budget import QueryBudget
+                                qb = QueryBudget(budget)
                                 res = transfer_attack(
-                                    system, sub_bundle, x0, cols_num, ctrl, bounds, validator_fn
+                                    system, sub_bundle, x0, cols_num, ctrl, bounds,
+                                    validator_fn, qb,
                                 )
                             elif atype == "score":
                                 res = score_attack(
@@ -930,12 +929,13 @@ def evaluate_target_pair(
 
                         denom = max(n_atk_flows, 1)
                         tot_cand = max(total_valid + total_invalid, 1)
-                        total_queries = total_q + surrogate_training_queries
-                        mean_queries = float(total_queries / denom)
+                        # mean_queries counts only deployed-model queries per flow;
+                        # surrogate_training_queries are source-only costs reported separately.
+                        mean_queries = float(total_q / denom)
                         if mean_queries > budget:
                             raise RuntimeError(
                                 f"{atype} attack exceeded query budget {budget}: "
-                                f"mean queries={mean_queries:.3f}"
+                                f"mean deployed queries per flow={mean_queries:.3f}"
                             )
                         attack_rows.append(
                             {
@@ -952,8 +952,8 @@ def evaluate_target_pair(
                                 "valid_count": int(total_valid),
                                 "invalid_count": int(total_invalid),
                                 "surrogate_training_queries": surrogate_training_queries,
-                                "total_queries": int(total_queries),
-                                "query_budget_scope": "per_flow_amortized",
+                                "total_queries": int(total_q),
+                                "query_budget_scope": "per_flow_deployed_model",
                                 "mean_queries": mean_queries,
                                 "max_queries": int(max_queries),
                                 "mean_perturbation_magnitude": (

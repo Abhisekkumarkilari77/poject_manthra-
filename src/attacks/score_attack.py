@@ -1,7 +1,22 @@
-"""Score-based query-limited black-box attack (Gap 4)."""
+"""Score-based query-limited black-box attack (Gap 4).
+
+Key fix: qb.begin_attempt() is called BEFORE the validity check so that
+invalid perturbations correctly consume budget. Deployed-model queries are
+tracked separately via qb.record_deployed_query().
+"""
+
+from __future__ import annotations
 
 import numpy as np
-from src.attacks.attack_evaluation import QueryCounter, outcome, perturb, recompute_derived
+
+from src.attacks.attack_evaluation import (
+    is_successful_evasion,
+    is_valid_flow,
+    outcome,
+    perturb,
+    recompute_derived,
+)
+from src.attacks.query_budget import QueryBudget
 
 
 def score_attack(
@@ -14,41 +29,54 @@ def score_attack(
     rng: np.random.Generator,
     scale: float = 0.2,
 ) -> dict:
-    """Hill-climbing minimisation of P(attack) within query budget Q."""
-    qc = QueryCounter(budget)
+    """Hill-climbing minimisation of P(attack) within strict query budget.
+
+    Every attempt (valid or invalid) consumes one budget slot.
+    The deployed model is only queried for valid perturbations.
+    """
+    qb = QueryBudget(budget)
     best = x0.copy()
     best_p = 1.0
-    valid = 0
-    invalid = 0
 
-    while qc.used < budget:
+    while not qb.exhausted():
         cand = perturb(best, cols, bounds, scale, rng)
         cdf = recompute_derived(cand.to_frame().T)
-        qc.spend()
+
+        # Consume budget BEFORE validity check
+        qb.begin_attempt()
+
         if not validator_fn(cdf):
-            invalid += 1
+            qb.record_invalid()
             continue
-        valid += 1
+
+        qb.record_valid()
+        qb.record_deployed_query()
         lab, acc, dec = outcome(system, cdf)
         p = float(dec["p"][0])
+
         if p < best_p:
             best = cand
             best_p = p
-        if lab == 0 and acc:
+
+        if is_successful_evasion(lab, acc):
+            qb.validate()
             return {
                 "success": True,
-                "queries": qc.used,
-                "valid": valid,
-                "invalid": invalid,
+                "queries": qb.deployed_queries,
+                "valid": qb.valid,
+                "invalid": qb.invalid,
                 "x": cand,
                 "flagged_inspect": False,
+                "budget_accounting": qb.to_dict(),
             }
 
+    qb.validate()
     return {
         "success": False,
-        "queries": qc.used,
-        "valid": valid,
-        "invalid": invalid,
+        "queries": qb.deployed_queries,
+        "valid": qb.valid,
+        "invalid": qb.invalid,
         "x": best,
         "flagged_inspect": True,
+        "budget_accounting": qb.to_dict(),
     }
