@@ -97,7 +97,7 @@ def select_source_threshold(
         raise ValueError("max_fpr must be between 0 and 1.")
     if objective not in {"macro_f1", "attack_recall"}:
         raise ValueError("objective must be 'macro_f1' or 'attack_recall'.")
-    candidates = np.round(np.arange(0.05, 0.951, 0.01), 2)
+    candidates = np.round(np.arange(0.05, 0.991, 0.01), 2)
     labels = np.asarray(y_val, dtype=int)
     probabilities = np.asarray(p_val, dtype=float)
     eligible = []

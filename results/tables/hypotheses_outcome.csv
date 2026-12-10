@@ -4,5 +4,5 @@ H2,2,Combined engine beats individual signals at comparable coverage.,inconclusi
 H3,3,Selective prediction reduces accepted error at a fixed coverage.,not supported / inconclusive,0.6875,0.6875,RF - QACS@0.8 risk diff=0.0283
 H4,4,Attack success and defence performance vary with query budget and perturbation constraints.,supported,,,"valid evasion by budget={25: 0.194, 50: 0.203, 100: 0.203, 250: 0.214}"
 H5,5,SHAP reliability changes under adversarial perturbations.,supported,,,"stability_cosine={'clean_source': 1.0, 'cross_benchmark': 0.671, 'small_noise': 0.945, 'valid_adversarial': 0.881}"
-H6,6,Risk-triggered SHAP reduces computation and latency versus always-on SHAP.,supported,,,always_on=170.4111s vs risk_triggered=92.9429s
+H6,6,Risk-triggered SHAP reduces computation and latency versus always-on SHAP.,supported,,,always_on=154.7776s vs risk_triggered=87.6878s
 H7,"7,8",Methodological requirement.,supported,,,7 audit files passed=True

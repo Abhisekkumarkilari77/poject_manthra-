@@ -4,39 +4,39 @@
   "partitions": {
     "train": {
       "role": "source_train",
-      "rows": 104525,
-      "attack": 71150,
-      "normal": 33375,
-      "attack_prevalence": 0.6806983975125568,
-      "unique_duplicate_groups": 46421,
-      "duplicate_group_hash_sha256": "676099af0cb829d8f3d05c92a43969aa22ac3e222d9bb55e2e522a40dfab4c80"
+      "rows": 102843,
+      "attack": 70365,
+      "normal": 32478,
+      "attack_prevalence": 0.6841982439252063,
+      "unique_duplicate_groups": 46391,
+      "duplicate_group_hash_sha256": "364e54a7c4690f44cdc52c0be7adaed15fdee09711a890b6f7b6011d1cc18ea3"
     },
     "calibration": {
       "role": "source_calibration",
-      "rows": 17316,
-      "attack": 11867,
-      "normal": 5449,
-      "attack_prevalence": 0.6853199353199353,
-      "unique_duplicate_groups": 7736,
-      "duplicate_group_hash_sha256": "92c41d57a3d782973f012b1df04411d83af2eae2d63d72016ac04006424072e7"
+      "rows": 18487,
+      "attack": 13456,
+      "normal": 5031,
+      "attack_prevalence": 0.7278628225239357,
+      "unique_duplicate_groups": 7731,
+      "duplicate_group_hash_sha256": "de12073ca862409cea3504d3a22091ef28cfc84959031d7e96d96dfbab7c0595"
     },
     "selection": {
       "role": "source_val",
-      "rows": 17584,
-      "attack": 11445,
-      "normal": 6139,
-      "attack_prevalence": 0.6508757961783439,
-      "unique_duplicate_groups": 7737,
-      "duplicate_group_hash_sha256": "061ad1ca2d72e701d9aedfc7746be26aa0c27289c75cde806ff8cebeba04e4ab"
+      "rows": 20139,
+      "attack": 14787,
+      "normal": 5352,
+      "attack_prevalence": 0.7342469834649188,
+      "unique_duplicate_groups": 7732,
+      "duplicate_group_hash_sha256": "807050468199437b40a38f892a13164ea014cb740127e2f89243aff95e396724"
     },
     "final_validation": {
       "role": "source_final_validation",
-      "rows": 35916,
-      "attack": 24879,
-      "normal": 11037,
-      "attack_prevalence": 0.6926996324757768,
-      "unique_duplicate_groups": 15475,
-      "duplicate_group_hash_sha256": "68eabac6bb078e622cc0e6dbc0756f8f4dbcfbaa2ddf32dfcac2fe9db3fdc024"
+      "rows": 33872,
+      "attack": 20733,
+      "normal": 13139,
+      "attack_prevalence": 0.6120984884270194,
+      "unique_duplicate_groups": 15465,
+      "duplicate_group_hash_sha256": "9bc1a31b95029627ad2b8512bc111736a7d76e92eb31fd38d6625adb115b2ce2"
     }
   }
 }

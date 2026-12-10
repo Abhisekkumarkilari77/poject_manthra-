@@ -49,7 +49,7 @@ from scripts.run_pair import (
     load_harmonised_data,
     select_source_threshold,
 )
-from src.data.feature_mapping import load_mapping
+from src.data.feature_mapping import load_mapping, resolve_common_features
 from src.data.preprocessing import (
     build_source_four_way,
     split_manifest,
@@ -242,6 +242,7 @@ def run_one(
         )
 
     sample_seed = 11
+    pair_features = resolve_common_features(mapping, [src, tgt], allow_unverified=synthetic)
     source_data = load_harmonised_data(
         [src],
         run_cfg,
@@ -251,6 +252,7 @@ def run_one(
         synthetic_rows=synthetic_rows,
         seed=sample_seed,
         feature_set="legacy",
+        features_by_dataset={src: pair_features},
         archive_members_by_dataset=archive_members,
         write_sampling_report=False,
     )
@@ -326,6 +328,7 @@ def run_one(
         max_fpr=run_cfg.get("source_fpr_cap", 0.05),
         objective=run_cfg.get("threshold_objective", "macro_f1"),
     )
+    sel_metrics = classification_metrics(s_sel.y, p_sel, thr=threshold)
 
     # --- Final source validation check (never used for selection) ---
     p_fval_raw = rf.predict_proba(s_fval.X)[:, 1]
@@ -507,6 +510,9 @@ def run_one(
             "model_parameters": rf.get_params(),
             "feature_order": list(X_src.columns),
             "threshold": threshold,
+            "selected_threshold": float(threshold),
+            "source_selection_fpr": float(sel_metrics["fpr"]),
+            "source_validation_fpr": float(fval_metrics["fpr"]),
             "risk_weights": list(risk_weights),
             "risk_threshold": float(risk_fit["tau"]),
         },
@@ -533,6 +539,7 @@ def run_one(
         synthetic_rows=synthetic_rows,
         seed=sample_seed,
         feature_set="legacy",
+        features_by_dataset={tgt: pair_features},
         archive_members_by_dataset=archive_members,
         write_sampling_report=False,
     )

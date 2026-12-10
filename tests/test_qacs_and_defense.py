@@ -122,3 +122,35 @@ def test_threshold_analysis_reports_attack_tradeoffs():
     assert (row[["tn", "fp", "fn", "tp"]].astype(int).tolist()) == [1, 1, 0, 2]
     assert row["attack_recall"] == 1.0
     assert row["fpr"] == 0.5
+
+
+def test_source_threshold_supports_candidates_through_099():
+    # 19 benign <= 0.5, 1 benign at 0.97 -> threshold 0.98 needed for FPR <= 0.05
+    y_val = np.array([0] * 20 + [1] * 2)
+    p_val = np.array([0.1] * 19 + [0.97, 0.98, 0.99])
+
+    threshold = select_source_threshold(y_val, p_val, max_fpr=0.05)
+
+    assert np.isclose(threshold, 0.98)
+
+
+def test_source_threshold_raises_when_no_threshold_satisfies_fpr_cap():
+    import pytest
+
+    # Benign probability 0.995 exceeds max candidate 0.99 -> FPR = 0.5 > 0.05
+    y_val = np.array([0, 0, 1, 1])
+    p_val = np.array([0.1, 0.995, 0.99, 0.99])
+
+    with pytest.raises(ValueError, match="FPR cap"):
+        select_source_threshold(y_val, p_val, max_fpr=0.05)
+
+
+def test_threshold_selection_rejects_target_test_leakage():
+    import pytest
+    from src.utils.leakage import DataSplit, LeakageError, require_source
+
+    t_test = DataSplit(
+        "target", "target_test", np.zeros((4, 2), dtype=np.float32), np.array([0, 0, 1, 1])
+    )
+    with pytest.raises(LeakageError):
+        require_source(t_test, "classification_threshold_selection")
