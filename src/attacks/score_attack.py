@@ -36,6 +36,7 @@ def score_attack(
     """
     qb = QueryBudget(budget)
     best = x0.copy()
+    best_valid = None
     best_p = 1.0
 
     while not qb.exhausted():
@@ -51,6 +52,7 @@ def score_attack(
 
         qb.record_valid()
         qb.record_deployed_query()
+        best_valid = cand
         lab, acc, dec = outcome(system, cdf)
         p = float(dec["p"][0])
 
@@ -76,7 +78,7 @@ def score_attack(
         "queries": qb.deployed_queries,
         "valid": qb.valid,
         "invalid": qb.invalid,
-        "x": best,
+        "x": best_valid if best_valid is not None else best,
         "flagged_inspect": True,
         "budget_accounting": qb.to_dict(),
     }

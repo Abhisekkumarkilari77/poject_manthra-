@@ -13,6 +13,27 @@
 
 Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
 
+### Real Gap 4–6 Evidence Run
+
+The evidence runner accepts one or more supported experiment/seed pairs. It
+resumes only completed attack checkpoints whose model, feature mapping, and
+configuration hashes match:
+
+```bash
+python scripts/run_gap_evidence.py --experiments E1 E3 --seeds 11 22 42 --gaps 4 5 6
+python scripts/make_tables.py
+python scripts/check_outputs.py
+```
+
+Real attack evidence uses exactly 200 target attack flows for each attack type
+and budget. SHAP conditions require at least 100 valid matched pairs. Runs that
+cannot meet these requirements remain explicitly incomplete; synthetic output
+is not accepted as real evidence. The UNSW archive integrity record indicates
+a passed streaming listing and SHA-256 metadata, not a full CRC pass.
+XAI timing records per-flow inference, risk, and explanation latency. Peak
+memory is sampled process RSS during each SHAP call (`psutil`), not Python-heap
+allocation alone.
+
 **Quality-Aware Cross-Benchmark Selective Intrusion Detection System** (ML/DL Research Implementation — Phases 1–14).
 
 This repository implements a strictly leakage-free, reproducible ML/DL pipeline for cross-benchmark network intrusion detection across **CIC-IDS2017**, **UNSW-NB15**, and **ToN-IoT (network subset)**, integrating:

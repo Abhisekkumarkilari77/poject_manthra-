@@ -87,10 +87,13 @@ def stratified_attack_sample(
 
     remaining_budget = max_rows - n_guaranteed
 
-    # Phase 2: fill remaining budget — 50% benign, 50% remaining attacks
-    # (adjustable ratio; 50/50 improves attack recall vs pure proportional)
+    # Phase 2: fill remaining budget — 50% benign, 50% remaining attacks,
+    # backfilling from the other pool if one pool is exhausted.
     n_extra_attack = min(remaining_budget // 2, len(remaining_attack))
     n_extra_benign = min(remaining_budget - n_extra_attack, len(benign_df))
+    shortfall = remaining_budget - (n_extra_attack + n_extra_benign)
+    if shortfall > 0 and len(remaining_attack) > n_extra_attack:
+        n_extra_attack += min(shortfall, len(remaining_attack) - n_extra_attack)
 
     parts = [guaranteed]
     if n_extra_attack > 0:

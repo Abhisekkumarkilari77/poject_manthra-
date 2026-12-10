@@ -1,0 +1,146 @@
+{
+  "run_id": "1cafd65a-c9f7-4aa0-a07a-2f392467ded7",
+  "experiment": "E3",
+  "seed": 22,
+  "source": "unsw",
+  "target": "cic",
+  "status": "running",
+  "created_at": "2026-12-02T13:06:24Z",
+  "completed_at": null,
+  "model_hash": "b9a6a371213e6e7976c719d40eac8cb27e290277647d912030785f77aa6f68ec",
+  "feature_mapping_hash": "21fadd414875227fa943e30b1f04bd6c70a5538f4c80e476409faf5a804fa2b3",
+  "configuration_hash": "0847fd9cf0a9002c804356b282e1383e763b7c6c092039eb5b07b836c435bd19",
+  "source_split_hash": "ae05b22d31cfb2af8e58cb09d56ea6915279dee4824fb18c12fa0b660a178d9d",
+  "source_split_manifest": {
+    "tag": "E3_unsw",
+    "seed": 22,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 104931,
+        "attack": 70813,
+        "normal": 34118,
+        "attack_prevalence": 0.6748529986371997,
+        "unique_duplicate_groups": 46421,
+        "duplicate_group_hash_sha256": "f42f056da5dbdbac6583539012ab46e06071effd749ea7dc82321b1abfd6be56"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 17090,
+        "attack": 11800,
+        "normal": 5290,
+        "attack_prevalence": 0.6904622586307783,
+        "unique_duplicate_groups": 7736,
+        "duplicate_group_hash_sha256": "0fcd3b7eda5c8b1cee38517585e4dc46f033d1d59fa04fd476eb54ae4ac60799"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 18468,
+        "attack": 12959,
+        "normal": 5509,
+        "attack_prevalence": 0.7017002382499459,
+        "unique_duplicate_groups": 7737,
+        "duplicate_group_hash_sha256": "e0d9a70cdf39e39bc324f8ecb3cfac33f47724757fcc429e5e7f519b8e3f9fcd"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 34852,
+        "attack": 23769,
+        "normal": 11083,
+        "attack_prevalence": 0.6819981636634913,
+        "unique_duplicate_groups": 15475,
+        "duplicate_group_hash_sha256": "7f0ba668ad04a5a7563911e3735623500f378af2f3850cc84faa337ccae88ab5"
+      }
+    }
+  },
+  "archive_hashes": {
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": NaN
+    },
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": NaN
+    }
+  },
+  "attack_config": {
+    "types": [
+      "transfer",
+      "score",
+      "label"
+    ],
+    "budgets": [
+      25,
+      50,
+      100,
+      250
+    ],
+    "n_flows": 200,
+    "controllable": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes"
+    ]
+  },
+  "xai_config": {
+    "n_eval_flows": 2000,
+    "background": 200,
+    "top_k": 5,
+    "tau_e_budget": 0.2
+  },
+  "risk_config": {
+    "weights": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "tau": 0.5115383267402649,
+    "tau_e": 0.5115383267402649,
+    "threshold": 0.91
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "torch": "2.15.0",
+    "shap": "0.51.0"
+  },
+  "git_commit": "129f52e",
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpu_count": 8,
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "output_hashes": {},
+  "data_mode": "real",
+  "archive_integrity_status": {
+    "unsw": "stream_listing_passed",
+    "cic": "crc_passed"
+  }
+}

@@ -1,9 +1,13 @@
 """Risk-triggered lightweight SHAP explanation strategy (Gap 6)."""
 
 import time
-import tracemalloc
 import numpy as np
 from src.explainability.reliability import deletion_fidelity
+from src.evaluation.latency_profiler import (
+    LatencyProfiler,
+    PeakRSSSampler,
+    time_inference,
+)
 from src.utils.leakage import DataSplit, require_source
 
 
@@ -22,13 +26,11 @@ def choose_tau_e(
 def _measure_shap_subset(shap_exp, X_sub: np.ndarray) -> tuple[float, float, np.ndarray | None]:
     if len(X_sub) == 0:
         return 0.0, 0.0, None
-    tracemalloc.start()
-    t0 = time.perf_counter()
-    phi = shap_exp.phi(X_sub)
-    dt = time.perf_counter() - t0
-    _, peak = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    return float(dt), float(peak / 1e6), phi
+    with PeakRSSSampler() as memory:
+        t0 = time.perf_counter()
+        phi = shap_exp.phi(X_sub)
+        dt = time.perf_counter() - t0
+    return float(dt), memory.peak_mb, phi
 
 
 def _per_flow_latency_stats(per_flow_ms: list[float]) -> dict:
@@ -53,112 +55,113 @@ def compare_strategies(
     tau_e: float,
     k_del: int = 3,
     seed: int = 42,
+    experiment: str = "unknown",
+    sample_ids: list[int] | None = None,
 ) -> dict:
     """Benchmark always-on, risk-triggered, and event-triggered SHAP strategies.
 
     Per-flow latency is measured individually so P50/P95/P99 are computed
     from actual sample distributions, not from aggregate averages.
     """
-    t_inf0 = time.perf_counter()
-    d = system.decide(raw_df)
-    inf_time = time.perf_counter() - t_inf0
+    if len(raw_df) != len(X):
+        raise ValueError("raw_df and X must contain the same number of rows")
+    if len(X) == 0:
+        raise ValueError("At least one sample is required for XAI timing")
+    if sample_ids is not None and len(sample_ids) != len(X):
+        raise ValueError("sample_ids must align with X")
+    if sample_ids is None:
+        sample_ids = list(range(len(X)))
 
-    n = max(len(X), 1)
-    inf_ms_per_flow = 1000.0 * inf_time / n
+    # Warm up both paths once; exclude warm-up from all recorded timings.
+    _ = time_inference(system, raw_df.iloc[[0]], 0)
+    _ = shap_exp.phi_safe(X[:1])
     bg_mean = shap_exp.bg.mean(axis=0)
-    out = {"inference_only_time_s": float(inf_time)}
-
-    # 1. Always-on: measure per-flow SHAP time individually
-    per_flow_always: list[float] = []
-    phi_rows_all = []
-    for i in range(len(X)):
-        t0 = time.perf_counter()
-        phi_i, err = shap_exp.phi_safe(X[i:i+1])
-        shap_ms_i = (time.perf_counter() - t0) * 1000.0
-        per_flow_always.append(inf_ms_per_flow + shap_ms_i)
-        if phi_i is not None:
-            phi_rows_all.append(phi_i[0])
-    phi_all = np.stack(phi_rows_all) if phi_rows_all else None
-    dt_all = sum(per_flow_always) / 1000.0
-    tracemalloc.start()
-    if phi_all is not None:
-        _ = shap_exp.phi(X[:1])  # warm peak measurement
-    _, mem_all = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    fid_all = (
-        deletion_fidelity(system.clf, X, phi_all, bg_mean, k=k_del, seed=seed)["fidelity_gap"]
-        if phi_all is not None and len(phi_all) > 0
-        else float("nan")
-    )
-    out["always_on"] = {
-        "shap_time_s": dt_all,
-        "total_latency_ms_per_flow": float(np.mean(per_flow_always)) if per_flow_always else float("nan"),
-        "pct_explained": 1.0,
-        "peak_mem_mb": float(mem_all / 1e6),
-        "fidelity_gap": fid_all,
-        **_per_flow_latency_stats(per_flow_always),
+    decisions = [
+        time_inference(system, raw_df.iloc[[i]], i)[2]
+        for i in range(len(X))
+    ]
+    risk_mask = np.array([bool(d["R"][0] > tau_e) for d in decisions])
+    event_mask = np.array([not bool(d["accept"][0]) for d in decisions])
+    masks = {
+        "always_on": np.ones(len(X), dtype=bool),
+        "risk_triggered": risk_mask,
+        "event_triggered": event_mask,
     }
 
-    # 2. Risk-triggered: per-flow timing for triggered subset
-    risk_mask = d["R"] > tau_e
-    per_flow_risk: list[float] = []
-    phi_rows_risk = []
-    for i in range(len(X)):
-        if risk_mask[i]:
-            t0 = time.perf_counter()
-            phi_i, _ = shap_exp.phi_safe(X[i:i+1])
-            shap_ms_i = (time.perf_counter() - t0) * 1000.0
-            per_flow_risk.append(inf_ms_per_flow + shap_ms_i)
-            if phi_i is not None:
-                phi_rows_risk.append(phi_i[0])
-        else:
-            per_flow_risk.append(inf_ms_per_flow)
-    phi_risk = np.stack(phi_rows_risk) if phi_rows_risk else None
-    dt_risk = sum(t for t, triggered in zip(per_flow_risk, risk_mask) if triggered) / 1000.0
-    fid_risk = (
-        deletion_fidelity(system.clf, X[risk_mask], phi_risk, bg_mean, k=k_del, seed=seed)["fidelity_gap"]
-        if phi_risk is not None and len(phi_risk) > 0
-        else float("nan")
-    )
-    out["risk_triggered"] = {
-        "shap_time_s": dt_risk,
-        "total_latency_ms_per_flow": float(np.mean(per_flow_risk)) if per_flow_risk else float("nan"),
-        "pct_explained": float(risk_mask.mean()),
-        "peak_mem_mb": float(mem_all / 1e6),
-        "fidelity_gap": fid_risk,
-        **_per_flow_latency_stats(per_flow_risk),
-    }
+    result = {}
+    flow_rows = []
+    strategy_total_s = {}
+    successful_inspected = int(event_mask.sum())
+    for strategy, explain_mask in masks.items():
+        profiler = LatencyProfiler(experiment, seed, strategy)
+        phi_by_index: dict[int, np.ndarray] = {}
+        shap_total_ms = 0.0
+        for i in range(len(X)):
+            phi_i = None
+            with PeakRSSSampler() as memory:
+                inference_ms, risk_ms, _ = time_inference(
+                    system, raw_df.iloc[[i]], i
+                )
+                shap_ms = 0.0
+                if explain_mask[i]:
+                    start = time.perf_counter()
+                    phi_i, _ = shap_exp.phi_safe(X[i:i + 1])
+                    shap_ms = (time.perf_counter() - start) * 1000.0
+            peak_mb = memory.peak_mb
+            if explain_mask[i]:
+                shap_total_ms += shap_ms
+                if phi_i is not None:
+                    phi_by_index[i] = np.asarray(phi_i[0])
+            profiler.record(
+                sample_id=int(sample_ids[i]),
+                inference_ms=inference_ms,
+                risk_ms=risk_ms,
+                shap_ms=shap_ms,
+                explained=bool(explain_mask[i] and phi_i is not None),
+                peak_mb=peak_mb,
+            )
 
-    # 3. Event-triggered: explain when not accepted (inspect events)
-    evt_mask = ~d["accept"]
-    per_flow_evt: list[float] = []
-    phi_rows_evt = []
-    for i in range(len(X)):
-        if evt_mask[i]:
-            t0 = time.perf_counter()
-            phi_i, _ = shap_exp.phi_safe(X[i:i+1])
-            shap_ms_i = (time.perf_counter() - t0) * 1000.0
-            per_flow_evt.append(inf_ms_per_flow + shap_ms_i)
-            if phi_i is not None:
-                phi_rows_evt.append(phi_i[0])
-        else:
-            per_flow_evt.append(inf_ms_per_flow)
-    phi_evt = np.stack(phi_rows_evt) if phi_rows_evt else None
-    dt_evt = sum(t for t, triggered in zip(per_flow_evt, evt_mask) if triggered) / 1000.0
-    fid_evt = (
-        deletion_fidelity(system.clf, X[evt_mask], phi_evt, bg_mean, k=k_del, seed=seed)["fidelity_gap"]
-        if phi_evt is not None and len(phi_evt) > 0
-        else float("nan")
-    )
-    out["event_triggered"] = {
-        "shap_time_s": dt_evt,
-        "total_latency_ms_per_flow": float(np.mean(per_flow_evt)) if per_flow_evt else float("nan"),
-        "pct_explained": float(evt_mask.mean()),
-        "peak_mem_mb": float(mem_all / 1e6),
-        "fidelity_gap": fid_evt,
-        **_per_flow_latency_stats(per_flow_evt),
-    }
+        flow_rows.extend(profiler.rows())
+        raw_rows = profiler.rows()
+        stats = profiler.percentiles()
+        explained_indices = sorted(phi_by_index)
+        fidelity = float("nan")
+        if explained_indices:
+            fidelity = deletion_fidelity(
+                system.clf,
+                X[explained_indices],
+                np.stack([phi_by_index[i] for i in explained_indices]),
+                bg_mean,
+                k=k_del,
+                seed=seed,
+            )["fidelity_gap"]
+        strategy_total_s[strategy] = sum(
+            row["total_latency_ms"] for row in raw_rows
+        ) / 1000.0
+        result[strategy] = {
+            "shap_time_s": float(shap_total_ms / 1000.0),
+            "total_latency_ms_per_flow": float(stats.get("mean_ms", float("nan"))),
+            "latency_std_ms": float(stats.get("std_ms", float("nan"))),
+            "pct_explained": float(stats.get("pct_explained", 0.0)),
+            "peak_mem_mb": float(max((r["peak_memory_mb"] for r in raw_rows), default=0.0)),
+            "fidelity_gap": float(fidelity),
+            "latency_p50_ms": float(stats.get("p50_ms", float("nan"))),
+            "latency_p95_ms": float(stats.get("p95_ms", float("nan"))),
+            "latency_p99_ms": float(stats.get("p99_ms", float("nan"))),
+            "n_flows": int(stats.get("n_flows", 0)),
+            "mean_inference_ms": float(np.mean([r["model_inference_ms"] for r in raw_rows])),
+            "mean_risk_ms": float(np.mean([r["risk_calculation_ms"] for r in raw_rows])),
+            "mean_shap_ms_per_flow": float(np.mean([r["shap_computation_ms"] for r in raw_rows])),
+        }
 
-    out["inspect_captured_by_risk_trigger"] = float((risk_mask & evt_mask).sum() / max(evt_mask.sum(), 1))
-    out["speedup_vs_always_on"] = float(dt_all / max(dt_risk, 1e-9))
-    return out
+    for row in flow_rows:
+        row["experiment"] = experiment
+        row["sample_id"] = int(row["sample_id"])
+    result["flow_rows"] = flow_rows
+    result["inspect_captured_by_risk_trigger"] = float(
+        (risk_mask & event_mask).sum() / max(successful_inspected, 1)
+    )
+    result["speedup_vs_always_on"] = float(
+        strategy_total_s["always_on"] / max(strategy_total_s["risk_triggered"], 1e-9)
+    )
+    return result

@@ -1,0 +1,7 @@
+experiment,seed,n_attack_rows,mean_evasion_rate_valid,mean_inspect_rate,mean_valid_perturbation_rate,max_mean_queries
+E1,11,12,0.34791666666666665,0.6520833333333333,1.0,134.805
+E1,22,12,0.3812499999999999,0.61875,1.0,126.31
+E1,42,12,0.49125,0.50875,1.0,112.47
+E3,11,12,0.0,1.0,0.0,0.0
+E3,22,12,0.0,1.0,0.0,0.0
+E3,42,12,0.0,1.0,0.0,0.0

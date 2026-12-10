@@ -177,7 +177,11 @@ def main() -> None:
         }
 
     audits = glob.glob("results/reports/*_leakage_audit.json")
-    all_pass = bool(audits) and all(json.load(open(f))["passed"] for f in audits)
+    def _audit_passed(path: str) -> bool:
+        with open(path, "r", encoding="utf-8") as fh:
+            return bool(json.load(fh)["passed"])
+
+    all_pass = bool(audits) and all(_audit_passed(f) for f in audits)
     hyp_results["H7"] = {
         "outcome": "supported" if all_pass else "failed",
         "evidence": f"{len(audits)} audit files passed={all_pass}"

@@ -107,7 +107,7 @@ class StackingEnsemble:
         return self.meta.predict_proba(meta_X)
 
     def predict(self, X) -> np.ndarray:
-        return self.predict_proba(X)[:, 1] >= 0.5
+        return (self.predict_proba(X)[:, 1] >= 0.5).astype(int)
 
     def base_proba_attack(self, X) -> np.ndarray:
         """Return per-base-learner attack probabilities for diagnostics."""

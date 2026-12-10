@@ -1,0 +1,152 @@
+{
+  "run_id": "0ef57912-480b-4622-a7f3-9c8839714de8",
+  "experiment": "E3",
+  "seed": 11,
+  "source": "unsw",
+  "target": "cic",
+  "status": "completed",
+  "created_at": "2026-12-02T03:30:59Z",
+  "completed_at": "2026-12-02T13:05:57Z",
+  "model_hash": "7ef76618152daaa01891c2c98687d58da46ff37e1f697f9488e8fdf8ab948e56",
+  "feature_mapping_hash": "21fadd414875227fa943e30b1f04bd6c70a5538f4c80e476409faf5a804fa2b3",
+  "configuration_hash": "1ebc1eb1312fd7de5a1f7333791cdaa142ec50960a43b18fbf38f1ddfc8ceb14",
+  "source_split_hash": "7d46f4b46eb0352c701ea271b0c63e1629778499093ea82ef142047029e7351e",
+  "source_split_manifest": {
+    "tag": "E3_unsw",
+    "seed": 11,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 104525,
+        "attack": 71150,
+        "normal": 33375,
+        "attack_prevalence": 0.6806983975125568,
+        "unique_duplicate_groups": 46421,
+        "duplicate_group_hash_sha256": "676099af0cb829d8f3d05c92a43969aa22ac3e222d9bb55e2e522a40dfab4c80"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 17316,
+        "attack": 11867,
+        "normal": 5449,
+        "attack_prevalence": 0.6853199353199353,
+        "unique_duplicate_groups": 7736,
+        "duplicate_group_hash_sha256": "92c41d57a3d782973f012b1df04411d83af2eae2d63d72016ac04006424072e7"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 17584,
+        "attack": 11445,
+        "normal": 6139,
+        "attack_prevalence": 0.6508757961783439,
+        "unique_duplicate_groups": 7737,
+        "duplicate_group_hash_sha256": "061ad1ca2d72e701d9aedfc7746be26aa0c27289c75cde806ff8cebeba04e4ab"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 35916,
+        "attack": 24879,
+        "normal": 11037,
+        "attack_prevalence": 0.6926996324757768,
+        "unique_duplicate_groups": 15475,
+        "duplicate_group_hash_sha256": "68eabac6bb078e622cc0e6dbc0756f8f4dbcfbaa2ddf32dfcac2fe9db3fdc024"
+      }
+    }
+  },
+  "archive_hashes": {
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": NaN
+    },
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": NaN
+    }
+  },
+  "attack_config": {
+    "types": [
+      "transfer",
+      "score",
+      "label"
+    ],
+    "budgets": [
+      25,
+      50,
+      100,
+      250
+    ],
+    "n_flows": 200,
+    "controllable": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes"
+    ]
+  },
+  "xai_config": {
+    "n_eval_flows": 2000,
+    "background": 200,
+    "top_k": 5,
+    "tau_e_budget": 0.2
+  },
+  "risk_config": {
+    "weights": [
+      0.3,
+      0.0,
+      0.7
+    ],
+    "tau": 0.2643872797489166,
+    "tau_e": 0.2643872797489166,
+    "threshold": 0.95
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "torch": "2.15.0",
+    "shap": "0.51.0"
+  },
+  "git_commit": "129f52e",
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpu_count": 8,
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "output_hashes": {
+    "model_rf": "7ef76618152daaa01891c2c98687d58da46ff37e1f697f9488e8fdf8ab948e56",
+    "model_calibrator": "19e67bf79597813e404bd36d9742690f23bda6d12266085cba9786b97ca1aa89",
+    "source_predictions": "188af33ba4d3b07b61720afd373d31d386a6489ff5d1a5bc746b3339f23a00da",
+    "leakage_audit": "e8aeede8be51d4c0a3c6b0b2aad54d8415c2d9abb5ddc32271fe14342db9d784",
+    "run_metadata": "2b8a5175c4773d9ee292d6930a9d318c0a0de9fff9c25fa2212c39749c12e0d4"
+  },
+  "data_mode": "real",
+  "archive_integrity_status": {
+    "unsw": "stream_listing_passed",
+    "cic": "crc_passed"
+  }
+}

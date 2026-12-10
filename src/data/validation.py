@@ -77,7 +77,10 @@ def run_quality_checks(
         "sampling_limit": ingestion.get("max_rows"),
         "missing_per_col": {k: int(v) for k, v in df.isnull().sum()[lambda s: s > 0].items()},
         "duplicate_rows": int(
-            df.drop(columns=["__source_file"], errors="ignore").duplicated().sum()
+            df.drop(
+                columns=["__source_file", "__source_member", "__source_row_number"],
+                errors="ignore",
+            ).duplicated().sum()
         ),
         "inf_per_col": {k: int(v) for k, v in np.isinf(num).sum()[lambda s: s > 0].items()},
         "nan_per_col": {k: int(v) for k, v in num.isna().sum()[lambda s: s > 0].items()},

@@ -16,6 +16,8 @@ def tune_rf(
     """Randomised hyperparameter search evaluated exclusively on source_val."""
     require_source(s_train, "tune_rf_train")
     require_source(s_val, "tune_rf_val")
+    if n_iter <= 0:
+        raise ValueError(f"n_iter must be positive, got {n_iter}")
     if space is None:
         space = {
             "n_estimators": [100, 200, 400],

@@ -52,7 +52,7 @@ def make_pair_id(experiment: str, seed: int, condition: str, orig_id: int) -> st
 
 def shap_config_hash(bg_hash: str, feature_names: list[str], max_bg: int) -> str:
     key = f"{bg_hash}|{'|'.join(feature_names)}|{max_bg}"
-    return hashlib.sha256(key.encode()).hexdigest()[:12]
+    return hashlib.sha256(key.encode()).hexdigest()
 
 
 class PairCollection:

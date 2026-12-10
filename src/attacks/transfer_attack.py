@@ -4,7 +4,7 @@ Key fix: surrogate is trained on SOURCE training data with source labels,
 NOT on target attacker pool. This prevents target-data leakage into the
 surrogate training process.
 
-Surrogate-training label queries are recorded via qb.record_surrogate_query().
+Source-only surrogate training rows and runtime are reported separately.
 Deployed-model queries (target evaluation) are recorded via qb.record_deployed_query().
 """
 
@@ -121,17 +121,20 @@ def transfer_attack(
 
     if not validator_fn(cdf):
         qb.record_invalid()
+        qb.validate()
         return {
             "success": False,
             "queries": qb.deployed_queries,
             "valid": qb.valid,
             "invalid": qb.invalid,
+            "budget_accounting": qb.to_dict(),
             "x": cand,
             "flagged_inspect": True,
         }
 
     qb.record_valid()
     qb.record_deployed_query()
+    qb.validate()
     lab, acc, _ = outcome(system, cdf)
 
     return {
@@ -139,6 +142,7 @@ def transfer_attack(
         "queries": qb.deployed_queries,
         "valid": qb.valid,
         "invalid": qb.invalid,
+        "budget_accounting": qb.to_dict(),
         "x": cand,
         "flagged_inspect": not acc,
     }

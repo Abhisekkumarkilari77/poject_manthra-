@@ -1,6 +1,5 @@
 # Phase 1 Novelty Note — Extended QACS-IDS
-
-> **Scope note:** This note frames the planned novelty claims prior to empirical testing and literature expansion. Final novelty claims must be verified against up-to-date database searches (IEEE Xplore, ACM DL, Scopus, arXiv, Google Scholar, 2019–present).
+> **Scope :** This note frames the planned novelty claims prior to empirical testing and literature expansion. Final novelty claims must be verified against up-to-date database searches (IEEE Xplore, ACM DL, Scopus, arXiv, Google Scholar, 2019–present).
 
 ## Core Contributions (Gaps 1–6)
 1. **Cross-Benchmark Generalisation (Gap 1):** Prior work (e.g., Apruzzese et al., Sarhan et al.) documents severe cross-dataset performance drops across CIC-IDS2017, UNSW-NB15, and ToN-IoT, but typically stops at reporting degradation or using target-domain adaptation. Here, all six directed source→target pairs (E1–E6) are evaluated strictly zero-shot with frozen source pipelines.

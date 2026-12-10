@@ -1,0 +1,147 @@
+{
+  "run_id": "09e574d0-b4d1-4625-88b7-8fbb79813f96",
+  "experiment": "E1",
+  "seed": 11,
+  "source": "cic",
+  "target": "unsw",
+  "status": "incomplete",
+  "created_at": "2026-12-01T13:18:37Z",
+  "completed_at": null,
+  "model_hash": "582e6b65522e22d8f19403dea1e658763dbbb75d772b43b8a369b795f5df49fc",
+  "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+  "configuration_hash": "d6fa9afdd6b7a35cde0bd2f78062567dfbd609fc5c110485d5d71e28e50987c3",
+  "source_split_hash": "84c272ebe03069a50b4bd8c7fcd450c395e1799d0b6645cfd87414f666d957db",
+  "source_split_manifest": {
+    "tag": "E1_cic",
+    "seed": 11,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 120158,
+        "attack": 23902,
+        "normal": 96256,
+        "attack_prevalence": 0.19892142013016195,
+        "unique_duplicate_groups": 67422,
+        "duplicate_group_hash_sha256": "f3eb8cbbfab8ec9d2a9af6106ad9cf0d635eb29ca724cc0d6d1a8b15d5ed3b48"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 19939,
+        "attack": 3881,
+        "normal": 16058,
+        "attack_prevalence": 0.19464366317267667,
+        "unique_duplicate_groups": 11237,
+        "duplicate_group_hash_sha256": "72de7cedd5d27aaa164fe952bf8aa949529f13d74c085474ae25571c3a3f206b"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 19857,
+        "attack": 3965,
+        "normal": 15892,
+        "attack_prevalence": 0.19967769552298936,
+        "unique_duplicate_groups": 11237,
+        "duplicate_group_hash_sha256": "7a006abf1122908a1ee659ff453ac94464b25a220dc6e66006e08fa09289237e"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 40046,
+        "attack": 7675,
+        "normal": 32371,
+        "attack_prevalence": 0.19165459721320482,
+        "unique_duplicate_groups": 22475,
+        "duplicate_group_hash_sha256": "dea1ce0f88040e5a9211a3a2eddb486b4c8295902a0cd564d0b7c1193af784be"
+      }
+    }
+  },
+  "archive_hashes": {
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": NaN
+    },
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": NaN
+    }
+  },
+  "attack_config": {
+    "types": [
+      "transfer",
+      "score",
+      "label"
+    ],
+    "budgets": [
+      25,
+      50,
+      100,
+      250
+    ],
+    "n_flows": 200,
+    "controllable": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes"
+    ]
+  },
+  "xai_config": {
+    "n_eval_flows": 2000,
+    "background": 200,
+    "top_k": 5,
+    "tau_e_budget": 0.2
+  },
+  "risk_config": {
+    "weights": [
+      0.2,
+      0.1,
+      0.7
+    ],
+    "tau": 0.11890173703432083,
+    "tau_e": 0.11890173703432083,
+    "threshold": 0.42
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "torch": "2.15.0",
+    "shap": "0.51.0"
+  },
+  "git_commit": "129f52e",
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpu_count": 8,
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "output_hashes": {},
+  "data_mode": "real",
+  "archive_integrity_status": {
+    "cic": "crc_passed",
+    "unsw": "stream_listing_passed"
+  },
+  "failure": "name 'time' is not defined"
+}

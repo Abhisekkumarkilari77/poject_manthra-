@@ -24,10 +24,12 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import platform
 import sys
 import time
+import uuid
 import warnings
 from pathlib import Path
 
@@ -76,6 +78,13 @@ from src.explainability.explanation_trigger import choose_tau_e
 from src.models.calibration import ProbCalibrator
 from src.qacs import QACSConfig, QACSIDS
 from src.utils.io import ensure_dir, git_commit_hash, load_yaml, save_json
+from src.utils.experiment_manifest import (
+    create_manifest,
+    register_output,
+    save_manifest,
+    update_status,
+    validate_manifest,
+)
 from src.utils.leakage import audit, leakage_report, require_source, reset_audit
 from src.utils.seed import set_seed
 
@@ -85,6 +94,64 @@ SUPPORTED_EXPERIMENTS = {"E1": ("cic", "unsw"), "E3": ("unsw", "cic")}
 BLOCKED_EXPERIMENTS = {"E2", "E4", "E5", "E6"}
 FROZEN_SEEDS = [11, 22, 42]
 ALL_GAPS = [2, 3, 4, 5, 6, 7]
+_ARCHIVE_HASH_CACHE: dict[str, tuple[int, int, str]] = {}
+
+
+def _recorded_archives(
+    ds_cfg: dict, datasets: tuple[str, str], synthetic: bool
+) -> dict:
+    """Load and verify recorded integrity metadata without extracting archives."""
+    audit_path = ROOT / "results" / "dataset_audit" / "archive_integrity.csv"
+    if not audit_path.exists():
+        raise RuntimeError(f"Recorded archive integrity report is missing: {audit_path}")
+    integrity_df = pd.read_csv(audit_path)
+    records = {}
+    for key in datasets:
+        rows = integrity_df[integrity_df["dataset_key"] == key]
+        if rows.empty:
+            raise RuntimeError(f"No recorded archive integrity row for {key}.")
+        record = rows.iloc[0].to_dict()
+        if not synthetic:
+            expected_check = {
+                "cic": "crc_passed",
+                "unsw": "stream_listing_passed",
+            }.get(key)
+            if record.get("status") != "valid" or record.get("integrity_check") != expected_check:
+                raise RuntimeError(
+                    f"Archive integrity status for {key} is not approved: "
+                    f"{record.get('status')}/{record.get('integrity_check')}"
+                )
+            archive_path = ROOT / ds_cfg["datasets"][key]["dir"]
+            if not archive_path.is_file():
+                raise FileNotFoundError(f"Dataset archive is missing: {archive_path}")
+            if archive_path.stat().st_size != int(record["bytes"]):
+                raise RuntimeError(
+                    f"Archive size changed since integrity report for {key}: "
+                    f"{archive_path.stat().st_size} != {record['bytes']}"
+                )
+            if len(str(record.get("sha256", ""))) != 64:
+                raise RuntimeError(f"Recorded SHA-256 is missing or invalid for {key}.")
+            stat = archive_path.stat()
+            cache_key = str(archive_path.resolve())
+            cached = _ARCHIVE_HASH_CACHE.get(cache_key)
+            if cached and cached[:2] == (stat.st_size, stat.st_mtime_ns):
+                actual_sha256 = cached[2]
+            else:
+                digest = hashlib.sha256()
+                with archive_path.open("rb") as archive_file:
+                    for block in iter(lambda: archive_file.read(1 << 20), b""):
+                        digest.update(block)
+                actual_sha256 = digest.hexdigest()
+                _ARCHIVE_HASH_CACHE[cache_key] = (
+                    stat.st_size, stat.st_mtime_ns, actual_sha256
+                )
+            if actual_sha256.lower() != str(record["sha256"]).lower():
+                raise RuntimeError(
+                    f"Archive SHA-256 changed since integrity report for {key}: "
+                    f"{actual_sha256} != {record['sha256']}"
+                )
+        records[key] = record
+    return records
 
 
 def _run_metadata(exp_cfg: dict, ds_cfg: dict) -> dict:
@@ -149,6 +216,19 @@ def run_one(
             "n_flows": 20,
             "substitute_epochs": 3,
         }
+    if not synthetic and ({4, 5} & gaps):
+        attack_cfg = run_cfg.get("attacks", {})
+        if set(attack_cfg.get("types", [])) != {"transfer", "score", "label"}:
+            raise RuntimeError("Frozen attack types must be transfer, score, and label.")
+        if set(attack_cfg.get("budgets", [])) != {25, 50, 100, 250}:
+            raise RuntimeError("Frozen attack budgets must be 25, 50, 100, and 250.")
+        if int(attack_cfg.get("n_flows", 0)) != 200:
+            raise RuntimeError("Real attack evidence requires exactly 200 flows per configuration.")
+        if 5 in gaps and int(run_cfg.get("xai", {}).get("background", 0)) != 200:
+            raise RuntimeError("SHAP evidence requires a fixed 200-row source background.")
+
+    archive_metadata = _recorded_archives(ds_cfg, (src, tgt), synthetic)
+    run_cfg["_archive_metadata"] = archive_metadata
 
     # --- Load data ---
     archive_members = {}
@@ -347,9 +427,14 @@ def run_one(
         source_validation,
         ROOT / "results" / "reports" / f"source_fval_{exp_id}_s{seed}.json",
     )
-    run_dir = ROOT / "results" / "runs" / "gap_evidence" / f"{exp_id}_s{seed}"
+    run_instance_id = uuid.uuid4().hex[:12]
+    run_dir = (
+        ROOT / "results" / "runs" / "gap_evidence"
+        / f"{exp_id}_s{seed}" / run_instance_id
+    )
     run_metadata = {
         "experiment": exp_id,
+        "run_instance_id": run_instance_id,
         "source": src,
         "target": tgt,
         "seed": seed,
@@ -368,6 +453,7 @@ def run_one(
         "split_manifest": manifest,
         "source_final_validation": source_validation,
         "archive_members": archive_members,
+        "archive_metadata": archive_metadata,
         "archive_integrity": _run_metadata(exp_cfg, ds_cfg)["archive_integrity"],
         "python": platform.python_version(),
         "sklearn": sklearn.__version__,
@@ -399,6 +485,43 @@ def run_one(
     pd.concat(source_prediction_parts, ignore_index=True).to_csv(
         run_dir / "source_predictions.csv", index=False
     )
+
+    from src.attacks.attack_checkpoint import hash_features, hash_model
+    experiment_manifest = create_manifest(
+        experiment=exp_id,
+        seed=seed,
+        source=src,
+        target=tgt,
+        model_hash=hash_model(run_dir / "model" / "rf.joblib"),
+        feature_hash=hash_features(
+            list(X_src.columns),
+            ROOT / "configs" / "feature_mapping.yaml",
+        ),
+        archive_hashes=archive_metadata,
+        attack_config=run_cfg.get("attacks", {}),
+        xai_config=run_cfg.get("xai", {}),
+        risk_config=system.cfg.__dict__,
+        source_split_manifest=manifest,
+        run_config={
+            "experiment_config": run_cfg,
+            "model_parameters": rf.get_params(),
+            "feature_order": list(X_src.columns),
+            "threshold": threshold,
+            "risk_weights": list(risk_weights),
+            "risk_threshold": float(risk_fit["tau"]),
+        },
+    )
+    experiment_manifest.update({
+        "data_mode": "synthetic" if synthetic else "real",
+        "archive_integrity_status": {
+            key: row.get("integrity_check") for key, row in archive_metadata.items()
+        },
+    })
+    manifest_errors = validate_manifest(experiment_manifest)
+    if manifest_errors:
+        raise RuntimeError("Experiment manifest invalid: " + "; ".join(manifest_errors))
+    update_status(experiment_manifest, "running")
+    experiment_manifest_path = save_manifest(experiment_manifest)
 
     # Source model/risk configuration is frozen; only now read target rows.
     target_data = load_harmonised_data(
@@ -435,7 +558,10 @@ def run_one(
         res["selective_rows"],
         res["attack_rows"],
         res["xai_rel_rows"],
+        res["xai_pair_rows"],
         res["xai_lat_rows"],
+        res["attack_flow_rows"],
+        res["xai_latency_flow_rows"],
     ):
         for row in row_collection:
             row["data_mode"] = data_mode
@@ -449,14 +575,29 @@ def run_one(
             f"See {audit_path} for violations."
         )
 
+    for key, path in (
+        ("model_rf", run_dir / "model" / "rf.joblib"),
+        ("model_calibrator", run_dir / "model" / "calibrator.joblib"),
+        ("source_predictions", run_dir / "source_predictions.csv"),
+        ("leakage_audit", audit_path),
+        ("run_metadata", run_dir / "run.json"),
+    ):
+        register_output(experiment_manifest, key, path)
+    update_status(experiment_manifest, "completed")
+    save_manifest(experiment_manifest)
+
     return {
         "ablation_rows": res["ablation_rows"],
         "selective_rows": res["selective_rows"],
         "attack_rows": res["attack_rows"],
+        "attack_flow_rows": res["attack_flow_rows"],
         "xai_rel_rows": res["xai_rel_rows"],
+        "xai_pair_rows": res["xai_pair_rows"],
         "xai_lat_rows": res["xai_lat_rows"],
+        "xai_latency_flow_rows": res["xai_latency_flow_rows"],
         "main_row": res["main_row"],
         "manifest": manifest,
+        "experiment_manifest": experiment_manifest,
         "leakage_passed": passed,
     }
 
@@ -473,6 +614,10 @@ def main() -> None:
     args = ap.parse_args()
 
     gaps = set(args.gaps)
+    if not set(args.seeds) <= set(FROZEN_SEEDS):
+        raise SystemExit(f"Only frozen seeds are allowed: {FROZEN_SEEDS}")
+    if len(args.seeds) != len(set(args.seeds)):
+        raise SystemExit("Each frozen seed may be run only once per command.")
 
     exp_cfg = load_yaml(ROOT / "configs" / "experiment_config.yaml")
     ds_cfg = load_yaml(ROOT / "configs" / "dataset_config.yaml")
@@ -492,8 +637,9 @@ def main() -> None:
         if blocked in (args.experiments or []):
             print(f"WARNING: {blocked} is blocked (ToN-IoT archive truncated). Skipping.")
 
-    all_ablations, all_selective, all_attacks = [], [], []
-    all_xai_rel, all_xai_lat, all_main = [], [], []
+    all_ablations, all_selective, all_attacks, all_attack_flows = [], [], [], []
+    all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, all_main = [], [], [], [], []
+    run_manifests = []
 
     for exp_id in args.experiments:
         if exp_id in BLOCKED_EXPERIMENTS:
@@ -514,9 +660,13 @@ def main() -> None:
                 all_ablations.extend(result["ablation_rows"])
                 all_selective.extend(result["selective_rows"])
                 all_attacks.extend(result["attack_rows"])
+                all_attack_flows.extend(result["attack_flow_rows"])
                 all_xai_rel.extend(result["xai_rel_rows"])
+                all_xai_pairs.extend(result["xai_pair_rows"])
                 all_xai_lat.extend(result["xai_lat_rows"])
+                all_xai_lat_flows.extend(result["xai_latency_flow_rows"])
                 all_main.append(result["main_row"])
+                run_manifests.append(result["experiment_manifest"])
                 mr = result["main_row"]
                 print(
                     f"  [{exp_id} seed={seed}] done in {elapsed:.1f}s | "
@@ -526,6 +676,32 @@ def main() -> None:
                     f"leakage={'PASS' if result['leakage_passed'] else 'FAIL'}"
                 )
             except Exception as exc:
+                checkpoint_dir = ROOT / "results" / "checkpoints" / exp_id / f"seed_{seed}"
+                if checkpoint_dir.exists():
+                    for checkpoint_path in checkpoint_dir.glob("*.json"):
+                        try:
+                            checkpoint_data = json.loads(
+                                checkpoint_path.read_text(encoding="utf-8")
+                            )
+                        except json.JSONDecodeError:
+                            continue
+                        if checkpoint_data.get("status") == "running":
+                            checkpoint_data["status"] = "incomplete"
+                            checkpoint_data["failure"] = str(exc)
+                            save_json(checkpoint_data, checkpoint_path)
+                manifests_dir = ROOT / "results" / "manifests"
+                if manifests_dir.exists():
+                    for manifest_path in manifests_dir.glob(f"{exp_id}_s{seed}_*.json"):
+                        try:
+                            saved_manifest = json.loads(
+                                manifest_path.read_text(encoding="utf-8")
+                            )
+                        except json.JSONDecodeError:
+                            continue
+                        if saved_manifest.get("status") == "running":
+                            update_status(saved_manifest, "incomplete")
+                            saved_manifest["failure"] = str(exc)
+                            save_manifest(saved_manifest)
                 print(f"  ERROR [{exp_id} seed={seed}]: {exc}")
                 raise
 
@@ -550,12 +726,17 @@ def main() -> None:
         print(f"Gap 3: {len(all_selective)} selective rows -> {sel_path}")
 
     # --- Write Gap 4 evidence ---
-    if all_attacks and 4 in gaps:
+    if all_attacks and ({4, 5} & gaps):
         atk_path = ROOT / "results" / "tables" / "attack_results.csv"
         all_attacks_df = _merge_table(
             atk_path,
             all_attacks,
             ["experiment", "seed", "attack_type", "budget"],
+        )
+        _merge_table(
+            ROOT / "results" / "tables" / "attack_flow_results.csv",
+            all_attack_flows,
+            ["experiment", "seed", "attack_type", "budget", "target_row_index"],
         )
         validity_rows = []
         for _, row in all_attacks_df.iterrows():
@@ -587,6 +768,22 @@ def main() -> None:
             })
         pd.DataFrame(summary_rows).to_csv(
             ROOT / "results" / "tables" / "attack_summary.csv", index=False
+        )
+        seed_summary = all_attacks_df.groupby(
+            ["experiment", "attack_type", "budget"], as_index=False
+        ).agg(
+            n_seeds=("seed", "nunique"),
+            evasion_rate_mean=("evasion_rate_valid", "mean"),
+            evasion_rate_sd=("evasion_rate_valid", "std"),
+            inspect_rate_mean=("inspect_rate", "mean"),
+            inspect_rate_sd=("inspect_rate", "std"),
+            valid_perturbation_rate_mean=("valid_perturbation_rate", "mean"),
+            valid_perturbation_rate_sd=("valid_perturbation_rate", "std"),
+            mean_queries=("mean_queries", "mean"),
+            mean_queries_sd=("mean_queries", "std"),
+        )
+        seed_summary.to_csv(
+            ROOT / "results" / "tables" / "attack_seed_summary.csv", index=False
         )
         try:
             plot_attack_vs_budget(
@@ -632,11 +829,18 @@ def main() -> None:
             raise RuntimeError(f"SHAP reliability plot generation failed: {e}") from e
         # Seed stability summary
         summary = rel_df.groupby(["experiment", "condition"]).agg(
-            n_seeds=("seed", "count"),
+            n_seeds=("seed", "nunique"),
             mean_stability_cosine=("stability_cosine", "mean"),
             std_stability_cosine=("stability_cosine", "std"),
+            mean_stability_overlap=("stability_overlap", "mean"),
+            std_stability_overlap=("stability_overlap", "std"),
+            mean_stability_spearman=("stability_spearman", "mean"),
+            std_stability_spearman=("stability_spearman", "std"),
+            mean_consistency_cosine=("consistency_cosine", "mean"),
+            std_consistency_cosine=("consistency_cosine", "std"),
             mean_fidelity_gap=("fidelity_gap", "mean"),
             std_fidelity_gap=("fidelity_gap", "std"),
+            mean_matched_pairs=("n_matched_pairs", "mean"),
         ).reset_index()
         summary.to_csv(
             ROOT / "results" / "tables" / "shap_reliability_summary.csv", index=False
@@ -645,11 +849,22 @@ def main() -> None:
             ["experiment", "seed", "condition"], as_index=False
         ).agg(
             n_samples=("n_samples", "sum"),
-            n_matched_pairs=("n_matched_pairs", "sum"),
+            matched_pairs=("n_matched_pairs", "sum"),
             invalid_pair_count=("invalid_pair_count", "sum"),
+        )
+        from src.explainability.shap_conditions import MIN_PAIRS
+        pair_counts["condition_status"] = np.where(
+            pair_counts["matched_pairs"] >= MIN_PAIRS,
+            "complete",
+            "insufficient_samples",
         )
         pair_counts.to_csv(
             ROOT / "results" / "tables" / "shap_pair_counts.csv", index=False
+        )
+        _merge_table(
+            ROOT / "results" / "tables" / "shap_pair_manifest.csv",
+            all_xai_pairs,
+            ["experiment", "seed", "condition", "pair_id"],
         )
         required_conditions = {"clean_source", "small_noise", "cross_benchmark", "valid_adversarial"}
         missing_rows = []
@@ -664,6 +879,21 @@ def main() -> None:
                         "seed": seed,
                         "missing_condition": condition,
                     })
+                rows = rel_df[
+                    (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
+                ]
+                for _, row in rows.iterrows():
+                    if (
+                        row.get("condition_status") != "complete"
+                        or int(row.get("n_matched_pairs", 0)) < MIN_PAIRS
+                    ):
+                        missing_rows.append({
+                            "experiment": exp,
+                            "seed": seed,
+                            "missing_condition": row["condition"],
+                            "matched_pairs": int(row.get("n_matched_pairs", 0)),
+                            "required_pairs": MIN_PAIRS,
+                        })
         pd.DataFrame(missing_rows).to_csv(
             ROOT / "results" / "tables" / "shap_missing_conditions.csv", index=False
         )
@@ -688,10 +918,21 @@ def main() -> None:
             print(f"  xai latency plot skipped: {e}")
         # Per-seed summary
         lat_summary = lat_df.groupby(["experiment", "strategy"]).agg(
-            n_seeds=("seed", "count"),
+            n_seeds=("seed", "nunique"),
             mean_shap_time_s=("shap_time_s", "mean"),
             std_shap_time_s=("shap_time_s", "std"),
+            mean_latency_ms=("total_latency_ms_per_flow", "mean"),
+            std_latency_ms=("total_latency_ms_per_flow", "std"),
+            mean_latency_p50_ms=("latency_p50_ms", "mean"),
+            std_latency_p50_ms=("latency_p50_ms", "std"),
+            mean_latency_p95_ms=("latency_p95_ms", "mean"),
+            std_latency_p95_ms=("latency_p95_ms", "std"),
+            mean_latency_p99_ms=("latency_p99_ms", "mean"),
+            std_latency_p99_ms=("latency_p99_ms", "std"),
             mean_pct_explained=("pct_explained", "mean"),
+            std_pct_explained=("pct_explained", "std"),
+            mean_peak_memory_mb=("peak_mem_mb", "mean"),
+            std_peak_memory_mb=("peak_mem_mb", "std"),
             mean_fidelity_gap=("fidelity_gap", "mean"),
         ).reset_index()
         lat_summary.to_csv(
@@ -706,6 +947,12 @@ def main() -> None:
         )
         capture.to_csv(
             ROOT / "results" / "tables" / "xai_capture.csv", index=False
+        )
+        flow_path = ROOT / "results" / "tables" / "xai_latency_flows.csv"
+        _merge_table(
+            flow_path,
+            all_xai_lat_flows,
+            ["experiment", "seed", "explanation_method", "sample_id"],
         )
         try:
             plot_xai_capture(
@@ -755,6 +1002,64 @@ def main() -> None:
             ]
             new_df = pd.concat([prev.loc[keep], new_df], ignore_index=True)
         new_df.to_csv(main_path, index=False)
+
+    for saved_manifest in run_manifests:
+        exp_id = saved_manifest["experiment"]
+        seed = saved_manifest["seed"]
+        stage_outputs = []
+        if {4, 5} & gaps:
+            expected_samples = 20 if args.synthetic else 200
+            checkpoint_dir = (
+                ROOT / "results" / "checkpoints" / exp_id / f"seed_{seed}"
+            )
+            for atype in ("transfer", "score", "label"):
+                for budget in (25, 50, 100, 250):
+                    checkpoint_path = checkpoint_dir / f"{atype}_Q{budget}.json"
+                    if not checkpoint_path.exists():
+                        raise RuntimeError(
+                            f"Missing completed attack checkpoint: {checkpoint_path}"
+                        )
+                    checkpoint = json.loads(
+                        checkpoint_path.read_text(encoding="utf-8")
+                    )
+                    if (
+                        checkpoint.get("status") != "completed"
+                        or checkpoint.get("completed_samples") != expected_samples
+                    ):
+                        raise RuntimeError(
+                            f"Attack checkpoint is incomplete: {checkpoint_path}"
+                        )
+                    stage_outputs.append(
+                        (f"attack_{atype}_Q{budget}", checkpoint_path)
+                    )
+            stage_outputs.extend([
+                ("attack_results", ROOT / "results" / "tables" / "attack_results.csv"),
+                ("attack_flow_results", ROOT / "results" / "tables" / "attack_flow_results.csv"),
+                ("attack_validity", ROOT / "results" / "tables" / "attack_validity.csv"),
+                ("attack_summary", ROOT / "results" / "tables" / "attack_summary.csv"),
+                ("attack_seed_summary", ROOT / "results" / "tables" / "attack_seed_summary.csv"),
+                ("attack_plot", ROOT / "results" / "graphs" / "attack_vs_budget.png"),
+            ])
+        if 5 in gaps:
+            stage_outputs.extend([
+                ("shap_reliability", ROOT / "results" / "tables" / "shap_reliability.csv"),
+                ("shap_summary", ROOT / "results" / "tables" / "shap_reliability_summary.csv"),
+                ("shap_pairs", ROOT / "results" / "tables" / "shap_pair_manifest.csv"),
+                ("shap_pair_counts", ROOT / "results" / "tables" / "shap_pair_counts.csv"),
+                ("shap_missing", ROOT / "results" / "tables" / "shap_missing_conditions.csv"),
+                ("shap_plot", ROOT / "results" / "graphs" / "shap_reliability.png"),
+            ])
+        if 6 in gaps:
+            stage_outputs.extend([
+                ("xai_latency", ROOT / "results" / "tables" / "xai_latency.csv"),
+                ("xai_latency_flows", ROOT / "results" / "tables" / "xai_latency_flows.csv"),
+                ("xai_latency_summary", ROOT / "results" / "tables" / "xai_latency_summary.csv"),
+                ("xai_capture", ROOT / "results" / "tables" / "xai_capture.csv"),
+                ("xai_latency_plot", ROOT / "results" / "graphs" / "xai_latency.png"),
+            ])
+        for key, path in stage_outputs:
+            register_output(saved_manifest, key, path)
+        save_manifest(saved_manifest)
 
     # --- Blocked experiment notice ---
     print("\n--- Blocked experiments (ToN-IoT archive truncated) ---")

@@ -48,6 +48,8 @@ def calibrate_weights_and_tau(
 ) -> dict:
     """Select risk weights and threshold tau minimising selective risk on SOURCE VALIDATION."""
     require_source(s_val, "risk_weight_calibration")
+    if not any(active):
+        raise ValueError("At least one risk signal must be active in `active`.")
     best = None
     for w in simplex_grid(step):
         if any((wi > 0) and (a == 0) for wi, a in zip(w, active)):

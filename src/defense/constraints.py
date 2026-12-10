@@ -31,18 +31,26 @@ class ConstraintValidator:
         hard = np.zeros(n, dtype=bool)
         cols = set(df.columns)
 
-        num_cols_in_df = df.select_dtypes(include=[np.number]).columns.tolist()
-        # Cast numeric columns to float64 so pandas eval handles mixed float32/object frames
-        df_eval = df.copy()
-        df_eval[num_cols_in_df] = df_eval[num_cols_in_df].astype(np.float64)
-
+        active_rules = []
+        needed_cols: set[str] = set()
         for r in self.rules:
             needed = _expr_identifiers(r["check"]) | (
                 _expr_identifiers(r["applies"]) if r["applies"] != "True" else set()
             )
-            if not needed <= cols:
-                # Skip rules whose features were excluded from the active common space
-                continue
+            if needed <= cols:
+                active_rules.append(r)
+                needed_cols |= needed
+
+        if not active_rules:
+            return np.zeros(n, dtype=np.float32), hard
+
+        # Copy and cast only referenced numeric columns to float64 for pandas.eval
+        df_eval = df[sorted(needed_cols)].copy()
+        num_cols_in_df = df_eval.select_dtypes(include=[np.number]).columns.tolist()
+        if num_cols_in_df:
+            df_eval[num_cols_in_df] = df_eval[num_cols_in_df].astype(np.float64)
+
+        for r in active_rules:
             try:
                 a = (
                     df_eval.eval(r["applies"]).fillna(False)

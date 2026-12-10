@@ -69,7 +69,7 @@ def test_validate_fails_on_accounting_mismatch():
     qb = QueryBudget(25)
     qb.begin_attempt()
     # Forget to call record_valid or record_invalid
-    with pytest.raises(AssertionError):
+    with pytest.raises(RuntimeError):
         qb.validate()
 
 

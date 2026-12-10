@@ -19,13 +19,6 @@ XAI_STRATEGIES = {"always_on", "risk_triggered", "event_triggered"}
 BLOCKED = {"E2", "E4", "E5", "E6"}
 
 
-def _read(path: str) -> pd.DataFrame:
-    p = Path(path)
-    if not p.exists():
-        raise RuntimeError(f"Missing required evidence table: {path}")
-    return pd.read_csv(p)
-
-
 def main() -> None:
     errors = []
 
@@ -38,13 +31,17 @@ def main() -> None:
         "results/tables/attack_results.csv",
         "results/tables/attack_validity.csv",
         "results/tables/attack_summary.csv",
+        "results/tables/attack_seed_summary.csv",
+        "results/tables/attack_flow_results.csv",
         "results/tables/shap_reliability.csv",
         "results/tables/shap_reliability_summary.csv",
         "results/tables/shap_pair_counts.csv",
+        "results/tables/shap_pair_manifest.csv",
         "results/tables/shap_missing_conditions.csv",
         "results/tables/xai_latency.csv",
         "results/tables/xai_latency_summary.csv",
         "results/tables/xai_capture.csv",
+        "results/tables/xai_latency_flows.csv",
         "results/tables/leakage_audit_summary.csv",
         "results/tables/feature_compatibility.csv",
         "results/graphs/attack_vs_budget.png",
@@ -173,7 +170,7 @@ def main() -> None:
 
     validator = run_all_validations(Path("results"))
     if not validator["passed"]:
-        for key in ("gap4_issues", "gap5_issues", "gap6_issues", "gap7_issues"):
+        for key in ("gap4_issues", "gap5_issues", "gap6_issues", "gap7_issues", "manifest_issues"):
             errors.extend(f"Evidence validator: {issue}" for issue in validator[key])
 
     if errors:

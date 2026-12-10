@@ -55,6 +55,8 @@ def main() -> None:
     ensure_dir(Path(args.out).parent)
     rep.to_csv(args.out, index=False)
     print(f"Compatibility report saved to {args.out} ({len(rep)} rows).")
+    if args.check:
+        print(f"[CHECK] Verified {len(feats)} common features across {list(raw_map.keys())}.")
 
 
 if __name__ == "__main__":

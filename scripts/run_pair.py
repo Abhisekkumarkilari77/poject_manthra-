@@ -1,8 +1,10 @@
 """Single-source / source-target experiment runner (Phases 6-10)."""
 
 import argparse
+import hashlib
 import json
 import sys
+import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -580,7 +582,10 @@ def prepare_source_system(
                 "features": list(X_raw.columns),
                 "source_group_count": int(np.unique(source_groups).size),
                 "source_split_strategy": "duplicate_grouped",
-                "shift_validation_applied": False,
+                "shift_validation_applied": bool(
+                    exp_cfg.get("risk", {}).get("shift_validation", True)
+                    and source_groups is None
+                ),
                 "source_fpr_cap": exp_cfg.get("source_fpr_cap"),
                 "threshold_objective": exp_cfg.get("threshold_objective", "macro_f1"),
                 "decision_threshold": decision_threshold,
@@ -826,44 +831,131 @@ def evaluate_target_pair(
             )
 
     attack_rows = []
+    attack_flow_rows = []
+    xai_latency_flow_rows = []
     adv_valid_raw = None
     if stages & {"attacks", "xai", "all"}:
         acfg = exp_cfg.get("attacks", {})
         ctrl = active_controllable(src_bundle["s_train"].raw.columns)
         bounds = bounds_from_source(src_bundle["s_train"].raw, ctrl)
         rng = np.random.default_rng(seed)
-        # True attacks detected before perturbation (Attack+Accept OR Inspect)
-        flagged_mask = (t_test.y == 1) & ((dec["label"] == 1) | (~dec["accept"]))
-        flagged_idx = np.where(flagged_mask)[0]
-        n_atk_flows = min(int(acfg.get("n_flows", 100)), len(flagged_idx))
-
-        if n_atk_flows > 0 and ctrl:
-            chosen = rng.choice(flagged_idx, n_atk_flows, replace=False)
+        # Select ground-truth attack flows without conditioning on model outcomes.
+        attack_idx = np.flatnonzero(t_test.y == 1)
+        n_atk_flows = int(acfg.get("n_flows", 200))
+        if stages & {"attacks", "all"}:
+            if len(attack_idx) < n_atk_flows:
+                raise RuntimeError(
+                    f"{exp_id} seed={seed} has {len(attack_idx)} target attack flows; "
+                    f"exactly {n_atk_flows} are required."
+                )
+            if not ctrl:
+                raise RuntimeError("No controllable features are available for attacks.")
+        if len(attack_idx) > 0 and ctrl:
+            chosen = rng.choice(attack_idx, min(n_atk_flows, len(attack_idx)), replace=False)
             validator_fn = lambda df_row: is_valid_flow(system.val, df_row)
             # Transfer attacker rows come exclusively from the source training partition.
             attacker_pool = src_bundle["s_train"].raw
 
             cols_num = [c for c in t_test.raw.columns if c != "protocol"]
-            collected_adv = []
-            collected_adv_clean = []
+            collected_adv_pairs = {}
 
             if stages & {"attacks", "all"}:
+                from joblib import hash as joblib_hash
+                from src.attacks import attack_checkpoint as attack_ckpt
+                from src.attacks.query_budget import QueryBudget
+
+                model_hash = hashlib.sha256(
+                    joblib_hash(system.clf).encode("utf-8")
+                ).hexdigest()
+                feature_hash = attack_ckpt.hash_features(
+                    list(t_test.raw.columns),
+                    Path(__file__).resolve().parents[1] / "configs" / "feature_mapping.yaml",
+                )
+                run_attack_dir = Path("results/runs/gap_evidence") / f"{exp_id}_s{seed}" / "attacks"
+                ensure_dir(run_attack_dir)
+                chosen_ids = [int(i) for i in chosen]
                 for budget in acfg.get("budgets", [25, 50, 100, 250]):
                     for atype in acfg.get("types", ["transfer", "score", "label"]):
-                        attack_dir = Path("results/runs/gap_evidence") / f"{exp_id}_s{seed}" / "attacks"
-                        ensure_dir(attack_dir)
-                        checkpoint = attack_dir / f"{atype}_q{budget}.json"
-                        if checkpoint.exists():
-                            try:
-                                saved = json.loads(checkpoint.read_text(encoding="utf-8"))
-                                attack_rows.append(saved)
-                                continue
-                            except json.JSONDecodeError:
-                                checkpoint.unlink()
+                        rng_config = np.random.default_rng(
+                            np.random.SeedSequence([
+                                int(seed),
+                                int(budget),
+                                {"transfer": 0, "score": 1, "label": 2}[atype],
+                            ])
+                        )
+                        config_payload = {
+                            "experiment": exp_id,
+                            "seed": seed,
+                            "attack_type": atype,
+                            "budget": int(budget),
+                            "target_indices": chosen_ids,
+                            "n_flows": n_atk_flows,
+                            "controllable": ctrl,
+                            "features": list(t_test.raw.columns),
+                            "data_mode": "synthetic" if exp_cfg.get("_synthetic") else "real",
+                            "archive_metadata": exp_cfg.get("_archive_metadata", {}),
+                            "sampling_seed": 11,
+                        }
+                        config_hash = hashlib.sha256(
+                            json.dumps(
+                                config_payload, sort_keys=True, default=str
+                            ).encode("utf-8")
+                        ).hexdigest()
+                        saved = attack_ckpt.load_checkpoint(
+                            exp_id, seed, atype, int(budget)
+                        )
+                        if saved and saved.get("status") == "completed":
+                            attack_ckpt.verify_checkpoint_hashes(
+                                exp_id, seed, atype, int(budget), model_hash,
+                                feature_hash, config_hash,
+                            )
+                            if (
+                                saved.get("requested_samples") != n_atk_flows
+                                or saved.get("completed_samples") != n_atk_flows
+                                or not saved.get("result_row")
+                            ):
+                                raise RuntimeError(
+                                    f"Invalid completed attack checkpoint for "
+                                    f"{exp_id}/{seed}/{atype}/Q{budget}"
+                                )
+                            attack_rows.append(saved["result_row"])
+                            cached_flows = saved.get("flow_results", [])
+                            attack_flow_rows.extend(cached_flows)
+                            for flow in cached_flows:
+                                if int(flow.get("valid", 0)) > 0:
+                                    clean = pd.DataFrame(
+                                        [json.loads(flow["original_features"])]
+                                    )
+                                    adversarial = pd.DataFrame(
+                                        [json.loads(flow["modified_features"])]
+                                    )
+                                    collected_adv_pairs[
+                                        (
+                                            int(flow["target_row_index"]),
+                                            hashlib.sha256(
+                                                adversarial.to_json(
+                                                    orient="values",
+                                                    double_precision=15,
+                                                ).encode("utf-8")
+                                            ).hexdigest(),
+                                        )
+                                    ] = (adversarial, clean)
+                            continue
+
+                        attack_ckpt.save_checkpoint(
+                            exp_id, seed, atype, int(budget),
+                            {"attempted": 0, "valid": 0, "invalid": 0,
+                             "deployed_queries": 0, "surrogate_training_rows": 0},
+                            model_hash, feature_hash, n_atk_flows, 0,
+                            status="running", config_hash=config_hash,
+                        )
+
                         sub_bundle = None
-                        surrogate_training_queries = 0
+                        surrogate_training_rows = 0
+                        surrogate_training_time_s = 0.0
                         if atype == "transfer":
                             try:
+                                surrogate_start = time.perf_counter()
                                 src_X_num = attacker_pool[cols_num].to_numpy(dtype=float)
                                 src_y = src_bundle["s_train"].y.astype(np.float32)
                                 sub_bundle = train_substitute_on_source(
@@ -872,32 +964,61 @@ def evaluate_target_pair(
                                     seed=seed,
                                     epochs=int(acfg.get("substitute_epochs", 60)),
                                 )
-                                surrogate_training_queries = int(sub_bundle[3])
+                                surrogate_training_rows = int(sub_bundle[3])
+                                surrogate_training_time_s = time.perf_counter() - surrogate_start
                             except ImportError as exc:
                                 raise RuntimeError(
                                     "Transfer-attack evidence requires PyTorch."
                                 ) from exc
 
                         n_succ = n_flagged_ins = total_valid = total_invalid = total_q = 0
+                        total_attempted = 0
                         max_queries = 0
                         perturbation_distances = []
+                        flow_results = []
                         for idx_row in chosen:
                             x0 = t_test.raw.iloc[idx_row]
-                            if atype == "transfer":
-                                from src.attacks.query_budget import QueryBudget
-                                qb = QueryBudget(budget)
-                                res = transfer_attack(
-                                    system, sub_bundle, x0, cols_num, ctrl, bounds,
-                                    validator_fn, qb,
+                            try:
+                                if atype == "transfer":
+                                    qb = QueryBudget(budget)
+                                    res = transfer_attack(
+                                        system, sub_bundle, x0, cols_num, ctrl, bounds,
+                                        validator_fn, qb,
+                                    )
+                                elif atype == "score":
+                                    res = score_attack(
+                                        system, x0, ctrl, bounds, validator_fn, budget, rng_config
+                                    )
+                                else:
+                                    res = label_only_attack(
+                                        system, x0, ctrl, bounds, validator_fn, budget, rng_config
+                                    )
+                            except Exception:
+                                incomplete = {
+                                    "attempted": total_attempted,
+                                    "valid": total_valid,
+                                    "invalid": total_invalid,
+                                    "deployed_queries": total_q,
+                                    "surrogate_training_rows": surrogate_training_rows,
+                                }
+                                attack_ckpt.save_checkpoint(
+                                    exp_id, seed, atype, int(budget), incomplete,
+                                    model_hash, feature_hash, n_atk_flows,
+                                    len(flow_results), status="incomplete",
+                                    config_hash=config_hash, flow_results=flow_results,
                                 )
-                            elif atype == "score":
-                                res = score_attack(
-                                    system, x0, ctrl, bounds, validator_fn, budget, rng
+                                raise
+                            accounting = res.get("budget_accounting", {})
+                            attempted = int(accounting.get("attempted", res["valid"] + res["invalid"]))
+                            if attempted > int(budget):
+                                raise RuntimeError(
+                                    f"{atype} exceeded its per-flow attempt budget {budget}"
                                 )
-                            else:
-                                res = label_only_attack(
-                                    system, x0, ctrl, bounds, validator_fn, budget, rng
-                                )
+                            if attempted != int(res["valid"]) + int(res["invalid"]):
+                                raise RuntimeError("Attack attempt accounting is inconsistent.")
+                            if int(res["queries"]) > attempted:
+                                raise RuntimeError("Deployed queries exceed perturbation attempts.")
+                            total_attempted += attempted
                             n_succ += int(res["success"])
                             n_flagged_ins += int(res["flagged_inspect"])
                             total_valid += int(res["valid"])
@@ -919,26 +1040,62 @@ def evaluate_target_pair(
                                         )
                                     )
                                 )
-                            if res["valid"] > 0 and len(collected_adv) < 200:
+                            if res["valid"] > 0 and len(collected_adv_pairs) < 200:
                                 adv_frame = recompute_derived(res["x"].to_frame().T)
                                 adv_clean_frame = recompute_derived(x0.to_frame().T)
                                 adv_frame.attrs = {}
                                 adv_clean_frame.attrs = {}
-                                collected_adv.append(adv_frame)
-                                collected_adv_clean.append(adv_clean_frame)
+                                pair_key = (
+                                    int(idx_row),
+                                    hashlib.sha256(
+                                        adv_frame.to_json(
+                                            orient="values", double_precision=15
+                                        ).encode("utf-8")
+                                    ).hexdigest(),
+                                )
+                                collected_adv_pairs[pair_key] = (
+                                    adv_frame,
+                                    adv_clean_frame,
+                                )
+                            flow_results.append({
+                                "experiment": exp_id,
+                                "source": src,
+                                "target": tgt,
+                                "seed": seed,
+                                "attack_type": atype,
+                                "budget": int(budget),
+                                "target_row_index": int(idx_row),
+                                "attempted": attempted,
+                                "valid": int(res["valid"]),
+                                "invalid": int(res["invalid"]),
+                                "modified_is_valid": bool(res["valid"] > 0),
+                                "deployed_queries": int(res["queries"]),
+                                "surrogate_training_rows": int(surrogate_training_rows),
+                                "surrogate_training_time_s": float(surrogate_training_time_s),
+                                "success": bool(res["success"]),
+                                "flagged_inspect": bool(res["flagged_inspect"]),
+                                "original_features": json.dumps(
+                                    {k: (None if pd.isna(v) else v.item() if hasattr(v, "item") else v)
+                                     for k, v in x0.items()}
+                                ),
+                                "modified_features": json.dumps(
+                                    {k: (None if pd.isna(v) else v.item() if hasattr(v, "item") else v)
+                                     for k, v in res["x"].items()}
+                                ),
+                                "data_mode": "synthetic" if exp_cfg.get("_synthetic") else "real",
+                            })
 
                         denom = max(n_atk_flows, 1)
                         tot_cand = max(total_valid + total_invalid, 1)
                         # mean_queries counts only deployed-model queries per flow;
-                        # surrogate_training_queries are source-only costs reported separately.
+                        # Source-only surrogate training rows and time are separate from target queries.
                         mean_queries = float(total_q / denom)
                         if mean_queries > budget:
                             raise RuntimeError(
                                 f"{atype} attack exceeded query budget {budget}: "
                                 f"mean deployed queries per flow={mean_queries:.3f}"
                             )
-                        attack_rows.append(
-                            {
+                        row = {
                                 "experiment": exp_id,
                                 "source": src,
                                 "target": tgt,
@@ -951,7 +1108,14 @@ def evaluate_target_pair(
                                 "valid_perturbation_rate": float(total_valid / tot_cand),
                                 "valid_count": int(total_valid),
                                 "invalid_count": int(total_invalid),
-                                "surrogate_training_queries": surrogate_training_queries,
+                                "attempted_count": int(total_attempted),
+                                "max_attempts": max(
+                                    (int(flow["attempted"]) for flow in flow_results),
+                                    default=0,
+                                ),
+                                "mean_attempts": float(total_attempted / denom),
+                                "surrogate_training_rows": surrogate_training_rows,
+                                "surrogate_training_time_s": surrogate_training_time_s,
                                 "total_queries": int(total_q),
                                 "query_budget_scope": "per_flow_deployed_model",
                                 "mean_queries": mean_queries,
@@ -960,15 +1124,42 @@ def evaluate_target_pair(
                                     float(np.mean(perturbation_distances))
                                     if perturbation_distances else 0.0
                                 ),
+                                "data_mode": "synthetic" if exp_cfg.get("_synthetic") else "real",
                             }
+                        if len(flow_results) != n_atk_flows:
+                            raise RuntimeError(
+                                f"Incomplete attack config: {len(flow_results)} of "
+                                f"{n_atk_flows} flows completed."
+                            )
+                        attack_rows.append(row)
+                        attack_flow_rows.extend(flow_results)
+                        attack_ckpt.save_checkpoint(
+                            exp_id, seed, atype, int(budget),
+                            {
+                                "attempted": total_attempted,
+                                "valid": total_valid,
+                                "invalid": total_invalid,
+                                "deployed_queries": total_q,
+                                "surrogate_training_rows": surrogate_training_rows,
+                            },
+                            model_hash,
+                            feature_hash,
+                            n_atk_flows,
+                            len(flow_results),
+                            status="completed",
+                            config_hash=config_hash,
+                            result_row=row,
+                            flow_results=flow_results,
                         )
-                        save_json(
-                            attack_rows[-1],
-                            checkpoint,
-                        )
-            if collected_adv:
-                adv_valid_raw = pd.concat(collected_adv, ignore_index=True)
-                adv_clean_raw = pd.concat(collected_adv_clean, ignore_index=True)
+            if collected_adv_pairs:
+                adv_valid_raw = pd.concat(
+                    [pair[0] for pair in collected_adv_pairs.values()],
+                    ignore_index=True,
+                )
+                adv_clean_raw = pd.concat(
+                    [pair[1] for pair in collected_adv_pairs.values()],
+                    ignore_index=True,
+                )
             else:
                 adv_clean_raw = None
         else:
@@ -977,11 +1168,22 @@ def evaluate_target_pair(
         adv_clean_raw = None
 
     xai_rel_rows = []
+    xai_pair_rows = []
     xai_lat_rows = []
     if stages & {"xai", "all"}:
         try:
             xcfg = exp_cfg.get("xai", {})
-            n_eval = min(int(xcfg.get("n_eval_flows", 500)), len(t_test.X))
+            n_eval = int(xcfg.get("n_eval_flows", 500))
+            if n_eval < 100:
+                raise RuntimeError(
+                    f"Gap 5/6 require a configured target sample count of at least 100; "
+                    f"configured {n_eval}."
+                )
+            if len(t_test.X) < n_eval:
+                raise RuntimeError(
+                    f"Gap 5/6 require exactly {n_eval} target samples; "
+                    f"only {len(t_test.X)} are available."
+                )
             rng_x = np.random.default_rng(seed)
             sub_idx = rng_x.choice(len(t_test.X), n_eval, replace=False)
 
@@ -993,6 +1195,24 @@ def evaluate_target_pair(
             )
             bg_mean = shap_exp.bg.mean(axis=0)
             k_top = int(xcfg.get("top_k", 5))
+            from src.explainability.shap_conditions import CONDITION_NAMES, MIN_PAIRS
+            from src.explainability.shap_pairing import shap_config_hash
+            from joblib import hash as joblib_hash
+
+            model_hash_xai = hashlib.sha256(
+                joblib_hash(system.clf).encode("utf-8")
+            ).hexdigest()
+            feature_names = list(t_test.raw.columns)
+            from src.attacks.attack_checkpoint import hash_features
+            feature_hash_xai = hash_features(
+                feature_names,
+                Path(__file__).resolve().parents[1] / "configs" / "feature_mapping.yaml",
+            )
+            shap_hash = shap_config_hash(
+                hashlib.sha256(np.asarray(shap_exp.bg).tobytes()).hexdigest(),
+                feature_names,
+                int(xcfg.get("background", 200)),
+            )
 
             # Use valid source rows as the clean baseline for perturbation stability.
             source_val_raw = src_bundle["s_val"].raw
@@ -1000,19 +1220,21 @@ def evaluate_target_pair(
             valid_source = (~source_hard) & (source_v == 0.0)
             clean_source_idx = np.flatnonzero(valid_source)[:n_eval]
             raw_clean_src = source_val_raw.iloc[clean_source_idx].reset_index(drop=True)
-            if len(raw_clean_src) < 2:
-                raise RuntimeError(
-                    "At least two valid source rows are required for SHAP reliability."
-                )
-            X_clean_src = system.pre.transform(raw_clean_src)
-            phi_clean_src = shap_exp.phi(X_clean_src)
+            if len(raw_clean_src):
+                X_clean_src = system.pre.transform(raw_clean_src)
+                phi_clean_src = shap_exp.phi(X_clean_src)
+            else:
+                X_clean_src = np.empty((0, len(shap_exp.bg[0])))
+                phi_clean_src = np.empty_like(X_clean_src)
 
             # Condition (b) small valid perturbation on matched clean source rows.
             ctrl = active_controllable(raw_clean_src.columns)
             bounds_s = bounds_from_source(src_bundle["s_train"].raw, ctrl)
             clean_noise_raw = []
             noisy_raw = []
-            for _, clean_row in raw_clean_src.iterrows():
+            noise_source_ids = []
+            noise_invalid_count = 0
+            for source_id, (_, clean_row) in zip(clean_source_idx, raw_clean_src.iterrows()):
                 for _ in range(25):
                     candidate = recompute_derived(
                         perturb(clean_row, ctrl, bounds_s, 0.05, rng_x).to_frame().T
@@ -1023,54 +1245,113 @@ def evaluate_target_pair(
                         clean_frame.attrs = {}
                         clean_noise_raw.append(clean_frame)
                         noisy_raw.append(candidate)
+                        noise_source_ids.append(int(source_id))
                         break
-            if len(noisy_raw) < 2:
-                raise RuntimeError(
-                    "At least two valid source perturbations are required for SHAP reliability."
+                    noise_invalid_count += 1
+            if noisy_raw:
+                X_clean_noise = system.pre.transform(
+                    pd.concat(clean_noise_raw, ignore_index=True)
                 )
-            X_clean_noise = system.pre.transform(
-                pd.concat(clean_noise_raw, ignore_index=True)
-            )
-            X_noisy = system.pre.transform(pd.concat(noisy_raw, ignore_index=True))
-            phi_noisy = shap_exp.phi(X_noisy)
-            phi_clean_noise = shap_exp.phi(X_clean_noise)
+                X_noisy = system.pre.transform(pd.concat(noisy_raw, ignore_index=True))
+                phi_noisy = shap_exp.phi(X_noisy)
+                phi_clean_noise = shap_exp.phi(X_clean_noise)
+            else:
+                X_clean_noise = X_noisy = np.empty((0, len(shap_exp.bg[0])))
+                phi_noisy = phi_clean_noise = np.empty_like(X_noisy)
 
             # Compare target explanations with matched nearest source examples.
             X_tgt_sub = t_test.X[sub_idx]
             raw_tgt_sub = t_test.raw.iloc[sub_idx].reset_index(drop=True)
-            phi_tgt = shap_exp.phi(X_tgt_sub)
+            phi_tgt = shap_exp.phi(X_tgt_sub) if len(X_tgt_sub) else np.empty_like(X_tgt_sub)
             from sklearn.neighbors import NearestNeighbors
 
             nearest_source = NearestNeighbors(n_neighbors=1).fit(src_bundle["s_train"].X)
             source_match_idx = nearest_source.kneighbors(
                 X_tgt_sub, return_distance=False
             )[:, 0]
-            phi_source_match = shap_exp.phi(src_bundle["s_train"].X[source_match_idx])
+            phi_source_match = (
+                shap_exp.phi(src_bundle["s_train"].X[source_match_idx])
+                if len(source_match_idx) else np.empty_like(X_tgt_sub)
+            )
 
             cond_map = {
-                "clean_source": (X_clean_src, phi_clean_src, phi_clean_src),
-                "small_noise": (X_noisy, phi_noisy, phi_clean_noise),
-                "cross_benchmark": (X_tgt_sub, phi_tgt, phi_source_match),
+                "clean_source": (
+                    X_clean_src, phi_clean_src, phi_clean_src,
+                    clean_source_idx.tolist(), clean_source_idx.tolist(),
+                    "not_applicable", 0,
+                ),
+                "small_noise": (
+                    X_noisy, phi_noisy, phi_clean_noise,
+                    noise_source_ids, noise_source_ids, "valid",
+                    noise_invalid_count,
+                ),
+                "cross_benchmark": (
+                    X_tgt_sub, phi_tgt, phi_source_match,
+                    sub_idx.tolist(), source_match_idx.tolist(), "not_applicable",
+                    0,
+                ),
             }
-            if (
-                adv_valid_raw is not None
-                and adv_clean_raw is not None
-                and len(adv_valid_raw) >= 10
-            ):
+            if adv_valid_raw is not None and adv_clean_raw is not None:
                 X_adv = system.pre.transform(adv_valid_raw)
                 phi_adv = shap_exp.phi(X_adv)
                 X_adv_clean = system.pre.transform(adv_clean_raw)
                 phi_adv_clean = shap_exp.phi(X_adv_clean)
-                cond_map["valid_adversarial"] = (X_adv, phi_adv, phi_adv_clean)
-            elif "attacks" in stages and not exp_cfg.get("_synthetic", False):
-                raise RuntimeError(
-                    "At least 10 valid adversarial examples are required for SHAP reliability."
+                adv_source_ids = [int(key[0]) for key in collected_adv_pairs]
+                adversarial_invalid_count = sum(
+                    int(flow.get("invalid", 0)) for flow in attack_flow_rows
+                )
+                cond_map["valid_adversarial"] = (
+                    X_adv, phi_adv, phi_adv_clean,
+                    adv_source_ids, adv_source_ids, "valid",
+                    adversarial_invalid_count,
+                )
+            else:
+                empty_X = np.empty((0, len(shap_exp.bg[0])))
+                cond_map["valid_adversarial"] = (
+                    empty_X, np.empty_like(empty_X), np.empty_like(empty_X),
+                    [], [], "valid", 0,
                 )
 
-            for cond, (Xc, phic, phi_ref) in cond_map.items():
-                fid = deletion_fidelity(system.clf, Xc, phic, bg_mean, k=min(3, Xc.shape[1]), seed=seed)
-                stab = stability(phi_ref, phic, k=k_top)
-                cons = consistency(Xc, phic, n_neighbors=min(5, max(len(Xc) - 1, 1)))
+            for cond in CONDITION_NAMES:
+                (
+                    Xc, phic, phi_ref, original_ids, modified_ids,
+                    validity, invalid_pair_count,
+                ) = cond_map[cond]
+                n_aligned = min(
+                    len(Xc), len(phic), len(phi_ref),
+                    len(original_ids), len(modified_ids),
+                )
+                valid_pair_mask = (
+                    np.isfinite(Xc[:n_aligned]).all(axis=1)
+                    & np.isfinite(phic[:n_aligned]).all(axis=1)
+                    & np.isfinite(phi_ref[:n_aligned]).all(axis=1)
+                ) if n_aligned else np.zeros(0, dtype=bool)
+                usable_count = int(valid_pair_mask.sum())
+                X_valid = Xc[:n_aligned][valid_pair_mask]
+                phi_valid = phic[:n_aligned][valid_pair_mask]
+                phi_ref_valid = phi_ref[:n_aligned][valid_pair_mask]
+                if usable_count:
+                    fid = deletion_fidelity(
+                        system.clf, X_valid, phi_valid, bg_mean,
+                        k=min(3, X_valid.shape[1]), seed=seed,
+                    )
+                    stab = stability(phi_ref_valid, phi_valid, k=k_top)
+                    cons = consistency(
+                        X_valid, phi_valid,
+                        n_neighbors=min(5, max(len(X_valid) - 1, 1)),
+                    )
+                else:
+                    fid = {
+                        "fidelity_gap": float("nan"),
+                        "top_drop": float("nan"),
+                        "random_drop": float("nan"),
+                    }
+                    stab = {
+                        "overlap": float("nan"),
+                        "cosine": float("nan"),
+                        "spearman": float("nan"),
+                    }
+                    cons = float("nan")
                 xai_rel_rows.append(
                     {
                         "experiment": exp_id,
@@ -1078,11 +1359,12 @@ def evaluate_target_pair(
                         "target": tgt,
                         "seed": seed,
                         "condition": cond,
-                        "n_samples": int(len(Xc)),
-                        "n_matched_pairs": int(
-                            len(Xc) if cond in {"small_noise", "valid_adversarial"} else int(len(Xc))
+                        "condition_status": (
+                            "complete" if usable_count >= MIN_PAIRS else "insufficient_samples"
                         ),
-                        "invalid_pair_count": 0,
+                        "n_samples": int(len(Xc)),
+                        "n_matched_pairs": usable_count,
+                        "invalid_pair_count": int(invalid_pair_count),
                         "fidelity_gap": fid["fidelity_gap"],
                         "top_drop": fid["top_drop"],
                         "random_drop": fid["random_drop"],
@@ -1092,10 +1374,34 @@ def evaluate_target_pair(
                         "consistency_cosine": cons,
                     }
                 )
+                for pair_index in np.flatnonzero(valid_pair_mask):
+                    original_id = int(original_ids[pair_index])
+                    modified_id = int(modified_ids[pair_index])
+                    if cond in {"small_noise", "valid_adversarial"}:
+                        modified_id = int((seed * 1_000_000) + pair_index)
+                    pair_id = hashlib.sha256(
+                        f"{exp_id}|{seed}|{cond}|{original_id}|{modified_id}|{pair_index}".encode()
+                    ).hexdigest()[:16]
+                    xai_pair_rows.append({
+                        "experiment": exp_id,
+                        "seed": seed,
+                        "condition": cond,
+                        "pair_id": pair_id,
+                        "original_sample_id": original_id,
+                        "modified_sample_id": modified_id,
+                        "validity_status": validity,
+                        "model_hash": model_hash_xai,
+                        "feature_mapping_hash": feature_hash_xai,
+                        "shap_config_hash": shap_hash,
+                        "data_mode": "synthetic" if exp_cfg.get("_synthetic") else "real",
+                    })
 
             strat = compare_strategies(
-                system, shap_exp, raw_tgt_sub, X_tgt_sub, system.cfg.tau_e, seed=seed
+                system, shap_exp, raw_tgt_sub, X_tgt_sub, system.cfg.tau_e,
+                seed=seed, experiment=exp_id,
+                sample_ids=[int(index) for index in sub_idx],
             )
+            xai_latency_flow_rows.extend(strat["flow_rows"])
             for sname in ("always_on", "risk_triggered", "event_triggered"):
                 xai_lat_rows.append(
                     {
@@ -1124,7 +1430,10 @@ def evaluate_target_pair(
         "ablation_rows": ablation_rows,
         "selective_rows": selective_rows,
         "attack_rows": attack_rows,
+        "attack_flow_rows": attack_flow_rows,
+        "xai_latency_flow_rows": xai_latency_flow_rows,
         "xai_rel_rows": xai_rel_rows,
+        "xai_pair_rows": xai_pair_rows,
         "xai_lat_rows": xai_lat_rows,
     }
 

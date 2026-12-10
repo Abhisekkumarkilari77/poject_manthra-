@@ -37,6 +37,7 @@ def label_only_attack(
     """
     qb = QueryBudget(budget)
     best = x0.copy()
+    best_valid = None
     scale = scale0
 
     while not qb.exhausted():
@@ -51,6 +52,7 @@ def label_only_attack(
             continue
 
         qb.record_valid()
+        best_valid = cand
         qb.record_deployed_query()
 
         # Label-only: receive predicted class, NOT probability
@@ -80,7 +82,7 @@ def label_only_attack(
         "queries": qb.deployed_queries,
         "valid": qb.valid,
         "invalid": qb.invalid,
-        "x": best,
+        "x": best_valid if best_valid is not None else best,
         "flagged_inspect": True,
         "budget_accounting": qb.to_dict(),
     }

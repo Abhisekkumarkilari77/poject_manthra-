@@ -65,17 +65,20 @@ class QueryBudget:
     # ------------------------------------------------------------------
 
     def validate(self) -> None:
-        """Assert internal consistency. Call after each attack completes."""
-        assert self.attempted <= self.budget, (
-            f"Budget exceeded: {self.attempted} > {self.budget}"
-        )
-        assert self.attempted == self.valid + self.invalid, (
-            f"Accounting mismatch: attempted={self.attempted} "
-            f"valid={self.valid} invalid={self.invalid}"
-        )
-        assert self.deployed_queries <= self.attempted, (
-            f"Deployed queries ({self.deployed_queries}) exceed attempts ({self.attempted})"
-        )
+        """Validate internal consistency. Call after each attack completes."""
+        if self.attempted > self.budget:
+            raise RuntimeError(
+                f"Budget exceeded: {self.attempted} > {self.budget}"
+            )
+        if self.attempted != self.valid + self.invalid:
+            raise RuntimeError(
+                f"Accounting mismatch: attempted={self.attempted} "
+                f"valid={self.valid} invalid={self.invalid}"
+            )
+        if self.deployed_queries > self.attempted:
+            raise RuntimeError(
+                f"Deployed queries ({self.deployed_queries}) exceed attempts ({self.attempted})"
+            )
 
     def remaining(self) -> int:
         return self.budget - self.attempted

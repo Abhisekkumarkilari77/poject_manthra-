@@ -274,11 +274,14 @@ def test_selective_results_has_all_methods():
 
 
 def test_risk_coverage_plots_exist():
+    graphs_dir = Path("results/graphs")
     for exp in ("E1", "E3"):
-        p = Path(f"results/graphs/risk_coverage_{exp}.png")
-        if not p.exists():
-            pytest.skip(f"risk_coverage_{exp}.png not generated yet")
-        assert p.stat().st_size > 0, f"{p} is empty"
+        agg = graphs_dir / f"risk_coverage_{exp}.png"
+        candidates = [agg] if agg.exists() else sorted(graphs_dir.glob(f"risk_coverage_{exp}_s*.png"))
+        if not candidates:
+            pytest.skip(f"risk_coverage_{exp}*.png not generated yet")
+        for p in candidates:
+            assert p.stat().st_size > 0, f"{p} is empty"
 
 
 # ---------------------------------------------------------------------------
