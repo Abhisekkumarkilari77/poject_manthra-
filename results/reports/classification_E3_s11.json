@@ -3,42 +3,42 @@
   "source": "unsw",
   "target": "cic",
   "seed": 11,
-  "threshold": 0.95,
+  "threshold": 0.96,
   "classification_report": {
     "Benign": {
-      "precision": 0.8024573200980122,
-      "recall": 0.997303474345641,
-      "f1-score": 0.8893331556266383,
+      "precision": 0.7954885654885655,
+      "recall": 0.9531377469998816,
+      "f1-score": 0.8672066451921797,
       "support": 160577.0
     },
     "Attack": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.009868421052631578,
+      "recall": 0.0019024427364736321,
+      "f1-score": 0.003189928332943453,
       "support": 39423.0
     },
-    "accuracy": 0.80072,
+    "accuracy": 0.765635,
     "macro avg": {
-      "precision": 0.4012286600490061,
-      "recall": 0.4986517371728205,
-      "f1-score": 0.44466657781331914,
+      "precision": 0.4026784932705985,
+      "recall": 0.47752009486817765,
+      "f1-score": 0.43519828676256156,
       "support": 200000.0
     },
     "weighted avg": {
-      "precision": 0.6442809454468925,
-      "recall": 0.80072,
-      "f1-score": 0.7140322506552934,
+      "precision": 0.6406310507180764,
+      "recall": 0.765635,
+      "f1-score": 0.6968959900484712,
       "support": 200000.0
     }
   },
   "confusion_matrix": [
     [
-      160144,
-      433
+      153052,
+      7525
     ],
     [
-      39423,
-      0
+      39348,
+      75
     ]
   ]
 }
