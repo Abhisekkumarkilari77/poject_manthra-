@@ -95,6 +95,45 @@ BLOCKED_EXPERIMENTS = {"E2", "E4", "E5", "E6"}
 FROZEN_SEEDS = [11, 22, 42]
 ALL_GAPS = [2, 3, 4, 5, 6, 7]
 _ARCHIVE_HASH_CACHE: dict[str, tuple[int, int, str]] = {}
+_DATASET_CACHE: dict[tuple, tuple] = {}
+
+
+def _load_cached_dataset(
+    ds_name: str,
+    run_cfg: dict,
+    ds_cfg: dict,
+    mapping: dict,
+    pair_features: list[str],
+    archive_members: dict,
+    synthetic: bool,
+    synthetic_rows: int,
+    sample_seed: int,
+):
+    key = (
+        ds_name,
+        tuple(pair_features),
+        bool(synthetic),
+        int(synthetic_rows) if synthetic else None,
+        int(sample_seed),
+        tuple(archive_members.get(ds_name) or []),
+    )
+    if key not in _DATASET_CACHE:
+        loaded = load_harmonised_data(
+            [ds_name],
+            run_cfg,
+            ds_cfg,
+            mapping,
+            synthetic=synthetic,
+            synthetic_rows=synthetic_rows,
+            seed=sample_seed,
+            feature_set="legacy",
+            features_by_dataset={ds_name: pair_features},
+            archive_members_by_dataset=archive_members,
+            write_sampling_report=False,
+        )
+        _DATASET_CACHE[key] = loaded[ds_name]
+    X_ds, y_ds, cats_ds = _DATASET_CACHE[key]
+    return X_ds.copy(), y_ds.copy(), (cats_ds.copy() if cats_ds is not None else None)
 
 
 def _recorded_archives(
@@ -243,20 +282,17 @@ def run_one(
 
     sample_seed = 11
     pair_features = resolve_common_features(mapping, [src, tgt], allow_unverified=synthetic)
-    source_data = load_harmonised_data(
-        [src],
+    X_src, y_src, cats_src = _load_cached_dataset(
+        src,
         run_cfg,
         ds_cfg,
         mapping,
-        synthetic=synthetic,
-        synthetic_rows=synthetic_rows,
-        seed=sample_seed,
-        feature_set="legacy",
-        features_by_dataset={src: pair_features},
-        archive_members_by_dataset=archive_members,
-        write_sampling_report=False,
+        pair_features,
+        archive_members,
+        synthetic,
+        synthetic_rows,
+        sample_seed,
     )
-    X_src, y_src, cats_src = source_data[src]
 
     # --- Gap 7: four-way split + manifest ---
     cat_cols = [c for c in ["protocol"] if c in X_src.columns]
@@ -530,20 +566,17 @@ def run_one(
     experiment_manifest_path = save_manifest(experiment_manifest)
 
     # Source model/risk configuration is frozen; only now read target rows.
-    target_data = load_harmonised_data(
-        [tgt],
+    X_tgt, y_tgt, cats_tgt = _load_cached_dataset(
+        tgt,
         run_cfg,
         ds_cfg,
         mapping,
-        synthetic=synthetic,
-        synthetic_rows=synthetic_rows,
-        seed=sample_seed,
-        feature_set="legacy",
-        features_by_dataset={tgt: pair_features},
-        archive_members_by_dataset=archive_members,
-        write_sampling_report=False,
+        pair_features,
+        archive_members,
+        synthetic,
+        synthetic_rows,
+        sample_seed,
     )
-    X_tgt, y_tgt, cats_tgt = target_data[tgt]
 
     stages = set()
     if 2 in gaps or 3 in gaps:

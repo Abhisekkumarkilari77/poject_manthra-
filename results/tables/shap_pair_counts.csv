@@ -14,12 +14,12 @@ E1,42,valid_adversarial,1800,1800,0,complete
 E3,11,clean_source,2000,2000,0,complete
 E3,11,cross_benchmark,2000,2000,0,complete
 E3,11,small_noise,2000,2000,0,complete
-E3,11,valid_adversarial,0,0,0,insufficient_samples
+E3,11,valid_adversarial,1780,1780,0,complete
 E3,22,clean_source,2000,2000,0,complete
 E3,22,cross_benchmark,2000,2000,0,complete
 E3,22,small_noise,2000,2000,0,complete
-E3,22,valid_adversarial,0,0,0,insufficient_samples
+E3,22,valid_adversarial,1788,1788,0,complete
 E3,42,clean_source,2000,2000,0,complete
 E3,42,cross_benchmark,2000,2000,0,complete
 E3,42,small_noise,2000,2000,0,complete
-E3,42,valid_adversarial,0,0,0,insufficient_samples
+E3,42,valid_adversarial,996,996,0,complete

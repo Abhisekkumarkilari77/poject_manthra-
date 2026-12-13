@@ -1,14 +1,14 @@
 experiment,source,target,seed,attack_category,support,detected,missed,attack_recall
-E3,unsw,cic,42,Bot,135,1,134,0.007407407407407408
-E3,unsw,cic,42,DDoS,8898,2316,6582,0.2602832097100472
-E3,unsw,cic,42,DoS GoldenEye,741,110,631,0.1484480431848853
-E3,unsw,cic,42,DoS Hulk,16372,1234,15138,0.07537258734424628
-E3,unsw,cic,42,DoS Slowhttptest,388,11,377,0.028350515463917526
-E3,unsw,cic,42,DoS slowloris,424,13,411,0.030660377358490566
-E3,unsw,cic,42,FTP-Patator,581,302,279,0.5197934595524957
-E3,unsw,cic,42,Heartbleed,2,2,0,1.0
-E3,unsw,cic,42,PortScan,11306,3,11303,0.0002653458340704051
-E3,unsw,cic,42,SSH-Patator,421,2,419,0.004750593824228029
-E3,unsw,cic,42,Web Attack � Brute Force,111,7,104,0.06306306306306306
+E3,unsw,cic,42,Bot,135,0,135,0.0
+E3,unsw,cic,42,DDoS,8898,59,8839,0.006630703528882895
+E3,unsw,cic,42,DoS GoldenEye,741,0,741,0.0
+E3,unsw,cic,42,DoS Hulk,16372,91,16281,0.005558270217444417
+E3,unsw,cic,42,DoS Slowhttptest,388,0,388,0.0
+E3,unsw,cic,42,DoS slowloris,424,12,412,0.02830188679245283
+E3,unsw,cic,42,FTP-Patator,581,17,564,0.029259896729776247
+E3,unsw,cic,42,Heartbleed,2,0,2,0.0
+E3,unsw,cic,42,PortScan,11306,0,11306,0.0
+E3,unsw,cic,42,SSH-Patator,421,0,421,0.0
+E3,unsw,cic,42,Web Attack � Brute Force,111,0,111,0.0
 E3,unsw,cic,42,Web Attack � Sql Injection,4,0,4,0.0
-E3,unsw,cic,42,Web Attack � XSS,40,4,36,0.1
+E3,unsw,cic,42,Web Attack � XSS,40,0,40,0.0

@@ -1,0 +1,183 @@
+{
+  "experiment": "E3",
+  "run_instance_id": "97a25eb55bb1",
+  "source": "unsw",
+  "target": "cic",
+  "seed": 22,
+  "sampling_seed": 11,
+  "command": [
+    "scripts/run_gap_evidence.py",
+    "--experiments",
+    "E3",
+    "--seeds",
+    "11",
+    "22",
+    "42",
+    "--gaps",
+    "4",
+    "5",
+    "6"
+  ],
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 22,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "training_time_s": 8.252182800002629,
+  "calibration_method": "isotonic",
+  "threshold_objective": null,
+  "source_fpr_cap": 0.05,
+  "threshold": 0.96,
+  "risk_weights": [
+    0.3,
+    0.2,
+    0.5
+  ],
+  "risk_threshold": 0.26238271594047546,
+  "explanation_threshold": 0.26238271594047546,
+  "split_manifest": {
+    "tag": "E3_unsw",
+    "seed": 22,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 106712,
+        "attack": 72451,
+        "normal": 34261,
+        "attack_prevalence": 0.6789395756803358,
+        "unique_duplicate_groups": 46391,
+        "duplicate_group_hash_sha256": "70c2acc740b48b5bf12abb807accd7e484b8f4d77ff709b2a5b4d0a04f390053"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 16933,
+        "attack": 11346,
+        "normal": 5587,
+        "attack_prevalence": 0.6700525600897655,
+        "unique_duplicate_groups": 7731,
+        "duplicate_group_hash_sha256": "40e7769704f9b5cb0c7054dc4281665f0e29710ae07c3d87e6492848a7a36f33"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 17150,
+        "attack": 11791,
+        "normal": 5359,
+        "attack_prevalence": 0.6875218658892128,
+        "unique_duplicate_groups": 7732,
+        "duplicate_group_hash_sha256": "c3ac59e4c2a8fa69e44777c0392e39ff39a964f38b66b7ee79143f65ed365e37"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 34546,
+        "attack": 23753,
+        "normal": 10793,
+        "attack_prevalence": 0.6875759856423319,
+        "unique_duplicate_groups": 15465,
+        "duplicate_group_hash_sha256": "24111629de1a83598b9ecfce390a55c39d5ce123d65cc18751123ed6ad3cfe91"
+      }
+    }
+  },
+  "source_final_validation": {
+    "experiment": "E3",
+    "seed": 22,
+    "role": "source_final_validation",
+    "threshold": 0.96,
+    "risk_weights": [
+      0.3,
+      0.2,
+      0.5
+    ],
+    "risk_threshold": 0.26238271594047546,
+    "explanation_threshold": 0.26238271594047546,
+    "classification_metrics": {
+      "accuracy": 0.40742777745614545,
+      "precision": 0.9622535211267605,
+      "recall": 0.14381341304256304,
+      "f1": 0.2502289125737098,
+      "macro_f1": 0.38018157921394097,
+      "attack_recall": 0.14381341304256304,
+      "fpr": 0.012415454461224868,
+      "fnr": 0.856186586957437,
+      "roc_auc": 0.9299490202935505,
+      "pr_auc": 0.9459191499923018
+    },
+    "selective_metrics": {
+      "coverage": 0.8411393504313089,
+      "selective_risk": 0.549624888154725,
+      "fpr_accepted": 0.01366649668536461,
+      "fpr_all": 0.012415454461224868,
+      "attack_recall_accepted": 0.1774268945099465,
+      "n_accepted": 29058,
+      "n_inspect": 5488
+    }
+  },
+  "archive_members": {
+    "unsw": [
+      "*UNSW_NB15_training-set.csv"
+    ]
+  },
+  "archive_metadata": {
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\OneDrive_2026-11-21.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": NaN
+    },
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\MachineLearningCSV.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": NaN
+    }
+  },
+  "archive_integrity": {
+    "cic": "crc_passed",
+    "unsw": "stream_listing_passed_sha256_recorded_no_full_crc",
+    "ton": "stream_listing_FAILED_truncated_BLOCKED"
+  },
+  "python": "3.11.9",
+  "sklearn": "1.9.1",
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "git_commit": "8541181"
+}
