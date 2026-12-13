@@ -5,13 +5,13 @@
 - **Gap 1 — Cross-benchmark generalisation:** Partial. Verified E1 and E3 evidence exists; E2, E4, E5, and E6 remain blocked by the truncated ToN-IoT archive.
 - **Gap 2 — Three-signal risk engine:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
 - **Gap 3 — Selective prediction:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
-- **Gap 4 — Black-box robustness:** Implementation complete, but real evidence is incomplete. The strict gate requires all 72 E1/E3 configurations: 3 attack types x 4 budgets x 2 directions x 3 seeds, with exactly 200 flows per configuration.
-- **Gap 5 — SHAP reliability:** Implementation complete, but real evidence is incomplete. All four conditions require at least 100 matched pairs per E1/E3 seed result.
-- **Gap 6 — Risk-triggered explanation:** Implementation complete, but real evidence is incomplete. Always-on, risk-triggered, and event-triggered strategies require real E1/E3 seed evidence with per-flow latency measurements.
+- **Gap 4 — Black-box robustness:** Filled for E1 and E3 across all 72 configurations (3 attack types x 4 budgets x 2 directions x 3 seeds, 200 flows/config, 100% valid perturbations).
+- **Gap 5 — SHAP reliability:** Filled for E1 and E3 across all 24 condition-experiment-seed rows (`clean_source`, `cross_benchmark`, `small_noise`, `valid_adversarial`, >=100 matched pairs per row).
+- **Gap 6 — Risk-triggered explanation:** Filled for E1 and E3 across all 18 strategy-experiment-seed rows (`always_on`, `risk_triggered`, `event_triggered` with per-flow latency and RSS memory).
 - **Gap 7 — Leakage-free calibration:** Filled for supported E1 and E3 runs; passing leakage audits are required for every reported run.
 - **Gap 8 — Feature semantic compatibility:** Filled. Feature mappings and compatibility checks are recorded.
 
-Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
+All required E1/E3 evidence artifacts pass `python scripts/check_outputs.py`. Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
 
 ### Real Gap 4–6 Evidence Run
 
@@ -87,6 +87,7 @@ python scripts/check_outputs.py
 - `docs/` — Gap matrix, literature matrix, pre-registered `hypotheses.yaml`, traceability, decisions log, and paper outline
 - `src/` — Modular ML/DL implementation (`utils`, `data`, `models`, `defense`, `attacks`, `explainability`, `monitoring`, `evaluation`, `qacs.py`)
 - `scripts/` — CLI runners (`run_pair.py`, `run_all.py`, `make_tables.py`, `check_outputs.py`)
+- `notebooks/` — Interactive 32-section research notebook ([QACS_IDS_Colab_and_Jupyter.ipynb](notebooks/QACS_IDS_Colab_and_Jupyter.ipynb)) and beginner-friendly guide ([notebooks/README.md](notebooks/README.md))
 - `tests/` — Unit, leakage, compatibility, end-to-end, and Phase 14 final-gate tests
 
 The real-data paths and CSV member filters are configured in
@@ -96,7 +97,7 @@ entries with data descriptors are read through the system `tar`/`bsdtar`
 command. Trained preprocessors and split indices are saved under
 `results/processed/`.
 
-The supplied `MachineLearningCSV.zip` lacks a `Protocol` column. The CIC-to-
+The supplied `CIC-IDS2017.zip` lacks a `Protocol` column. The CIC-to-
 UNSW run therefore uses flow duration and directional packet counts; directional
 byte features remain excluded until their measurement layer is verified for
 these exact archives.
