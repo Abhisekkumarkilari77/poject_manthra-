@@ -8,7 +8,7 @@ manifest_path: results/reports/dataset_manifest.json
 datasets:
   cic:
     name: CIC-IDS2017
-    dir: Data_sets/MachineLearningCSV.zip
+    dir: Data_sets/CIC-IDS2017.zip
     archive_members: ["MachineLearningCVE/*.csv"]
     source_url: "https://www.unb.ca/cic/datasets/ids-2017.html"
     version: "2017-MachineLearningCSV"
@@ -20,7 +20,7 @@ datasets:
     group_cols: ["Flow ID", "Src IP", "Dst IP", "Timestamp"]
   unsw:
     name: UNSW-NB15
-    dir: Data_sets/OneDrive_2026-11-21.zip
+    dir: Data_sets/UNSW-NB15.zip
     archive_members: ["*UNSW_NB15_testing-set.csv"]
     source_archive_members: ["*UNSW_NB15_training-set.csv"]
     target_archive_members: ["*UNSW_NB15_testing-set.csv"]
@@ -34,7 +34,7 @@ datasets:
     group_cols: ["srcip", "dstip", "stime"]
   ton:
     name: ToN-IoT
-    dir: "Data_sets/OneDrive_2026-11-21 (1).zip"
+    dir: Data_sets/ToN-IoT.zip
     archive_members: ["TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv"]
     source_url: "https://research.unsw.edu.au/projects/toniot-datasets"
     version: "Train_Test_Network_dataset"
