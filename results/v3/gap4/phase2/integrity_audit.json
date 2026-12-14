@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "total_rows": 14400,
+  "total_configs": 72,
+  "identity_violations": {
+    "total_packets": 0,
+    "packet_rate": 0,
+    "fwd_bwd_pkt_ratio": 0
+  },
+  "budget_violations": 0,
+  "duplicate_keys": 0
+}
