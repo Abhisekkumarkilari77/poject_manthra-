@@ -1,0 +1,29 @@
+{
+  "files": {
+    "acceptance_masks/E1_s11.npz": "2233af864eba7255d39cf86ec7cf21d9bf10237e66d5a39f5eb364511d0f2523",
+    "acceptance_masks/E1_s22.npz": "d7f129d840fbbad1b3f1dc9c0f88fc85b1e26e748e9e8270306b8dc5bc7118ce",
+    "acceptance_masks/E1_s42.npz": "b8467938f4aa48b632e2b1792828d59188f91992c75bc9ff30b7d717c4815883",
+    "acceptance_masks/E3_s11.npz": "6a3f1f70731c28d594bc1f66f2affca7b709957c31473e50f08508142c94e42e",
+    "acceptance_masks/E3_s22.npz": "b3a2022956a71fd9ea7ea066d70ad5147e56b20d3d486f38f9e69063b07cf8f7",
+    "acceptance_masks/E3_s42.npz": "6bc7fa91ebdb12eff32695c81ef7186101469e5b9d5da201808df5a0fde64aca",
+    "calibration_results.csv": "82e22850534f50044b4dadcf45e73d5390c74b77b747227d957b87c987b4887f",
+    "diagnostics/E1_s11_target_group_counts.npz": "dda68553da5370bf5f397a10f9064c30596826797abce3e6213c832fe04a4a91",
+    "diagnostics/E1_s22_target_group_counts.npz": "7b0b8aa97bec82561d38a934b3db293ace65559177db086883ab97b873d4974b",
+    "diagnostics/E1_s42_target_group_counts.npz": "c67ae2ffa8c86092cb7a2829a8773ab29ec912b09276f247862de8a49ef690fe",
+    "diagnostics/E3_s11_target_group_counts.npz": "c5719c983b666f9670fa044e6d86ddf15a3f4b75f4fb31a1e52b6be2d4b823a9",
+    "diagnostics/E3_s22_target_group_counts.npz": "aa92d4801d0fb59722096d6e6343d02fe352808c515ffc3d93f4e01b00bfaa83",
+    "diagnostics/E3_s42_target_group_counts.npz": "1ca23621d33dc658360b587721988128fdf44eae8feec321e9168952b1ab67df",
+    "diagnostics/confusion_matrices.csv": "183dd6ca79f490962dd571ceed3ab13065dbd18787717c64743fdf5683ef39b6",
+    "diagnostics/group_performance.csv": "510850c178dc7c552452a810eea1f9d044c6881c1af14ecb643d7d445696002f",
+    "diagnostics/target_cohorts.csv": "4264112c0a31731bba848ebc2c4a546d09096b7cc1624ff251b9a9ebdfb04095",
+    "figures/risk_coverage_curves.csv": "2dc0af92995ef3cebe6753aa33b342af1a1afe3d772f723fbc7c249c02b59083",
+    "fixed_coverage/matched_baselines.csv": "bb0ca56199d451051ee4cf3cbdab89b0428ac759e740c66aef08a981e3e79b70",
+    "fixed_coverage_results.csv": "1d80a0ad0ad98b3fda611745ff5f2a225beb4cae507de953ca6a1f0f514b14ba",
+    "h3_statistical_results.csv": "7156bc453054ad5d239740529aab888ea09c305f5146b39bfa62df6dc1c6b6e3"
+  },
+  "freeze_sha256": "dc4b1ab4dde7079b4e286c1cb5fe8a63b58e4803b405e04e21a7c76332ad6581",
+  "fresh_cohorts": 0,
+  "h3_independent": "pending",
+  "implementation_sha256": "d11813f7a630b85c8524a4a8666a455bdd088f0a6ca02ba85fdc91161bc71eff",
+  "original_h3": "unchanged"
+}

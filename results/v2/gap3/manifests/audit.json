@@ -1,0 +1,17 @@
+{
+  "checked_contrasts": 24,
+  "checked_masks": 96,
+  "checklist_completed": 12,
+  "files_changed": 0,
+  "independent_h3_completed": false,
+  "independent_h3_status": "pending fresh cohorts",
+  "models_and_results": 1433,
+  "original_masks_reproduced": 18,
+  "protected_files": 1643,
+  "protected_snapshot_sha256": "fabc4f6a2df33840a6391d7019217235e7cff1a49beb9b7e45dfdf81b90404ae",
+  "recomputed_rankings": 18,
+  "source_only_cutoffs": true,
+  "unit_tests_passed": 13,
+  "verified_coverage_points": 18,
+  "verified_inputs": 138
+}

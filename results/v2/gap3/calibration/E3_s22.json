@@ -1,0 +1,54 @@
+{
+  "cutoffs": {
+    "70": {
+      "group_mass_accepted": 0.7000775995861356,
+      "original_selection_row_coverage": 0.7,
+      "original_tau": 0.49797079563140867,
+      "selection_row_coverage": 0.7038483965014577,
+      "tau": 0.4979817569255829
+    },
+    "80": {
+      "group_mass_accepted": 0.8000517330574237,
+      "original_selection_row_coverage": 0.8,
+      "original_tau": 0.6009972333908081,
+      "selection_row_coverage": 0.760932944606414,
+      "tau": 0.5328441262245178
+    },
+    "90": {
+      "group_mass_accepted": 0.9000258665287119,
+      "original_selection_row_coverage": 0.944198250728863,
+      "original_tau": 0.6271076202392578,
+      "selection_row_coverage": 0.9501457725947522,
+      "tau": 0.6766510009765625
+    }
+  },
+  "engine": {
+    "tau": 0.6009972095489502,
+    "tau_e": 0.6009972095489502,
+    "threshold": 0.97,
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ]
+  },
+  "experiment": "E3",
+  "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+  "feature_order": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "method": "inclusive inverse empirical CDF, one vote per eligible feature group",
+  "model_hash": "e2d30c38d3010c499d32590e8adc19a8395c0f1990b0edc2453b2ed73ccc7608",
+  "run_id": "da8f3183-a7ea-40ac-b8b0-a798c058ed70",
+  "seed": 22,
+  "selection_sha256": "b98a216b3522711c46f59287e35a60157107d044c88efd9deb7717b6ffac406b",
+  "source": "unsw",
+  "source_cohort_sha256": "a1d6bd6f2adff3f15326d43e9d6b1b5bf3f410c4cef755f3ba30c688c71c87b0",
+  "source_role": "source_selection",
+  "target": "cic"
+}

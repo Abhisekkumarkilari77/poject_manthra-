@@ -1,0 +1,54 @@
+{
+  "cutoffs": {
+    "70": {
+      "group_mass_accepted": 0.7000775995861356,
+      "original_selection_row_coverage": 0.8067431352102885,
+      "original_tau": 0.21646204590797424,
+      "selection_row_coverage": 0.873876557922439,
+      "tau": 0.5944678783416748
+    },
+    "80": {
+      "group_mass_accepted": 0.8000517330574237,
+      "original_selection_row_coverage": 0.8067431352102885,
+      "original_tau": 0.21646204590797424,
+      "selection_row_coverage": 0.9172749391727494,
+      "tau": 0.6714694499969482
+    },
+    "90": {
+      "group_mass_accepted": 0.9000258665287119,
+      "original_selection_row_coverage": 0.8999950345101544,
+      "original_tau": 0.6640050172805786,
+      "selection_row_coverage": 0.9585381597894632,
+      "tau": 0.8307408094406128
+    }
+  },
+  "engine": {
+    "tau": 0.21646204590797424,
+    "tau_e": 0.21646204590797424,
+    "threshold": 0.97,
+    "weights": [
+      0.9,
+      0.1,
+      0.0
+    ]
+  },
+  "experiment": "E3",
+  "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+  "feature_order": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "method": "inclusive inverse empirical CDF, one vote per eligible feature group",
+  "model_hash": "98dc97714fb75c02502a76a9732a27d42235ff70e37d72cc88f8526672cdd2fe",
+  "run_id": "08a6bea0-156d-4b40-8fb6-acf14c3e371d",
+  "seed": 11,
+  "selection_sha256": "3f0577bd377e553db6788c724739f918d90cea67065724101b632644772e8a9c",
+  "source": "unsw",
+  "source_cohort_sha256": "278984d2f8d3d45535ac02bded4951bacc8c54a7d0a10e9bc14a5c716f58b47c",
+  "source_role": "source_selection",
+  "target": "cic"
+}

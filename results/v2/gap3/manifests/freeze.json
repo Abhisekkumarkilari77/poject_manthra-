@@ -1,0 +1,52 @@
+{
+  "alpha": 0.05,
+  "baselines": [
+    "confidence",
+    "random"
+  ],
+  "endpoints": [
+    "selective_risk",
+    "fpr_accepted"
+  ],
+  "files": {
+    "calibration/E1_s11.json": "0c28b9adf558ec3847a5658abb92f87968edcbbcbcddecd2b082f4f83b6b58b8",
+    "calibration/E1_s22.json": "1500e1a8f087c57bb11f77051b00e94e853e1c9b563abf35517e3a3f847b5a20",
+    "calibration/E1_s42.json": "3b2c8b6207e7d9ead87a65d14988486ddb7c064b5ef362bbec1134cf1d96a5a3",
+    "calibration/E3_s11.json": "e9cec08ae826a885f7d5b55e22829cc36df8e7fff03eeb74b8fbd79b302bce91",
+    "calibration/E3_s22.json": "f694c83897424f33ee692747c2c80eb5211ed9111d6d19f185e5253b13772348",
+    "calibration/E3_s42.json": "ae1596c1fc874ba4a8dfcc4f726f5cca0b3bfe07bf66a75a8e7ca548fca9277f",
+    "calibration/source_final_validation.csv": "98cbc3290198023ab9762aacd4078b77c9f85b844e7d911b22654b6334cdfe96",
+    "diagnostics/E1_s11_source_groups.csv": "cd78f4ec664f673bb13ffe53ead6cc420b5c4e90d88e6a311071607d11940d64",
+    "diagnostics/E1_s22_source_groups.csv": "79ac0e9dff3227f36c9892fe5dd366f541c5585b1ce7abc440e2278c4aa0ae51",
+    "diagnostics/E1_s42_source_groups.csv": "6759552faab0946592a0e2e53839cb171d098aa4b8bca03733911de3d01715be",
+    "diagnostics/E3_s11_source_groups.csv": "9db7bc1a4575509f3e92457d4a00507e8c004e7b86c70730eedc8658cef66529",
+    "diagnostics/E3_s22_source_groups.csv": "1ef7a12bcd79284f940474f943f2d7f48a40720a950b431f1d2f1f2548f0089c",
+    "diagnostics/E3_s42_source_groups.csv": "2cfba6f6e89da6f1878587de21801f1ba3ab974f1740067ce95d2af01951d64f",
+    "group_selection_audit.csv": "86a498eae01854cdb44fe58ac03f8d86861a9e620fa960052e319539742a1be4",
+    "manifests/protected_before.json": "fabc4f6a2df33840a6391d7019217235e7cff1a49beb9b7e45dfdf81b90404ae",
+    "manifests/verified_inputs.csv": "fcc0ab6610edbb9696e4261a5ed3c8eb58475879c7b27449557d75b794ea6a3e"
+  },
+  "fixed_count": "floor(N*percent/100)",
+  "implementation": {
+    "evidence.py": "13e7a34f921de1406fc44f60991be05d054aa57c113e349ab368f3e743a47a9b",
+    "freeze.py": "888bd82a28ed30150997056936a4a934cff3078b7cdada97a686bd94abf970f0",
+    "selective.py": "ca62319ef00808e19f7ec55e246362d404224bad29fad05d3ee56ad3f69734f2"
+  },
+  "inference": "paired bootstrap of feature groups on fixed masks, 1999 draws, 24-test Holm family",
+  "percent": [
+    70,
+    80,
+    90
+  ],
+  "random": "SHA256 dataset/random/seed/row_index",
+  "scope": "E1 and E3 archived cohorts, exploratory only",
+  "seeds": [
+    11,
+    22,
+    42
+  ],
+  "status": "source thresholds frozen before target scoring",
+  "target_tuning": false,
+  "tie_key": "SHA256 dataset/tie/row_index then row_index",
+  "training": false
+}

@@ -1,0 +1,7 @@
+experiment,seed,source,target,shared_feature_vectors,target_rows,shared_target_rows,disjoint_target_rows,shared_with_train,shared_with_calibration,shared_with_selection,shared_with_final_validation
+E1,11,cic,unsw,285,82332,35781,46551,170,30,29,56
+E1,22,cic,unsw,285,82332,35781,46551,170,34,22,59
+E1,42,cic,unsw,285,82332,35781,46551,157,27,35,66
+E3,11,unsw,cic,352,200000,15468,184532,208,30,34,80
+E3,22,unsw,cic,352,200000,15468,184532,205,38,33,76
+E3,42,unsw,cic,352,200000,15468,184532,192,53,35,72

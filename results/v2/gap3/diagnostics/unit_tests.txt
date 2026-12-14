@@ -1,0 +1,18 @@
+test_accepted_denominators_and_macro_f1 (test_selective.MeasurementTests.test_accepted_denominators_and_macro_f1) ... ok
+test_curve_known_area_and_oracle (test_selective.MeasurementTests.test_curve_known_area_and_oracle) ... ok
+test_empty_acceptance (test_selective.MeasurementTests.test_empty_acceptance) ... ok
+test_matched_counts_and_holm (test_selective.MeasurementTests.test_matched_counts_and_holm) ... ok
+test_missing_class (test_selective.MeasurementTests.test_missing_class) ... ok
+test_paired_group_draws (test_selective.MeasurementTests.test_paired_group_draws) ... ok
+test_cutoff_keeps_all_ties (test_selective.SelectionTests.test_cutoff_keeps_all_ties) ... ok
+test_deterministic_ties_reorder_and_repeat (test_selective.SelectionTests.test_deterministic_ties_reorder_and_repeat) ... ok
+test_disjoint_groups_and_rows (test_selective.SelectionTests.test_disjoint_groups_and_rows) ... ok
+test_equal_group_weights_and_replication (test_selective.SelectionTests.test_equal_group_weights_and_replication) ... ok
+test_forbidden_calibration_roles (test_selective.SelectionTests.test_forbidden_calibration_roles) ... ok
+test_integer_coverage_and_nested_prefixes (test_selective.SelectionTests.test_integer_coverage_and_nested_prefixes) ... ok
+test_nonfinite_hard_and_infeasible (test_selective.SelectionTests.test_nonfinite_hard_and_infeasible) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.019s
+
+OK

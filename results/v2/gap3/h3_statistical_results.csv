@@ -1,0 +1,25 @@
+experiment,target_coverage,metric,baseline,qacs_minus_baseline,ci95_low,ci95_high,p_raw,groups,draws,paired_models,analysis,independent_cohorts,h3_status,p_adj_holm,holm_family,alpha
+E1,0.7,selective_risk,random,-0.10877059041273368,-0.18210228001132744,-0.038878687315431405,0.0015,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.021,24,0.05
+E1,0.7,selective_risk,confidence,-2.891911900798627e-05,-0.018772411223810483,0.021762916517197174,0.998,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.7,fpr_accepted,random,-0.003829581650844023,-0.013951723747679643,0.004093583125814332,0.406,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.7,fpr_accepted,confidence,0.0014069329864899865,-7.964229393374383e-05,0.004125511491445796,0.1925,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.8,selective_risk,random,-0.06357448315999897,-0.11404433256800052,-0.02021121057416793,0.008,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.088,24,0.05
+E1,0.8,selective_risk,confidence,-6.073028163666727e-05,-0.022568270475432285,0.017160104518223813,0.995,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.8,fpr_accepted,random,-0.0023412629220574827,-0.011403406340430099,0.0038318263548786464,0.5865,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.8,fpr_accepted,confidence,-3.0154258438552795e-06,-0.00040784536661444236,0.0004188489423131027,0.985,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.9,selective_risk,random,-0.029559952135460255,-0.06940033415595388,-0.0048228235975332585,0.063,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.63,24,0.05
+E1,0.9,selective_risk,confidence,-0.009541418121946643,-0.04465315917156879,0.017354509352685933,0.5515,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.9,fpr_accepted,random,-0.0027898801643081485,-0.009175211657527476,0.0008904939949560439,0.371,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E1,0.9,fpr_accepted,confidence,0.0009520632633292989,-0.0007235049825230204,0.003605869540981616,0.408,40690,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,1.0,24,0.05
+E3,0.7,selective_risk,random,-0.03077142857142859,-0.03472244921812578,-0.026637759525612113,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.7,selective_risk,confidence,-0.009154761904761916,-0.010672322913145172,-0.007744173679426345,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.7,fpr_accepted,random,0.017989586703747923,0.014636592466781222,0.02145838515400495,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.7,fpr_accepted,confidence,-0.0006953926732505694,-0.0012318866881337403,-0.0003237103888811085,0.0055,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.066,24,0.05
+E3,0.8,selective_risk,random,-0.028900000000000037,-0.033165274876195666,-0.02472619371352578,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.8,selective_risk,confidence,-0.016097916666666684,-0.01888373819892901,-0.013612472605982508,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.8,fpr_accepted,random,0.009984682905982034,0.008218541072445129,0.011773041932034259,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.8,fpr_accepted,confidence,-0.001223516236235754,-0.0019762916101358037,-0.0005934897947410285,0.002,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.026000000000000002,24,0.05
+E3,0.9,selective_risk,random,-0.02424259259259262,-0.026912602420682028,-0.021787779103550394,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.9,selective_risk,confidence,-0.01534259259259263,-0.017153987444850458,-0.013517790758746295,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.9,fpr_accepted,random,0.0038766849890304045,0.003216909257105986,0.0045554908350277055,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05
+E3,0.9,fpr_accepted,confidence,-0.0010331137609277397,-0.0013977339765976094,-0.0006726595168021897,0.0005,112371,1999,3,exploratory_fixed_coverage,0,independent evaluation pending,0.012,24,0.05

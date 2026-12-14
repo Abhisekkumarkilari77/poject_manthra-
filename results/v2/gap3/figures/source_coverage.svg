@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" role="img" aria-labelledby="title desc">
+<title id="title">Source cutoffs and achieved coverage</title><desc id="desc">Mean target coverage by requested source level. Shading marks the 70–90% band.</desc>
+<rect width="1060" height="520" fill="#fafbfc"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#152c47">
+<text x="32" y="40" font-size="25" text-anchor="start" font-weight="700">Source cutoffs and achieved coverage</text>
+<text x="32" y="65" font-size="15" text-anchor="start" font-weight="400">Mean target coverage by requested source level. Shading marks the 70–90% band.</text>
+<polyline points="33.00,96.00 65.00,96.00" fill="none" stroke="#006e6a" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="75" y="101" font-size="14" text-anchor="start" font-weight="400">Group-weighted cutoff</text>
+<polyline points="263.00,96.00 295.00,96.00" fill="none" stroke="#b55021" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="305" y="101" font-size="14" text-anchor="start" font-weight="400">Original cutoff</text>
+<polyline points="493.00,96.00 525.00,96.00" fill="none" stroke="#667994" stroke-width="3" stroke-dasharray="3 5" stroke-linejoin="round"/>
+<text x="535" y="101" font-size="14" text-anchor="start" font-weight="400">Requested level</text>
+<text x="78" y="142" font-size="17" text-anchor="start" font-weight="600">E1   CIC → UNSW</text>
+<rect x="78" y="191.5" width="425" height="53" fill="#deefea"/>
+<polyline points="78.00,430.00 503.00,430.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="434.0" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<polyline points="78.00,377.00 503.00,377.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="381.0" font-size="13" text-anchor="end" font-weight="400">20%</text>
+<polyline points="78.00,324.00 503.00,324.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="328.0" font-size="13" text-anchor="end" font-weight="400">40%</text>
+<polyline points="78.00,271.00 503.00,271.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="275.0" font-size="13" text-anchor="end" font-weight="400">60%</text>
+<polyline points="78.00,218.00 503.00,218.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="222.0" font-size="13" text-anchor="end" font-weight="400">80%</text>
+<polyline points="78.00,165.00 503.00,165.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="68" y="169.0" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<text x="148.83333333333326" y="453" font-size="13" text-anchor="middle" font-weight="400">70%</text>
+<text x="290.50000000000006" y="453" font-size="13" text-anchor="middle" font-weight="400">80%</text>
+<text x="432.1666666666667" y="453" font-size="13" text-anchor="middle" font-weight="400">90%</text>
+<text x="290.5" y="486" font-size="15" text-anchor="middle" font-weight="600">Requested source level</text>
+<polyline points="148.83,244.50 290.50,218.00 432.17,191.50" fill="none" stroke="#667994" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round"/>
+<polyline points="148.83,315.67 290.50,277.50 432.17,220.67" fill="none" stroke="#b55021" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<circle cx="148.83333333333326" cy="315.6672780125994" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<circle cx="290.50000000000006" cy="277.4959311081961" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<circle cx="432.1666666666667" cy="220.6712861746749" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<polyline points="148.83,331.95 290.50,320.08 432.17,297.01" fill="none" stroke="#006e6a" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="148.83333333333326" cy="331.9505579037717" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+<circle cx="290.50000000000006" cy="320.08330094414487" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+<circle cx="432.1666666666667" cy="297.0139799834815" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+<text x="593" y="142" font-size="17" text-anchor="start" font-weight="600">E3   UNSW → CIC</text>
+<rect x="593" y="191.5" width="425" height="53" fill="#deefea"/>
+<polyline points="593.00,430.00 1018.00,430.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="434.0" font-size="13" text-anchor="end" font-weight="400">0%</text>
+<polyline points="593.00,377.00 1018.00,377.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="381.0" font-size="13" text-anchor="end" font-weight="400">20%</text>
+<polyline points="593.00,324.00 1018.00,324.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="328.0" font-size="13" text-anchor="end" font-weight="400">40%</text>
+<polyline points="593.00,271.00 1018.00,271.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="275.0" font-size="13" text-anchor="end" font-weight="400">60%</text>
+<polyline points="593.00,218.00 1018.00,218.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="222.0" font-size="13" text-anchor="end" font-weight="400">80%</text>
+<polyline points="593.00,165.00 1018.00,165.00" fill="none" stroke="#d6dfeb" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="583" y="169.0" font-size="13" text-anchor="end" font-weight="400">100%</text>
+<text x="663.8333333333333" y="453" font-size="13" text-anchor="middle" font-weight="400">70%</text>
+<text x="805.5" y="453" font-size="13" text-anchor="middle" font-weight="400">80%</text>
+<text x="947.1666666666667" y="453" font-size="13" text-anchor="middle" font-weight="400">90%</text>
+<text x="805.5" y="486" font-size="15" text-anchor="middle" font-weight="600">Requested source level</text>
+<polyline points="663.83,244.50 805.50,218.00 947.17,191.50" fill="none" stroke="#667994" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round"/>
+<polyline points="663.83,366.25 805.50,346.30 947.17,266.36" fill="none" stroke="#b55021" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<circle cx="663.8333333333333" cy="366.24585833333333" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<circle cx="805.5" cy="346.303725" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<circle cx="947.1666666666667" cy="266.3576416666667" r="4.8" stroke="white" stroke-width="1.4" fill="#b55021"/>
+<polyline points="663.83,310.51 805.50,279.64 947.17,236.63" fill="none" stroke="#006e6a" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round"/>
+<circle cx="663.8333333333333" cy="310.50620000000004" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+<circle cx="805.5" cy="279.64076666666665" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+<circle cx="947.1666666666667" cy="236.63126666666665" r="4.8" stroke="white" stroke-width="1.4" fill="#006e6a"/>
+</g></svg>
