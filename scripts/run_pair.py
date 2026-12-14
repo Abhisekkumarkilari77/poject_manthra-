@@ -53,6 +53,7 @@ from src.defense.selective_gate import (
 )
 from src.defense.uncertainty import uncertainty
 from src.evaluation.ablation import run_ablations
+from src.evaluation.cohort_evidence import feature_log
 from src.evaluation.metrics import classification_metrics, cost_metrics
 from src.evaluation.plotting import plot_rc
 from src.explainability.explanation_trigger import choose_tau_e, compare_strategies
@@ -658,6 +659,7 @@ def evaluate_target_pair(
     audit("final_evaluation", t_test)
 
     dec = system.decide(t_test.raw)
+    masks = {"hard_invalid": dec["hard_invalid"]}
     if attack_categories is not None:
         from sklearn.metrics import classification_report, confusion_matrix
 
@@ -670,6 +672,11 @@ def evaluate_target_pair(
             raise ValueError("Target attack categories and target rows must align.")
         pd.DataFrame(
             {
+                "target_row_index": np.arange(len(t_test.y)),
+                "accept": dec["accept"],
+                "hard_invalid": dec["hard_invalid"],
+                "risk": dec["R"],
+                **src_bundle.get("lineage", {}),
                 "actual_label": t_test.y,
                 "attack_probability": dec["p"],
                 "predicted_label": dec["label"],
@@ -734,9 +741,11 @@ def evaluate_target_pair(
         dec["p"],
         dec["R"],
         dec["hard_invalid"],
-        system.cfg.tau,
+        system.cfg.tau, masks=masks,
         threshold=system.cfg.threshold,
     )
+    if not np.array_equal(masks["main"], dec["accept"]):
+        raise ValueError("Deployment and evaluation gates disagree")
 
     transformed_names = system.pre.inner.get_feature_names_out().tolist()
     drift = WindowDriftMonitor(
@@ -777,7 +786,7 @@ def evaluate_target_pair(
             dec["D"],
             dec["V"],
             dec["hard_invalid"],
-            coverages=covs,
+            coverages=covs, masks=masks,
             target_cov_cal=float(exp_cfg.get("risk", {}).get("target_coverage", 0.8)),
             step=float(exp_cfg.get("risk", {}).get("simplex_step", 0.1)),
             threshold=system.cfg.threshold,
@@ -799,7 +808,7 @@ def evaluate_target_pair(
                 + system.cfg.weights[1] * src_bundle["D_val"]
                 + system.cfg.weights[2] * src_bundle["V_val"]
             ),
-            source_hard=src_bundle["hard_val"],
+            source_hard=src_bundle["hard_val"], masks=masks,
         )
         for r in selective_rows:
             r.update({"experiment": exp_id, "source": src, "target": tgt, "seed": seed})
@@ -809,7 +818,7 @@ def evaluate_target_pair(
                 t_test.y,
                 dec["p"],
                 dec["U"],
-                np.zeros_like(dec["hard_invalid"]),
+                dec["hard_invalid"],
                 threshold=system.cfg.threshold,
             )
             c_q, r_q = risk_coverage_curve(
@@ -832,9 +841,8 @@ def evaluate_target_pair(
 
     attack_rows = []
     attack_flow_rows = []
-    xai_latency_flow_rows = []
     adv_valid_raw = None
-    if stages & {"attacks", "xai", "all"}:
+    if stages & {"attacks", "all"}:
         acfg = exp_cfg.get("attacks", {})
         ctrl = active_controllable(src_bundle["s_train"].raw.columns)
         bounds = bounds_from_source(src_bundle["s_train"].raw, ctrl)
@@ -1078,7 +1086,8 @@ def evaluate_target_pair(
                                     {k: (None if pd.isna(v) else v.item() if hasattr(v, "item") else v)
                                      for k, v in x0.items()}
                                 ),
-                                "modified_features": json.dumps(
+                                "modified_features": feature_log(res["x"]),
+                                "raw_modified_features": json.dumps(
                                     {k: (None if pd.isna(v) else v.item() if hasattr(v, "item") else v)
                                      for k, v in res["x"].items()}
                                 ),
@@ -1167,6 +1176,37 @@ def evaluate_target_pair(
     else:
         adv_clean_raw = None
 
+    xai_rel_rows, xai_pair_rows, xai_lat_rows, xai_latency_flow_rows = evaluate_explanations(
+        exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, stages,
+        adv_valid_raw, adv_clean_raw, collected_adv_pairs if adv_valid_raw is not None else {},
+        attack_flow_rows,
+    )
+
+    ensure_dir("results/reports")
+    passed = leakage_report(f"results/reports/{exp_id}_s{seed}_leakage_audit.json")
+    if not passed:
+        raise RuntimeError(f"Leakage audit failed for {exp_id} seed={seed}")
+
+    return {
+        "main_row": main_row,
+        "ablation_rows": ablation_rows,
+        "selective_rows": selective_rows,
+        "acceptance_masks": masks,
+        "attack_rows": attack_rows,
+        "attack_flow_rows": attack_flow_rows,
+        "xai_latency_flow_rows": xai_latency_flow_rows,
+        "xai_rel_rows": xai_rel_rows,
+        "xai_pair_rows": xai_pair_rows,
+        "xai_lat_rows": xai_lat_rows,
+    }
+
+
+def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, stages,
+                          adv_valid_raw=None, adv_clean_raw=None, collected_adv_pairs=None,
+                          attack_flow_rows=None):
+    """Measure explanations on a frozen system, independently of model training."""
+    system = src_bundle["system"]
+    xai_latency_flow_rows = []
     xai_rel_rows = []
     xai_pair_rows = []
     xai_lat_rows = []
@@ -1193,13 +1233,23 @@ def evaluate_target_pair(
                 max_bg=int(xcfg.get("background", 200)),
                 seed=seed,
             )
+            # Deduplicate identical inputs only in offline reliability batches.
+            # Per-flow latency below always calls the explainer afresh.
+            def attribute(rows):
+                unique, inverse = np.unique(rows, axis=0, return_inverse=True)
+                chunks = []
+                for start in range(0, len(unique), 128):
+                    chunks.append(shap_exp.phi(unique[start:start + 128]))
+                    print(f"{exp_id} s{seed} SHAP {start + len(chunks[-1])}/{len(unique)}", flush=True)
+                return np.concatenate(chunks)[inverse.reshape(-1)]
+
             bg_mean = shap_exp.bg.mean(axis=0)
             k_top = int(xcfg.get("top_k", 5))
             from src.explainability.shap_conditions import CONDITION_NAMES, MIN_PAIRS
             from src.explainability.shap_pairing import shap_config_hash
             from joblib import hash as joblib_hash
 
-            model_hash_xai = hashlib.sha256(
+            model_hash_xai = src_bundle.get("lineage", {}).get("model_hash") or hashlib.sha256(
                 joblib_hash(system.clf).encode("utf-8")
             ).hexdigest()
             feature_names = list(t_test.raw.columns)
@@ -1222,7 +1272,7 @@ def evaluate_target_pair(
             raw_clean_src = source_val_raw.iloc[clean_source_idx].reset_index(drop=True)
             if len(raw_clean_src):
                 X_clean_src = system.pre.transform(raw_clean_src)
-                phi_clean_src = shap_exp.phi(X_clean_src)
+                phi_clean_src = attribute(X_clean_src)
             else:
                 X_clean_src = np.empty((0, len(shap_exp.bg[0])))
                 phi_clean_src = np.empty_like(X_clean_src)
@@ -1253,8 +1303,12 @@ def evaluate_target_pair(
                     pd.concat(clean_noise_raw, ignore_index=True)
                 )
                 X_noisy = system.pre.transform(pd.concat(noisy_raw, ignore_index=True))
-                phi_noisy = shap_exp.phi(X_noisy)
-                phi_clean_noise = shap_exp.phi(X_clean_noise)
+                phi_noisy = attribute(X_noisy)
+                # Reuse exactly the same clean source attributions for matched IDs.
+                positions = np.searchsorted(clean_source_idx, noise_source_ids)
+                if not np.array_equal(X_clean_src[positions], X_clean_noise):
+                    raise ValueError("Clean source pair alignment changed")
+                phi_clean_noise = phi_clean_src[positions]
             else:
                 X_clean_noise = X_noisy = np.empty((0, len(shap_exp.bg[0])))
                 phi_noisy = phi_clean_noise = np.empty_like(X_noisy)
@@ -1262,7 +1316,7 @@ def evaluate_target_pair(
             # Compare target explanations with matched nearest source examples.
             X_tgt_sub = t_test.X[sub_idx]
             raw_tgt_sub = t_test.raw.iloc[sub_idx].reset_index(drop=True)
-            phi_tgt = shap_exp.phi(X_tgt_sub) if len(X_tgt_sub) else np.empty_like(X_tgt_sub)
+            phi_tgt = attribute(X_tgt_sub) if len(X_tgt_sub) else np.empty_like(X_tgt_sub)
             from sklearn.neighbors import NearestNeighbors
 
             nearest_source = NearestNeighbors(n_neighbors=1).fit(src_bundle["s_train"].X)
@@ -1270,7 +1324,7 @@ def evaluate_target_pair(
                 X_tgt_sub, return_distance=False
             )[:, 0]
             phi_source_match = (
-                shap_exp.phi(src_bundle["s_train"].X[source_match_idx])
+                attribute(src_bundle["s_train"].X[source_match_idx])
                 if len(source_match_idx) else np.empty_like(X_tgt_sub)
             )
 
@@ -1313,6 +1367,8 @@ def evaluate_target_pair(
                 )
 
             for cond in CONDITION_NAMES:
+                if cond == "valid_adversarial" and not stages.intersection({"all", "attacks"}):
+                    continue
                 (
                     Xc, phic, phi_ref, original_ids, modified_ids,
                     validity, invalid_pair_count,
@@ -1359,6 +1415,9 @@ def evaluate_target_pair(
                         "target": tgt,
                         "seed": seed,
                         "condition": cond,
+                        "model_hash": model_hash_xai,
+                        "feature_mapping_hash": feature_hash_xai,
+                        "shap_config_hash": shap_hash,
                         "condition_status": (
                             "complete" if usable_count >= MIN_PAIRS else "insufficient_samples"
                         ),
@@ -1420,22 +1479,7 @@ def evaluate_target_pair(
                 "SHAP reliability and latency evidence requires SHAP dependencies."
             ) from exc
 
-    ensure_dir("results/reports")
-    passed = leakage_report(f"results/reports/{exp_id}_s{seed}_leakage_audit.json")
-    if not passed:
-        raise RuntimeError(f"Leakage audit failed for {exp_id} seed={seed}")
-
-    return {
-        "main_row": main_row,
-        "ablation_rows": ablation_rows,
-        "selective_rows": selective_rows,
-        "attack_rows": attack_rows,
-        "attack_flow_rows": attack_flow_rows,
-        "xai_latency_flow_rows": xai_latency_flow_rows,
-        "xai_rel_rows": xai_rel_rows,
-        "xai_pair_rows": xai_pair_rows,
-        "xai_lat_rows": xai_lat_rows,
-    }
+    return xai_rel_rows, xai_pair_rows, xai_lat_rows, xai_latency_flow_rows
 
 
 def main() -> None:

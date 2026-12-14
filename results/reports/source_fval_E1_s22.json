@@ -2,33 +2,34 @@
   "experiment": "E1",
   "seed": 22,
   "role": "source_final_validation",
-  "threshold": 0.44,
+  "threshold": 0.51,
   "risk_weights": [
-    0.9,
+    0.4,
     0.1,
-    0.0
+    0.5
   ],
-  "risk_threshold": 0.39424240589141846,
-  "explanation_threshold": 0.39424240589141846,
+  "risk_threshold": 0.21768508851528168,
+  "explanation_threshold": 0.21768508851528168,
   "classification_metrics": {
-    "accuracy": 0.9064600260808506,
-    "precision": 0.9183880113406238,
-    "recall": 0.5768252353090817,
-    "f1": 0.70859375,
-    "macro_f1": 0.8264410977267296,
-    "attack_recall": 0.5768252353090817,
-    "fpr": 0.012588242643843318,
-    "fnr": 0.42317476469091836,
-    "roc_auc": 0.9545930796430211,
-    "pr_auc": 0.8243282342570786
+    "accuracy": 0.9092687330725249,
+    "precision": 0.9357289527720739,
+    "recall": 0.5796235054693463,
+    "f1": 0.7158341187558906,
+    "macro_f1": 0.8309251166742748,
+    "attack_recall": 0.5796235054693463,
+    "fpr": 0.009776972574498657,
+    "fnr": 0.4203764945306538,
+    "roc_auc": 0.9588083597584032,
+    "pr_auc": 0.8394744203760985
   },
   "selective_metrics": {
-    "coverage": 0.7506269435249273,
-    "selective_risk": 0.010356808766537485,
-    "fpr_accepted": 0.005185959208947715,
-    "fpr_all": 0.012588242643843318,
-    "attack_recall_accepted": 0.95699975568043,
-    "n_accepted": 29932,
-    "n_inspect": 9944
+    "risk_status": "defined",
+    "coverage": 0.7478683920152472,
+    "selective_risk": 0.008450137482395547,
+    "fpr_accepted": 0.003395585738539898,
+    "fpr_all": 0.009776972574498657,
+    "attack_recall_accepted": 0.9580133128520225,
+    "n_accepted": 29822,
+    "n_inspect": 10054
   }
 }

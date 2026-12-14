@@ -33,6 +33,7 @@ def run_ablations(
     target_cov_cal: float = 0.8,
     step: float = 0.1,
     threshold: float = 0.5,
+    masks: dict | None = None,
 ) -> tuple[list[dict], dict]:
     """Calibrate A1-A7 and coverage cutoffs on source_val, then evaluate target."""
     rows = []
@@ -53,15 +54,15 @@ def run_ablations(
         calibrated[name] = cal
         w = cal["weights"]
         R_tgt = w[0] * U_tgt + w[1] * D_tgt + w[2] * V_tgt
-        hard_eff = hard_tgt if mask[2] else np.zeros_like(hard_tgt, dtype=bool)
+        # Ablate the soft V score only. Every gate rejects hard-invalid rows.
 
         # Evaluate at frozen source-calibrated tau
         res_frozen = evaluate_selective(
             y_tgt,
             p_tgt,
             R_tgt,
-            hard_eff,
-            cal["tau"],
+            hard_tgt,
+            cal["tau"], masks=masks, mask_id=f"{name}_frozen",
             threshold=threshold,
         )
         rows.append(
@@ -78,10 +79,9 @@ def run_ablations(
 
         # Freeze coverage thresholds on source validation before target evaluation.
         for cov in coverages:
-            source_hard = hard_val if mask[2] else np.zeros_like(hard_val, dtype=bool)
             _, tau_cov, source_coverage = selective_risk_at_coverage(
                 w[0] * U_val + w[1] * D_val + w[2] * V_val,
-                source_hard,
+                hard_val,
                 correct_val,
                 cov,
             )
@@ -89,8 +89,8 @@ def run_ablations(
                 y_tgt,
                 p_tgt,
                 R_tgt,
-                hard_eff,
-                tau_cov,
+                hard_tgt,
+                tau_cov, masks=masks, mask_id=f"{name}_{cov}",
                 threshold=threshold,
             )
             rows.append(

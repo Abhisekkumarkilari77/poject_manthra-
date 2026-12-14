@@ -90,6 +90,7 @@ def compare_strategies(
     np.random.default_rng(seed).shuffle(strategies)
     reference_inspected = None
     for position, strategy in enumerate(strategies):
+        print(f"{experiment} s{seed} measuring {strategy} on {len(X)} rows", flush=True)
         inspected = []
         requested = []
         profiler = LatencyProfiler(experiment, seed, strategy)

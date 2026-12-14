@@ -3,7 +3,7 @@
   "sklearn": "1.9.1",
   "numpy": "2.0.2",
   "pandas": "3.1.1",
-  "git_commit": "8541181",
+  "git_commit": "311ef01",
   "source_fpr_cap": 0.05,
   "seeds": [
     11,
@@ -17,14 +17,24 @@
   ],
   "blocked_experiments": [
     "E5",
+    "E6",
     "E2",
-    "E4",
-    "E6"
+    "E4"
   ],
   "blocked_reason": "ToN-IoT stream listing failed: truncated input (1127 entries listed before error)",
   "archive_integrity": {
     "cic": "crc_passed",
     "unsw": "stream_listing_passed_sha256_recorded_no_full_crc",
     "ton": "stream_listing_FAILED_truncated_BLOCKED"
-  }
+  },
+  "experiments": [
+    "E1",
+    "E3"
+  ],
+  "gaps": [
+    2,
+    3,
+    7
+  ],
+  "data_mode": "real"
 }

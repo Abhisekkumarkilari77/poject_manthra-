@@ -1,0 +1,34 @@
+{
+  "experiment": "E3",
+  "seed": 11,
+  "role": "source_final_validation",
+  "threshold": 0.96,
+  "risk_weights": [
+    0.1,
+    0.0,
+    0.9
+  ],
+  "risk_threshold": 0.027220139279961586,
+  "explanation_threshold": 0.027220139279961586,
+  "classification_metrics": {
+    "accuracy": 0.48420524326877656,
+    "precision": 0.9662664379645511,
+    "recall": 0.1630251290213669,
+    "f1": 0.27898147001774587,
+    "macro_f1": 0.4387346391294806,
+    "attack_recall": 0.1630251290213669,
+    "fpr": 0.008980896567470888,
+    "fnr": 0.8369748709786331,
+    "roc_auc": 0.8612867572359544,
+    "pr_auc": 0.8624403717641997
+  },
+  "selective_metrics": {
+    "coverage": 0.41456069910250354,
+    "selective_risk": 0.1535393818544367,
+    "fpr_accepted": 0.01368274582560297,
+    "fpr_all": 0.008980896567470888,
+    "attack_recall_accepted": 0.6238464377999262,
+    "n_accepted": 14042,
+    "n_inspect": 19830
+  }
+}

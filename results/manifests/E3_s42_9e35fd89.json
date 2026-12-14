@@ -1,0 +1,900 @@
+{
+  "schema_version": 2,
+  "run_config": {
+    "experiment_config": {
+      "seeds": [
+        11,
+        22,
+        42
+      ],
+      "val_size": 0.2,
+      "test_size_within": 0.0,
+      "max_rows_per_dataset": 200000,
+      "source_fpr_cap": 0.05,
+      "verified_datasets": [
+        "cic",
+        "unsw"
+      ],
+      "blocked_datasets": [
+        "ton"
+      ],
+      "blocked_reason": "ToN-IoT stream listing failed: truncated input (1127 entries listed before error)",
+      "datasets": [
+        "cic",
+        "unsw",
+        "ton"
+      ],
+      "experiments": {
+        "E1": [
+          "cic",
+          "unsw"
+        ],
+        "E1-FE2": [
+          "cic",
+          "unsw"
+        ],
+        "E3": [
+          "unsw",
+          "cic"
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced"
+      },
+      "calibration": {
+        "method": "isotonic"
+      },
+      "risk": {
+        "target_coverage": 0.8,
+        "simplex_step": 0.1,
+        "domain_score": "knn",
+        "knn_k": 5,
+        "max_ref": 50000,
+        "shift_validation": false
+      },
+      "coverage_points": [
+        0.5,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "attacks": {
+        "types": [
+          "transfer",
+          "score",
+          "label"
+        ],
+        "budgets": [
+          25,
+          50,
+          100,
+          250
+        ],
+        "n_flows": 200,
+        "controllable": [
+          "flow_duration_s",
+          "fwd_packets",
+          "bwd_packets",
+          "fwd_bytes",
+          "bwd_bytes"
+        ]
+      },
+      "xai": {
+        "n_eval_flows": 2000,
+        "background": 200,
+        "top_k": 5,
+        "tau_e_budget": 0.2
+      },
+      "_synthetic": false,
+      "_archive_metadata": {
+        "unsw": {
+          "dataset_key": "unsw",
+          "dataset": "UNSW-NB15",
+          "archive": "Data_sets\\UNSW-NB15.zip",
+          "bytes": 20615186474,
+          "format": "streaming_zip",
+          "status": "valid",
+          "integrity_check": "stream_listing_passed",
+          "member_count": 739,
+          "csv_member_count": 54,
+          "selected_csv_member_count": 2,
+          "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+          "error": null
+        },
+        "cic": {
+          "dataset_key": "cic",
+          "dataset": "CIC-IDS2017",
+          "archive": "Data_sets\\CIC-IDS2017.zip",
+          "bytes": 235102953,
+          "format": "zip",
+          "status": "valid",
+          "integrity_check": "crc_passed",
+          "member_count": 9,
+          "csv_member_count": 8,
+          "selected_csv_member_count": 8,
+          "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+          "error": null
+        }
+      }
+    },
+    "dataset_config": {
+      "raw_root": "Data_sets",
+      "processed_root": "results/processed",
+      "quality_reports_root": "results/reports/quality_reports",
+      "dataset_audit_root": "results/dataset_audit",
+      "manifest_path": "results/reports/dataset_manifest.json",
+      "datasets": {
+        "cic": {
+          "name": "CIC-IDS2017",
+          "dir": "Data_sets/CIC-IDS2017.zip",
+          "archive_members": [
+            "MachineLearningCVE/*.csv"
+          ],
+          "source_url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+          "version": "2017-MachineLearningCSV",
+          "licence": "Check official UNB CIC terms before redistribution",
+          "citation": "Sharafaldin et al., ICISSP 2018",
+          "download_date": "",
+          "label_col": "Label",
+          "attack_cat_col": "Label",
+          "group_cols": [
+            "Flow ID",
+            "Src IP",
+            "Dst IP",
+            "Timestamp"
+          ]
+        },
+        "unsw": {
+          "name": "UNSW-NB15",
+          "dir": "Data_sets/UNSW-NB15.zip",
+          "archive_members": [
+            "*UNSW_NB15_testing-set.csv"
+          ],
+          "source_archive_members": [
+            "*UNSW_NB15_training-set.csv"
+          ],
+          "target_archive_members": [
+            "*UNSW_NB15_testing-set.csv"
+          ],
+          "source_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+          "version": "UNSW-NB15 CSV",
+          "licence": "Academic research use (verify UNSW terms)",
+          "citation": "Moustafa & Slay, MilCIS 2015",
+          "download_date": "",
+          "label_col": "label",
+          "attack_cat_col": "attack_cat",
+          "group_cols": [
+            "srcip",
+            "dstip",
+            "stime"
+          ]
+        },
+        "ton": {
+          "name": "ToN-IoT",
+          "dir": "Data_sets/ToN-IoT.zip",
+          "archive_members": [
+            "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv"
+          ],
+          "source_url": "https://research.unsw.edu.au/projects/toniot-datasets",
+          "version": "Train_Test_Network_dataset",
+          "licence": "Academic research use (verify UNSW terms)",
+          "citation": "Moustafa, IEEE Access / ToN-IoT",
+          "download_date": "",
+          "label_col": "label",
+          "attack_cat_col": "type",
+          "group_cols": [
+            "src_ip",
+            "dst_ip",
+            "ts"
+          ]
+        }
+      }
+    },
+    "model_config": {
+      "baselines": {
+        "decision_tree": {
+          "max_depth": 20,
+          "class_weight": "balanced"
+        },
+        "random_forest": {
+          "n_estimators": 200,
+          "max_depth": 20,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "class_weight": "balanced",
+          "n_jobs": 1
+        },
+        "logreg": {
+          "max_iter": 1000,
+          "class_weight": "balanced"
+        },
+        "linear_svm": {
+          "class_weight": "balanced",
+          "dual": false,
+          "cv": 3
+        },
+        "mlp": {
+          "hidden": [
+            128,
+            64
+          ],
+          "dropout": 0.2,
+          "epochs": 40,
+          "lr": 0.001,
+          "batch_size": 512,
+          "patience": 5
+        }
+      },
+      "tuning": {
+        "n_iter": 15,
+        "space": {
+          "n_estimators": [
+            100,
+            200,
+            400
+          ],
+          "max_depth": [
+            10,
+            20,
+            30,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            5
+          ],
+          "max_features": [
+            "sqrt",
+            0.3,
+            0.5
+          ]
+        }
+      }
+    },
+    "mapping": {
+      "datasets": [
+        "cic",
+        "unsw",
+        "ton"
+      ],
+      "label_mapping": {
+        "cic": {
+          "column": "Label",
+          "benign_values": [
+            "BENIGN"
+          ]
+        },
+        "unsw": {
+          "column": "label",
+          "benign_values": [
+            0,
+            "0"
+          ]
+        },
+        "ton": {
+          "column": "label",
+          "benign_values": [
+            0,
+            "0"
+          ]
+        }
+      },
+      "common_features": {
+        "flow_duration_s": {
+          "columns": {
+            "cic": "Flow Duration",
+            "unsw": "dur",
+            "ton": "duration"
+          },
+          "scale": {
+            "cic": 1e-06,
+            "unsw": 1.0,
+            "ton": 1.0
+          },
+          "dtype": "float32",
+          "unit": "seconds",
+          "status": {
+            "cic": "transformable",
+            "unsw": "equivalent",
+            "ton": "equivalent"
+          },
+          "allowed_range": [
+            0.0,
+            null
+          ],
+          "notes": "CIC-IDS2017 Flow Duration is in microseconds; UNSW/ToN are in seconds (verify on raw files)."
+        },
+        "fwd_packets": {
+          "columns": {
+            "cic": "Total Fwd Packets",
+            "unsw": "spkts",
+            "ton": "src_pkts"
+          },
+          "dtype": "float32",
+          "unit": "packets",
+          "status": {
+            "cic": "transformable",
+            "unsw": "equivalent",
+            "ton": "needs_verification"
+          },
+          "allowed_range": [
+            0,
+            null
+          ],
+          "notes": "Directional packet counts; CIC forward is aligned to UNSW source-to-destination packets. No unit conversion."
+        },
+        "bwd_packets": {
+          "columns": {
+            "cic": "Total Backward Packets",
+            "unsw": "dpkts",
+            "ton": "dst_pkts"
+          },
+          "dtype": "float32",
+          "unit": "packets",
+          "status": {
+            "cic": "transformable",
+            "unsw": "equivalent",
+            "ton": "needs_verification"
+          },
+          "allowed_range": [
+            0,
+            null
+          ],
+          "notes": "Directional packet counts; CIC backward is aligned to UNSW destination-to-source packets. No unit conversion."
+        },
+        "fwd_bytes": {
+          "columns": {
+            "cic": "Total Length of Fwd Packets",
+            "unsw": "sbytes",
+            "ton": "src_bytes"
+          },
+          "dtype": "float32",
+          "unit": "bytes",
+          "status": {
+            "cic": "needs_verification",
+            "unsw": "needs_verification",
+            "ton": "needs_verification"
+          },
+          "allowed_range": [
+            0,
+            null
+          ],
+          "notes": "Verify payload bytes vs IP-level bytes across CICFlowMeter, Argus/Bro, and Zeek."
+        },
+        "bwd_bytes": {
+          "columns": {
+            "cic": "Total Length of Bwd Packets",
+            "unsw": "dbytes",
+            "ton": "dst_bytes"
+          },
+          "dtype": "float32",
+          "unit": "bytes",
+          "status": {
+            "cic": "needs_verification",
+            "unsw": "needs_verification",
+            "ton": "needs_verification"
+          },
+          "allowed_range": [
+            0,
+            null
+          ],
+          "notes": "Verify payload bytes vs IP-level bytes."
+        },
+        "protocol": {
+          "columns": {
+            "cic": "Protocol",
+            "unsw": "proto",
+            "ton": "proto"
+          },
+          "value_map": {
+            "cic": {
+              "6": "tcp",
+              "17": "udp",
+              "1": "icmp"
+            },
+            "unsw": {
+              "tcp": "tcp",
+              "udp": "udp",
+              "icmp": "icmp"
+            },
+            "ton": {
+              "tcp": "tcp",
+              "udp": "udp",
+              "icmp": "icmp"
+            }
+          },
+          "dtype": "category",
+          "unit": "IANA protocol",
+          "status": {
+            "cic": "needs_verification",
+            "unsw": "equivalent",
+            "ton": "equivalent"
+          },
+          "notes": "MachineLearningCSV.zip has no Protocol column; verify against another CIC archive before using. UNSW/ToN use lowercase strings."
+        }
+      },
+      "derived": {
+        "total_packets": "fwd_packets + bwd_packets",
+        "total_bytes": "fwd_bytes + bwd_bytes",
+        "packet_rate": "total_packets / max(flow_duration_s, 1e-6)",
+        "byte_rate": "total_bytes / max(flow_duration_s, 1e-6)",
+        "fwd_bwd_pkt_ratio": "fwd_packets / (bwd_packets + 1)",
+        "packet_asymmetry": "fwd_packets - bwd_packets",
+        "forward_packet_ratio": "fwd_packets / total_packets; NaN when total_packets is zero",
+        "backward_packet_ratio": "bwd_packets / total_packets; NaN when total_packets is zero",
+        "log_duration": "log1p(max(flow_duration_s, 0))",
+        "log_total_packets": "log1p(max(total_packets, 0))"
+      },
+      "derived_metadata": {
+        "total_packets": {
+          "unit": "packets per flow",
+          "inputs": [
+            "fwd_packets",
+            "bwd_packets"
+          ]
+        },
+        "packet_asymmetry": {
+          "unit": "signed packets per flow",
+          "inputs": [
+            "fwd_packets",
+            "bwd_packets"
+          ]
+        },
+        "forward_packet_ratio": {
+          "unit": "fraction",
+          "inputs": [
+            "fwd_packets",
+            "total_packets"
+          ]
+        },
+        "backward_packet_ratio": {
+          "unit": "fraction",
+          "inputs": [
+            "bwd_packets",
+            "total_packets"
+          ]
+        },
+        "log_duration": {
+          "unit": "log(seconds)",
+          "inputs": [
+            "flow_duration_s"
+          ]
+        },
+        "log_total_packets": {
+          "unit": "log(packets)",
+          "inputs": [
+            "total_packets"
+          ]
+        },
+        "packet_rate": {
+          "unit": "packets per second",
+          "inputs": [
+            "total_packets",
+            "flow_duration_s"
+          ]
+        },
+        "compatibility": "Formula is shared; validity still depends on semantic compatibility of each input feature."
+      },
+      "used": [
+        "flow_duration_s"
+      ]
+    },
+    "constraints": {
+      "rules": [
+        {
+          "name": "nonneg_duration",
+          "critical": true,
+          "applies": "True",
+          "check": "flow_duration_s >= 0"
+        },
+        {
+          "name": "nonneg_counts",
+          "critical": true,
+          "applies": "True",
+          "check": "(fwd_packets >= 0) & (bwd_packets >= 0)"
+        },
+        {
+          "name": "nonneg_bytes",
+          "critical": true,
+          "applies": "True",
+          "check": "(fwd_bytes >= 0) & (bwd_bytes >= 0)"
+        },
+        {
+          "name": "bytes_ge_packets",
+          "critical": false,
+          "applies": "fwd_packets > 0",
+          "check": "fwd_bytes >= fwd_packets"
+        },
+        {
+          "name": "rate_consistency",
+          "critical": false,
+          "applies": "flow_duration_s > 1e-6",
+          "check": "packet_rate >= 0"
+        },
+        {
+          "name": "known_protocol",
+          "critical": false,
+          "applies": "True",
+          "check": "protocol.isin(['tcp', 'udp', 'icmp'])"
+        }
+      ]
+    },
+    "sampling_seed": 11,
+    "synthetic_rows": null,
+    "requested_gaps": [
+      2,
+      3,
+      7
+    ],
+    "policy": {
+      "weights": [
+        0.9,
+        0.1,
+        0.0
+      ],
+      "tau": 0.2718038260936737,
+      "tau_e": 0.2718038260936737,
+      "threshold": 0.95
+    },
+    "split": {
+      "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+      "source_rows": 175341,
+      "tag": "E3_unsw",
+      "seed": 42,
+      "files": {
+        "train": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_train_idx.npy",
+          "sha256": "5b8dca8d0c04944852976e37989c6d84305dd3b93464ad32872df1f2d48f2793",
+          "rows": 104726
+        },
+        "calibration": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_cal_idx.npy",
+          "sha256": "dec2afcb14841dca9936b17c9241755fd0ce8d12d8c3c5ef524b7e50e384ac88",
+          "rows": 17800
+        },
+        "selection": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_sel_idx.npy",
+          "sha256": "fef9c96496b84249e64aa14374b772eace7726640b5ce22acf2766389e6b8d7c",
+          "rows": 16649
+        },
+        "final_validation": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_fval_idx.npy",
+          "sha256": "7d3817fb837ddaff6cc73d54b324f669af357ebd2d5bdaf5b9295b5481e78ae7",
+          "rows": 36166
+        },
+        "preprocessor": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_preprocessor.joblib",
+          "sha256": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+          "fit_rows": 104726
+        }
+      }
+    },
+    "model_parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 20,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "feature_order": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "total_packets",
+      "packet_rate",
+      "fwd_bwd_pkt_ratio"
+    ],
+    "threshold": 0.95,
+    "selected_threshold": 0.95,
+    "source_selection_fpr": 0.0031232776042623553,
+    "source_validation_fpr": 0.003418329637841833,
+    "risk_weights": [
+      0.9,
+      0.1,
+      0.0
+    ],
+    "risk_threshold": 0.2718038260936737
+  },
+  "run_id": "9e35fd89-b3f9-4fc8-92b6-78c55fb8b063",
+  "experiment": "E3",
+  "seed": 42,
+  "source": "unsw",
+  "target": "cic",
+  "status": "completed",
+  "created_at": "2026-12-14T03:35:01Z",
+  "completed_at": "2026-12-14T03:35:26Z",
+  "model_hash": "76dde7d36c1dd60c6788b1cb0943b89189f9017eb8b9606d391885e109984177",
+  "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+  "configuration_hash": "51d5618ebfaa481dd88ef90bcbd5897441ca70bedee423c2612de994d8241ab0",
+  "source_split_hash": "62037db774f07d6677947c481fb24a51250abe4157941d877c676ea280ee9a48",
+  "source_split_manifest": {
+    "tag": "E3_unsw",
+    "seed": 42,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 104726,
+        "attack": 70525,
+        "normal": 34201,
+        "attack_prevalence": 0.6734239825831216,
+        "unique_duplicate_groups": 46391,
+        "duplicate_group_hash_sha256": "1cc0f28fb3ed62d35ccc809125306213469824eac768844b158638d351d55637"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 17800,
+        "attack": 12268,
+        "normal": 5532,
+        "attack_prevalence": 0.6892134831460675,
+        "unique_duplicate_groups": 7731,
+        "duplicate_group_hash_sha256": "ab6244cd1341f549cf19293702664b5b8c198698dfd22bf674d95b2e3cb996ac"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 16649,
+        "attack": 11206,
+        "normal": 5443,
+        "attack_prevalence": 0.6730734578653372,
+        "unique_duplicate_groups": 7732,
+        "duplicate_group_hash_sha256": "b785c8fc6d4a63b5556bb2a5609f8ec7abdf3138021780523fafbc06a1ca1abc"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 36166,
+        "attack": 25342,
+        "normal": 10824,
+        "attack_prevalence": 0.7007133772051097,
+        "unique_duplicate_groups": 15465,
+        "duplicate_group_hash_sha256": "a6777566990deeca207cfa39bf79dd4b3f12c4dfe40d5c661f8c69dfac627d23"
+      }
+    },
+    "bundle": {
+      "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+      "source_rows": 175341,
+      "tag": "E3_unsw",
+      "seed": 42,
+      "files": {
+        "train": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_train_idx.npy",
+          "sha256": "5b8dca8d0c04944852976e37989c6d84305dd3b93464ad32872df1f2d48f2793",
+          "rows": 104726
+        },
+        "calibration": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_cal_idx.npy",
+          "sha256": "dec2afcb14841dca9936b17c9241755fd0ce8d12d8c3c5ef524b7e50e384ac88",
+          "rows": 17800
+        },
+        "selection": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_sel_idx.npy",
+          "sha256": "fef9c96496b84249e64aa14374b772eace7726640b5ce22acf2766389e6b8d7c",
+          "rows": 16649
+        },
+        "final_validation": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_fval_idx.npy",
+          "sha256": "7d3817fb837ddaff6cc73d54b324f669af357ebd2d5bdaf5b9295b5481e78ae7",
+          "rows": 36166
+        },
+        "preprocessor": {
+          "cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+          "source_rows": 175341,
+          "tag": "E3_unsw",
+          "seed": 42,
+          "filename": "E3_unsw_s42_4way_preprocessor.joblib",
+          "sha256": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+          "fit_rows": 104726
+        }
+      }
+    }
+  },
+  "archive_hashes": {
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\UNSW-NB15.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": null
+    },
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\CIC-IDS2017.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": null
+    }
+  },
+  "attack_config": {
+    "types": [
+      "transfer",
+      "score",
+      "label"
+    ],
+    "budgets": [
+      25,
+      50,
+      100,
+      250
+    ],
+    "n_flows": 200,
+    "controllable": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes"
+    ]
+  },
+  "xai_config": {
+    "n_eval_flows": 2000,
+    "background": 200,
+    "top_k": 5,
+    "tau_e_budget": 0.2
+  },
+  "risk_config": {
+    "weights": [
+      0.9,
+      0.1,
+      0.0
+    ],
+    "tau": 0.2718038260936737,
+    "tau_e": 0.2718038260936737,
+    "threshold": 0.95
+  },
+  "software_versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "torch": "2.15.0",
+    "shap": "0.51.0"
+  },
+  "git_commit": "311ef01",
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpu_count": 8,
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "output_hashes": {
+    "evaluation_inputs": "c236b7efb5597211f8aa57ceff8e3cec94d2bd8f460e52c8f8624824dd671e9c",
+    "acceptance_masks": "9affaaffabb062c590bb47c64b7e35d8b05fe70e417103f960b72e180ab4e97e",
+    "main_results": "86cbc64131e291aefd3ea8aaae31a54d64a07ccac715df69f2d6303e3192d756",
+    "within_results": "2b009db751a743131c3b347a0d731d4b1146e9278b52b2e736f0c27693de2857",
+    "feature_compatibility": "76b753ec461464160dd6e0b440801c8f67363ec6b23c1a7b589d1a230f443449",
+    "domain_shift_report": "471c0383892e3162a49d7f6f8f89b8806b17aad79d45f910190293d19f7fffbb",
+    "ablation_results": "d9ff70f96c1a5b8c554b96b9a28c9c3f74c1a0f1659d8a164c9b6078b04ff279",
+    "selective_results": "23f876e4ab0f9992551023b29e075f984aa89c62165b28b0a3caf751fbe62bb3",
+    "leakage_audit": "a18903b1ba386bdeabc0f74c1a31134f5a695d745558664db70774b7864ee933",
+    "target_predictions": "b262dc800ddf75e7c4b864d8b39d2dbc417da43f1ef888efa171e18b8766535e",
+    "partition_train": "5b8dca8d0c04944852976e37989c6d84305dd3b93464ad32872df1f2d48f2793",
+    "partition_calibration": "dec2afcb14841dca9936b17c9241755fd0ce8d12d8c3c5ef524b7e50e384ac88",
+    "partition_selection": "fef9c96496b84249e64aa14374b772eace7726640b5ce22acf2766389e6b8d7c",
+    "partition_final_validation": "7d3817fb837ddaff6cc73d54b324f669af357ebd2d5bdaf5b9295b5481e78ae7",
+    "partition_preprocessor": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+    "split_manifest": "76e4680121c57ce08f0bf6f80944d67290fe48807ed62aa2da0785a5015b7d9e",
+    "model_preprocessor": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+    "model_domain": "ad4af0dffb3720243a4c2c950a402c19e0d6a8d4a24e9387eb1540612d1e9645",
+    "model_risk": "4f34167b006da1650552ef0766068c0517d6a7e0de97aca7c00fccc5439f566b",
+    "model_rf": "76dde7d36c1dd60c6788b1cb0943b89189f9017eb8b9606d391885e109984177",
+    "model_calibrator": "69f2eebaa96433d17b97eecc94977ded272439d7d0bebdc4b0adef0258b6d65c",
+    "source_predictions": "eb90ac2331b2a8fc0dd175292e985c1a8bf45284f92b04a3f6e69decc251cdc8",
+    "run_metadata": "f2a330eb09826879c9edcec5f32576b2d95468f520660317b58f9cdd1804beec"
+  },
+  "output_paths": {
+    "evaluation_inputs": "evaluation_inputs.npz",
+    "acceptance_masks": "acceptance_masks.npz",
+    "main_results": "tables/main_results.csv",
+    "within_results": "tables/within_results.csv",
+    "feature_compatibility": "tables/feature_compatibility.csv",
+    "domain_shift_report": "tables/domain_shift_report.csv",
+    "ablation_results": "tables/ablation_results.csv",
+    "selective_results": "tables/selective_results.csv",
+    "leakage_audit": "records/E3_s42_leakage_audit.json",
+    "target_predictions": "release/E3_s42.csv",
+    "partition_train": "processed/E3_unsw_s42_4way_train_idx.npy",
+    "partition_calibration": "processed/E3_unsw_s42_4way_cal_idx.npy",
+    "partition_selection": "processed/E3_unsw_s42_4way_sel_idx.npy",
+    "partition_final_validation": "processed/E3_unsw_s42_4way_fval_idx.npy",
+    "partition_preprocessor": "processed/E3_unsw_s42_4way_preprocessor.joblib",
+    "split_manifest": "processed/E3_unsw_s42_4way_split_manifest.json",
+    "model_preprocessor": "model/preprocessor.joblib",
+    "model_domain": "model/domain_ref.joblib",
+    "model_risk": "model/risk_config.json",
+    "model_rf": "model/rf.joblib",
+    "model_calibrator": "model/calibrator.joblib",
+    "source_predictions": "source_predictions.csv",
+    "run_metadata": "run.json"
+  },
+  "run_directory": "results/runs/gap_evidence/E3_s42/9e35fd89-b3f9-4fc8-92b6-78c55fb8b063",
+  "data_mode": "real",
+  "archive_integrity_status": {
+    "unsw": "stream_listing_passed",
+    "cic": "crc_passed"
+  },
+  "required_outputs": [
+    "ablation_results",
+    "acceptance_masks",
+    "domain_shift_report",
+    "feature_compatibility",
+    "leakage_audit",
+    "main_results",
+    "model_calibrator",
+    "model_rf",
+    "run_metadata",
+    "selective_results",
+    "source_predictions",
+    "split_manifest",
+    "target_predictions",
+    "within_results"
+  ]
+}

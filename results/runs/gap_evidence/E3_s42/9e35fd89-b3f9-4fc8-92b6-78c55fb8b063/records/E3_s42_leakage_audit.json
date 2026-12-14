@@ -1,0 +1,109 @@
+{
+  "n_events": 17,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1797219280.1759274,
+      "event": "preprocessing_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797219280.4379804,
+      "event": "forest_training",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797219297.7483056,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797219298.0725095,
+      "event": "classification_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219298.8701534,
+      "event": "final_evaluation",
+      "split": "E3_unsw_fval",
+      "role": "source_final_validation"
+    },
+    {
+      "t": 1797219298.8701534,
+      "event": "domain_ref_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797219298.8701534,
+      "event": "domain_norm_fit",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219299.9703865,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219300.020317,
+      "event": "explanation_trigger_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219302.217308,
+      "event": "final_evaluation",
+      "split": "cic_test",
+      "role": "target_test"
+    },
+    {
+      "t": 1797219315.0861197,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.1193829,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.1527743,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.1866443,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.2192545,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.2579472,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219315.3054156,
+      "event": "risk_weight_calibration",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    }
+  ]
+}

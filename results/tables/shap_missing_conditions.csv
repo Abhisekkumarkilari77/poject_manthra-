@@ -1,1 +1,7 @@
-
+experiment,seed,missing_condition,matched_pairs,required_pairs
+E1,11,valid_adversarial,0,100
+E1,22,valid_adversarial,0,100
+E1,42,valid_adversarial,0,100
+E3,11,valid_adversarial,0,100
+E3,22,valid_adversarial,0,100
+E3,42,valid_adversarial,0,100

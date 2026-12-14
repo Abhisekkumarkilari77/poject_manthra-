@@ -58,6 +58,11 @@ def _check_timing_tables(summary, flows):
 def freeze_tables(manifest, run_dir, result, gaps):
     """Persist original rows before aggregate joins can change types or membership."""
     tables = {"main_results": [result["main_row"]]}
+    if "within_row" in result:
+        tables["within_results"] = [result["within_row"]]
+    for key in ("feature_compatibility", "domain_shift_report"):
+        if key in result:
+            tables[key] = result[key]
     if 2 in gaps:
         tables["ablation_results"] = result["ablation_rows"]
     if 3 in gaps:
@@ -65,7 +70,7 @@ def freeze_tables(manifest, run_dir, result, gaps):
     if gaps & {4, 5}:
         tables["attack_results"] = result["attack_rows"]
         tables["attack_flow_results"] = result["attack_flow_rows"]
-    if 5 in gaps:
+    if 5 in gaps or (6 in gaps and result.get("xai_rel_rows")):
         tables["shap_reliability"] = result["xai_rel_rows"]
         tables["shap_pairs"] = result["xai_pair_rows"]
     if 6 in gaps:
@@ -79,7 +84,8 @@ def freeze_tables(manifest, run_dir, result, gaps):
         if not records:
             raise ValueError(f"Missing requested run table: {name}")
         for row in records:
-            if (row["experiment"], row["seed"]) != (manifest["experiment"], manifest["seed"]):
+            expected = ("WITHIN_" if name == "within_results" else "") + manifest["experiment"]
+            if (row["experiment"], row["seed"]) != (expected, manifest["seed"]):
                 raise ValueError(f"Unexpected cohort in {name}")
             row["run_id"] = manifest["run_id"]
         path = directory / f"{name}.csv"

@@ -1,113 +1,75 @@
 # Extended QACS-IDS
 
-## Current Evidence Status
+## Two-dataset evidence · 14 December 2026
 
-- **Gap 1 — Cross-benchmark generalisation:** Partial. Verified E1 and E3 evidence exists; E2, E4, E5, and E6 remain blocked by the truncated ToN-IoT archive.
-- **Gap 2 — Three-signal risk engine:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
-- **Gap 3 — Selective prediction:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
-- **Gap 4 — Black-box robustness:** Filled for E1 and E3 across all 72 configurations (3 attack types x 4 budgets x 2 directions x 3 seeds, 200 flows/config, 100% valid perturbations).
-- **Gap 5 — SHAP reliability:** Filled for E1 and E3 across all 24 condition-experiment-seed rows (`clean_source`, `cross_benchmark`, `small_noise`, `valid_adversarial`, >=100 matched pairs per row).
-- **Gap 6 — Risk-triggered explanation.** The historical timing summaries reproduce. They lack the matched flagged-flow fidelity measurements needed to establish H6.
-- **Gap 7 — Source isolation.** Historical four-way audits passed on E1/E3. New run provenance and calibration guards have fixture tests. Verification on fresh research runs remains pending.
-- **Gap 8 — Feature semantic compatibility:** Filled. Feature mappings and compatibility checks are recorded.
+Six real E1/E3 runs used 200-tree Random Forests, six ordered features and seeds 11, 22 and 42. Each within-dataset control uses the same fitted model, calibrator and decision threshold as its cross-dataset partner. All results below are unweighted means over three seeds.
 
-All required E1/E3 evidence artifacts pass `python scripts/check_outputs.py`. Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
+| Evaluation | Macro-F1 | Attack recall | All-row FPR | Coverage | Accepted error |
+|---|---:|---:|---:|---:|---:|
+| E1 · CIC → UNSW | 44.85% | 15.14% | 3.37% | 57.55% | 35.62% |
+| WITHIN_E1 · CIC → CIC | 84.54% | 63.34% | 1.74% | 76.29% | 0.90% |
+| E3 · UNSW → CIC | 43.46% | 0.26% | 5.14% | 31.58% | 39.58% |
+| WITHIN_E3 · UNSW → UNSW | 38.22% | 13.14% | 0.23% | 51.81% | 24.07% |
 
-### Gap 6 and Gap 7 verification for future runs
+E3 detects very few attack-labelled flows. Its mean accuracy of 76.21% obscures a mean attack recall of 0.26%. The 5% FPR cap and 80% coverage target apply during source selection. Target FPR and coverage are measured after transfer.
 
-The gap runner resolves `configs/model_config.yaml` → `baselines.random_forest`
-and checks the model parameters in `run.json` before fitting. The current
-configuration uses 200 trees, depth 20 and minimum leaf size 2. Historical
-gap-run records used 100 trees. Keep these model generations separate.
-Four-way calibration accepts only `source_calibration`. Legacy callers must
-explicitly pass `legacy=True` to calibrate on `source_val`.
+| Gap | Evidence and limits |
+|---|---|
+| 1 · Transfer | Two of six directions, each with three matched controls. ToN-IoT remains excluded. H1 had six paired measurements, raw p = 0.4375 and Holm-adjusted p = 1.0. |
+| 2 · Risk fusion | All 210 ablation rows have defined risk. None of the 12 corrected comparisons supports H2. Source coverage points can yield different realized target coverage. |
+| 3 · Selective prediction | 54 rows with saved acceptance masks. At most four matched runs reached 70–90% target coverage at a given cutoff. H3 remains inconclusive. |
+| 4 · Robustness | No new robustness grid. The archived export failed derived-field checks on 14,385 of 14,400 records and is excluded from the release. H4 remains inconclusive. |
+| 5 · SHAP reliability | 18 of 24 conditions measured with 2,000 matched pairs each. All 36,000 pairs have a single feature mapping and matched per-run identities. The six valid-adversarial entries are marked `not_run`, leaving H5 inconclusive. |
+| 6 · Explanation cost | 18 strategy summaries and 36,000 timings verified. All 6,580 inspected flows received explanations with zero change in flagged fidelity. Only four of six runs met both savings targets. H6 was unsupported. |
+| 7 · Isolation | Six sealed schema 2 manifests, six passing leakage audits, 846,996 target predictions and 270 masks replayed or checked. H7 is supported for this four-way path. |
+| 8 · Feature compatibility | Both reports have 36 feature rows each, six per run. They record sampled archive members, source and target counts and run identity. The compatibility report also identifies units and conversions. |
 
-New runs store evidence under
-`results/runs/gap_evidence/<experiment>_s<seed>/<run_id>/`.
-The `processed/` directory contains qualified split indices and a transformer
-bound to the ordered source cohort. Unqualified historical `cic_s*_4way_*`
-files remain in place and are excluded from resolution. Run-level CSVs live
-in `tables/`. The `release/` directory preserves aggregate views at run time.
-Schema 2 manifests store the configuration payload and paths relative to the
-run directory. Rebuilding shared tables does not update sealed run digests.
+**The full release gate remains incomplete.** The six completed manifests cover the requested classification stages. Explanation measurements are stored separately under `results/runs/explanations/` with each parent manifest's digest. The historical 100-tree evidence is archived under `results/_archive_100tree/` with a checksum inventory.
 
-The event policy explains inspected flows. The deployed risk policy explains
-all inspections plus any accepted flows above the explanation threshold.
-These sets can coincide. Timings record the seeded strategy order and actual
-explanation success. H6 compares the same inspected IDs and deletion baseline
-within each real E1/E3 seed. The prospective settings in `docs/hypotheses.yaml`
-require at least 10% savings in both SHAP time and mean total latency for each
-pair, full inspection capture, and an absolute flagged fidelity gap difference
-of at most 1e-8. These are new decision criteria. Historical rows cannot
-establish them.
+**Verification** — 192 tests passed, 8 skipped and 0 failed. One skip covers the four blocked directions. Seven depend on unavailable robustness evidence. The strict `check_outputs.py` gate still reports missing Gaps 4 and 5 evidence.
 
-### Real Gap 4–6 Evidence Run
+### Timing results
 
-The evidence runner accepts one or more supported experiment/seed pairs. It
-resumes only completed attack checkpoints whose model, feature mapping, and
-configuration hashes match:
+Each strategy processed the same 2,000 target rows per run. Three seed jobs shared the machine, so the elapsed times reflect concurrent CPU load. The event and risk policies selected the same rows in every run. Savings below compare the risk policy with always-on explanations.
 
-```bash
-python scripts/run_gap_evidence.py --experiments E1 E3 --seeds 11 22 42 --gaps 4 5 6
+| Run | SHAP time saved | Mean latency saved | Both ≥10% |
+|---|---:|---:|---|
+| E1 seed 11 | 48.50% | 43.51% | Yes |
+| E1 seed 22 | 59.85% | 53.88% | Yes |
+| E1 seed 42 | 69.00% | 62.49% | Yes |
+| E3 seed 11 | 10.49% | 9.39% | No |
+| E3 seed 22 | 66.48% | 57.43% | Yes |
+| E3 seed 42 | 6.72% | 4.01% | No |
+
+### How to read the tests
+
+H1–H3 use two-sided paired Wilcoxon tests with Holm adjustment across finite contrasts. The contrast file reports sample sizes and effect directions. Rows labelled `H3_exploratory` show separate comparisons at the nominal source cutoffs, with their own Holm correction. They do not determine H3. The project requires at least five finite pairs. Seeds reuse the same target cohorts, so inference is exploratory. Repeated seeds do not establish generalization to independent datasets.
+
+The two explanation triggers have distinct rules. The event policy explains inspections. The risk policy also explains accepted rows above the explanation threshold. All six runs selected equal inspection and explanation cutoffs. H6 requires full inspection capture, a flagged deletion-fidelity difference of at most 1e-8, and at least 10% savings in both SHAP time and mean total latency in every run.
+
+CIC duration is interpreted as microseconds and converted to seconds. UNSW duration is interpreted as seconds. The mapping aligns CIC forward and backward counts with UNSW source and destination counts. Total packets, packet rate and the directional ratio share the same formulas. These are mapping assumptions. Distribution tests measure shift and cannot establish semantic equivalence on their own. The UNSW archive passed stream listing and SHA-256 verification. It lacks a full CRC check.
+
+## Run and verify
+
+From the repository root, install the packages in `requirements.txt`. The classification replay and reports read the saved run bundles. Only the training step needs the two ZIP files.
+
+```powershell
+python -m pytest -q
+python scripts/check_cohorts.py
 python scripts/make_tables.py
 python scripts/check_outputs.py
 ```
 
-Real attack evidence uses exactly 200 target attack flows for each attack type
-and budget. SHAP conditions require at least 100 valid matched pairs. Runs that
-cannot meet these requirements remain explicitly incomplete; synthetic output
-is not accepted as real evidence. The UNSW archive integrity record indicates
-a passed streaming listing and SHA-256 metadata, not a full CRC pass.
-XAI timing records per-flow inference, risk, and explanation latency. Peak
-memory is sampled process RSS during each SHAP call (`psutil`), not Python-heap
-allocation alone.
+To reproduce the two-dataset classification run in a fresh results directory, preserve `results/dataset_audit/` and run the following commands. Each training run gets a new ID. The explanation replay reuses its fitted forest and checks the input digests. Publishing rebuilds the shared explanation tables after all six measurements finish.
 
-**Quality-Aware Cross-Benchmark Selective Intrusion Detection System** (ML/DL Research Implementation — Phases 1–14).
-
-This repository implements a strictly leakage-free, reproducible ML/DL pipeline for cross-benchmark network intrusion detection across **CIC-IDS2017**, **UNSW-NB15**, and **ToN-IoT (network subset)**, integrating:
-1. **Cross-benchmark zero-shot evaluation** (E1–E6) plus controlled E1 ablations
-2. **Three-signal risk engine**: Uncertainty `U(x)`, Domain Unfamiliarity `D(x)`, Feature Constraint Validity `V(x)`
-3. **False-alarm-aware selective prediction** (Accept / Inspect)
-4. **Query-limited black-box adversarial evaluation** (Transfer, Score-based, Label-only with perturbation validity auditing)
-5. **SHAP reliability monitoring** (Fidelity, Stability, Consistency, Robustness)
-6. **Risk-triggered lightweight explanations** (`R(x) > tau_e` or Inspect events)
-7. **Leakage-free source-only calibration** (`DataSplit`, `FrozenPipeline`, automatic audit JSON)
-8. **Semantic feature compatibility** (`configs/feature_mapping.yaml` + compatibility checks)
-
-## Quick Start
-
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Verify test suite (includes synthetic end-to-end smoke run)
-pytest -q
-
-# 3. Run synthetic end-to-end demo (no external multi-GB CSVs required)
-python scripts/run_all.py --stage all --synthetic --seeds 3
-python scripts/make_tables.py --synthetic
-
-# 4. Recommended first real-data experiment: train on CIC, test on independent UNSW
-python scripts/run_all.py --experiment E1 --stage cross_benchmark --seeds 1 --tune
-
-# 5. Freeze E1, then run the controlled extended-feature experiment
-python scripts/freeze_e1_baseline.py
-python scripts/run_all.py --experiment E1-FE2 --stage cross_benchmark --seeds 1
-
-# 6. Compare class weights on CIC validation, then evaluate the selected model on UNSW
-python scripts/run_e1_class_weight_ablation.py
-
-# 7. Audit the existing archives before any real-data training (no extraction)
-python -m src.data.validation_cli --all --archive-only
-# 8. Run bounded quality scans only after archive verification passes
-python -m src.data.validation_cli --all --max-rows 200000
-# Use --skip-sha256 to skip the default streaming checksums for a faster audit.
-python -m src.data.feature_mapping_cli --check
-# Run the real-data matrix only after every required archive is verified
-python scripts/run_all.py --stage all --seeds 5
+```powershell
+python scripts/run_gap_evidence.py --experiments E1 E3 --seeds 11 22 42 --gaps 2 3 7
+python scripts/replay_explanations.py
+python scripts/replay_explanations.py --publish
 python scripts/make_tables.py
-python scripts/check_outputs.py
 ```
+
+See [per-seed metrics](results/tables/main_results.csv), [cohort checks](results/tables/cohort_verification.csv), [hypothesis results](results/tables/hypotheses_outcome.csv) and [individual contrasts](results/tables/hypothesis_contrasts.csv). Runs save `acceptance_masks.npz` with a Boolean vector for each table's `mask_id`. The vector order matches `target_row_index` in the frozen predictions. All gated methods reject hard-invalid rows. The unfiltered RF comparator accepts every row. Zero accepted rows produce undefined risk.
 
 ## Project Structure
 
@@ -115,15 +77,15 @@ python scripts/check_outputs.py
 - `docs/` — Gap matrix, literature matrix, pre-registered `hypotheses.yaml`, traceability, decisions log, and paper outline
 - `src/` — Modular ML/DL implementation (`utils`, `data`, `models`, `defense`, `attacks`, `explainability`, `monitoring`, `evaluation`, `qacs.py`)
 - `scripts/` — CLI runners (`run_pair.py`, `run_all.py`, `make_tables.py`, `check_outputs.py`)
-- `notebooks/` — Interactive 32-section research notebook ([QACS_IDS_Colab_and_Jupyter.ipynb](notebooks/QACS_IDS_Colab_and_Jupyter.ipynb)) and beginner-friendly guide ([notebooks/README.md](notebooks/README.md))
+- `notebooks/` — Interactive research notebook ([QACS_IDS_Colab_and_Jupyter.ipynb](notebooks/QACS_IDS_Colab_and_Jupyter.ipynb)) and beginner-friendly guide ([notebooks/README.md](notebooks/README.md))
 - `tests/` — Unit, leakage, compatibility, end-to-end, and Phase 14 final-gate tests
 
 The real-data paths and CSV member filters are configured in
 `configs/dataset_config.yaml`. CSV bytes are streamed from the ZIP archives in
 `Data_sets/`; no extracted dataset files are written. Archives using stored
 entries with data descriptors are read through the system `tar`/`bsdtar`
-command. Trained preprocessors and split indices are saved under
-`results/processed/`.
+command. Each run keeps its split indices and transformer under
+`results/runs/gap_evidence/<experiment>_s<seed>/<run_id>/processed/`.
 
 The supplied `CIC-IDS2017.zip` lacks a `Protocol` column. The CIC-to-
 UNSW run therefore uses flow duration and directional packet counts; directional
@@ -144,10 +106,8 @@ disabled when it would mix those groups. Target labels remain evaluation-only.
 By default, the deployment threshold maximizes source-validation Macro-F1
 subject to a 5% source-validation FPR cap. The runner also supports
 `--threshold-objective attack_recall`, which maximizes source-validation attack
-recall under the same FPR cap. The latest seed-11 E1 run used the latter
-objective; target labels were not used for selection. Per-target threshold
-tables remain post-evaluation diagnostics only. See
-`results/reports/results_driven_model_improvement.md` for controlled results.
+recall under the same FPR cap. The current six runs use the default
+Macro-F1 objective. Target threshold diagnostics are for reporting only.
 
 Archive checks are saved under `results/dataset_audit/`. The quality-check CLI
 keeps at most 200,000 rows per dataset in memory by default and records how many
@@ -191,17 +151,11 @@ These saved runs use different seeds, sampling, model settings, and threshold ob
 | E3 source-cap run | UNSW → CIC / 11 | 200,000 | 66.04% | 44.79% | 10.14% | 20.24% | CIC target sample capped at 200,000 rows. |
 | E3 saved run | UNSW → CIC / 22 | 200,000 | 65.32% | 44.94% | 11.36% | 21.41% | Different saved seed/configuration. |
 
-The controlled E1 threshold change reduces false negatives from 39,935 to 37,619 and increases false positives from 1,179 to 1,716. It improves this one direction and seed's decision trade-off; ROC-AUC and PR-AUC are unchanged. It does not establish a general model improvement or reliable cross-dataset performance. The full diagnosis, confusion matrices, attack-category results, and limitations are in `results/reports/results_driven_model_improvement.md`.
+The controlled E1 threshold change reduces false negatives from 39,935 to 37,619 and increases false positives from 1,179 to 1,716. It improves this one direction and seed's decision trade-off; ROC-AUC and PR-AUC are unchanged. It does not establish a general model improvement or reliable cross-dataset performance. The full diagnosis, confusion matrices, attack-category results, and limitations are in `results/_archive_100tree/reports/results_driven_model_improvement.md`.
 
-### Latest E1 Run Record
-
-- Seed: `11`; feature set: `legacy`; source: CIC-IDS2017; target: the full 82,332-row official UNSW-NB15 testing CSV.
-- Features: `flow_duration_s`, `fwd_packets`, `bwd_packets`, `total_packets`, `packet_rate`, `fwd_bwd_pkt_ratio`.
-- Threshold objective: maximize attack recall on CIC source validation subject to a 5% source FPR cap; selected threshold `0.36`.
-- Target metrics: accuracy `52.22%`, Macro-F1 `46.19%`, attack recall `17.01%`, FPR `4.64%`.
-- Saved evidence: `results/reports/controlled_model_comparison.csv`, `results/reports/classification_E1_s11.json`, `results/reports/attack_categories_E1_s11.csv`, and `results/predictions/E1_s11.csv`.
-
-The previous 59.60% accuracy came from a reduced test population. Historical seed-11 results and the new controlled seed-11 rerun have different split/sampling artifacts, so compare only within the controlled threshold ablation when attributing changes to threshold selection. The full diagnosis, bidirectional results, category recall, and data limitations are in `results/reports/results_driven_model_improvement.md`.
+Earlier files moved to `results/_archive_100tree/`. Historical seed-11 threshold
+experiments used different splits and objectives. The current metrics and paired
+controls are listed at the top of this document.
 
 ## Next Accuracy-Improvement Steps
 

@@ -11,12 +11,19 @@ def evaluate_selective(
     hard: np.ndarray,
     tau: float,
     threshold: float = 0.5,
+    *,
+    masks: dict | None = None,
+    mask_id: str = "main",
 ) -> dict:
     """Compute coverage, selective risk, accepted FPR, overall FPR, and inspect count."""
     y = np.asarray(y, dtype=int)
     p = np.asarray(p, dtype=float)
     yhat = (p >= threshold).astype(int)
     accept = (R <= tau) & (~hard)
+    if masks is not None:
+        if mask_id in masks:
+            raise ValueError(f"Duplicate acceptance mask: {mask_id}")
+        masks[mask_id] = accept.copy()
     cov = float(accept.mean())
 
     fp_all = int(((yhat == 1) & (y == 0)).sum())
@@ -28,16 +35,18 @@ def evaluate_selective(
         sel_risk = float((pa != ya).mean())
         fp_acc = int(((pa == 1) & (ya == 0)).sum())
         tn_acc = int(((pa == 0) & (ya == 0)).sum())
-        fpr_acc = float(fp_acc / max(fp_acc + tn_acc, 1))
+        fpr_acc = float(fp_acc / (fp_acc + tn_acc)) if fp_acc + tn_acc else float("nan")
         tp_acc = int(((pa == 1) & (ya == 1)).sum())
         fn_acc = int(((pa == 0) & (ya == 1)).sum())
-        atk_rec_acc = float(tp_acc / max(tp_acc + fn_acc, 1))
+        atk_rec_acc = float(tp_acc / (tp_acc + fn_acc)) if tp_acc + fn_acc else float("nan")
     else:
         sel_risk = float("nan")
         fpr_acc = float("nan")
         atk_rec_acc = float("nan")
 
     return {
+        **({"mask_id": mask_id} if masks is not None else {}),
+        "risk_status": "defined" if accept.any() else "undefined_zero_accepted",
         "coverage": cov,
         "selective_risk": sel_risk,
         "fpr_accepted": fpr_acc,
@@ -79,6 +88,7 @@ def compare_selective_methods(
     source_U: np.ndarray | None = None,
     source_R: np.ndarray | None = None,
     source_hard: np.ndarray | None = None,
+    masks: dict | None = None,
 ) -> list[dict]:
     """Compare selective methods using source-fitted coverage cutoffs when provided."""
     y = np.asarray(y, dtype=int)
@@ -91,7 +101,7 @@ def compare_selective_methods(
         p,
         np.zeros(len(y)),
         no_hard,
-        tau=1.0,
+        tau=1.0, masks=masks, mask_id="rf_no_abstention",
         threshold=threshold,
     )
     rows.append({"method": "rf_no_abstention", "target_coverage": 1.0, **base})
@@ -109,9 +119,10 @@ def compare_selective_methods(
     for cov in coverages:
         source_correct = np.ones(len(U_reference), dtype=bool)
         _, tau_u, source_cov_u = selective_risk_at_coverage(
-            U_reference, np.zeros_like(hard_reference), source_correct, cov
+            U_reference, hard_reference, source_correct, cov
         )
-        res_u = evaluate_selective(y, p, U, no_hard, tau_u, threshold=threshold)
+        res_u = evaluate_selective(y, p, U, hard, tau_u, threshold=threshold,
+                                   masks=masks, mask_id=f"uncertainty_only_{cov}")
         rows.append(
             {
                 "method": "uncertainty_only",
@@ -125,7 +136,8 @@ def compare_selective_methods(
         _, tau_r, source_cov_r = selective_risk_at_coverage(
             R_reference, hard_reference, source_correct, cov
         )
-        res_r = evaluate_selective(y, p, R, hard, tau_r, threshold=threshold)
+        res_r = evaluate_selective(y, p, R, hard, tau_r, threshold=threshold,
+                                   masks=masks, mask_id=f"qacs_three_signal_{cov}")
         rows.append(
             {
                 "method": "qacs_three_signal",

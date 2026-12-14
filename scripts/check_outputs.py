@@ -21,6 +21,18 @@ BLOCKED = {"E2", "E4", "E5", "E6"}
 
 def main() -> None:
     errors = []
+    from scripts.check_cohorts import verify_release
+    try:
+        verify_release()
+    except (AssertionError, ValueError, KeyError, FileNotFoundError) as exc:
+        errors.append(f"Classification cohort verification failed: {exc}")
+
+    if Path("results/runs/explanations").exists():
+        from scripts.replay_explanations import check_published, sealed_runs
+        try:
+            check_published(sealed_runs())
+        except (AssertionError, ValueError, KeyError, FileNotFoundError) as exc:
+            errors.append(f"Explanation replay verification failed: {exc}")
 
     required_files = [
         "results/tables/main_results.csv",
@@ -44,6 +56,7 @@ def main() -> None:
         "results/tables/xai_latency_flows.csv",
         "results/tables/leakage_audit_summary.csv",
         "results/tables/feature_compatibility.csv",
+        "results/tables/domain_shift_report.csv",
         "results/graphs/attack_vs_budget.png",
         "results/graphs/shap_reliability.png",
         "results/graphs/xai_latency.png",

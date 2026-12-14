@@ -48,9 +48,13 @@ def stability(phi_x: np.ndarray, phi_xp: np.ndarray, k: int = 5) -> dict:
 def consistency(X: np.ndarray, phi: np.ndarray, n_neighbors: int = 5) -> float:
     """Mean cosine similarity between explanations of k-nearest neighbours."""
     X_arr = np.asarray(X, dtype=np.float32)
-    k_eff = min(n_neighbors, max(len(X_arr) - 1, 1))
+    if len(phi) != len(X_arr):
+        raise ValueError("Samples and SHAP values must align")
+    if len(X_arr) < 2 or n_neighbors < 1:
+        return float("nan")
+    k_eff = min(n_neighbors, len(X_arr) - 1)
     nn = NearestNeighbors(n_neighbors=k_eff + 1).fit(X_arr)
-    idx = nn.kneighbors(X_arr, return_distance=False)[:, 1:]
+    idx = nn.kneighbors(X=None, n_neighbors=k_eff, return_distance=False)
     return float(np.mean([cosine(phi, phi[idx[:, j]]).mean() for j in range(k_eff)]))
 
 

@@ -1,8 +1,6 @@
 """Aggregate results, compute statistical tests & CIs, plots, and hypothesis outcomes (Phase 9)."""
 
 import argparse
-import glob
-import json
 import sys
 from pathlib import Path
 
@@ -21,12 +19,11 @@ from src.evaluation.plotting import (
 )
 from src.evaluation.statistical_tests import (
     bootstrap_ci,
-    decide,
-    holm,
     hypothesis_table,
-    paired_test,
 )
 from src.utils.io import ensure_dir, load_yaml
+from src.evaluation.hypothesis_checks import evaluate_classification, evaluate_h4, evaluate_h5, missing
+from scripts.check_cohorts import verify_release
 from src.evaluation.evidence_validator import FROZEN_SEEDS, SUPPORTED_EXPERIMENTS
 
 
@@ -93,8 +90,12 @@ def main() -> None:
     ensure_dir("results/graphs")
 
     hyp_results = {}
-    pvals_for_holm = []
-    p_keys = []
+    policy = load_yaml("docs/hypotheses.yaml")
+    contrasts = []
+
+    def table(name):
+        path = Path("results/tables") / f"{name}.csv"
+        return pd.read_csv(path) if path.is_file() else None
 
     main_path = Path("results/tables/main_results.csv")
     if main_path.exists():
@@ -153,90 +154,47 @@ def main() -> None:
             "results/tables/cross_benchmark_summary.csv", index=False
         )
 
-        # H1: paired comparison cross-benchmark vs within-dataset
-        cross = main_df[main_df["experiment"].str.startswith("E")].copy()
-        within = main_df[main_df["experiment"].str.startswith("WITHIN_")].set_index(["source", "seed"])["macro_f1"]
-        paired_within = [within.get((r["source"], r["seed"]), np.nan) for _, r in cross.iterrows()]
-        t_h1 = paired_test(cross["macro_f1"].to_numpy(), paired_within)
-        pvals_for_holm.append(t_h1["p_value"])
-        p_keys.append(("H1", t_h1["mean_diff"] != 0.0, f"mean_diff={t_h1['mean_diff']:.4f}, n={t_h1['n_pairs']}"))
+        outcomes, records = evaluate_classification(
+            main_df, table("ablation_results"), table("selective_results"), policy)
+        hyp_results.update(outcomes)
+        contrasts.extend(records)
 
-    abl_path = Path("results/tables/ablation_results.csv")
-    if abl_path.exists():
-        abl_df = pd.read_csv(abl_path)
-        matched = abl_df[
-            abl_df["mode"].isin(["matched_coverage", "source_calibrated_coverage"])
-            & (abl_df["target_coverage"] == 0.8)
-        ]
-        piv = matched.pivot_table(
-            index=["experiment", "seed"], columns="ablation", values="selective_risk"
-        ).dropna()
-        if {"A7_U_D_V", "A1_U_only"} <= set(piv.columns):
-            t_h2 = paired_test(piv["A1_U_only"].to_numpy(), piv["A7_U_D_V"].to_numpy())
-            pvals_for_holm.append(t_h2["p_value"])
-            p_keys.append(("H2", t_h2["mean_diff"] > 0.0, f"U_only - A7 risk diff={t_h2['mean_diff']:.4f}"))
+    attack = table("attack_results")
+    if attack is not None:
+        plot_attack_vs_budget(attack, "results/graphs/attack_vs_budget.png")
+    hyp_results["H4"], records = evaluate_h4(attack, table("attack_flow_results"), policy)
+    contrasts.extend(records)
 
-    sel_path = Path("results/tables/selective_results.csv")
-    if sel_path.exists():
-        sel_df = pd.read_csv(sel_path)
-        base = sel_df[sel_df["method"] == "rf_no_abstention"].set_index(["experiment", "seed"])["selective_risk"]
-        qacs80 = sel_df[(sel_df["method"] == "qacs_three_signal") & (sel_df["target_coverage"] == 0.8)].set_index(
-            ["experiment", "seed"]
-        )["selective_risk"]
-        common = base.index.intersection(qacs80.index)
-        if len(common) > 0:
-            t_h3 = paired_test(base.loc[common].to_numpy(), qacs80.loc[common].to_numpy())
-            pvals_for_holm.append(t_h3["p_value"])
-            p_keys.append(("H3", t_h3["mean_diff"] > 0.0, f"RF - QACS@0.8 risk diff={t_h3['mean_diff']:.4f}"))
-
-    # Apply Holm correction across H1-H3 p-values
-    if pvals_for_holm:
-        adj = holm(pvals_for_holm)
-        for (hk, eff_ok, ev), p_raw, p_adj in zip(p_keys, pvals_for_holm, adj):
-            hyp_results[hk] = {
-                "outcome": decide(p_adj, alpha=0.05, effect_ok=eff_ok),
-                "p_value": p_raw,
-                "p_adj_holm": float(p_adj),
-                "evidence": ev,
-            }
-
-    atk_path = Path("results/tables/attack_results.csv")
-    if atk_path.exists():
-        atk_df = pd.read_csv(atk_path)
-        plot_attack_vs_budget(atk_df, "results/graphs/attack_vs_budget.png")
-        by_b = atk_df.groupby("budget")["evasion_rate_valid"].mean()
-        hyp_results["H4"] = {
-            "outcome": "supported" if len(by_b) > 1 and by_b.nunique() > 1 else "not supported / inconclusive",
-            "evidence": f"valid evasion by budget={by_b.round(3).to_dict()}",
-        }
-
-    rel_path = Path("results/tables/shap_reliability.csv")
-    if rel_path.exists():
-        rel_df = pd.read_csv(rel_path)
-        plot_shap_reliability(rel_df, "results/graphs/shap_reliability.png")
-        by_c = rel_df.groupby("condition")["stability_cosine"].mean()
-        hyp_results["H5"] = {
-            "outcome": "supported" if len(by_c) >= 2 else "not supported / inconclusive",
-            "evidence": f"stability_cosine={by_c.round(3).to_dict()}",
-        }
+    reliability = table("shap_reliability")
+    if reliability is not None:
+        measured = reliability[reliability.condition_status != "not_run"] if (
+            "condition_status" in reliability) else reliability
+        if len(measured):
+            plot_shap_reliability(measured, "results/graphs/shap_reliability.png")
+    hyp_results["H5"], records = evaluate_h5(reliability, table("shap_pair_manifest"), policy)
+    contrasts.extend(records)
+    pd.DataFrame(contrasts).to_csv("results/tables/hypothesis_contrasts.csv", index=False)
 
     lat_path = Path("results/tables/xai_latency.csv")
     if lat_path.exists():
         lat_df = pd.read_csv(lat_path)
         plot_xai_latency(lat_df, "results/graphs/xai_latency.png")
-        hyp_results["H6"] = evaluate_h6(lat_df, load_yaml("docs/hypotheses.yaml")["H6"])
+        hyp_results["H6"] = evaluate_h6(lat_df, policy["H6"])
 
-    audits = glob.glob("results/reports/*_leakage_audit.json")
-    def _audit_passed(path: str) -> bool:
-        with open(path, "r", encoding="utf-8") as fh:
-            return bool(json.load(fh)["passed"])
-
-    all_pass = bool(audits) and all(_audit_passed(f) for f in audits)
-    hyp_results["H7"] = {
-        "outcome": "supported" if all_pass else "failed",
-        "evidence": f"{len(audits)} audit files passed={all_pass}"
-        + (" (synthetic verification)" if args.synthetic else ""),
-    }
+    if args.synthetic:
+        hyp_results["H7"] = missing("Synthetic run")
+    else:
+        try:
+            checked = verify_release()
+        except (AssertionError, ValueError, FileNotFoundError, KeyError) as exc:
+            hyp_results["H7"] = missing(f"Release verification failed: {exc}")
+        else:
+            checked.to_csv("results/tables/cohort_verification.csv", index=False)
+            hyp_results["H7"] = {
+                "outcome": "supported",
+                "evidence": f"{len(checked)} real four-way splits verified, zero leakage violations, "
+                            "six-feature mappings checked and frozen predictions reproduced",
+            }
 
     df_hyp = hypothesis_table(hyp_results)
     print(df_hyp.to_string(index=False))

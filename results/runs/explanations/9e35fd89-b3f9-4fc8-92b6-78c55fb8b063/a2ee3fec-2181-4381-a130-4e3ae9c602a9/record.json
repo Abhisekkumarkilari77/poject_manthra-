@@ -1,0 +1,27 @@
+{
+  "parent_run_id": "9e35fd89-b3f9-4fc8-92b6-78c55fb8b063",
+  "parent_digest": "aca273ee58042c9340bffc6f49953adbf31e9e6dd4df168ed74b55f1920ccf55",
+  "status": "completed",
+  "conditions": [
+    "clean_source",
+    "small_noise",
+    "cross_benchmark"
+  ],
+  "xai": {
+    "n_eval_flows": 2000,
+    "background": 200,
+    "top_k": 5,
+    "tau_e_budget": 0.2
+  },
+  "output_hashes": {
+    "shap_reliability": "20e667e161ca9ed824e430e4bad8fbf597278c222add840be72e36d469bf3408",
+    "shap_pair_manifest": "8440fc2a98472dc22532be452cce41465439bd7b4821909d89e13c4c561bf838",
+    "xai_latency": "d3c0eceeb5288a2f7f02d2ab7864e5719fd7c1bc3496ce8d4e17c52010d6d1b1",
+    "xai_latency_flows": "b93affb0d026adde7fe0b927cbf5709563f2f287169a717331f490d7bc604fd7"
+  },
+  "command": [
+    "scripts/replay_explanations.py",
+    "--seed",
+    "42"
+  ]
+}

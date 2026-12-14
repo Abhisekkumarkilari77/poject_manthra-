@@ -78,6 +78,7 @@ from src.defense.uncertainty import uncertainty
 from src.explainability.explanation_trigger import choose_tau_e
 from src.models.calibration import ProbCalibrator
 from src.qacs import QACSConfig, QACSIDS
+from src.evaluation.cohort_evidence import check_shap_lineage, feature_reports, sample_digest
 from src.utils.io import ensure_dir, git_commit_hash, load_yaml, save_json
 from src.utils.run_evidence import (
     complete_run, configured_forest, freeze_output, freeze_tables, verify_forest,
@@ -219,7 +220,7 @@ def _run_metadata(exp_cfg: dict, ds_cfg: dict) -> dict:
     }
 
 
-def _merge_table(path: Path, rows: list[dict], keys: list[str]) -> pd.DataFrame:
+def _combined_rows(path: Path, rows: list[dict], keys: list[str]) -> pd.DataFrame:
     """Append run rows while replacing only matching experiment/seed evidence."""
     incoming = pd.DataFrame(rows)
     if path.exists():
@@ -235,6 +236,11 @@ def _merge_table(path: Path, rows: list[dict], keys: list[str]) -> pd.DataFrame:
         combined = incoming
     if not combined.empty:
         combined = combined.drop_duplicates(subset=keys, keep="last")
+    return combined
+
+
+def _merge_table(path: Path, rows: list[dict], keys: list[str]) -> pd.DataFrame:
+    combined = _combined_rows(path, rows, keys)
     combined.to_csv(path, index=False)
     return combined
 
@@ -595,6 +601,20 @@ def run_one(
         sample_seed,
     )
 
+    lineage = {k: experiment_manifest[k] for k in (
+        "run_id", "model_hash", "feature_mapping_hash", "data_mode"
+    )}
+    lineage.update(source_cohort_sha256=identity["cohort_sha256"],
+                   target_cohort_sha256=sample_digest(X_tgt, y_tgt))
+    # Preserve the ordered, untransformed numeric inputs for independent replay.
+    # No target rows enter model selection or fitting.
+    if not synthetic:
+        inputs_path = run_dir / "evaluation_inputs.npz"
+        np.savez_compressed(inputs_path, columns=np.asarray(list(X_src.columns)),
+                            source=X_src.to_numpy(), source_labels=y_src,
+                            target=X_tgt.to_numpy(), target_labels=y_tgt)
+        register_output(experiment_manifest, "evaluation_inputs", inputs_path, run_dir=run_dir)
+    bundle["lineage"] = lineage
     stages = set()
     if 2 in gaps or 3 in gaps:
         stages.add("risk_engine")
@@ -608,20 +628,32 @@ def run_one(
         seed=seed, exp_cfg=run_cfg, stages=stages,
         make_plots=True, attack_categories=cats_tgt,
     )
-    res["main_row"]["data_mode"] = "synthetic" if synthetic else "real"
-    data_mode = "synthetic" if synthetic else "real"
-    for row_collection in (
-        res["ablation_rows"],
-        res["selective_rows"],
-        res["attack_rows"],
-        res["xai_rel_rows"],
-        res["xai_pair_rows"],
-        res["xai_lat_rows"],
-        res["attack_flow_rows"],
-        res["xai_latency_flow_rows"],
-    ):
-        for row in row_collection:
-            row["data_mode"] = data_mode
+    res["main_row"].update(lineage)
+    control = {
+        **lineage, "experiment": f"WITHIN_{exp_id}", "source": src, "target": src,
+        "seed": seed, "partition": s_fval.role, "decision_threshold": threshold,
+        "feature_count": len(X_src.columns), "features": list(X_src.columns),
+        "target_rows": len(s_fval.y), "target_cohort_sha256": sample_digest(s_fval.raw, s_fval.y),
+        **fval_metrics, **fval_selective_metrics,
+    }
+    res["within_row"] = control
+    if not synthetic:
+        res["feature_compatibility"], res["domain_shift_report"] = feature_reports(
+            X_src, X_tgt, experiment_manifest, mapping
+        )
+    for key, rows in res.items():
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if any(k in row and row[k] != v for k, v in lineage.items()):
+                raise ValueError(f"Run identity mismatch in {key}")
+            row.update(lineage)
+
+    masks_path = run_dir / "acceptance_masks.npz"
+    np.savez_compressed(masks_path, **res["acceptance_masks"])
+    register_output(experiment_manifest, "acceptance_masks", masks_path, run_dir=run_dir)
+    if res["xai_rel_rows"]:
+        check_shap_lineage(pd.DataFrame(res["xai_rel_rows"]), pd.DataFrame(res["xai_pair_rows"]))
 
     # --- Gap 7: leakage audit (fail hard on violation) ---
     audit_path = ROOT / "results" / "reports" / f"{exp_id}_s{seed}_leakage_audit.json"
@@ -663,10 +695,190 @@ def run_one(
         "xai_lat_rows": res["xai_lat_rows"],
         "xai_latency_flow_rows": res["xai_latency_flow_rows"],
         "main_row": res["main_row"],
+        "within_row": control,
+        "feature_compatibility": res.get("feature_compatibility", []),
+        "domain_shift_report": res.get("domain_shift_report", []),
         "manifest": manifest,
         "experiment_manifest": experiment_manifest,
         "leakage_passed": passed,
     }
+
+
+def publish_explanations(all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, gaps):
+    """Publish verified per-run explanation records and regenerate aggregate plots."""
+    # --- Write Gap 5 evidence ---
+    if all_xai_rel and gaps & {5, 6}:
+        rel_path = ROOT / "results" / "tables" / "shap_reliability.csv"
+        # Validate incoming and combined views before publishing either file.
+        check_shap_lineage(pd.DataFrame(all_xai_rel), pd.DataFrame(all_xai_pairs))
+        rel_df = _combined_rows(rel_path, all_xai_rel, ["experiment", "seed", "condition"])
+        pair_path = ROOT / "results" / "tables" / "shap_pair_manifest.csv"
+        pairs = _combined_rows(pair_path, all_xai_pairs, ["experiment", "seed", "condition", "pair_id"])
+        check_shap_lineage(rel_df, pairs)
+        # The release is a condition registry. Keep unmeasured conditions
+        # visible with zero pairs, no metric values and an explicit reason.
+        from src.explainability.shap_conditions import CONDITION_NAMES, MIN_PAIRS
+        if "condition_status" in rel_df:
+            rel_df = rel_df[rel_df.condition_status != "not_run"].copy()
+        unmeasured = []
+        for _, cohort in rel_df.groupby(["experiment", "seed"]):
+            identity = cohort.iloc[0]
+            for condition in sorted(set(CONDITION_NAMES) - set(cohort.condition)):
+                row = {key: identity[key] for key in (
+                    "experiment", "seed", "source", "target", "data_mode", "run_id",
+                    "model_hash", "shap_config_hash", "feature_mapping_hash",
+                    "source_cohort_sha256", "target_cohort_sha256")}
+                unmeasured.append(dict(row, condition=condition, condition_status="not_run",
+                                       n_samples=0, n_matched_pairs=0))
+        registry = pd.concat([rel_df, pd.DataFrame(unmeasured)], ignore_index=True)
+        check_shap_lineage(registry, pairs)
+        registry.to_csv(rel_path, index=False)
+        pairs.to_csv(pair_path, index=False)
+        try:
+            plot_shap_reliability(
+                rel_df,
+                str(ROOT / "results" / "graphs" / "shap_reliability.png"),
+            )
+            plot_shap_stability_by_condition(
+                rel_df,
+                str(ROOT / "results" / "graphs" / "shap_stability_by_condition.png"),
+            )
+            plot_shap_fidelity_by_condition(
+                rel_df,
+                str(ROOT / "results" / "graphs" / "shap_fidelity_by_condition.png"),
+            )
+        except Exception as e:
+            raise RuntimeError(f"SHAP reliability plot generation failed: {e}") from e
+        # Seed stability summary
+        summary = rel_df.groupby(["experiment", "condition"]).agg(
+            n_seeds=("seed", "nunique"),
+            mean_stability_cosine=("stability_cosine", "mean"),
+            std_stability_cosine=("stability_cosine", "std"),
+            mean_stability_overlap=("stability_overlap", "mean"),
+            std_stability_overlap=("stability_overlap", "std"),
+            mean_stability_spearman=("stability_spearman", "mean"),
+            std_stability_spearman=("stability_spearman", "std"),
+            mean_consistency_cosine=("consistency_cosine", "mean"),
+            std_consistency_cosine=("consistency_cosine", "std"),
+            mean_fidelity_gap=("fidelity_gap", "mean"),
+            std_fidelity_gap=("fidelity_gap", "std"),
+            mean_matched_pairs=("n_matched_pairs", "mean"),
+        ).reset_index()
+        summary.to_csv(
+            ROOT / "results" / "tables" / "shap_reliability_summary.csv", index=False
+        )
+        pair_counts = registry.groupby(
+            ["experiment", "seed", "condition"], as_index=False
+        ).agg(
+            n_samples=("n_samples", "sum"),
+            matched_pairs=("n_matched_pairs", "sum"),
+            invalid_pair_count=("invalid_pair_count", "sum"),
+        )
+        pair_counts["condition_status"] = np.select(
+            [pair_counts["n_samples"].eq(0), pair_counts["matched_pairs"].ge(MIN_PAIRS)],
+            ["not_run", "complete"], default="insufficient_samples")
+        pair_counts.to_csv(
+            ROOT / "results" / "tables" / "shap_pair_counts.csv", index=False
+        )
+        required_conditions = {"clean_source", "small_noise", "cross_benchmark", "valid_adversarial"}
+        missing_rows = []
+        for exp in ("E1", "E3"):
+            for seed in (11, 22, 42):
+                present = set(rel_df[
+                    (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
+                ]["condition"])
+                for condition in sorted(required_conditions - present):
+                    missing_rows.append({
+                        "experiment": exp,
+                        "seed": seed,
+                        "missing_condition": condition,
+                        "matched_pairs": 0, "required_pairs": MIN_PAIRS,
+                    })
+                rows = rel_df[
+                    (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
+                ]
+                for _, row in rows.iterrows():
+                    if (
+                        row.get("condition_status") != "complete"
+                        or int(row.get("n_matched_pairs", 0)) < MIN_PAIRS
+                    ):
+                        missing_rows.append({
+                            "experiment": exp,
+                            "seed": seed,
+                            "missing_condition": row["condition"],
+                            "matched_pairs": int(row.get("n_matched_pairs", 0)),
+                            "required_pairs": MIN_PAIRS,
+                        })
+        pd.DataFrame(missing_rows, columns=[
+            "experiment", "seed", "missing_condition", "matched_pairs", "required_pairs"
+        ]).to_csv(
+            ROOT / "results" / "tables" / "shap_missing_conditions.csv", index=False
+        )
+        print(f"Gap 5: {len(all_xai_rel)} SHAP rows -> {rel_path}")
+
+    # --- Write Gap 6 evidence ---
+    if all_xai_lat and 6 in gaps:
+        lat_path = ROOT / "results" / "tables" / "xai_latency.csv"
+        lat_df = _merge_table(
+            lat_path, all_xai_lat, ["experiment", "seed", "strategy"]
+        )
+        try:
+            plot_xai_latency(
+                lat_df,
+                str(ROOT / "results" / "graphs" / "xai_latency.png"),
+            )
+            plot_xai_latency_by_seed(
+                lat_df,
+                str(ROOT / "results" / "graphs" / "xai_latency_by_seed.png"),
+            )
+        except Exception as e:
+            raise RuntimeError("Latency plot generation failed") from e
+        # Per-seed summary
+        lat_summary = lat_df.groupby(["experiment", "strategy"]).agg(
+            n_seeds=("seed", "nunique"),
+            mean_shap_time_s=("shap_time_s", "mean"),
+            std_shap_time_s=("shap_time_s", "std"),
+            mean_latency_ms=("total_latency_ms_per_flow", "mean"),
+            std_latency_ms=("total_latency_ms_per_flow", "std"),
+            mean_latency_p50_ms=("latency_p50_ms", "mean"),
+            std_latency_p50_ms=("latency_p50_ms", "std"),
+            mean_latency_p95_ms=("latency_p95_ms", "mean"),
+            std_latency_p95_ms=("latency_p95_ms", "std"),
+            mean_latency_p99_ms=("latency_p99_ms", "mean"),
+            std_latency_p99_ms=("latency_p99_ms", "std"),
+            mean_pct_explained=("pct_explained", "mean"),
+            std_pct_explained=("pct_explained", "std"),
+            mean_peak_memory_mb=("peak_mem_mb", "mean"),
+            std_peak_memory_mb=("peak_mem_mb", "std"),
+            mean_fidelity_gap=("fidelity_gap", "mean"),
+        ).reset_index()
+        lat_summary.to_csv(
+            ROOT / "results" / "tables" / "xai_latency_summary.csv", index=False
+        )
+        capture = lat_df.groupby(
+            ["experiment", "seed", "strategy"], as_index=False
+        ).agg(
+            pct_explained=("pct_explained", "mean"),
+            inspect_captured_by_risk_trigger=("inspect_captured_by_risk_trigger", "mean"),
+            speedup_vs_always_on=("speedup_vs_always_on", "mean"),
+        )
+        capture.to_csv(
+            ROOT / "results" / "tables" / "xai_capture.csv", index=False
+        )
+        flow_path = ROOT / "results" / "tables" / "xai_latency_flows.csv"
+        _merge_table(
+            flow_path,
+            all_xai_lat_flows,
+            ["experiment", "seed", "explanation_method", "sample_id"],
+        )
+        try:
+            plot_xai_capture(
+                capture,
+                str(ROOT / "results" / "graphs" / "xai_capture_vs_budget.png"),
+            )
+        except Exception as e:
+            raise RuntimeError(f"XAI capture plot generation failed: {e}") from e
+        print(f"Gap 6: {len(all_xai_lat)} XAI latency rows -> {lat_path}")
 
 
 def main() -> None:
@@ -714,6 +926,8 @@ def _execute(args, run_manifests):
 
     # Record run metadata
     meta = _run_metadata(exp_cfg, ds_cfg)
+    meta.update(experiments=args.experiments, seeds=args.seeds, gaps=sorted(gaps),
+                data_mode="synthetic" if args.synthetic else "real")
     save_json(meta, ROOT / "results" / "runs" / "gap_evidence_meta.json")
 
     # Warn about blocked experiments
@@ -721,6 +935,7 @@ def _execute(args, run_manifests):
         if blocked in (args.experiments or []):
             print(f"WARNING: {blocked} is blocked (ToN-IoT archive truncated). Skipping.")
 
+    reports = {"feature_compatibility": [], "domain_shift_report": []}
     all_ablations, all_selective, all_attacks, all_attack_flows = [], [], [], []
     all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, all_main = [], [], [], [], []
 
@@ -749,7 +964,9 @@ def _execute(args, run_manifests):
                 all_xai_pairs.extend(result["xai_pair_rows"])
                 all_xai_lat.extend(result["xai_lat_rows"])
                 all_xai_lat_flows.extend(result["xai_latency_flow_rows"])
-                all_main.append(result["main_row"])
+                all_main.extend((result["main_row"], result["within_row"]))
+                for name in reports:
+                    reports[name].extend(result[name])
                 mr = result["main_row"]
                 print(
                     f"  [{exp_id} seed={seed}] done in {elapsed:.1f}s | "
@@ -761,6 +978,11 @@ def _execute(args, run_manifests):
             except Exception as exc:
                 print(f"  ERROR [{exp_id} seed={seed}]: {exc}")
                 raise
+
+    for name, rows in reports.items():
+        if rows:
+            _merge_table(ROOT / "results" / "tables" / f"{name}.csv", rows,
+                         ["experiment", "seed", "feature"])
 
     # --- Write Gap 2 evidence ---
     if all_ablations and 2 in gaps:
@@ -863,164 +1085,7 @@ def _execute(args, run_manifests):
             raise RuntimeError("Evidence plot generation failed") from e
         print(f"Gap 4: {len(all_attacks)} attack rows -> {atk_path}")
 
-    # --- Write Gap 5 evidence ---
-    if all_xai_rel and 5 in gaps:
-        rel_path = ROOT / "results" / "tables" / "shap_reliability.csv"
-        rel_df = _merge_table(
-            rel_path, all_xai_rel, ["experiment", "seed", "condition"]
-        )
-        try:
-            plot_shap_reliability(
-                rel_df,
-                str(ROOT / "results" / "graphs" / "shap_reliability.png"),
-            )
-            plot_shap_stability_by_condition(
-                rel_df,
-                str(ROOT / "results" / "graphs" / "shap_stability_by_condition.png"),
-            )
-            plot_shap_fidelity_by_condition(
-                rel_df,
-                str(ROOT / "results" / "graphs" / "shap_fidelity_by_condition.png"),
-            )
-        except Exception as e:
-            raise RuntimeError(f"SHAP reliability plot generation failed: {e}") from e
-        # Seed stability summary
-        summary = rel_df.groupby(["experiment", "condition"]).agg(
-            n_seeds=("seed", "nunique"),
-            mean_stability_cosine=("stability_cosine", "mean"),
-            std_stability_cosine=("stability_cosine", "std"),
-            mean_stability_overlap=("stability_overlap", "mean"),
-            std_stability_overlap=("stability_overlap", "std"),
-            mean_stability_spearman=("stability_spearman", "mean"),
-            std_stability_spearman=("stability_spearman", "std"),
-            mean_consistency_cosine=("consistency_cosine", "mean"),
-            std_consistency_cosine=("consistency_cosine", "std"),
-            mean_fidelity_gap=("fidelity_gap", "mean"),
-            std_fidelity_gap=("fidelity_gap", "std"),
-            mean_matched_pairs=("n_matched_pairs", "mean"),
-        ).reset_index()
-        summary.to_csv(
-            ROOT / "results" / "tables" / "shap_reliability_summary.csv", index=False
-        )
-        pair_counts = rel_df.groupby(
-            ["experiment", "seed", "condition"], as_index=False
-        ).agg(
-            n_samples=("n_samples", "sum"),
-            matched_pairs=("n_matched_pairs", "sum"),
-            invalid_pair_count=("invalid_pair_count", "sum"),
-        )
-        from src.explainability.shap_conditions import MIN_PAIRS
-        pair_counts["condition_status"] = np.where(
-            pair_counts["matched_pairs"] >= MIN_PAIRS,
-            "complete",
-            "insufficient_samples",
-        )
-        pair_counts.to_csv(
-            ROOT / "results" / "tables" / "shap_pair_counts.csv", index=False
-        )
-        _merge_table(
-            ROOT / "results" / "tables" / "shap_pair_manifest.csv",
-            all_xai_pairs,
-            ["experiment", "seed", "condition", "pair_id"],
-        )
-        required_conditions = {"clean_source", "small_noise", "cross_benchmark", "valid_adversarial"}
-        missing_rows = []
-        for exp in ("E1", "E3"):
-            for seed in (11, 22, 42):
-                present = set(rel_df[
-                    (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
-                ]["condition"])
-                for condition in sorted(required_conditions - present):
-                    missing_rows.append({
-                        "experiment": exp,
-                        "seed": seed,
-                        "missing_condition": condition,
-                    })
-                rows = rel_df[
-                    (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
-                ]
-                for _, row in rows.iterrows():
-                    if (
-                        row.get("condition_status") != "complete"
-                        or int(row.get("n_matched_pairs", 0)) < MIN_PAIRS
-                    ):
-                        missing_rows.append({
-                            "experiment": exp,
-                            "seed": seed,
-                            "missing_condition": row["condition"],
-                            "matched_pairs": int(row.get("n_matched_pairs", 0)),
-                            "required_pairs": MIN_PAIRS,
-                        })
-        pd.DataFrame(missing_rows, columns=[
-            "experiment", "seed", "missing_condition", "matched_pairs", "required_pairs"
-        ]).to_csv(
-            ROOT / "results" / "tables" / "shap_missing_conditions.csv", index=False
-        )
-        print(f"Gap 5: {len(all_xai_rel)} SHAP rows -> {rel_path}")
-
-    # --- Write Gap 6 evidence ---
-    if all_xai_lat and 6 in gaps:
-        lat_path = ROOT / "results" / "tables" / "xai_latency.csv"
-        lat_df = _merge_table(
-            lat_path, all_xai_lat, ["experiment", "seed", "strategy"]
-        )
-        try:
-            plot_xai_latency(
-                lat_df,
-                str(ROOT / "results" / "graphs" / "xai_latency.png"),
-            )
-            plot_xai_latency_by_seed(
-                lat_df,
-                str(ROOT / "results" / "graphs" / "xai_latency_by_seed.png"),
-            )
-        except Exception as e:
-            raise RuntimeError("Latency plot generation failed") from e
-        # Per-seed summary
-        lat_summary = lat_df.groupby(["experiment", "strategy"]).agg(
-            n_seeds=("seed", "nunique"),
-            mean_shap_time_s=("shap_time_s", "mean"),
-            std_shap_time_s=("shap_time_s", "std"),
-            mean_latency_ms=("total_latency_ms_per_flow", "mean"),
-            std_latency_ms=("total_latency_ms_per_flow", "std"),
-            mean_latency_p50_ms=("latency_p50_ms", "mean"),
-            std_latency_p50_ms=("latency_p50_ms", "std"),
-            mean_latency_p95_ms=("latency_p95_ms", "mean"),
-            std_latency_p95_ms=("latency_p95_ms", "std"),
-            mean_latency_p99_ms=("latency_p99_ms", "mean"),
-            std_latency_p99_ms=("latency_p99_ms", "std"),
-            mean_pct_explained=("pct_explained", "mean"),
-            std_pct_explained=("pct_explained", "std"),
-            mean_peak_memory_mb=("peak_mem_mb", "mean"),
-            std_peak_memory_mb=("peak_mem_mb", "std"),
-            mean_fidelity_gap=("fidelity_gap", "mean"),
-        ).reset_index()
-        lat_summary.to_csv(
-            ROOT / "results" / "tables" / "xai_latency_summary.csv", index=False
-        )
-        capture = lat_df.groupby(
-            ["experiment", "seed", "strategy"], as_index=False
-        ).agg(
-            pct_explained=("pct_explained", "mean"),
-            inspect_captured_by_risk_trigger=("inspect_captured_by_risk_trigger", "mean"),
-            speedup_vs_always_on=("speedup_vs_always_on", "mean"),
-        )
-        capture.to_csv(
-            ROOT / "results" / "tables" / "xai_capture.csv", index=False
-        )
-        flow_path = ROOT / "results" / "tables" / "xai_latency_flows.csv"
-        _merge_table(
-            flow_path,
-            all_xai_lat_flows,
-            ["experiment", "seed", "explanation_method", "sample_id"],
-        )
-        try:
-            plot_xai_capture(
-                capture,
-                str(ROOT / "results" / "graphs" / "xai_capture_vs_budget.png"),
-            )
-        except Exception as e:
-            raise RuntimeError(f"XAI capture plot generation failed: {e}") from e
-        print(f"Gap 6: {len(all_xai_lat)} XAI latency rows -> {lat_path}")
+    publish_explanations(all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, gaps)
 
     # --- Write Gap 7 evidence summary ---
     if 7 in gaps:
@@ -1119,14 +1184,18 @@ def _execute(args, run_manifests):
         run_dir = ROOT / saved_manifest["run_directory"]
         for key, path in stage_outputs:
             freeze_output(saved_manifest, run_dir, key, path)
-        required = {"main_results", "run_metadata", "model_rf", "model_calibrator",
+        required = {"within_results", "acceptance_masks", "main_results", "run_metadata", "model_rf", "model_calibrator",
                     "source_predictions", "split_manifest", "leakage_audit"}
+        if not args.synthetic:
+            required.update({"feature_compatibility", "domain_shift_report", "target_predictions"})
         required.update(key for key, _ in stage_outputs)
         if 2 in gaps:
             required.add("ablation_results")
         if 3 in gaps:
             required.add("selective_results")
         complete_run(saved_manifest, ROOT, required)
+
+    save_json(meta, ROOT / "results" / "runs" / "last_run_meta.json")
 
     # --- Blocked experiment notice ---
     print("\n--- Blocked experiments (ToN-IoT archive truncated) ---")

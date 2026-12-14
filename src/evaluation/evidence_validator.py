@@ -88,6 +88,11 @@ def validate_gap4(attack_csv: Path, flow_csv: Path) -> list[str]:
                         issues.append(f"Gap4: {key} is not tagged real")
 
     flow_df = pd.read_csv(flow_csv)
+    if "modified_features" in flow_df:
+        from src.evaluation.cohort_evidence import identity_errors
+        mismatched = identity_errors(flow_df)
+        if mismatched:
+            issues.append(f"Gap4: {mismatched} inconsistent feature records")
     required_flow_cols = {
         "experiment", "seed", "attack_type", "budget", "target_row_index",
         "attempted", "valid", "invalid", "deployed_queries", "modified_is_valid",
@@ -188,6 +193,9 @@ def validate_gap5(
                 if len(rows) == 0:
                     issues.append(f"Gap5: missing condition {key}")
                     continue
+                if "condition_status" in rows and rows["condition_status"].eq("not_run").any():
+                    issues.append(f"Gap5: unmeasured condition {key}")
+                    continue
                 for col in ["fidelity_gap", "stability_cosine"]:
                     if col in rows.columns and rows[col].isna().all():
                         issues.append(f"Gap5: {key} column {col} is all NaN")
@@ -214,6 +222,11 @@ def validate_gap5(
     if "data_mode" in rel_df and not (rel_df["data_mode"].astype(str) == "real").all():
         issues.append("Gap5: SHAP table contains non-real evidence")
     pair_df = pd.read_csv(pair_manifest_csv)
+    from src.evaluation.cohort_evidence import check_shap_lineage
+    try:
+        check_shap_lineage(rel_df, pair_df)
+    except (ValueError, KeyError) as exc:
+        issues.append(f"Gap5: {exc}")
     required_pair_cols = {
         "experiment", "seed", "condition", "pair_id", "validity_status",
         "model_hash", "feature_mapping_hash", "shap_config_hash", "data_mode",
@@ -471,6 +484,12 @@ def validate_manifests(manifest_dir: Path) -> list[str]:
                 "xai_latency", "xai_latency_flows", "xai_latency_summary",
                 "xai_capture", "xai_latency_plot",
             }
+            if manifest.get("schema_version") == 2:
+                from src.evaluation.replay import explanation_hashes
+                try:
+                    output_hashes.update(explanation_hashes(manifest_dir.parent, manifest))
+                except (KeyError, ValueError, OSError) as exc:
+                    issues.append(f"Invalid explanation release: {exc}")
             missing_outputs = required_output_keys - set(output_hashes)
             if missing_outputs:
                 issues.append(

@@ -1,61 +1,109 @@
 {
-  "n_events": 9,
+  "n_events": 17,
   "violations": [],
   "passed": true,
   "events": [
     {
-      "t": 1796824375.9156067,
+      "t": 1797219142.7477353,
       "event": "preprocessing_fit",
       "split": "E1_cic_train",
       "role": "source_train"
     },
     {
-      "t": 1796824392.3746634,
+      "t": 1797219143.0318434,
+      "event": "forest_training",
+      "split": "E1_cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797219165.5516672,
       "event": "probability_calibration",
       "split": "E1_cic_cal",
       "role": "source_calibration"
     },
     {
-      "t": 1796824392.6825264,
+      "t": 1797219165.903201,
       "event": "classification_threshold_selection",
       "split": "E1_cic_sel",
       "role": "source_val"
     },
     {
-      "t": 1796824393.595576,
+      "t": 1797219166.8177798,
       "event": "final_evaluation",
       "split": "E1_cic_fval",
       "role": "source_final_validation"
     },
     {
-      "t": 1796824393.595576,
+      "t": 1797219166.8177798,
       "event": "domain_ref_fit",
       "split": "E1_cic_train",
       "role": "source_train"
     },
     {
-      "t": 1796824393.595576,
+      "t": 1797219166.8177798,
       "event": "domain_norm_fit",
       "split": "E1_cic_sel",
       "role": "source_val"
     },
     {
-      "t": 1796824394.6327639,
+      "t": 1797219167.422784,
       "event": "risk_weight_calibration",
       "split": "E1_cic_sel",
       "role": "source_val"
     },
     {
-      "t": 1796824394.6913297,
+      "t": 1797219167.4505916,
       "event": "explanation_trigger_selection",
       "split": "E1_cic_sel",
       "role": "source_val"
     },
     {
-      "t": 1796824402.1052175,
+      "t": 1797219169.3494837,
       "event": "final_evaluation",
       "split": "unsw_test",
       "role": "target_test"
+    },
+    {
+      "t": 1797219174.2804286,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.3027668,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.318668,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.3335187,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.3484166,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.3835788,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797219174.4069452,
+      "event": "risk_weight_calibration",
+      "split": "E1_cic_sel",
+      "role": "source_val"
     }
   ]
 }

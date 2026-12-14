@@ -1,0 +1,238 @@
+{
+  "experiment": "E1",
+  "run_instance_id": "267a6ab2-33ec-4e48-b804-b3f300ec8b4b",
+  "source": "cic",
+  "target": "unsw",
+  "seed": 42,
+  "sampling_seed": 11,
+  "command": [
+    "scripts/run_gap_evidence.py",
+    "--experiments",
+    "E1",
+    "E3",
+    "--seeds",
+    "11",
+    "22",
+    "42",
+    "--gaps",
+    "2",
+    "3",
+    "7"
+  ],
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "training_time_s": 22.174836799997138,
+  "calibration_method": "isotonic",
+  "threshold_objective": null,
+  "source_fpr_cap": 0.05,
+  "threshold": 0.59,
+  "risk_weights": [
+    0.2,
+    0.1,
+    0.7
+  ],
+  "risk_threshold": 0.12355618178844452,
+  "explanation_threshold": 0.12355618178844452,
+  "split_manifest": {
+    "tag": "E1_cic",
+    "seed": 42,
+    "partitions": {
+      "train": {
+        "role": "source_train",
+        "rows": 119728,
+        "attack": 23502,
+        "normal": 96226,
+        "attack_prevalence": 0.19629493518642255,
+        "unique_duplicate_groups": 67422,
+        "duplicate_group_hash_sha256": "b129eae2a2e0f957050b9a5a360f388ed01ff56d1037182f0440ad4b221ffb24"
+      },
+      "calibration": {
+        "role": "source_calibration",
+        "rows": 20002,
+        "attack": 3841,
+        "normal": 16161,
+        "attack_prevalence": 0.19203079692030797,
+        "unique_duplicate_groups": 11237,
+        "duplicate_group_hash_sha256": "31239b7199afc56a42b9f57e5d87ef88ab74c46836856276e496fa000d52cd9e"
+      },
+      "selection": {
+        "role": "source_val",
+        "rows": 20363,
+        "attack": 4085,
+        "normal": 16278,
+        "attack_prevalence": 0.20060894760104112,
+        "unique_duplicate_groups": 11237,
+        "duplicate_group_hash_sha256": "d1ff73f4c43d6df1d2023cfcc6708f0890468945dcbbcd3176081b9146ed9c35"
+      },
+      "final_validation": {
+        "role": "source_final_validation",
+        "rows": 39907,
+        "attack": 7995,
+        "normal": 31912,
+        "attack_prevalence": 0.2003407923421956,
+        "unique_duplicate_groups": 22475,
+        "duplicate_group_hash_sha256": "5c6ee52cd9c6f8e68908b44e808f30623d1bf72c4be9851ccc692cc05870c1f9"
+      }
+    },
+    "bundle": {
+      "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+      "source_rows": 200000,
+      "tag": "E1_cic",
+      "seed": 42,
+      "files": {
+        "train": {
+          "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+          "source_rows": 200000,
+          "tag": "E1_cic",
+          "seed": 42,
+          "filename": "E1_cic_s42_4way_train_idx.npy",
+          "sha256": "c0bdb8b28d534afa1d5616997a25440dd00a13097a410fe505bdb7145892e9dc",
+          "rows": 119728
+        },
+        "calibration": {
+          "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+          "source_rows": 200000,
+          "tag": "E1_cic",
+          "seed": 42,
+          "filename": "E1_cic_s42_4way_cal_idx.npy",
+          "sha256": "3db1439abe2bbab1150507549066cd828392465c1d18dae41657c788f6936aae",
+          "rows": 20002
+        },
+        "selection": {
+          "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+          "source_rows": 200000,
+          "tag": "E1_cic",
+          "seed": 42,
+          "filename": "E1_cic_s42_4way_sel_idx.npy",
+          "sha256": "39c7a5521c43a5e6a6b238ca2457c26d1a563d1a555c2629f88680315fd7fb15",
+          "rows": 20363
+        },
+        "final_validation": {
+          "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+          "source_rows": 200000,
+          "tag": "E1_cic",
+          "seed": 42,
+          "filename": "E1_cic_s42_4way_fval_idx.npy",
+          "sha256": "435a6ec293f49ea187bc79f2e6bbc7a2676deaa960099c6700c5ebc594ffcff7",
+          "rows": 39907
+        },
+        "preprocessor": {
+          "cohort_sha256": "6362f3492f46938a5c1318a71ee85c2b072fdebe0f768b37507cca09286eed7c",
+          "source_rows": 200000,
+          "tag": "E1_cic",
+          "seed": 42,
+          "filename": "E1_cic_s42_4way_preprocessor.joblib",
+          "sha256": "a774ba48b60c3295481f294ebc60354f8832caab496b5cd3f47d9719b4737732",
+          "fit_rows": 119728
+        }
+      }
+    }
+  },
+  "source_final_validation": {
+    "experiment": "E1",
+    "seed": 42,
+    "role": "source_final_validation",
+    "threshold": 0.59,
+    "risk_weights": [
+      0.2,
+      0.1,
+      0.7
+    ],
+    "risk_threshold": 0.12355618178844452,
+    "explanation_threshold": 0.12355618178844452,
+    "classification_metrics": {
+      "accuracy": 0.9234219560478112,
+      "precision": 0.9359223300970874,
+      "recall": 0.6631644777986241,
+      "f1": 0.7762811127379209,
+      "macro_f1": 0.8650429356657527,
+      "attack_recall": 0.6631644777986241,
+      "fpr": 0.01137503133617448,
+      "fnr": 0.33683552220137586,
+      "roc_auc": 0.9705276008397704,
+      "pr_auc": 0.8832945444745113
+    },
+    "selective_metrics": {
+      "risk_status": "defined",
+      "coverage": 0.7827198235898464,
+      "selective_risk": 0.01050070431553336,
+      "fpr_accepted": 0.004945892677847607,
+      "fpr_all": 0.01137503133617448,
+      "attack_recall_accepted": 0.9551208285385501,
+      "n_accepted": 31236,
+      "n_inspect": 8671
+    }
+  },
+  "archive_members": {
+    "unsw": [
+      "*UNSW_NB15_testing-set.csv"
+    ]
+  },
+  "archive_metadata": {
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\CIC-IDS2017.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": null
+    },
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\UNSW-NB15.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": null
+    }
+  },
+  "archive_integrity": {
+    "cic": "crc_passed",
+    "unsw": "stream_listing_passed_sha256_recorded_no_full_crc",
+    "ton": "stream_listing_FAILED_truncated_BLOCKED"
+  },
+  "python": "3.11.9",
+  "sklearn": "1.9.1",
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "git_commit": "311ef01"
+}

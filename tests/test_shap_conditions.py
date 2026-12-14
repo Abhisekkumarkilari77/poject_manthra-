@@ -143,6 +143,7 @@ def test_shap_explainer_rejects_wrong_feature_count():
     with patch("src.explainability.shap_explainer._SHAP", True), \
          patch("src.explainability.shap_explainer.shap") as mock_shap:
         mock_explainer = MagicMock()
+        mock_explainer.data = bg[np.random.default_rng(0).choice(len(bg), len(bg), replace=False)]
         mock_shap.TreeExplainer.return_value = mock_explainer
         mock_explainer.shap_values.return_value = np.zeros((1, 6), dtype=np.float32)
 

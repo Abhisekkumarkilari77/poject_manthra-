@@ -55,10 +55,14 @@ class RFShap:
 
         self.exp = shap.TreeExplainer(
             rf,
-            data=self.bg,
+            # Passing the ndarray directly can silently cap the background at 100.
+            data=shap.maskers.Independent(self.bg, max_samples=len(self.bg)),
             feature_perturbation="interventional",
             model_output="probability",
         )
+
+        if not np.array_equal(self.exp.data, self.bg):
+            raise ValueError("TreeSHAP background differs from the recorded sample")
 
     def phi(self, X) -> np.ndarray:
         """Compute SHAP attributions of shape (n_samples, n_features) for Attack class.

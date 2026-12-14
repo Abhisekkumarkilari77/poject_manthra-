@@ -1,0 +1,26 @@
+id,comparison,metric,n_pairs,p_value,mean_diff,note,p_adj_holm,outcome
+H1,cross minus within,macro_f1,6,0.4375,-0.17227393797776772,ok,1.0,not supported / inconclusive
+H2,A1_U_only minus A7 at 0.5,selective_risk,6,0.6875,0.012462297541511708,ok,1.0,not supported / inconclusive
+H2,A2_D_only minus A7 at 0.5,selective_risk,6,0.4375,-0.11829193614641366,ok,1.0,not supported / inconclusive
+H2,A3_V_only minus A7 at 0.5,selective_risk,6,0.5625,-0.06050284166388805,ok,1.0,not supported / inconclusive
+H2,A1_U_only minus A7 at 0.7,selective_risk,6,0.4375,-0.0015865603377334299,ok,1.0,not supported / inconclusive
+H2,A2_D_only minus A7 at 0.7,selective_risk,6,0.4375,-0.0921012868311309,ok,1.0,not supported / inconclusive
+H2,A3_V_only minus A7 at 0.7,selective_risk,6,0.84375,-0.02666912268849471,ok,1.0,not supported / inconclusive
+H2,A1_U_only minus A7 at 0.8,selective_risk,6,0.6875,-0.017615044515136246,ok,1.0,not supported / inconclusive
+H2,A2_D_only minus A7 at 0.8,selective_risk,6,0.84375,-0.07215970290128529,ok,1.0,not supported / inconclusive
+H2,A3_V_only minus A7 at 0.8,selective_risk,6,1.0,-0.015829426316584707,ok,1.0,not supported / inconclusive
+H2,A1_U_only minus A7 at 0.9,selective_risk,6,0.3125,0.025433924334141014,ok,1.0,not supported / inconclusive
+H2,A2_D_only minus A7 at 0.9,selective_risk,6,0.6875,-0.009162396144490539,ok,1.0,not supported / inconclusive
+H2,A3_V_only minus A7 at 0.9,selective_risk,6,0.03125,0.04660821232799638,ok,0.40625,not supported / inconclusive
+H3,RF minus QACS at 0.7,selective_risk,0,,,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3,RF minus QACS at 0.7,fpr_accepted,0,,,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3,RF minus QACS at 0.8,selective_risk,0,,,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3,RF minus QACS at 0.8,fpr_accepted,0,,,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3,RF minus QACS at 0.9,selective_risk,4,,0.0586178320596522,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3,RF minus QACS at 0.9,fpr_accepted,4,,-0.0014696620358783273,too few pairs (<5) for reliable Wilcoxon test,,inconclusive (insufficient pairs)
+H3_exploratory,RF minus QACS at source target 0.7,selective_risk,6,0.84375,-0.02667328553002749,ok,1.0,not supported / inconclusive
+H3_exploratory,RF minus QACS at source target 0.7,fpr_accepted,6,0.4375,-0.118688916836433,ok,1.0,not supported / inconclusive
+H3_exploratory,RF minus QACS at source target 0.8,selective_risk,6,1.0,-0.015833589158117486,ok,1.0,not supported / inconclusive
+H3_exploratory,RF minus QACS at source target 0.8,fpr_accepted,6,0.6875,-0.11812000654870698,ok,1.0,not supported / inconclusive
+H3_exploratory,RF minus QACS at source target 0.9,selective_risk,6,0.03125,0.0466040494864636,ok,0.1875,not supported / inconclusive
+H3_exploratory,RF minus QACS at source target 0.9,fpr_accepted,6,0.15625,-0.013614702543364448,ok,0.78125,not supported / inconclusive
