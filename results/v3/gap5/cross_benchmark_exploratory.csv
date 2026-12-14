@@ -1,0 +1,4 @@
+metric,paired_runs,mean_difference,p,p_holm
+stability_cosine,6,-0.23020745317141214,0.03125,0.09375
+stability_overlap,6,-0.07981666666666658,0.03125,0.09375
+fidelity_gap,6,-0.02207945772835468,0.0625,0.09375

@@ -27,15 +27,17 @@ E3 detects very few attack-labelled flows. Its mean accuracy of 76.21% obscures 
 | 1 · Transfer | Two of six directions, each with three matched controls. ToN-IoT remains excluded. H1 had six paired measurements, raw p = 0.4375 and Holm-adjusted p = 1.0. |
 | 2 · Risk fusion | All 210 ablation rows have defined risk. None of the 12 corrected comparisons supports H2. Source coverage points can yield different realized target coverage. |
 | 3 · Selective prediction | 54 rows with saved acceptance masks. At most four matched runs reached 70–90% target coverage at a given cutoff. H3 remains inconclusive. |
-| 4 · Robustness | No new robustness grid. The archived export failed derived-field checks on 14,385 of 14,400 records and is excluded from the release. H4 remains inconclusive. |
-| 5 · SHAP reliability | 18 of 24 conditions measured with 2,000 matched pairs each. All 36,000 pairs have a single feature mapping and matched per-run identities. The six valid-adversarial entries are marked `not_run`, leaving H5 inconclusive. |
+| 4 · Robustness | [Full clean audit](../results/v3/gap4/GAP4_V3_SCIENTIFIC_VALIDATION_REPORT.md) completed for six models. No new robustness grid. The archived export failed derived-field checks on 14,385 of 14,400 records and is excluded from the release. H4 remains inconclusive. |
+| 5 · SHAP reliability | [SHAP audit](../results/v3/gap5/GAP5_V3_SCIENTIFIC_VALIDATION_REPORT.md) verified 18 of 24 conditions measured with 2,000 matched pairs each. All 36,000 pairs have a single feature mapping and matched per-run identities. The six valid-adversarial entries are marked `not_run`, leaving H5 inconclusive. |
 | 6 · Explanation cost | 18 strategy summaries and 36,000 timings verified. All 6,580 inspected flows received explanations with zero change in flagged fidelity. Only four of six runs met both savings targets. H6 was unsupported. |
 | 7 · Isolation | Six sealed schema 2 manifests, six passing leakage audits, 846,996 target predictions and 270 masks replayed or checked. H7 is supported for this four-way path. |
 | 8 · Feature compatibility | Both reports have 36 feature rows each, six per run. They record sampled archive members, source and target counts and run identity. The compatibility report also identifies units and conversions. |
 
+[Nine-section review slides](../results/v3/QACS_IDS_Review.pptx) cover the eight gaps. The three exploratory cross-benchmark SHAP comparisons each yielded Holm-adjusted p = 0.09375. Clean self-similarity is an identity control.
+
 **The full release gate remains incomplete.** The six completed manifests cover the requested classification stages. Explanation measurements are stored separately under `results/runs/explanations/` with each parent manifest's digest. The historical 100-tree evidence is archived under `results/_archive_100tree/` with a checksum inventory.
 
-**Verification** — 192 tests passed, 8 skipped and 0 failed. One skip covers the four blocked directions. Seven depend on unavailable robustness evidence. The strict `check_outputs.py` gate still reports missing Gaps 4 and 5 evidence.
+**Verification** — 218 tests passed, 8 skipped and 0 failed. One skip covers the four blocked directions. Seven depend on unavailable robustness evidence. The strict `check_outputs.py` gate still reports missing Gaps 4 and 5 evidence.
 
 ### Timing results
 
