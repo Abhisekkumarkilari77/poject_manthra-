@@ -419,6 +419,19 @@ def validate_manifests(manifest_dir: Path) -> list[str]:
                 saved for _, saved in matches
                 if saved.get("status") in {"completed", "validated"}
             ]
+            if manifest.get("schema_version") == 2:
+                # Legacy runs used different RF defaults. Never use their outputs
+                # to satisfy requirements for the current model and cohort.
+                from src.utils.experiment_manifest import verify_outputs
+                completed = [
+                    saved for saved in completed
+                    if saved.get("schema_version") == 2
+                    and all(saved.get(key) == manifest.get(key) for key in (
+                        "model_hash", "feature_mapping_hash", "source_split_hash"
+                    ))
+                ]
+                for saved in completed:
+                    issues.extend(verify_outputs(saved, manifest_dir.resolve().parents[1]))
             for saved in completed:
                 if not saved.get("archive_hashes"):
                     issues.append("Run manifest lacks archive metadata")

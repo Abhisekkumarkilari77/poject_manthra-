@@ -5,6 +5,8 @@ import pytest
 import pandas as pd
 from types import SimpleNamespace
 
+from src.qacs import QACSIDS
+from src.defense.uncertainty import uncertainty
 from src.evaluation.latency_profiler import LatencyProfiler, PeakRSSSampler
 from src.explainability.explanation_trigger import compare_strategies
 
@@ -107,11 +109,12 @@ def test_strategy_comparison_returns_actual_per_flow_records():
         def score(self, frame):
             return np.zeros(len(frame)), np.zeros(len(frame), dtype=bool)
 
-    class _System:
+    class _System(QACSIDS):
         def __init__(self):
             self.pre = _Pipeline()
             self.clf = _Classifier()
             self.cal = None
+            self.unc = uncertainty
             self.dom = _Domain()
             self.val = _Validator()
             self.cfg = SimpleNamespace(threshold=0.5, tau=1.0, tau_e=-1.0)

@@ -32,7 +32,7 @@ pipe, s_train, s_val = build_source(Xs, ys, num_cols, cat_cols, seed=42, save_di
 rf = RandomForestClassifier(
     n_estimators=50, max_depth=10, random_state=42, class_weight="balanced"
 ).fit(s_train.X, s_train.y)
-cal = ProbCalibrator("isotonic").fit(rf.predict_proba(s_val.X)[:, 1], s_val.y, s_val)
+cal = ProbCalibrator("isotonic").fit(rf.predict_proba(s_val.X)[:, 1], s_val.y, s_val, legacy=True)
 dom = KNNDomainScore(k=5, max_ref=5000, seed=42).fit(s_train, s_val)
 vc = ConstraintValidator("configs/constraints.yaml")
 

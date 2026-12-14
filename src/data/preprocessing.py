@@ -166,6 +166,58 @@ def build_source(
     return pipe, s_train, s_val
 
 
+FOUR_WAY_TAGS = {"E1_cic", "E3_unsw"}
+PARTITIONS = {"train": "train", "calibration": "cal", "selection": "sel",
+              "final_validation": "fval"}
+
+
+def qualified_split_paths(directory, tag, seed):
+    """Logical quarantine: never resolve unqualified historical four-way files."""
+    if tag not in FOUR_WAY_TAGS:
+        raise ValueError(f"Expected experiment-qualified four-way tag, got {tag!r}")
+    prefix = f"{tag}_s{int(seed)}_4way_"
+    paths = {role: pathlib.Path(directory) / f"{prefix}{code}_idx.npy"
+             for role, code in PARTITIONS.items()}
+    paths["preprocessor"] = pathlib.Path(directory) / f"{prefix}preprocessor.joblib"
+    return paths
+
+
+def inspect_split_bundle(directory, tag, seed, X, y, splits, expected=None):
+    """Bind saved positions and fitted transformer bytes to this ordered cohort."""
+    paths = qualified_split_paths(directory, tag, seed)
+    y = np.asarray(y)
+    if len(X) != len(y) or not len(y):
+        raise ValueError("Source cohort row count mismatch")
+    digest = hashlib.sha256(repr((tag, seed, list(X.columns), list(X.dtypes))).encode())
+    digest.update(pd.util.hash_pandas_object(X, index=False).values.tobytes())
+    digest.update(y.astype(np.int64).tobytes())
+    identity = {"cohort_sha256": digest.hexdigest(), "source_rows": len(y),
+                "tag": tag, "seed": seed}
+    files = {}
+    indices = {}
+    for name, file in paths.items():
+        with file.open("rb") as stream:
+            file_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+        files[name] = {**identity, "filename": file.name, "sha256": file_hash}
+        if name == "preprocessor":
+            files[name]["fit_rows"] = len(splits["train"].y)
+            continue
+        idx = np.load(file, allow_pickle=False)
+        if (idx.ndim != 1 or idx.dtype.kind not in "iu" or not len(idx)
+                or idx.min() < 0 or idx.max() >= len(y)
+                or not np.array_equal(y[idx], splits[name].y)
+                or not X.iloc[idx].reset_index(drop=True).equals(splits[name].raw)):
+            raise ValueError(f"Wrong source partition: {name}")
+        files[name]["rows"] = len(idx)
+        indices[name] = idx
+    if not np.array_equal(np.sort(np.concatenate(list(indices.values()))), np.arange(len(y))):
+        raise ValueError("Saved partitions do not cover the source exactly once")
+    record = {**identity, "files": files}
+    if expected is not None and expected != record:
+        raise ValueError("Split bundle digest or cohort mismatch")
+    return indices, record
+
+
 def build_source_four_way(
     X_raw: pd.DataFrame,
     y: np.ndarray,
@@ -176,7 +228,7 @@ def build_source_four_way(
     cal_size: float = 0.1,
     sel_size: float = 0.1,
     groups: np.ndarray | None = None,
-    save_dir: str | pathlib.Path | None = "results/processed",
+    save_dir: str | pathlib.Path | None = None,
     tag: str = "cic",
 ) -> tuple:
     """Four-way source split: training / calibration / parameter-selection / final-validation.
@@ -189,6 +241,8 @@ def build_source_four_way(
 
     Returns (pipe, s_train, s_cal, s_sel, s_fval).
     """
+    if save_dir is not None:
+        qualified_split_paths(save_dir, tag, seed)
     y = np.asarray(y)
     X_raw = X_raw.reset_index(drop=True)
     n = len(X_raw)
@@ -279,9 +333,12 @@ def build_source_four_way(
     if save_dir is not None:
         sd = pathlib.Path(save_dir)
         sd.mkdir(parents=True, exist_ok=True)
-        for name, idx in (("train", tr), ("cal", cal), ("sel", sel), ("fval", fval)):
-            np.save(sd / f"{tag}_s{seed}_4way_{name}_idx.npy", idx)
-        joblib.dump(pipe.inner, sd / f"{tag}_s{seed}_4way_preprocessor.joblib")
+        paths = qualified_split_paths(sd, tag, seed)
+        for name, idx in split_indices.items():
+            with paths[name].open("xb") as stream:
+                np.save(stream, idx, allow_pickle=False)
+        with paths["preprocessor"].open("xb") as stream:
+            joblib.dump(pipe.inner, stream)
 
     return pipe, s_train, s_cal, s_sel, s_fval
 

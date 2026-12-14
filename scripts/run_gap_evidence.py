@@ -10,8 +10,8 @@ Produces per-gap evidence artifacts required by the traceability matrix:
   Gap 6  -> results/tables/xai_latency.csv             (3 strategies x latency/memory)
              results/graphs/xai_latency.png
   Gap 7  -> results/reports/<exp>_s<seed>_leakage_audit.json
-             results/processed/<tag>_s<seed>_4way_*_idx.npy
-             results/processed/<tag>_s<seed>_4way_split_manifest.json
+             results/runs/gap_evidence/<pair>/<id>/processed/<tag>_s<seed>_4way_*_idx.npy
+             results/runs/gap_evidence/<pair>/<id>/processed/<tag>_s<seed>_4way_split_manifest.json
 
 Only E1 (CIC->UNSW) and E3 (UNSW->CIC) are run; E2/E4/E5/E6 are blocked
 until the ToN-IoT archive passes integrity checks.
@@ -52,6 +52,7 @@ from scripts.run_pair import (
 from src.data.feature_mapping import load_mapping, resolve_common_features
 from src.data.preprocessing import (
     build_source_four_way,
+    inspect_split_bundle,
     split_manifest,
 )
 from src.evaluation.metrics import classification_metrics
@@ -78,7 +79,11 @@ from src.explainability.explanation_trigger import choose_tau_e
 from src.models.calibration import ProbCalibrator
 from src.qacs import QACSConfig, QACSIDS
 from src.utils.io import ensure_dir, git_commit_hash, load_yaml, save_json
+from src.utils.run_evidence import (
+    complete_run, configured_forest, freeze_output, freeze_tables, verify_forest,
+)
 from src.utils.experiment_manifest import (
+    json_value,
     create_manifest,
     register_output,
     save_manifest,
@@ -219,6 +224,12 @@ def _merge_table(path: Path, rows: list[dict], keys: list[str]) -> pd.DataFrame:
     incoming = pd.DataFrame(rows)
     if path.exists():
         existing = pd.read_csv(path)
+        # A new run replaces its entire cohort. Never keep stale IDs from
+        # an earlier run simply because individual record keys changed.
+        if "run_id" in incoming:
+            cohort = ["experiment", "seed"]
+            replaced = pd.MultiIndex.from_frame(incoming[cohort].drop_duplicates())
+            existing = existing.loc[~pd.MultiIndex.from_frame(existing[cohort]).isin(replaced)]
         combined = pd.concat([existing, incoming], ignore_index=True)
     else:
         combined = incoming
@@ -240,8 +251,12 @@ def run_one(
     gaps: set[int],
     synthetic: bool,
     synthetic_rows: int,
+    active_manifests=None,
 ) -> dict:
     """Run one (experiment, seed) and return all gap result rows."""
+    if SUPPORTED_EXPERIMENTS.get(exp_id) != (src, tgt):
+        raise ValueError("Experiment and source/target roles disagree")
+    rf = configured_forest(model_cfg, seed)
     set_seed(seed)
     reset_audit()
 
@@ -303,7 +318,10 @@ def run_one(
     else:
         source_groups = pd.util.hash_pandas_object(X_src, index=False).to_numpy()
 
-    processed_dir = Path(ds_cfg.get("processed_root", "results/processed"))
+    run_instance_id = str(uuid.uuid4())
+    run_dir = ROOT / "results" / "runs" / "gap_evidence" / f"{exp_id}_s{seed}" / run_instance_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    processed_dir = run_dir / "processed"
     tag = f"{exp_id}_{src}"
 
     pipe, s_train, s_cal, s_sel, s_fval = build_source_four_way(
@@ -315,38 +333,27 @@ def run_one(
         tag=tag,
     )
 
-    split_indices = {
-        name: np.load(processed_dir / f"{tag}_s{seed}_4way_{suffix}_idx.npy")
-        for name, suffix in (
-            ("train", "train"),
-            ("calibration", "cal"),
-            ("selection", "sel"),
-            ("final_validation", "fval"),
-        )
-    }
+    splits = {"train": s_train, "calibration": s_cal, "selection": s_sel,
+              "final_validation": s_fval}
+    split_indices, identity = inspect_split_bundle(
+        processed_dir, tag, seed, X_src, y_src, splits
+    )
     manifest = split_manifest(
-        tag,
-        seed,
-        {
-            "train": s_train,
-            "calibration": s_cal,
-            "selection": s_sel,
-            "final_validation": s_fval,
-        },
+        tag, seed, splits,
         groups={name: source_groups[idx] for name, idx in split_indices.items()},
     )
-    save_json(manifest, processed_dir / f"{tag}_s{seed}_4way_split_manifest.json")
+    manifest["bundle"] = identity
+    split_path = processed_dir / f"{tag}_s{seed}_4way_split_manifest.json"
+    save_json(manifest, split_path)
 
-    # --- Fit model on training partition ---
-    from sklearn.ensemble import RandomForestClassifier
+    # Persist and check the effective estimator before any classifier fitting.
+    run_path = run_dir / "run.json"
+    save_json({"model_parameters": rf.get_params(), "seed": seed,
+               "run_instance_id": run_instance_id, "experiment": exp_id}, run_path)
+    verify_forest(rf, model_cfg, seed, run_path)
+    require_source(s_train, "forest_training")
     model_start = time.perf_counter()
-    rf_params = {
-        k: model_cfg["model"][k]
-        for k in ("n_estimators", "max_depth", "min_samples_leaf")
-        if k in model_cfg.get("model", {})
-    }
-    rf_params.update({"class_weight": "balanced", "random_state": seed, "n_jobs": 1})
-    rf = RandomForestClassifier(**rf_params).fit(s_train.X, s_train.y)
+    rf.fit(s_train.X, s_train.y)
     training_time_s = time.perf_counter() - model_start
 
     # --- Gap 7: calibrate on calibration partition only ---
@@ -466,11 +473,6 @@ def run_one(
         source_validation,
         ROOT / "results" / "reports" / f"source_fval_{exp_id}_s{seed}.json",
     )
-    run_instance_id = uuid.uuid4().hex[:12]
-    run_dir = (
-        ROOT / "results" / "runs" / "gap_evidence"
-        / f"{exp_id}_s{seed}" / run_instance_id
-    )
     run_metadata = {
         "experiment": exp_id,
         "run_instance_id": run_instance_id,
@@ -500,8 +502,10 @@ def run_one(
         "pandas": pd.__version__,
         "git_commit": git_commit_hash(),
     }
+    run_metadata = json_value(run_metadata)
     system.save_bundle(run_dir / "model", metadata=run_metadata)
-    save_json(run_metadata, run_dir / "run.json")
+    save_json(run_metadata, run_path)
+    verify_forest(rf, model_cfg, seed, run_path)
     source_prediction_parts = []
     for role, split, probabilities in (
         ("calibration", s_cal, p_cal),
@@ -543,6 +547,15 @@ def run_one(
         source_split_manifest=manifest,
         run_config={
             "experiment_config": run_cfg,
+            "dataset_config": ds_cfg,
+            "model_config": model_cfg,
+            "mapping": mapping,
+            "constraints": load_yaml(ROOT / "configs" / "constraints.yaml"),
+            "sampling_seed": sample_seed,
+            "synthetic_rows": synthetic_rows if synthetic else None,
+            "requested_gaps": sorted(gaps),
+            "policy": system.cfg.__dict__,
+            "split": identity,
             "model_parameters": rf.get_params(),
             "feature_order": list(X_src.columns),
             "threshold": threshold,
@@ -554,6 +567,8 @@ def run_one(
         },
     )
     experiment_manifest.update({
+        "run_id": run_instance_id,
+        "run_directory": run_dir.relative_to(ROOT).as_posix(),
         "data_mode": "synthetic" if synthetic else "real",
         "archive_integrity_status": {
             key: row.get("integrity_check") for key, row in archive_metadata.items()
@@ -563,7 +578,9 @@ def run_one(
     if manifest_errors:
         raise RuntimeError("Experiment manifest invalid: " + "; ".join(manifest_errors))
     update_status(experiment_manifest, "running")
-    experiment_manifest_path = save_manifest(experiment_manifest)
+    save_manifest(experiment_manifest)
+    if active_manifests is not None:
+        active_manifests.append(experiment_manifest)
 
     # Source model/risk configuration is frozen; only now read target rows.
     X_tgt, y_tgt, cats_tgt = _load_cached_dataset(
@@ -615,15 +632,25 @@ def run_one(
             f"See {audit_path} for violations."
         )
 
+    freeze_tables(experiment_manifest, run_dir, res, gaps)
+    freeze_output(experiment_manifest, run_dir, "leakage_audit", audit_path)
+    if cats_tgt is not None:
+        freeze_output(experiment_manifest, run_dir, "target_predictions",
+                      ROOT / "results" / "predictions" / f"{exp_id}_s{seed}.csv")
+    for name, meta in identity["files"].items():
+        register_output(experiment_manifest, f"partition_{name}",
+                        processed_dir / meta["filename"], run_dir=run_dir)
     for key, path in (
+        ("split_manifest", split_path),
+        ("model_preprocessor", run_dir / "model" / "preprocessor.joblib"),
+        ("model_domain", run_dir / "model" / "domain_ref.joblib"),
+        ("model_risk", run_dir / "model" / "risk_config.json"),
         ("model_rf", run_dir / "model" / "rf.joblib"),
         ("model_calibrator", run_dir / "model" / "calibrator.joblib"),
         ("source_predictions", run_dir / "source_predictions.csv"),
-        ("leakage_audit", audit_path),
         ("run_metadata", run_dir / "run.json"),
     ):
-        register_output(experiment_manifest, key, path)
-    update_status(experiment_manifest, "completed")
+        register_output(experiment_manifest, key, path, run_dir=run_dir)
     save_manifest(experiment_manifest)
 
     return {
@@ -653,6 +680,19 @@ def main() -> None:
     ap.add_argument("--synthetic-rows", type=int, default=2000)
     args = ap.parse_args()
 
+    active = []
+    try:
+        _execute(args, active)
+    except BaseException as exc:
+        for item in active:
+            if item["status"] == "running":
+                update_status(item, "incomplete")
+                item["failure"] = str(exc)
+                save_manifest(item)
+        raise
+
+
+def _execute(args, run_manifests):
     gaps = set(args.gaps)
     if not set(args.seeds) <= set(FROZEN_SEEDS):
         raise SystemExit(f"Only frozen seeds are allowed: {FROZEN_SEEDS}")
@@ -663,6 +703,10 @@ def main() -> None:
     ds_cfg = load_yaml(ROOT / "configs" / "dataset_config.yaml")
     model_cfg = load_yaml(ROOT / "configs" / "model_config.yaml")
     mapping = load_mapping(str(ROOT / "configs" / "feature_mapping.yaml"))
+    if len(set(args.experiments)) != len(args.experiments):
+        raise ValueError("Duplicate experiment in one release")
+    for seed in args.seeds:
+        configured_forest(model_cfg, seed)  # validate before writing shared outputs
 
     for d in ("results/tables", "results/graphs", "results/reports",
               "results/processed", "results/runs"):
@@ -679,7 +723,6 @@ def main() -> None:
 
     all_ablations, all_selective, all_attacks, all_attack_flows = [], [], [], []
     all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, all_main = [], [], [], [], []
-    run_manifests = []
 
     for exp_id in args.experiments:
         if exp_id in BLOCKED_EXPERIMENTS:
@@ -695,6 +738,7 @@ def main() -> None:
                     gaps=gaps,
                     synthetic=args.synthetic,
                     synthetic_rows=args.synthetic_rows,
+                    active_manifests=run_manifests,
                 )
                 elapsed = time.perf_counter() - t0
                 all_ablations.extend(result["ablation_rows"])
@@ -706,7 +750,6 @@ def main() -> None:
                 all_xai_lat.extend(result["xai_lat_rows"])
                 all_xai_lat_flows.extend(result["xai_latency_flow_rows"])
                 all_main.append(result["main_row"])
-                run_manifests.append(result["experiment_manifest"])
                 mr = result["main_row"]
                 print(
                     f"  [{exp_id} seed={seed}] done in {elapsed:.1f}s | "
@@ -716,39 +759,13 @@ def main() -> None:
                     f"leakage={'PASS' if result['leakage_passed'] else 'FAIL'}"
                 )
             except Exception as exc:
-                checkpoint_dir = ROOT / "results" / "checkpoints" / exp_id / f"seed_{seed}"
-                if checkpoint_dir.exists():
-                    for checkpoint_path in checkpoint_dir.glob("*.json"):
-                        try:
-                            checkpoint_data = json.loads(
-                                checkpoint_path.read_text(encoding="utf-8")
-                            )
-                        except json.JSONDecodeError:
-                            continue
-                        if checkpoint_data.get("status") == "running":
-                            checkpoint_data["status"] = "incomplete"
-                            checkpoint_data["failure"] = str(exc)
-                            save_json(checkpoint_data, checkpoint_path)
-                manifests_dir = ROOT / "results" / "manifests"
-                if manifests_dir.exists():
-                    for manifest_path in manifests_dir.glob(f"{exp_id}_s{seed}_*.json"):
-                        try:
-                            saved_manifest = json.loads(
-                                manifest_path.read_text(encoding="utf-8")
-                            )
-                        except json.JSONDecodeError:
-                            continue
-                        if saved_manifest.get("status") == "running":
-                            update_status(saved_manifest, "incomplete")
-                            saved_manifest["failure"] = str(exc)
-                            save_manifest(saved_manifest)
                 print(f"  ERROR [{exp_id} seed={seed}]: {exc}")
                 raise
 
     # --- Write Gap 2 evidence ---
     if all_ablations and 2 in gaps:
         abl_path = ROOT / "results" / "tables" / "ablation_results.csv"
-        all_ablations_df = _merge_table(
+        _merge_table(
             abl_path,
             all_ablations,
             ["experiment", "seed", "ablation", "mode", "target_coverage"],
@@ -758,7 +775,7 @@ def main() -> None:
     # --- Write Gap 3 evidence ---
     if all_selective and 3 in gaps:
         sel_path = ROOT / "results" / "tables" / "selective_results.csv"
-        all_selective_df = _merge_table(
+        _merge_table(
             sel_path,
             all_selective,
             ["experiment", "seed", "method", "target_coverage"],
@@ -843,7 +860,7 @@ def main() -> None:
                 str(ROOT / "results" / "graphs" / "attack_success_by_experiment.png"),
             )
         except Exception as e:
-            print(f"  attack plot skipped: {e}")
+            raise RuntimeError("Evidence plot generation failed") from e
         print(f"Gap 4: {len(all_attacks)} attack rows -> {atk_path}")
 
     # --- Write Gap 5 evidence ---
@@ -934,7 +951,9 @@ def main() -> None:
                             "matched_pairs": int(row.get("n_matched_pairs", 0)),
                             "required_pairs": MIN_PAIRS,
                         })
-        pd.DataFrame(missing_rows).to_csv(
+        pd.DataFrame(missing_rows, columns=[
+            "experiment", "seed", "missing_condition", "matched_pairs", "required_pairs"
+        ]).to_csv(
             ROOT / "results" / "tables" / "shap_missing_conditions.csv", index=False
         )
         print(f"Gap 5: {len(all_xai_rel)} SHAP rows -> {rel_path}")
@@ -955,7 +974,7 @@ def main() -> None:
                 str(ROOT / "results" / "graphs" / "xai_latency_by_seed.png"),
             )
         except Exception as e:
-            print(f"  xai latency plot skipped: {e}")
+            raise RuntimeError("Latency plot generation failed") from e
         # Per-seed summary
         lat_summary = lat_df.groupby(["experiment", "strategy"]).agg(
             n_seeds=("seed", "nunique"),
@@ -1097,9 +1116,17 @@ def main() -> None:
                 ("xai_capture", ROOT / "results" / "tables" / "xai_capture.csv"),
                 ("xai_latency_plot", ROOT / "results" / "graphs" / "xai_latency.png"),
             ])
+        run_dir = ROOT / saved_manifest["run_directory"]
         for key, path in stage_outputs:
-            register_output(saved_manifest, key, path)
-        save_manifest(saved_manifest)
+            freeze_output(saved_manifest, run_dir, key, path)
+        required = {"main_results", "run_metadata", "model_rf", "model_calibrator",
+                    "source_predictions", "split_manifest", "leakage_audit"}
+        required.update(key for key, _ in stage_outputs)
+        if 2 in gaps:
+            required.add("ablation_results")
+        if 3 in gaps:
+            required.add("selective_results")
+        complete_run(saved_manifest, ROOT, required)
 
     # --- Blocked experiment notice ---
     print("\n--- Blocked experiments (ToN-IoT archive truncated) ---")

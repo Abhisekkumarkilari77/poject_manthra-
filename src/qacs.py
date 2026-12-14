@@ -3,6 +3,7 @@
 from dataclasses import asdict, dataclass
 from pathlib import Path
 import json
+import time
 import joblib
 import numpy as np
 
@@ -29,11 +30,13 @@ class QACSIDS:
         self.val = validator
         self.cfg = cfg
 
-    def signals(self, raw_df):
+    def signals(self, raw_df, *, timing=None):
         """Compute transformed matrix, calibrated attack probability, and U, D, V signals."""
         X = self.pre.transform(raw_df)
         p_raw = self.clf.predict_proba(X)[:, 1]
         p = self.cal.predict(p_raw) if self.cal is not None else p_raw
+        if timing is not None:
+            timing["inference_end"] = time.perf_counter()
         U = self.unc(p)
         D = self.dom.score(X)
         V, hard = self.val.score(raw_df)
@@ -44,9 +47,9 @@ class QACSIDS:
         wu, wd, wv = self.cfg.weights
         return wu * U + wd * D + wv * V
 
-    def decide(self, raw_df) -> dict:
+    def decide(self, raw_df, *, timing=None) -> dict:
         """Return predictions, risk signals, accept/inspect flags, and explanation triggers."""
-        _, p, U, D, V, hard = self.signals(raw_df)
+        _, p, U, D, V, hard = self.signals(raw_df, timing=timing)
         R = self.risk(U, D, V)
         accept = (R <= self.cfg.tau) & (~hard)
         label = (p >= self.cfg.threshold).astype(int)

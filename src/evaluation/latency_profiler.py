@@ -88,27 +88,12 @@ class LatencyProfiler:
 
 def time_inference(system, raw_df, sample_id: int) -> tuple[float, float, dict]:
     """Time model inference and risk calculation separately. Returns (inf_ms, risk_ms, dec)."""
-    # Inference only (preprocessing + RF predict_proba + calibration)
-    t0 = time.perf_counter()
-    X = system.pre.transform(raw_df)
-    p_raw = system.clf.predict_proba(X)[:, 1]
-    p = system.cal.predict(p_raw) if system.cal is not None else p_raw
-    inf_ms = (time.perf_counter() - t0) * 1000.0
-
-    # Risk calculation (U, D, V, R, accept)
-    t1 = time.perf_counter()
-    from src.defense.uncertainty import uncertainty
-    U = uncertainty(p)
-    D = system.dom.score(X)
-    V, hard = system.val.score(raw_df)
-    R = system.risk(U, D, V)
-    accept = (R <= system.cfg.tau) & (~hard)
-    label = (p >= system.cfg.threshold).astype(int)
-    risk_ms = (time.perf_counter() - t1) * 1000.0
-
-    dec = {"p": p, "U": U, "D": D, "V": V, "R": R,
-           "hard_invalid": hard, "accept": accept, "label": label}
-    return inf_ms, risk_ms, dec
+    timing = {}
+    start = time.perf_counter()
+    decision = system.decide(raw_df, timing=timing)
+    end = time.perf_counter()
+    boundary = timing["inference_end"]
+    return (boundary - start) * 1000, (end - boundary) * 1000, decision
 
 
 class PeakRSSSampler:

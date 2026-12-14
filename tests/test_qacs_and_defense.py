@@ -31,7 +31,7 @@ def _build_smoke_system(seed: int = 42):
     pipe, s_train, s_val = build_source(Xs, ys, num_cols, cat_cols, seed=seed, save_dir=None)
 
     rf = RandomForestClassifier(n_estimators=20, max_depth=8, random_state=seed).fit(s_train.X, s_train.y)
-    cal = ProbCalibrator("isotonic").fit(rf.predict_proba(s_val.X)[:, 1], s_val.y, s_val)
+    cal = ProbCalibrator("isotonic").fit(rf.predict_proba(s_val.X)[:, 1], s_val.y, s_val, legacy=True)
     dom = KNNDomainScore(k=3, max_ref=200, seed=seed).fit(s_train, s_val)
     val_chk = ConstraintValidator("configs/constraints.yaml")
 

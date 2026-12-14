@@ -168,7 +168,7 @@ def main() -> None:
     for class_weight, model in candidate_models.items():
         raw_probabilities = model.predict_proba(X_val)[:, 1]
         calibrator = ProbCalibrator(method=calibration_method).fit(
-            raw_probabilities, y_val, source_val
+            raw_probabilities, y_val, source_val, legacy=True
         )
         probabilities = calibrator.predict(raw_probabilities)
         operating_point, threshold_table = _select_operating_point(

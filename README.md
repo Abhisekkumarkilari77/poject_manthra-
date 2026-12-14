@@ -7,11 +7,39 @@
 - **Gap 3 — Selective prediction:** Filled for E1 and E3 with real source-target evidence across seeds 11, 22, and 42.
 - **Gap 4 — Black-box robustness:** Filled for E1 and E3 across all 72 configurations (3 attack types x 4 budgets x 2 directions x 3 seeds, 200 flows/config, 100% valid perturbations).
 - **Gap 5 — SHAP reliability:** Filled for E1 and E3 across all 24 condition-experiment-seed rows (`clean_source`, `cross_benchmark`, `small_noise`, `valid_adversarial`, >=100 matched pairs per row).
-- **Gap 6 — Risk-triggered explanation:** Filled for E1 and E3 across all 18 strategy-experiment-seed rows (`always_on`, `risk_triggered`, `event_triggered` with per-flow latency and RSS memory).
-- **Gap 7 — Leakage-free calibration:** Filled for supported E1 and E3 runs; passing leakage audits are required for every reported run.
+- **Gap 6 — Risk-triggered explanation.** The historical timing summaries reproduce. They lack the matched flagged-flow fidelity measurements needed to establish H6.
+- **Gap 7 — Source isolation.** Historical four-way audits passed on E1/E3. New run provenance and calibration guards have fixture tests. Verification on fresh research runs remains pending.
 - **Gap 8 — Feature semantic compatibility:** Filled. Feature mappings and compatibility checks are recorded.
 
 All required E1/E3 evidence artifacts pass `python scripts/check_outputs.py`. Synthetic runs are smoke tests only and are rejected by `scripts/check_outputs.py`. A gap with real evidence pending must not be reported as filled.
+
+### Gap 6 and Gap 7 verification for future runs
+
+The gap runner resolves `configs/model_config.yaml` → `baselines.random_forest`
+and checks the model parameters in `run.json` before fitting. The current
+configuration uses 200 trees, depth 20 and minimum leaf size 2. Historical
+gap-run records used 100 trees. Keep these model generations separate.
+Four-way calibration accepts only `source_calibration`. Legacy callers must
+explicitly pass `legacy=True` to calibrate on `source_val`.
+
+New runs store evidence under
+`results/runs/gap_evidence/<experiment>_s<seed>/<run_id>/`.
+The `processed/` directory contains qualified split indices and a transformer
+bound to the ordered source cohort. Unqualified historical `cic_s*_4way_*`
+files remain in place and are excluded from resolution. Run-level CSVs live
+in `tables/`. The `release/` directory preserves aggregate views at run time.
+Schema 2 manifests store the configuration payload and paths relative to the
+run directory. Rebuilding shared tables does not update sealed run digests.
+
+The event policy explains inspected flows. The deployed risk policy explains
+all inspections plus any accepted flows above the explanation threshold.
+These sets can coincide. Timings record the seeded strategy order and actual
+explanation success. H6 compares the same inspected IDs and deletion baseline
+within each real E1/E3 seed. The prospective settings in `docs/hypotheses.yaml`
+require at least 10% savings in both SHAP time and mean total latency for each
+pair, full inspection capture, and an absolute flagged fidelity gap difference
+of at most 1e-8. These are new decision criteria. Historical rows cannot
+establish them.
 
 ### Real Gap 4–6 Evidence Run
 

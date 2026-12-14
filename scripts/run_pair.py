@@ -474,7 +474,7 @@ def prepare_source_system(
 
     cal_method = exp_cfg.get("calibration", {}).get("method", "isotonic")
     p_val_raw = rf.predict_proba(s_val.X)[:, 1]
-    cal = ProbCalibrator(method=cal_method).fit(p_val_raw, s_val.y, s_val)
+    cal = ProbCalibrator(method=cal_method).fit(p_val_raw, s_val.y, s_val, legacy=True)
     p_val = cal.predict(p_val_raw)
     decision_threshold = select_source_threshold(
         s_val.y,

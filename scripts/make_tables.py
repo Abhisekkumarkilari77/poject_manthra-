@@ -26,7 +26,62 @@ from src.evaluation.statistical_tests import (
     hypothesis_table,
     paired_test,
 )
-from src.utils.io import ensure_dir
+from src.utils.io import ensure_dir, load_yaml
+from src.evaluation.evidence_validator import FROZEN_SEEDS, SUPPORTED_EXPERIMENTS
+
+
+def evaluate_h6(latency: pd.DataFrame, policy: dict) -> dict:
+    """Require paired savings and full, equivalent explanations on the same referrals."""
+    def inconclusive(reason):
+        return {"outcome": "not supported / inconclusive", "evidence": reason}
+
+    minimum = float(policy["min_savings_fraction"])
+    tolerance = float(policy["fidelity_absolute_tolerance"])
+    if not 0 < minimum < 1 or not 0 <= tolerance < 1:
+        raise ValueError("Invalid H6 savings or fidelity policy")
+    metrics = ["shap_time_s", "total_latency_ms_per_flow", "flagged_fidelity_gap",
+               "n_flagged", "n_flagged_explained", "n_flows"]
+    required = {"experiment", "seed", "strategy", "run_id", "data_mode",
+                "flagged_ids_sha256", *metrics}
+    if not required <= set(latency):
+        return inconclusive("Missing paired flagged-flow measurements or run identity")
+    pairs = latency[latency.strategy.isin(["always_on", "risk_triggered"])].copy()
+    keys = ["experiment", "seed"]
+    expected = {(e, s) for e in SUPPORTED_EXPERIMENTS for s in FROZEN_SEEDS}
+    if (pairs.duplicated(keys + ["strategy"]).any()
+            or set(zip(pairs.experiment, pairs.seed)) != expected
+            or len(pairs) != 2 * len(expected)
+            or pairs[list(required)].isna().any().any()
+            or not pairs.data_mode.eq("real").all()):
+        return inconclusive("Incomplete, duplicated or non-real H6 runs")
+    pairs[metrics] = pairs[metrics].apply(pd.to_numeric, errors="coerce")
+    if not np.isfinite(pairs[metrics].to_numpy(dtype=float)).all():
+        return inconclusive("Missing or nonfinite H6 metrics")
+    paired = pairs.set_index(keys + ["strategy"]).sort_index()
+    base = paired.xs("always_on", level="strategy")
+    risk = paired.xs("risk_triggered", level="strategy")
+    if (not base.run_id.equals(risk.run_id)
+            or not base.flagged_ids_sha256.equals(risk.flagged_ids_sha256)
+            or not base.flagged_ids_sha256.astype(str).str.fullmatch("[a-f0-9]{64}").all()
+            or not base.n_flows.equals(risk.n_flows)
+            or not base.n_flagged.equals(risk.n_flagged)
+            or not ((pairs.n_flagged > 0) & (pairs.n_flagged <= pairs.n_flows)
+                    & (pairs.n_flagged == pairs.n_flagged_explained)).all()):
+        return inconclusive("Unmatched cohorts or incomplete inspection capture")
+    times = metrics[:2]
+    if (base[times] <= 0).any().any() or (risk[times] < 0).any().any():
+        return inconclusive("Invalid baseline or strategy timing")
+    savings = (base[times] - risk[times]) / base[times]
+    worst = (base.flagged_fidelity_gap - risk.flagged_fidelity_gap).abs().max()
+    passed = (savings >= minimum).all().all() and worst <= tolerance
+    return {
+        "outcome": "supported" if passed else "not supported / inconclusive",
+        "evidence": (f"{len(base)} matched runs, full flagged capture, "
+                     f"minimum SHAP saving {savings.shap_time_s.min():.2%}, "
+                     f"minimum latency saving {savings.total_latency_ms_per_flow.min():.2%}, "
+                     f"required {minimum:.2%}, max flagged fidelity difference {worst:.6g} "
+                     f"(tolerance {tolerance:g})"),
+    }
 
 
 def main() -> None:
@@ -169,12 +224,7 @@ def main() -> None:
     if lat_path.exists():
         lat_df = pd.read_csv(lat_path)
         plot_xai_latency(lat_df, "results/graphs/xai_latency.png")
-        ao = lat_df[lat_df["strategy"] == "always_on"]["shap_time_s"].mean()
-        rt = lat_df[lat_df["strategy"] == "risk_triggered"]["shap_time_s"].mean()
-        hyp_results["H6"] = {
-            "outcome": "supported" if rt < ao else "not supported / inconclusive",
-            "evidence": f"always_on={ao:.4f}s vs risk_triggered={rt:.4f}s",
-        }
+        hyp_results["H6"] = evaluate_h6(lat_df, load_yaml("docs/hypotheses.yaml")["H6"])
 
     audits = glob.glob("results/reports/*_leakage_audit.json")
     def _audit_passed(path: str) -> bool:

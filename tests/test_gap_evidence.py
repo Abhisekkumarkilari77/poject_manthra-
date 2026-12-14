@@ -217,8 +217,8 @@ def test_calibrator_rejects_source_val_as_calibration_partition():
     split = DataSplit("sel", "source_val",
                       np.array([[0.1], [0.9]]), np.array([0, 1]))
     cal = ProbCalibrator()
-    # source_val is still accepted for backward compatibility (legacy two-way split)
-    cal.fit(np.array([0.2, 0.8]), np.array([0, 1]), split)  # must not raise
+    with pytest.raises(LeakageError):
+        cal.fit(np.array([0.2, 0.8]), split.y, split)
 
 
 # ---------------------------------------------------------------------------

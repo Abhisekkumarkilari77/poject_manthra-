@@ -7,7 +7,7 @@ from src.utils.leakage import DataSplit, require_calibration_partition, require_
 
 
 class ProbCalibrator:
-    """Fit isotonic or Platt scaling on source_calibration (four-way) or source_val (legacy)."""
+    """Fit on source_calibration. Legacy source_val use requires explicit opt-in."""
 
     def __init__(self, method: str = "isotonic"):
         if method not in {"isotonic", "platt"}:
@@ -15,11 +15,11 @@ class ProbCalibrator:
         self.method = method
         self.m = None
 
-    def fit(self, probabilities: np.ndarray, labels: np.ndarray, source_split: DataSplit):
-        if source_split.role == "source_calibration":
-            require_calibration_partition(source_split, "probability_calibration")
+    def fit(self, probabilities: np.ndarray, labels: np.ndarray, source_split: DataSplit, *, legacy: bool = False):
+        if legacy and source_split.role == "source_val":
+            require_source(source_split, "legacy_probability_calibration")
         else:
-            require_source(source_split, "probability_calibration")
+            require_calibration_partition(source_split, "probability_calibration")
         probabilities = np.asarray(probabilities, dtype=float)
         if self.method == "isotonic":
             self.m = IsotonicRegression(out_of_bounds="clip").fit(

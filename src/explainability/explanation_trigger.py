@@ -1,5 +1,7 @@
 """Risk-triggered lightweight SHAP explanation strategy (Gap 6)."""
 
+import hashlib
+import json
 import time
 import numpy as np
 from src.explainability.reliability import deletion_fidelity
@@ -72,43 +74,50 @@ def compare_strategies(
     if sample_ids is None:
         sample_ids = list(range(len(X)))
 
-    # Warm up both paths once; exclude warm-up from all recorded timings.
-    _ = time_inference(system, raw_df.iloc[[0]], 0)
-    _ = shap_exp.phi_safe(X[:1])
-    bg_mean = shap_exp.bg.mean(axis=0)
-    decisions = [
-        time_inference(system, raw_df.iloc[[i]], i)[2]
-        for i in range(len(X))
-    ]
-    risk_mask = np.array([bool(d["R"][0] > tau_e) for d in decisions])
-    event_mask = np.array([not bool(d["accept"][0]) for d in decisions])
-    masks = {
-        "always_on": np.ones(len(X), dtype=bool),
-        "risk_triggered": risk_mask,
-        "event_triggered": event_mask,
-    }
+    if len(set(sample_ids)) != len(X):
+        raise ValueError("Duplicate timing sample IDs")
+    if tau_e != system.cfg.tau_e:
+        raise ValueError("Use the deployed explanation threshold for profiling")
 
+    # Warm up without counting either operation.
+    time_inference(system, raw_df.iloc[[0]], 0)
+    shap_exp.phi_safe(X[:1])
+    bg_mean = shap_exp.bg.mean(axis=0)
     result = {}
     flow_rows = []
     strategy_total_s = {}
-    successful_inspected = int(event_mask.sum())
-    for strategy, explain_mask in masks.items():
+    strategies = ["always_on", "risk_triggered", "event_triggered"]
+    np.random.default_rng(seed).shuffle(strategies)
+    reference_inspected = None
+    for position, strategy in enumerate(strategies):
+        inspected = []
+        requested = []
         profiler = LatencyProfiler(experiment, seed, strategy)
         phi_by_index: dict[int, np.ndarray] = {}
         shap_total_ms = 0.0
         for i in range(len(X)):
             phi_i = None
             with PeakRSSSampler() as memory:
-                inference_ms, risk_ms, _ = time_inference(
+                inference_ms, risk_ms, decision = time_inference(
                     system, raw_df.iloc[[i]], i
                 )
+                # The event policy only explains referrals. The deployed risk
+                # policy also explains accepted rows above the explanation cutoff.
+                inspect = not bool(decision["accept"][0])
+                explain = {
+                    "always_on": True,
+                    "event_triggered": inspect,
+                    "risk_triggered": bool(decision["explain"][0]),
+                }[strategy]
+                inspected.append(inspect)
+                requested.append(explain)
                 shap_ms = 0.0
-                if explain_mask[i]:
+                if explain:
                     start = time.perf_counter()
                     phi_i, _ = shap_exp.phi_safe(X[i:i + 1])
                     shap_ms = (time.perf_counter() - start) * 1000.0
             peak_mb = memory.peak_mb
-            if explain_mask[i]:
+            if explain:
                 shap_total_ms += shap_ms
                 if phi_i is not None:
                     phi_by_index[i] = np.asarray(phi_i[0])
@@ -117,12 +126,29 @@ def compare_strategies(
                 inference_ms=inference_ms,
                 risk_ms=risk_ms,
                 shap_ms=shap_ms,
-                explained=bool(explain_mask[i] and phi_i is not None),
+                explained=bool(explain and phi_i is not None),
                 peak_mb=peak_mb,
             )
 
-        flow_rows.extend(profiler.rows())
+        if reference_inspected is None:
+            reference_inspected = inspected
+        elif inspected != reference_inspected:
+            raise RuntimeError("Inspection decisions changed across profiling strategies")
         raw_rows = profiler.rows()
+        for i, row in enumerate(raw_rows):
+            row.update(inspected=inspected[i], explanation_requested=requested[i],
+                       strategy_order=position)
+        flow_rows.extend(raw_rows)
+        flagged = np.flatnonzero(inspected).tolist()
+        captured = [i for i in flagged if i in phi_by_index]
+        # Compare the same flagged IDs, order, background and random deletions.
+        # An incomplete capture cannot establish fidelity on the whole cohort.
+        flagged_fidelity = float("nan")
+        if flagged and captured == flagged:
+            flagged_fidelity = deletion_fidelity(
+                system.clf, X[flagged], np.stack([phi_by_index[i] for i in flagged]),
+                bg_mean, k=k_del, seed=seed,
+            )["fidelity_gap"]
         stats = profiler.percentiles()
         explained_indices = sorted(phi_by_index)
         fidelity = float("nan")
@@ -145,6 +171,13 @@ def compare_strategies(
             "pct_explained": float(stats.get("pct_explained", 0.0)),
             "peak_mem_mb": float(max((r["peak_memory_mb"] for r in raw_rows), default=0.0)),
             "fidelity_gap": float(fidelity),
+            "flagged_fidelity_gap": float(flagged_fidelity),
+            "flagged_ids_sha256": hashlib.sha256(
+                json.dumps([int(sample_ids[i]) for i in flagged]).encode()
+            ).hexdigest(),
+            "n_flagged": len(flagged),
+            "n_flagged_explained": len(captured),
+            "strategy_order": position,
             "latency_p50_ms": float(stats.get("p50_ms", float("nan"))),
             "latency_p95_ms": float(stats.get("p95_ms", float("nan"))),
             "latency_p99_ms": float(stats.get("p99_ms", float("nan"))),
@@ -158,8 +191,9 @@ def compare_strategies(
         row["experiment"] = experiment
         row["sample_id"] = int(row["sample_id"])
     result["flow_rows"] = flow_rows
-    result["inspect_captured_by_risk_trigger"] = float(
-        (risk_mask & event_mask).sum() / max(successful_inspected, 1)
+    risk = result["risk_triggered"]
+    result["inspect_captured_by_risk_trigger"] = (
+        risk["n_flagged_explained"] / risk["n_flagged"] if risk["n_flagged"] else float("nan")
     )
     result["speedup_vs_always_on"] = float(
         strategy_total_s["always_on"] / max(strategy_total_s["risk_triggered"], 1e-9)

@@ -52,6 +52,9 @@ H6:
   rq: "Can risk-triggered explanations cut cost while keeping useful quality?"
   claim: "Risk-triggered SHAP reduces computation and latency versus always-on SHAP."
   metric: [shap_time_total, latency_ms, pct_explained, explanation_fidelity]
+  # Prospective thresholds. Historical rows lack matching flagged-flow measurements.
+  min_savings_fraction: 0.10
+  fidelity_absolute_tolerance: 1.0e-8
   decision_rule: "Supported if risk-triggered SHAP achieves substantial compute/latency savings while covering Inspect events and preserving fidelity."
 
 H7:
