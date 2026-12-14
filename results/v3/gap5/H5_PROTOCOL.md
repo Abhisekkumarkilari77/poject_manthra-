@@ -1,0 +1,20 @@
+﻿# Matched explanation study
+
+This protocol fixes the analysis before examining the new SHAP endpoints. The question is whether the detector's explanations change more under the archived condition than under ordinary measurement noise. Only archived evaluation records are used. The original 2,000-pair study remains a separate description of earlier cohorts.
+
+## Populations and pairing
+
+* E1 and E3 are separate populations. Use the six completed real-data run manifests, one frozen 200-tree forest per seed. Verify output hashes, cohort, preprocessor, feature order, effective 200-row training background and exact input hashes. Require a single explainer per run for all four conditions. Different seeds have their own models and backgrounds.
+* The source control compares 200 source final-validation rows with themselves. This is an identity check. All other comparisons start from the same 200 labelled target attack rows per run. The fixed archive includes 12 repeated observations of each. No new attack records are created. Reject any missing, invalid or unverified record.
+* For the noise control multiply each of the first three raw measurements by an independent normal factor with mean 1 and SD 0.05. Clip at zero, round packet counts, and recalculate dependent features. The control represents relative measurement noise. Zeros stay zero. Match cross-benchmark observations to the nearest source final-validation row in the transformed six-dimensional space. Source matches may repeat.
+* The signed attribution vectors come from the uncalibrated forest probability output. Use cosine, signed Spearman rank correlation and Jaccard indices for the three and five largest absolute contributions. Report intersection divided by k separately for continuity. Evaluate five-neighbour consistency within each run and condition excluding the row itself. Repeated vectors remain observations, so this diagnostic is descriptive only.
+* Deletion fidelity is the absolute probability change after masking three top features minus the change for three random features. Replace masked features with the background mean. Reuse one random mask per original flow on both sides and across all repeated observations in a run. The robustness endpoint is excess loss of cosine similarity relative to ordinary noise.
+
+## Inference
+
+Use within-flow means over the 12 archived observations, then give each available seed equal weight for each target row. Pair by direction, target cohort and original row ID. The dataset contains 597 distinct E1 and 598 distinct E3 row IDs across seeds. Use a separate sensitivity analysis giving equal weight to each clean feature group after flow reduction.
+
+The primary contrast in each direction is cosine similarity under small noise minus cosine similarity under the archived condition. Secondary contrasts use top-three Jaccard, Spearman and deletion gap against noise, deletion gap against the actual clean target, and three stability measures for the cross-benchmark control against noise. Positive values always denote degradation of the comparison condition. Use two-sided Wilcoxon signed-rank tests, discard zero differences for ranking, assign p = 1 to all-zero samples and apply Holm adjustment across 16 tests. The sensitivity analysis has a separate 16-test correction. Round paired differences to 12 decimal places before inference. Report mean differences with pointwise 95% percentile bootstrap intervals using 5,000 resamples of the respective units, plus median differences.
+
+Call the cohort-level H5 result supported only if the primary contrast shows degradation in both directions at adjusted p < 0.05 with a positive lower confidence bound in both analyses. If neither direction meets the criterion under either analysis, classify the prespecified claim as unsupported. Otherwise report inconclusive. Secondary endpoints cannot override that decision. This rule operationalises the general claim in the project hypotheses. It does not test generalisation to independent capture cohorts or certify robustness of the classifier.
+

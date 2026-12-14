@@ -1,0 +1,34 @@
+{
+  "model_hash": "76dde7d36c1dd60c6788b1cb0943b89189f9017eb8b9606d391885e109984177",
+  "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+  "run_id": "9e35fd89-b3f9-4fc8-92b6-78c55fb8b063",
+  "data_mode": "real",
+  "source_cohort_sha256": "ab934c95227ed2e0a707723d1ac4286f3f193e5c50e06e96f8215428b7748700",
+  "target_cohort_sha256": "769ef228d5774c05eea3ecc1b9f362c0252ae88a997192ed502b80feed9cf1de",
+  "experiment": "E3",
+  "seed": 42,
+  "n_estimators": 200,
+  "manifest_sha256": "aca273ee58042c9340bffc6f49953adbf31e9e6dd4df168ed74b55f1920ccf55",
+  "bg_hash": "030e39d54c3ecb68",
+  "bg_sha256": "030e39d54c3ecb68ec1166eb191b5277b950c8aa881b64375dce436b1842f122",
+  "preprocessor_sha256": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "background_partition": "source_train",
+  "max_bg": 200,
+  "shap_version": "0.51.0",
+  "output": "probability",
+  "perturbation": "interventional",
+  "top_k": [
+    3,
+    5
+  ],
+  "input_file_sha256": "7c1570d071fe412b754fd108ce97f70df6bf3a533c49f70594702db5c27a0f82",
+  "unique_scaled_inputs": 2078
+}

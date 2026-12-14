@@ -1,0 +1,9 @@
+{
+  "hypothesis": "H5",
+  "outcome": "supported",
+  "n_primary_directions": 2,
+  "independent_cohorts_per_direction": 1,
+  "n_pairs": 18000,
+  "n_cells": 24,
+  "protocol_sha256": "6c6ff6b5fb8d69062884427aabb7b6730aba18f6dae6eb087a0c542be7284656"
+}
