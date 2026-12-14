@@ -1,0 +1,21 @@
+{
+  "cross_seed_identity": {
+    "E1_source_identical_across_seeds": true,
+    "E1_target_identical_across_seeds": true,
+    "E3_source_identical_across_seeds": true,
+    "E3_target_identical_across_seeds": true,
+    "E1_source_vs_E3_target_cic_group_overlap": 112371,
+    "E3_source_vs_E1_target_unsw_group_overlap": 1730
+  },
+  "cic_total_rows": 2830743,
+  "cic_unused_rows_vs_E1_E3": 2726174,
+  "unsw_raw_total_rows": 2540047,
+  "unsw_raw_unused_rows_vs_E1_E3": 2317972,
+  "independent_cohort_feasibility": {
+    "E1_official_testing_set": "EXHAUSTED (100% of 82,332 rows evaluated in E1_s11/22/42)",
+    "E3_cic_200k_sample": "EXHAUSTED (100% of 200,000 rows evaluated in E3_s11/22/42)",
+    "CIC_remaining_rows": "2.6M+ rows unused, BUT drawn from the same 8 capture days already sampled in E1_source & E3_target",
+    "UNSW_raw_1_4_remaining_rows": "Unused rows exist in UNSW-NB15_1..4.csv, BUT drawn from the same 2 capture sessions (22-1-2015, 17-2-2015) as training-set & testing-set",
+    "verdict": "BLOCKED for truly independent capture-level H3 evaluation on existing 2 archives; disjoint-row/disjoint-group holdout cohorts CAN be constructed as a secondary non-overlapping diagnostic, NOT as independent external captures."
+  }
+}

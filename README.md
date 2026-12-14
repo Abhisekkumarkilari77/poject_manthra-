@@ -49,6 +49,14 @@ The two explanation triggers have distinct rules. The event policy explains insp
 
 CIC duration is interpreted as microseconds and converted to seconds. UNSW duration is interpreted as seconds. The mapping aligns CIC forward and backward counts with UNSW source and destination counts. Total packets, packet rate and the directional ratio share the same formulas. These are mapping assumptions. Distribution tests measure shift and cannot establish semantic equivalence on their own. The UNSW archive passed stream listing and SHA-256 verification. It lacks a full CRC check.
 
+### Gap 3 V3 Scientific Validation (`results/v3/gap3/`)
+
+An independent, non-destructive Gap 3 V3 validation suite under [GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap3/GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md) preserves all existing models, checkpoints, and `results/tables/hypotheses_outcome.csv` outcomes while documenting:
+- **Independent Cohort Audit (`phase1/`):** All 6 sealed runs are 4-way row- and group-disjoint on source, but `E1` (`82,332` UNSW test rows) and `E3` (`200,000` CIC rows) exhaust the evaluated cohorts (`independent_cohorts_n = 1` per direction; remaining archive rows come from the same 8 CIC days / 2 UNSW capture sessions).
+- **Calibration & Coverage (`phase2/`, `phase3/`):** `logistic_group` improves `E1` target AURC (`0.4215` vs `0.4260` `qacs_original`), unlabeled target-quantile calibration (`Protocol C`) hits exact `70/80/90%` coverage without target labels, and `18/18` deterministic fixed-coverage masks are saved under `results/v3/gap3/acceptance_masks/`.
+- **E3 `0.41%` Attack Recall Root Cause (`phase4/`):** Driven by source-to-target class-prior shift (`68.06%` UNSW source attacks vs `19.71%` CIC target), extreme `0.95–0.97` source-FPR thresholds, and target probability inversion (`0.12%–0.51%` of CIC attacks exceed the threshold).
+- **H3 Verdict (`phase5/`):** **Inconclusive** (`0/72` Holm-significant contrasts; `independent_cohorts_n = 1` per direction).
+
 ## Run and verify
 
 From the repository root, install the packages in `requirements.txt`. The classification replay and reports read the saved run bundles. Only the training step needs the two ZIP files.

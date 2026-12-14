@@ -1,0 +1,5 @@
+archive,member,total_rows,unique_6feat_groups,unused_rows_vs_E1_E3,unused_unique_groups,used_overlap_groups
+UNSW-NB15.zip,UNSW-NB15_1.csv,700001,371052,689344,370939,113
+UNSW-NB15.zip,UNSW-NB15_2.csv,700001,372315,667796,372138,177
+UNSW-NB15.zip,UNSW-NB15_3.csv,700001,286598,587064,286156,442
+UNSW-NB15.zip,UNSW-NB15_4.csv,440044,188637,373768,188202,435

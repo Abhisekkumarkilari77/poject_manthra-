@@ -1,0 +1,9 @@
+archive,member,total_rows,unique_6feat_groups,unused_rows_vs_E1_E3,unused_unique_groups,used_overlap_groups
+CIC-IDS2017.zip,Wednesday-workingHours.pcap_ISCX.csv,692703,407610,650492,406882,728
+CIC-IDS2017.zip,Tuesday-WorkingHours.pcap_ISCX.csv,445909,227020,432413,226570,450
+CIC-IDS2017.zip,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,170366,96488,165579,96315,173
+CIC-IDS2017.zip,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,288602,120874,274820,120644,230
+CIC-IDS2017.zip,Monday-WorkingHours.pcap_ISCX.csv,529918,263919,513249,263276,643
+CIC-IDS2017.zip,Friday-WorkingHours-Morning.pcap_ISCX.csv,191033,104868,185785,104670,198
+CIC-IDS2017.zip,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,286467,73257,282714,73114,143
+CIC-IDS2017.zip,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,225745,197626,221122,194558,3068
