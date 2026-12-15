@@ -1,0 +1,22 @@
+{
+  "lodo_experiment": "LODO_UNSW",
+  "target_dataset": "unsw",
+  "source_datasets": "E+1+++E+6",
+  "single_source_refs": "E1,E6",
+  "seed": 42,
+  "train_rows": 80000,
+  "target_rows": 82332,
+  "threshold": 0.9550561797752809,
+  "tau": 0.4839243928170865,
+  "w_u": 0.7,
+  "w_d": 0.3,
+  "w_v": 0.0,
+  "ungated_macro_f1": 0.31186779658266006,
+  "ungated_attack_recall": 0.002007411982705374,
+  "ungated_fpr": 0.002,
+  "coverage": 0.42672350969246464,
+  "auto_attack_recall": 0.002007411982705374,
+  "accepted_error": 0.4871772976973216,
+  "accepted_fpr": 0.004111111111111111,
+  "elapsed_s": 62.22
+}

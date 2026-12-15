@@ -1,0 +1,22 @@
+{
+  "lodo_experiment": "LODO_TON",
+  "target_dataset": "ton",
+  "source_datasets": "E+2+++E+4",
+  "single_source_refs": "E2,E4",
+  "seed": 11,
+  "train_rows": 80000,
+  "target_rows": 200000,
+  "threshold": 0.7282608695652174,
+  "tau": 0.08644165843725204,
+  "w_u": 0.1,
+  "w_d": 0.0,
+  "w_v": 0.9,
+  "ungated_macro_f1": 0.08146786116733373,
+  "ungated_attack_recall": 0.048424994683416926,
+  "ungated_fpr": 0.031080893575690303,
+  "coverage": 0.57051,
+  "auto_attack_recall": 0.048424994683416926,
+  "accepted_error": 0.8852780845208673,
+  "accepted_fpr": 0.0563097033685269,
+  "elapsed_s": 66.69
+}

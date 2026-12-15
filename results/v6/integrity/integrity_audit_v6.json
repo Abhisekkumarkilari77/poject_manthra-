@@ -1,0 +1,24 @@
+{
+  "protected_files_count": 164,
+  "protected_files_unchanged": true,
+  "semantic_features_6": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "source_only_training_and_calibration": true,
+  "target_label_isolation_enforced": true,
+  "gap4_new_12_integrity": {
+    "n_rows": 28800,
+    "n_configs": 144,
+    "all_valid_perturbations": true,
+    "arithmetic_errors": 0,
+    "budget_overruns": 0
+  },
+  "v5_confirmation_lock_preserved": true,
+  "prospective_external_validation_status": "blocked_no_external_datasets",
+  "scope": "retrospective_three_benchmark_evaluation"
+}

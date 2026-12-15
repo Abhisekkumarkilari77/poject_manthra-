@@ -1,5 +1,15 @@
 # Extended QACS-IDS
 
+## V6 Complete Three-Benchmark Validation · 15 December 2026
+
+[V6 Scientific Report](results/v6/docs/V6_SCIENTIFIC_REPORT.md) · [Final Gap Status](results/v6/docs/FINAL_GAP_STATUS.md) · [Final Limitations](results/v6/docs/FINAL_LIMITATIONS.md) · [IEEE Summary](results/v6/docs/IEEE_RESULTS_SUMMARY.md) · [Completion Matrix](results/v6/FINAL_COMPLETION_MATRIX.csv)
+
+- **Gap 4 (All 6 Directions, `results/v6/gap4/`):** Completed `216` configurations (`43,200` rows, `0` arithmetic/budget errors). At `budget = 250`, risk inspection blocks `74.5%` (`E1` transfer) and `86.5%` (`E3` transfer), while `E2, E4, E5, E6` show `0.0%` inspection blocking.
+- **Gap 5 (All 6 Directions, `results/v6/gap5/`):** Completed `72` cells (`54,000` paired SHAP comparisons). Across all `6` directions, `valid_adversarial` and `cross_benchmark` drop SHAP cosine similarity by `-0.4275` (`0.9883 -> 0.5608`) and `-0.3248` (`0.9883 -> 0.6635`), both `p_raw = 0.015625` (`p_holm = 0.109375` on `n = 6` directions).
+- **Gap 6 & 3-Signal Ablation (`results/v6/gap6/`, `results/v6/ablation/`):** Audited `90` strategy rows (`18` runs × `5` strategies including `no_explanation`; `risk_triggered_frozen` saves `82.18%` SHAP time with `0.0` fidelity diff) and `810` ablation rows across `9` methods (`U, D, V, UV, DV, UD, A7, margin, marginD`).
+- **3-Benchmark LODO (`results/v6/lodo/`):** Evaluated `9` LODO runs (`UNSW+ToN→CIC`, `CIC+ToN→UNSW`, `CIC+UNSW→ToN` × `11, 22, 42`); `LODO_CIC` raises attack recall to `57.26%` (at `47.86%` FPR), while `LODO_UNSW` (`0.17%` recall) and `LODO_TON` (`2.68%` recall) remain domain-shift limited.
+- **Prospective External Validation:** Remains `pending` (`independent_sites = 0`, `confirmation_lock.json`) — only `CIC-IDS2017`, `UNSW-NB15`, and `ToN-IoT` are available.
+
 ## V5 retrospective validation & V4 boundaries · 15 December 2026
 
 [V5 Scientific Report](results/v5/publication/V5_SCIENTIFIC_REPORT.md) · [Confirmation Lock (`pending`)](results/v5/manifests/confirmation_lock.json) · [V4 Boundaries Report](results/v4/boundaries/BOUNDARIES_REPORT.md)

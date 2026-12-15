@@ -1,0 +1,7 @@
+{
+  "n_rows": 28800,
+  "n_configs": 144,
+  "all_valid_perturbations": true,
+  "arithmetic_errors": 0,
+  "budget_overruns": 0
+}

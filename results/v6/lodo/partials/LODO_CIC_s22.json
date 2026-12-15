@@ -1,0 +1,22 @@
+{
+  "lodo_experiment": "LODO_CIC",
+  "target_dataset": "cic",
+  "source_datasets": "E+3+++E+5",
+  "single_source_refs": "E3,E5",
+  "seed": 22,
+  "train_rows": 80000,
+  "target_rows": 200000,
+  "threshold": 0.9593373493975904,
+  "tau": 0.2717255413532257,
+  "w_u": 0.7,
+  "w_d": 0.1,
+  "w_v": 0.2,
+  "ungated_macro_f1": 0.46081529563894874,
+  "ungated_attack_recall": 0.5973416533495675,
+  "ungated_fpr": 0.5264390292507645,
+  "coverage": 0.650295,
+  "auto_attack_recall": 0.5973416533495675,
+  "accepted_error": 0.6737019352755288,
+  "accepted_fpr": 0.8173617087108284,
+  "elapsed_s": 65.6
+}

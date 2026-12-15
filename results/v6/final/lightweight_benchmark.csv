@@ -1,0 +1,3 @@
+configuration,model_size_mb,train_time_40k_s,inference_ms_per_flow,throughput_flows_per_sec,peak_ram_mb,cpu_util_pct,shap_latency_ms_per_flow_200,risk_engine_overhead_pct,explanation_saving_pct
+Baseline_RF_200trees,45.37,5.09,0.0204,48915.9,454.8,66.5,192.25,0.0,0.0
+Complete_QACS_IDS_RiskTriggered,49.44,5.09,0.0296,33774.1,455.2,100.8,117.81,44.83,38.72
