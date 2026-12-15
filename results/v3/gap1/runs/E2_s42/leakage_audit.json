@@ -1,0 +1,37 @@
+{
+  "n_events": 5,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1797272905.220311,
+      "event": "preprocessing_fit",
+      "split": "cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797272924.8924363,
+      "event": "probability_calibration",
+      "split": "cic_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797272925.3904243,
+      "event": "domain_ref_fit",
+      "split": "cic_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797272925.3904243,
+      "event": "domain_norm_fit",
+      "split": "cic_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797272925.8934658,
+      "event": "risk_weight_calibration",
+      "split": "cic_sel",
+      "role": "source_val"
+    }
+  ]
+}

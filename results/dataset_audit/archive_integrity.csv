@@ -1,5 +1,5 @@
 dataset_key,dataset,archive,bytes,format,status,integrity_check,member_count,csv_member_count,selected_csv_member_count,sha256,error
 cic,CIC-IDS2017,Data_sets\CIC-IDS2017.zip,235102953,zip,valid,crc_passed,9,8,8,c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928,
 unsw,UNSW-NB15,Data_sets\UNSW-NB15.zip,20615186474,streaming_zip,valid,stream_listing_passed,739,54,2,70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9,
-ton,ToN-IoT,Data_sets\ToN-IoT.zip,21456651324,streaming_zip,incomplete,stream_listing_failed,1127,317,23,240cb3bacddacf47217ca9bfc007ed425d7016cd68be60b42adddf191e2508cf,"tar.EXE: Truncated input file (needed 19125222 bytes, only 9695232 available)
+ton,ToN-IoT,Data_sets\ToN-IoT.zip,12235189771,streaming_zip,incomplete,stream_listing_failed,394,86,23,0c30dff5d72fd3e8fb6f24fc74ca91724320acec66108ce58dd38a0eb7b08521,"tar.EXE: Truncated input file (needed 6840080 bytes, only 5885952 available)
 tar.EXE: Error exit delayed from previous errors"

@@ -51,13 +51,12 @@ The two explanation triggers have distinct rules. The event policy explains insp
 
 CIC duration is interpreted as microseconds and converted to seconds. UNSW duration is interpreted as seconds. The mapping aligns CIC forward and backward counts with UNSW source and destination counts. Total packets, packet rate and the directional ratio share the same formulas. These are mapping assumptions. Distribution tests measure shift and cannot establish semantic equivalence on their own. The UNSW archive passed stream listing and SHA-256 verification. It lacks a full CRC check.
 
-### Gap 3 V3 Scientific Validation (`results/v3/gap3/`)
+### Gap 1, Gap 4 & Gap 5 V3 Scientific Validation (`results/v3/`)
 
-An independent, non-destructive Gap 3 V3 validation suite under [GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap3/GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md) preserves all existing models, checkpoints, and `results/tables/hypotheses_outcome.csv` outcomes while documenting:
-- **Independent Cohort Audit (`phase1/`):** All 6 sealed runs are 4-way row- and group-disjoint on source, but `E1` (`82,332` UNSW test rows) and `E3` (`200,000` CIC rows) exhaust the evaluated cohorts (`independent_cohorts_n = 1` per direction; remaining archive rows come from the same 8 CIC days / 2 UNSW capture sessions).
-- **Calibration & Coverage (`phase2/`, `phase3/`):** `logistic_group` improves `E1` target AURC (`0.4215` vs `0.4260` `qacs_original`), unlabeled target-quantile calibration (`Protocol C`) hits exact `70/80/90%` coverage without target labels, and `18/18` deterministic fixed-coverage masks are saved under `results/v3/gap3/acceptance_masks/`.
-- **E3 `0.41%` Attack Recall Root Cause (`phase4/`):** Driven by source-to-target class-prior shift (`68.06%` UNSW source attacks vs `19.71%` CIC target), extreme `0.95–0.97` source-FPR thresholds, and target probability inversion (`0.12%–0.51%` of CIC attacks exceed the threshold).
-- **H3 Verdict (`phase5/`):** **Inconclusive** (`0/72` Holm-significant contrasts; `independent_cohorts_n = 1` per direction).
+- **Gap 1 V3 (`results/v3/gap1/`):** Unblocked `ToN-IoT` via 23 CRC-verified network CSVs (`ToN-IoT-Processed-Network.zip`) and ran `E2`, `E4`, `E5`, `E6`, and `WITHIN_ToN` (`200`-tree, 6 features, seeds `11, 22, 42`, `0` leakage violations). Across all **6/6** cross-benchmark directions (`E1`–`E6`), mean Macro-F1 drops by **`-29.75 pp`** (`0.6169 -> 0.3194`, paired Wilcoxon `p_holm = 0.03125`), supporting **H1** ([GAP1_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap1/GAP1_V3_SCIENTIFIC_VALIDATION_REPORT.md)).
+- **Gap 3 V3 (`results/v3/gap3/`):** Full audit, group-balanced/class-conditional calibration, coverage protocols A/B/C, `E3` `0.41%` recall root-cause proof, and group-clustered `H3` (`inconclusive`, `0/72` Holm-significant) ([GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap3/GAP3_V3_SCIENTIFIC_VALIDATION_REPORT.md)).
+- **Gap 4 V3 (`results/v3/gap4/`):** Full `72`-config `200`-tree robustness grid (`14,400` rows, `0` arithmetic identity errors, `0` budget violations); `H4` achieves qualified support (`9/12` contrasts `p_holm < 0.05`) ([GAP4_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap4/GAP4_V3_SCIENTIFIC_VALIDATION_REPORT.md)).
+- **Gap 5 V3 (`results/v3/gap5/`):** Single-lineage `200`-tree `RFShap` evaluation across `24/24` cells (`18,000` pairs); `H5` is **supported** (`E1 p_holm = 2.52e-97`, `E3 p_holm = 3.24e-97`) ([GAP5_V3_SCIENTIFIC_VALIDATION_REPORT.md](results/v3/gap5/GAP5_V3_SCIENTIFIC_VALIDATION_REPORT.md)).
 
 ## Run and verify
 

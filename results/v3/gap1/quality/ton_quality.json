@@ -1,0 +1,151 @@
+{
+  "dataset": "ton",
+  "shape": [
+    200000,
+    49
+  ],
+  "audit_scope": "sample",
+  "rows_returned": 200000,
+  "rows_scanned_by_member": {
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv": 339021,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv": 1000000,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv": 1000000
+  },
+  "sampled_rows_by_member": {
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv": 9015,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv": 8779,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv": 8990,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv": 9165,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv": 8792,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv": 8943,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv": 9075,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv": 9034,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv": 8885,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv": 9145,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv": 8934,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv": 9046,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv": 8826,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv": 8939,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv": 8811,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv": 3061,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv": 8873,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv": 9002,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv": 8958,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv": 9056,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv": 8781,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv": 8829,
+    "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv": 9061
+  },
+  "sampling_limit": 200000,
+  "missing_per_col": {
+    "uid": 190944
+  },
+  "duplicate_rows": 882,
+  "inf_per_col": {},
+  "nan_per_col": {},
+  "label_values": {
+    "1": 192793,
+    "0": 7207
+  },
+  "feature_ranges": {
+    "ts": [
+      1554198434.0,
+      1556549155.0
+    ],
+    "src_port": [
+      0.0,
+      65532.0
+    ],
+    "dst_port": [
+      0.0,
+      65534.0
+    ],
+    "duration": [
+      0.0,
+      10896.2685546875
+    ],
+    "dst_bytes": [
+      0.0,
+      4334689182.0
+    ],
+    "missed_bytes": [
+      0.0,
+      4282117962.0
+    ],
+    "src_pkts": [
+      0.0,
+      2101856.0
+    ],
+    "src_ip_bytes": [
+      0.0,
+      201778176.0
+    ],
+    "dst_pkts": [
+      0.0,
+      47610.0
+    ],
+    "dst_ip_bytes": [
+      0.0,
+      30681552.0
+    ],
+    "dns_qclass": [
+      0.0,
+      32769.0
+    ],
+    "dns_qtype": [
+      0.0,
+      255.0
+    ],
+    "dns_rcode": [
+      0.0,
+      5.0
+    ],
+    "http_request_body_len": [
+      0.0,
+      47.0
+    ],
+    "http_response_body_len": [
+      0.0,
+      1048576.0
+    ],
+    "http_status_code": [
+      0.0,
+      404.0
+    ],
+    "label": [
+      0.0,
+      1.0
+    ]
+  },
+  "negative_in_nonneg_candidates": {},
+  "leakage_suspects": [
+    "src_ip",
+    "dst_ip",
+    "src_ip_bytes",
+    "dst_ip_bytes",
+    "dns_qtype",
+    "http_orig_mime_types",
+    "http_resp_mime_types",
+    "type"
+  ]
+}

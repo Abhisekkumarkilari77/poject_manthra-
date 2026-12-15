@@ -1,0 +1,320 @@
+{
+  "source": "TON-IOT.zip",
+  "source_status": "incomplete",
+  "source_sha256": "0c30dff5d72fd3e8fb6f24fc74ca91724320acec66108ce58dd38a0eb7b08521",
+  "scope": "Processed network CSV files only. Not a replacement for the complete distribution.",
+  "statistics_member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.docx",
+  "statistics_sha256": "db6c55d605bf3035147569844fa6384c061ee100082209484ee039abe2195561",
+  "expected_counts": {
+    "backdoor": 508116,
+    "ddos": 6165008,
+    "dos": 3375328,
+    "injection": 452659,
+    "mitm": 1052,
+    "password": 1718568,
+    "ransomware": 72805,
+    "scanning": 7140161,
+    "xss": 2108944,
+    "normal": 796380
+  },
+  "observed_counts": {
+    "normal": 796380,
+    "scanning": 7140161,
+    "dos": 3375328,
+    "injection": 452659,
+    "ddos": 6165008,
+    "password": 1718568,
+    "xss": 2108944,
+    "ransomware": 72805,
+    "backdoor": 508116,
+    "mitm": 1052
+  },
+  "row_count": 22339021,
+  "counts_match": true,
+  "members": [
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+      "offset": 509483805,
+      "bytes": 146725605,
+      "crc32": "ba26206b",
+      "sha256": "37ea5238fcd2a7a18574b8e37e0427086c6c34d03a22f690256fc925946c0448",
+      "counts": {
+        "normal": 208679,
+        "scanning": 791321
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv",
+      "offset": 656209540,
+      "bytes": 146536008,
+      "crc32": "44847535",
+      "sha256": "c33290654db525d0f926d4bc010d27f82c615e1ba87cff0c9e87b1cff673d2ad",
+      "counts": {
+        "dos": 969998,
+        "normal": 30002
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv",
+      "offset": 802745678,
+      "bytes": 148428210,
+      "crc32": "bfc81e5d",
+      "sha256": "ffd77ddb051852facd348ec189cf1204a01c0cc840da312c1a440fd0d8c287cf",
+      "counts": {
+        "dos": 839637,
+        "normal": 35168,
+        "injection": 125195
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv",
+      "offset": 951174018,
+      "bytes": 153629818,
+      "crc32": "9ca4fab1",
+      "sha256": "80fd7d6782d4acdd9c528085d38823e1036b530c551d3b646bc7d0eeb5298512",
+      "counts": {
+        "injection": 327464,
+        "normal": 32806,
+        "ddos": 639730
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv",
+      "offset": 1104803966,
+      "bytes": 151016885,
+      "crc32": "98d5d26d",
+      "sha256": "fc295ee26ebee93e3ab0b0e61ae7ab567fb86c1b67cbcd1d8025944c9e5ad24c",
+      "counts": {
+        "ddos": 999083,
+        "normal": 917
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv",
+      "offset": 1255820981,
+      "bytes": 153329384,
+      "crc32": "d25e649e",
+      "sha256": "8eb759212e6b36c29478b5e45102814438b48e7929477a5bb8e734390cdc3ab0",
+      "counts": {
+        "ddos": 999417,
+        "normal": 583
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv",
+      "offset": 1409150495,
+      "bytes": 153194923,
+      "crc32": "3414c270",
+      "sha256": "f7dded78b7670900cfa9c56e4b3df1c6c6f8ec3d82262c1b184af7f9d87e9f43",
+      "counts": {
+        "ddos": 998940,
+        "normal": 1060
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv",
+      "offset": 1562345548,
+      "bytes": 153017885,
+      "crc32": "90f11100",
+      "sha256": "415376cfbd6a4592b717b5e756ca5c1548d4491121e01fb0bab79555d8665cae",
+      "counts": {
+        "ddos": 998109,
+        "normal": 1891
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv",
+      "offset": 1715363563,
+      "bytes": 149859400,
+      "crc32": "9b8dddf9",
+      "sha256": "d933a39088804258386441d83e4dec29ad14b97378b2a216f9919b0f5180143a",
+      "counts": {
+        "ddos": 966289,
+        "normal": 33711
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv",
+      "offset": 1865223093,
+      "bytes": 150807171,
+      "crc32": "6429b586",
+      "sha256": "32d04d9cfefee40774e979c600ec322e2da6518bb6d8974999075007794c3934",
+      "counts": {
+        "ddos": 563440,
+        "normal": 49436,
+        "password": 387124
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv",
+      "offset": 2016030394,
+      "bytes": 156962122,
+      "crc32": "7fd8dd52",
+      "sha256": "162203394dc41b3020bdc70b99e213f620fd66bacd333dbdf1cd5279adbd5f5d",
+      "counts": {
+        "password": 987292,
+        "normal": 12708
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv",
+      "offset": 2172992645,
+      "bytes": 145496506,
+      "crc32": "5e095863",
+      "sha256": "63b70bb96a95499b477b890674b74cc207ccb638b68ea4cc3a3dea9a448772c1",
+      "counts": {
+        "scanning": 994283,
+        "normal": 5717
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv",
+      "offset": 2318489281,
+      "bytes": 157610648,
+      "crc32": "71315b1c",
+      "sha256": "ca793a8ff6860c2a8b8e8b4bc72271bbbfc011b0b6c523765658949e1513fd0f",
+      "counts": {
+        "password": 344152,
+        "normal": 21082,
+        "xss": 634766
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv",
+      "offset": 2476100059,
+      "bytes": 158679239,
+      "crc32": "bf1ea82c",
+      "sha256": "63fe9f2c91c48c0f30721eda03864675e1d87103a36cd61c19a3ac68d8ac077b",
+      "counts": {
+        "xss": 985593,
+        "normal": 14407
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv",
+      "offset": 2634779428,
+      "bytes": 153268181,
+      "crc32": "f40bbc36",
+      "sha256": "a1f6009f2be53bc1fba90f044d07ff5a9c5cfe4912b56690d8f02fb75aa335c0",
+      "counts": {
+        "xss": 488585,
+        "normal": 234988,
+        "ransomware": 72805,
+        "backdoor": 203622
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv",
+      "offset": 2788047739,
+      "bytes": 51705634,
+      "crc32": "f7ff7c7c",
+      "sha256": "e89c54673961c2b260265cdd3f6c50355369f8a80e63c31999df04b0a757f213",
+      "counts": {
+        "backdoor": 304494,
+        "normal": 33475,
+        "mitm": 1052
+      },
+      "rows": 339021
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv",
+      "offset": 2839753502,
+      "bytes": 145618265,
+      "crc32": "df797e06",
+      "sha256": "7c8710722f26679c5d795b60019975945a81730934c768083261e66e3b1ee366",
+      "counts": {
+        "scanning": 997180,
+        "normal": 2820
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv",
+      "offset": 2985371896,
+      "bytes": 145220077,
+      "crc32": "6b97122d",
+      "sha256": "a20b2aed18fa474681f3614d35d4a23554272d6424cf6148596015440fb84a91",
+      "counts": {
+        "scanning": 993744,
+        "normal": 6256
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv",
+      "offset": 3130592102,
+      "bytes": 145230697,
+      "crc32": "70c0396d",
+      "sha256": "2cfccfbc2816418b49ab8bf26bcd45f0a4796f634512f7e5dff9def7b601778e",
+      "counts": {
+        "scanning": 996343,
+        "normal": 3657
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv",
+      "offset": 3275822928,
+      "bytes": 165814042,
+      "crc32": "9b253373",
+      "sha256": "e8aa726d8551ffe59ea816bb1199455c0ebd53f44993a8bbec67ef0843bab229",
+      "counts": {
+        "scanning": 986527,
+        "normal": 13473
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv",
+      "offset": 3441637099,
+      "bytes": 147175352,
+      "crc32": "386484f2",
+      "sha256": "e5d3303520909b2e90e57199aa2159f8b2bef287b56502f453df2a6407ca39ab",
+      "counts": {
+        "scanning": 992501,
+        "normal": 7499
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv",
+      "offset": 3588812580,
+      "bytes": 146639523,
+      "crc32": "45a6ff7e",
+      "sha256": "485c53e676016c730018ec51ef885efa584546f6930035c75876b5ba520814be",
+      "counts": {
+        "scanning": 388262,
+        "normal": 21306,
+        "dos": 590432
+      },
+      "rows": 1000000
+    },
+    {
+      "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv",
+      "offset": 3735452232,
+      "bytes": 146509873,
+      "crc32": "0ff211a3",
+      "sha256": "ed86e18cd03c6b9e1963964e400a04c4b7684356f2ca7d3acca172c942c4dfba",
+      "counts": {
+        "dos": 975261,
+        "normal": 24739
+      },
+      "rows": 1000000
+    }
+  ]
+}

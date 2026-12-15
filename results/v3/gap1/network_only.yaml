@@ -1,0 +1,59 @@
+raw_root: Data_sets
+processed_root: results/processed
+quality_reports_root: results/v3/gap1/quality
+dataset_audit_root: results/v3/gap1/audit
+manifest_path: results/v3/gap1/dataset_manifest.json
+datasets:
+  cic:
+    name: CIC-IDS2017
+    dir: Data_sets/CIC-IDS2017.zip
+    archive_members:
+    - MachineLearningCVE/*.csv
+    source_url: https://www.unb.ca/cic/datasets/ids-2017.html
+    version: 2017-MachineLearningCSV
+    licence: Check official UNB CIC terms before redistribution
+    citation: Sharafaldin et al., ICISSP 2018
+    download_date: ''
+    label_col: Label
+    attack_cat_col: Label
+    group_cols:
+    - Flow ID
+    - Src IP
+    - Dst IP
+    - Timestamp
+  unsw:
+    name: UNSW-NB15
+    dir: Data_sets/UNSW-NB15.zip
+    archive_members:
+    - '*UNSW_NB15_testing-set.csv'
+    source_archive_members:
+    - '*UNSW_NB15_training-set.csv'
+    target_archive_members:
+    - '*UNSW_NB15_testing-set.csv'
+    source_url: https://research.unsw.edu.au/projects/unsw-nb15-dataset
+    version: UNSW-NB15 CSV
+    licence: Academic research use (verify UNSW terms)
+    citation: Moustafa & Slay, MilCIS 2015
+    download_date: ''
+    label_col: label
+    attack_cat_col: attack_cat
+    group_cols:
+    - srcip
+    - dstip
+    - stime
+  ton:
+    name: ToN-IoT
+    dir: Data_sets/ToN-IoT-Processed-Network.zip
+    archive_members:
+    - TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv
+    source_url: https://research.unsw.edu.au/projects/toniot-datasets
+    version: Processed_Network_dataset (23 CRC-verified local members)
+    licence: Academic research use (verify UNSW terms)
+    citation: Moustafa, IEEE Access / ToN-IoT
+    download_date: ''
+    label_col: label
+    attack_cat_col: type
+    group_cols:
+    - src_ip
+    - dst_ip
+    - ts

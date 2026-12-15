@@ -1,0 +1,72 @@
+{
+  "ton": {
+    "dataset": "ToN-IoT",
+    "source_url": "https://research.unsw.edu.au/projects/toniot-datasets",
+    "version": "Processed_Network_dataset (23 CRC-verified local members)",
+    "archive_patterns": [
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv"
+    ],
+    "archive": "Data_sets\\ToN-IoT-Processed-Network.zip",
+    "bytes": 3372481236,
+    "format": "zip",
+    "status": "valid",
+    "integrity_check": "crc_passed",
+    "member_count": 23,
+    "csv_members": [
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv"
+    ],
+    "selected_csv_members": [
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv"
+    ],
+    "sha256": null,
+    "error": null,
+    "expected_csv_patterns": [
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv"
+    ],
+    "missing_csv_patterns": []
+  }
+}
