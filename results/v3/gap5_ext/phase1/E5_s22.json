@@ -1,0 +1,36 @@
+{
+  "background_partition": "source_train",
+  "bg_hash": "d290b11ee0931c30",
+  "bg_sha256": "d290b11ee0931c30eef9170965c8b335179f64af67c93c363c319d4bbf561fa7",
+  "data_mode": "real",
+  "experiment": "E5",
+  "feature_mapping_hash": "28b96fd57ec80aa5c5c4a758b24644af59f89ac5b0cbfa08b98cbf21b984e97a",
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "identity": "c454a0a4c70f24b9b629c6cc0ab53176f45662cc8e268c95d9bc242b4c496d61",
+  "input_file_sha256": "c89cad4daeb9c774716fc78593dbb6a7514482401e030eacbe1c496bec35f6b6",
+  "max_bg": 200,
+  "model_hash": "78bf979302761d526ff99da5b8514cdb3ef79a656c6db9e2fc5c1bc7aa86533a",
+  "n_estimators": 200,
+  "native": false,
+  "noise_sd": 0.05,
+  "output": "probability",
+  "perturbation": "interventional",
+  "preprocessor_sha256": "30fd78df43a6af305ba1fad01146434519632c20278aa844c85eaa187de8d4b0",
+  "run_id": "E5_s22",
+  "seed": 22,
+  "shap_version": "0.51.0",
+  "unique_scaled_inputs": 2306,
+  "verification": {
+    "checked": 8,
+    "max_abs_difference": 7.450580596923828e-09,
+    "max_additivity_error": 2.9067067849886108e-08,
+    "max_rf_rounding_gap": 0.004999988000749855
+  }
+}

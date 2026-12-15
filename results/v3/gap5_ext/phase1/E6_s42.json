@@ -1,0 +1,36 @@
+{
+  "background_partition": "source_train",
+  "bg_hash": "a5174654d90a62da",
+  "bg_sha256": "a5174654d90a62da26408321a8d292ec6d436f702878437db46b0b923b3ad46d",
+  "data_mode": "real",
+  "experiment": "E6",
+  "feature_mapping_hash": "28b96fd57ec80aa5c5c4a758b24644af59f89ac5b0cbfa08b98cbf21b984e97a",
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "identity": "c454a0a4c70f24b9b629c6cc0ab53176f45662cc8e268c95d9bc242b4c496d61",
+  "input_file_sha256": "c89cad4daeb9c774716fc78593dbb6a7514482401e030eacbe1c496bec35f6b6",
+  "max_bg": 200,
+  "model_hash": "036b32e2aac3d4741a2e7adef9fef527bbeed9b5abec2373f3efe11c936dea05",
+  "n_estimators": 200,
+  "native": false,
+  "noise_sd": 0.05,
+  "output": "probability",
+  "perturbation": "interventional",
+  "preprocessor_sha256": "e6118a9e5b4e45deb7faf4a4ec2ac676d3d27f7dfba708a89a3b838ec7df1946",
+  "run_id": "E6_s42",
+  "seed": 42,
+  "shap_version": "0.51.0",
+  "unique_scaled_inputs": 2119,
+  "verification": {
+    "checked": 8,
+    "max_abs_difference": 1.4901161193847656e-08,
+    "max_additivity_error": 2.489112271852889e-08,
+    "max_rf_rounding_gap": 0.004999989880128786
+  }
+}

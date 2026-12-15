@@ -1,0 +1,36 @@
+{
+  "background_partition": "source_train",
+  "bg_hash": "030e39d54c3ecb68",
+  "bg_sha256": "030e39d54c3ecb68ec1166eb191b5277b950c8aa881b64375dce436b1842f122",
+  "data_mode": "real",
+  "experiment": "E4",
+  "feature_mapping_hash": "28b96fd57ec80aa5c5c4a758b24644af59f89ac5b0cbfa08b98cbf21b984e97a",
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "identity": "c454a0a4c70f24b9b629c6cc0ab53176f45662cc8e268c95d9bc242b4c496d61",
+  "input_file_sha256": "c89cad4daeb9c774716fc78593dbb6a7514482401e030eacbe1c496bec35f6b6",
+  "max_bg": 200,
+  "model_hash": "76dde7d36c1dd60c6788b1cb0943b89189f9017eb8b9606d391885e109984177",
+  "n_estimators": 200,
+  "native": false,
+  "noise_sd": 0.05,
+  "output": "probability",
+  "perturbation": "interventional",
+  "preprocessor_sha256": "cc424fe3a1dcf5dab38183a46ea9ed452737c1ff4f2ac483de4cdcacf6a146c8",
+  "run_id": "E4_s42",
+  "seed": 42,
+  "shap_version": "0.51.0",
+  "unique_scaled_inputs": 1594,
+  "verification": {
+    "checked": 8,
+    "max_abs_difference": 1.4901161193847656e-08,
+    "max_additivity_error": 1.9589014847720687e-08,
+    "max_rf_rounding_gap": 0.24311536713593568
+  }
+}
