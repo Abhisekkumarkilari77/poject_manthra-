@@ -1,0 +1,5 @@
+target_cohort_digest,dataset,archive,site_id,capture_period,sensor_provenance,target_rows,distinct_6feat_groups,directions_using_cohort,independent_external_capture,independent_cohorts_n,shared_cic_6feat_groups_E3_E5
+904be169d25c4bd40000768bbfbed3efa309e7a3bfbeb7b83aeab8c9c520b929,unsw,Data_sets/UNSW-NB15.zip,unsw_benchmark_release,2015-01-22 & 2015-02-17 sessions,Argus/Bro,82332,40690,"E1,E6",False,1,0
+b78e6ff75c01982881c7f5fc976db695fce86ad99bc4eba77deca6d2776c7b84,ton,Data_sets/ToN-IoT-Processed-Network.zip,ton_benchmark_release,Processed_Network_dataset (23 CSVs),Zeek,200000,81419,"E2,E4",False,1,0
+769ef228d5774c05eea3ecc1b9f362c0252ae88a997192ed502b80feed9cf1de,cic,Data_sets/CIC-IDS2017.zip,cic_benchmark_release,Mon-Fri 5-day capture (8 CSVs),CICFlowMeter,200000,112371,E3,False,1,19215
+867e7e74eb4d929895d4ea368a5116ba281e765573fc5bb0e76c0040bd4546fb,cic,Data_sets/CIC-IDS2017.zip,cic_benchmark_release,Mon-Fri 5-day capture (8 CSVs),CICFlowMeter,200000,112483,E5,False,1,19215

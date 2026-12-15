@@ -1,5 +1,13 @@
 # Extended QACS-IDS
 
+## V5 retrospective validation & V4 boundaries · 15 December 2026
+
+[V5 Scientific Report](results/v5/publication/V5_SCIENTIFIC_REPORT.md) · [Confirmation Lock (`pending`)](results/v5/manifests/confirmation_lock.json) · [V4 Boundaries Report](results/v4/boundaries/BOUNDARIES_REPORT.md)
+
+- **V5 Phases 1–5 & retrospective Phase 7 (`results/v5/`):** Permanently guarded `fit_policy(hard=..., correct=...)` (`54/54` historical masks `identical = True`), verified `F6` and `F11` across all 3 datasets, evaluated `90` classifier runs (`R0`–`R4`), and showed `protect0.5` (`λ = 0.50` at `80%` coverage on `R0`) preserves `12.21%` automatic attack recall while lowering accepted error to `56.46%` (vs. `57.35%` for corrected `A7`). Retrospective `H1`/`H2`/`H3` verification preserves historical outcomes (`H1 p = 0.0625`, `H2 p_holm >= 0.9375`, `H3 p_holm >= 0.65625`).
+- **V4 Methodological Boundaries (`results/v4/boundaries/`):** Verified `18/18` frozen 200-tree runs (`split_group_disjoint = True`), explicitly marked `E2, E4, E5, E6` as `unmeasured` in Gap 4 (`12/18`) and Gap 5 (`48/72`), documented `4` reused historical cohorts (`19,215` shared 6-feature groups between `E3` and `E5`, `independent_cohorts_n = 1`), and separated invalid-input handling across unmodified targets (`E3 7/7`, `E5 8/8`), fixed software checks (`18/18` passed `3/3` critical cases), and the Gap 4 archive (`0/14,400` invalid, `NaN`).
+- **Still Pending (Blocked on External Data):** Phase 6 prospective external confirmation (`independent_sites = 0`, `confirmation_lock.json` `status = "pending"`) and prospective Phase 7 testing require genuinely new, non-CIC/UNSW/ToN network captures plus locking the 12 parameters in [`confirmation_protocol.yaml`](results/v5/confirmation_protocol.yaml).
+
 ## V4.1 reassessment of Gaps 1–3 · 15 December 2026
 
 [Results and reproduction](results/v4/reassessment/README.md) · [All 19 primary comparisons](results/v4/reassessment/tables/outcomes_v4.csv) · [Paper](results/v4/reassessment/publication/QACS_IDS_Paper_V4.pdf) · [Slides](results/v4/reassessment/publication/QACS_IDS_Review_V4.pptx)
