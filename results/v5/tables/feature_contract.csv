@@ -1,0 +1,12 @@
+position,feature,representation,formula,unit
+0,flow_duration_s,F6+F11,measured,seconds
+1,fwd_packets,F6+F11,measured,packets
+2,bwd_packets,F6+F11,measured,packets
+3,total_packets,F6+F11,fwd_packets + bwd_packets,packets per flow
+4,packet_rate,F6+F11,"total_packets / max(flow_duration_s, 1e-6)",packets per second
+5,fwd_bwd_pkt_ratio,F6+F11,fwd_packets / (bwd_packets + 1),fraction
+6,packet_asymmetry,F11,fwd_packets - bwd_packets,signed packets per flow
+7,forward_packet_ratio,F11,fwd_packets / total_packets; NaN when total_packets is zero,fraction
+8,backward_packet_ratio,F11,bwd_packets / total_packets; NaN when total_packets is zero,fraction
+9,log_total_packets,F11,"log1p(max(total_packets, 0))",log(packets)
+10,log_duration,F11,"log1p(max(flow_duration_s, 0))",log(seconds)

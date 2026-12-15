@@ -7796,6 +7796,56 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
+<section class="jp-RenderedHTMLCommon" style="max-width:970px;margin:auto;padding:24px"><h1>QACS-IDS · Transfer and selective review across three benchmarks</h1>
+<p>The 15 December 2026 V4.1 reassessment covers H1–H3 across six directions and three seeds each. The later two-dataset analysis is historical. See the <a href="../results/v4/reassessment/README.md">V4 report</a> for full scope and replication instructions.</p>
+<h2>1. Corrected retrospective analysis</h2>
+<p>Each seed is paired with its own source holdout. The tests average seed differences within each direction. H1 tests a change in either direction. H2 and H3 use positive effects for reductions in error or false positives. The conditional intervals describe variability within the sampled target data.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>level</th>
+      <th>coverage</th>
+      <th>selective_risk</th>
+      <th>fpr_accepted</th>
+      <th>overall_auto_attack_recall</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>70</td>
+      <td>0.7</td>
+      <td>0.55995</td>
+      <td>0.09953</td>
+      <td>0.08511</td>
+    </tr>
+    <tr>
+      <td>80</td>
+      <td>0.8</td>
+      <td>0.56769</td>
+      <td>0.09833</td>
+      <td>0.09718</td>
+    </tr>
+    <tr>
+      <td>90</td>
+      <td>0.9</td>
+      <td>0.57430</td>
+      <td>0.09721</td>
+      <td>0.10837</td>
+    </tr>
+    <tr>
+      <td>100</td>
+      <td>1.0</td>
+      <td>0.58318</td>
+      <td>0.09710</td>
+      <td>0.12213</td>
+    </tr>
+  </tbody>
+</table><p>Macro-F1 fell by 29.75 percentage points on average (two-sided p = 0.0625). Neither the 12 H2 tests nor the six H3 tests reached significance after Holm adjustment. Six directions cannot meet the first Holm cutoffs under these exact tests. The ToN-IoT policies used reversed calibration arguments, leaving all eligible rows tied in 12 runs. Their corrected results appear in the separate sensitivity analysis.</p>
+<p>At 80% automatic coverage, accepted error was 56.77% versus 58.32% for the ungated forest. Accepted FPR rose to 9.83% from 9.71% and automatic attack recall fell to 9.72% from 12.21%. A referral remains unresolved.</p>
+<hr />
+<h2>Historical release · 14 December 2026</h2>
+<p>The following cells retain the earlier two-dataset results. References here to missing ToN-IoT evidence and historical hypothesis decisions apply only to this release.</p>
+</section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

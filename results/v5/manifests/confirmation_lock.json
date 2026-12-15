@@ -1,0 +1,22 @@
+{
+  "confirmation_labels_opened": false,
+  "independent_sites": 0,
+  "locked": false,
+  "protocol": "e5739d00773e3143efc6f010f5a50b153e4440feeebd74f59391fe266754f743",
+  "reason": "All available evaluated cohorts have already informed development. No authorized independent registry was supplied.",
+  "status": "pending",
+  "unresolved": [
+    "operational_coverage_percent",
+    "maximum_reviews_per_window",
+    "time_window",
+    "maximum_target_accepted_fpr",
+    "maximum_target_overall_auto_fpr",
+    "maximum_auto_recall_loss_vs_own_ungated_classifier",
+    "minimum_useful_recall_gain_vs_comparator",
+    "desired_power",
+    "required_independent_sites",
+    "statistical_test_and_safety_margins",
+    "authorized_capture_registry",
+    "frozen_protocol_digest"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "files": {
+    "results/v5/tables/conditional_intervals.csv": "7c811dbd51540b619dc147cdfaf581ab5e5ccf4059fc71b32e9fcfa83e17bd0f",
+    "results/v5/tables/corrected_h3.csv": "d64e6546e9f0ce73fd3f4fceb753be3ddb33eaa0bf1324100fd69d3189666e16",
+    "results/v5/tables/historical_verification.csv": "3da3a860d5dd575cf8216291abbc145cc955862d8f15080670d177409336f2f9",
+    "results/v5/tables/policy_by_direction.csv": "9c6e6c9b7ef8e4f32ca5ea7fa0bbda652fa8d611eda426bec4a3319fb929e52c",
+    "results/v5/tables/policy_deltas.csv": "44475a4cce43cd4cd798134dc33753a88acc489b8b7bb1952a0c43b86aec6bd4",
+    "results/v5/tables/policy_summary.csv": "076377fccf0d405e78d253f6463b557b0aede74a92b9ee8b569624a8d1458f16",
+    "results/v5/tables/tie_reversals.csv": "cc4441d475153a78ea678d8c5c42201d18c8f84a78116e96a22f2605613d52df"
+  },
+  "identity": "593a562a77c1b9b6c5aa341772daf21ec895e603d2449cb8b0ad81f2c5d64714"
+}

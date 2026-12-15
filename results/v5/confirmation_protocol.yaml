@@ -1,0 +1,46 @@
+status: design_pending
+proposed_unit: independent_network_site
+proposed_endpoint: automatic_attack_recall
+proposed_comparator: frozen_R0_corrected_A7
+proposed_candidate: single_source_selected_pipeline
+proposed_operating_protocol: matched_batch_coverage
+unresolved:
+  operational_coverage_percent: null
+  maximum_reviews_per_window: null
+  time_window: null
+  maximum_target_accepted_fpr: null
+  maximum_target_overall_auto_fpr: null
+  maximum_auto_recall_loss_vs_own_ungated_classifier: null
+  minimum_useful_recall_gain_vs_comparator: null
+  desired_power: null
+  required_independent_sites: null
+  statistical_test_and_safety_margins: null
+  authorized_capture_registry: null
+  frozen_protocol_digest: null
+allow_target_label_tuning: false
+allow_confirmatory_claims: false
+alpha: 0.05
+required_fields:
+- permission
+- anonymous_site_id
+- sensor_provenance
+- period
+- aggregation
+- units
+- label_source
+- benign_count
+- attack_count
+- overlap_review
+- artifact_digest
+- prior_use
+- grouping_unit
+lock_requirements:
+- minimum_class_counts
+- paired_exclusions
+- model_digest
+- comparator_digest
+- preprocessing
+- thresholds
+- referral_rule
+- missing_field_policy
+- multiplicity

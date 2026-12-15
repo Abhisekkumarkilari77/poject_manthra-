@@ -1,6 +1,20 @@
 # Extended QACS-IDS
 
-## Two-dataset evidence · 14 December 2026
+## V4.1 reassessment of Gaps 1–3 · 15 December 2026
+
+[Results and reproduction](results/v4/reassessment/README.md) · [All 19 primary comparisons](results/v4/reassessment/tables/outcomes_v4.csv) · [Paper](results/v4/reassessment/publication/QACS_IDS_Paper_V4.pdf) · [Slides](results/v4/reassessment/publication/QACS_IDS_Review_V4.pptx)
+
+This retrospective analysis covers six transfer directions across CIC-IDS2017, UNSW-NB15 and the recovered ToN-IoT network subset. Eighteen runs share target cohorts and reuse some forests. The older two-dataset report below describes a separate release.
+
+| Question | V4 result |
+|---|---|
+| H1 · Transfer | Mean target macro-F1 fell 29.75 percentage points against correctly paired controls. Two-sided exact p = 0.0625. |
+| H2 · Fusion | None of 12 comparisons met the Holm criterion. The rule score tied on every eligible target row. |
+| H3 · Referral | None of six comparisons met the Holm criterion. At 80% coverage, error fell from 58.32% to 56.77%, accepted FPR rose from 9.71% to 9.83% and automatic attack recall fell from 12.21% to 9.72%. |
+
+The saved ToN-IoT policies used reversed calibration arguments and tied on every eligible row. The [separate recalibration](results/v4/reassessment/tables/h3_recalibrated_sensitivity.csv) also failed the joint criterion. With only six direction means, the H2 and H3 exact tests cannot reach their first Holm thresholds. Further confirmation requires independent capture data. H4–H8 retain their earlier scope.
+
+## Historical two-dataset evidence · 14 December 2026
 
 Six real E1/E3 runs used 200-tree Random Forests, six ordered features and seeds 11, 22 and 42. Each within-dataset control uses the same fitted model, calibrator and decision threshold as its cross-dataset partner. All results below are unweighted means over three seeds.
 

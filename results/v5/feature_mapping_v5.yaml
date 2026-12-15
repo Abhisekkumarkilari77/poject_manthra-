@@ -1,0 +1,11 @@
+schema: QACS-IDS-V5
+base: results/v3/gap1/feature_mapping_v3.yaml
+inputs: [flow_duration_s, fwd_packets, bwd_packets]
+F6: [flow_duration_s, fwd_packets, bwd_packets, total_packets, packet_rate, fwd_bwd_pkt_ratio]
+F11_append: [packet_asymmetry, forward_packet_ratio, backward_packet_ratio, log_total_packets, log_duration]
+domain_distance_features: F6
+zero_total_fractions: missing
+imputation: source_training_median
+protocol: conditional_on_independent_alignment_and_semantics
+bytes: excluded_until_layer_equivalence
+excluded: [addresses, identifiers, timestamps, dataset_identity, labels]

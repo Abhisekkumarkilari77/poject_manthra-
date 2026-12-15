@@ -1,0 +1,9 @@
+{
+  "files": {
+    "results/v5/manifests/archive_alignment.json": "7167336a7e3dc88f0b7228867b9991b95a03405f74529dde2809236c75ccdc15",
+    "results/v5/tables/feature_exclusions.csv": "eb73c2602fa82f37b3fb16587ea106d0f43ebb25eac1ad99b1efe4f5be6ef4c4",
+    "results/v5/tables/row_alignment.csv": "bc0e49a9f87c584f81c95232272ea3f7e323dd6e4323918ee2a029a97703967e",
+    "results/v5/tables/sample_alignment.csv": "68c10d0180a168192e128aff7d804301fe394171bcf4d2a2b5f8b05365710bb6"
+  },
+  "identity": "ab0cd48fab7735a0fb782223ae6cba28a9594e184dc97b911ae66e541a774956"
+}

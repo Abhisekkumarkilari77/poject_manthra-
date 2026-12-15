@@ -1,0 +1,5 @@
+policy,level,comparator,endpoint,scope,effect_pp,lo_pp,hi_pp,valid,draws
+protect0,80,R0_A7,automatic_attack_recall,conditional on observed benchmarks and frozen masks,4.558485511090936,3.722603154952829,5.510966085672228,1999,1999
+protect0.25,80,R0_A7,automatic_attack_recall,conditional on observed benchmarks and frozen masks,5.725716544208429,4.166902600332327,7.928786547460972,1999,1999
+protect0.5,80,R0_A7,automatic_attack_recall,conditional on observed benchmarks and frozen masks,6.8901127572003205,5.139712546778561,8.72801679609736,1999,1999
+protect1,80,R0_A7,automatic_attack_recall,conditional on observed benchmarks and frozen masks,7.17431229248077,5.44918674135561,8.955877833269206,1999,1999

@@ -1,0 +1,12 @@
+{
+  "alternate_sha256": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+  "codes": [
+    0,
+    6,
+    17
+  ],
+  "md5_ok": true,
+  "original_sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+  "position_checks_passed": false,
+  "scope": "CIC alternate export only"
+}

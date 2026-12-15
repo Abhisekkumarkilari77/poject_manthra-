@@ -1,0 +1,83 @@
+version: V5.0
+status: retrospective
+baseline: results/v4/reassessment/manifests/verification.json
+development:
+  scope: retrospective
+  seeds: [11, 22, 42]
+  directions:
+    E1: [cic, unsw]
+    E2: [cic, ton]
+    E3: [unsw, cic]
+    E4: [unsw, ton]
+    E5: [ton, cic]
+    E6: [ton, unsw]
+  source_fractions: {train: 0.60, calibration: 0.10, selection: 0.10, final_validation: 0.20}
+  preserve_original_row_ids: true
+  source_fpr_cap: 0.05
+  reporting_coverage_percent: 80
+  calibration: isotonic
+  probability_cutoffs: distinct_source_selection_probabilities_with_ties_intact
+  selection_order: [maximize_attack_recall, minimize_fpr, maximize_macro_f1, prefer_higher_cutoff]
+  source_selection_folds: 3
+  tie_salts: [primary, alternate1, alternate2]
+  tie_inputs: [feature_only_cohort_digest, original_row_id, seed, salt]
+  feature_sets:
+    F6: [flow_duration_s, fwd_packets, bwd_packets, total_packets, packet_rate, fwd_bwd_pkt_ratio]
+    F11_append: [packet_asymmetry, forward_packet_ratio, backward_packet_ratio, log_total_packets, log_duration]
+    conditional_extensions: [protocol, directional_bytes]
+  frozen_forest: {n_estimators: 200, max_depth: 20, min_samples_leaf: 2, max_features: sqrt, class_weight: balanced, n_jobs: 1}
+  balanced_hgb: {max_iter: 150, max_depth: 8, learning_rate: 0.08, weighting: inverse_training_prevalence, early_stopping: false}
+  planned_arms:
+    R0: {model: frozen_forest, features: F6, threshold: historical}
+    R1: {model: frozen_forest, features: F6, threshold: recall_at_cap}
+    R2: {model: refit_forest, features: F11, threshold: recall_at_cap}
+    R3: {model: balanced_hgb, features: F6, threshold: recall_at_cap}
+    R4: {model: balanced_hgb, features: F11, threshold: recall_at_cap}
+  risk_candidates: [corrected_A7, standardized_U_D, threshold_margin_D, threshold_margin_D_validated_V]
+  referral:
+    levels_percent: [70, 80, 90]
+    primary_ranking_comparator: corrected_A7_same_classifier
+    safety_comparator: ungated_same_classifier
+    penalties_for_referring_predicted_attacks: [0.0, 0.25, 0.5, 1.0]
+    hard_invalid: always_refer
+    zero_denominator: null_with_reason
+    insufficient_eligible: report_infeasible
+  historical_families:
+    H1: {tail: two_sided, tests: 1, effect: cross_minus_within_macro_f1}
+    H2: {tail: greater, tests: 12, levels_percent: [50, 70, 80, 90], baselines: [U, D, V], effect: single_minus_A7_accepted_error}
+    H3: {tail: greater, tests: 6, levels_percent: [70, 80, 90], endpoints: [accepted_error, accepted_fpr], effect: ungated_minus_gated}
+  alpha: 0.05
+  adjustment: Holm_within_each_historical_family
+independent_confirmation:
+  status: design_pending
+  proposed_unit: independent_network_site
+  proposed_endpoint: automatic_attack_recall
+  proposed_comparator: frozen_R0_corrected_A7
+  proposed_candidate: single_source_selected_pipeline
+  proposed_operating_protocol: matched_batch_coverage
+  unresolved:
+    operational_coverage_percent: null
+    maximum_reviews_per_window: null
+    time_window: null
+    maximum_target_accepted_fpr: null
+    maximum_target_overall_auto_fpr: null
+    maximum_auto_recall_loss_vs_own_ungated_classifier: null
+    minimum_useful_recall_gain_vs_comparator: null
+    desired_power: null
+    required_independent_sites: null
+    statistical_test_and_safety_margins: null
+    authorized_capture_registry: null
+    frozen_protocol_digest: null
+  allow_target_label_tuning: false
+  allow_confirmatory_claims: false
+
+
+execution:
+  historical_numeric_tolerance: 1.0e-10
+  max_workers: 3
+  classifier_selection: pooled_grouped_source_recall_under_cap_then_fpr
+  fusion_selection: minimum_grouped_source_brier
+  group_bootstrap_draws: 1999
+  bootstrap_seed: 521512
+  source_cv_regularization_C: 1.0
+  no_operational_winner_without_margins: true

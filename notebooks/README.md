@@ -1,5 +1,7 @@
 # QACS-IDS notebook guide
 
+The opening analysis reads the [V4.1 reassessment](../results/v4/reassessment/README.md) of H1–H3, including the 19 comparisons and the referral trade-off. Keep `results/v4/reassessment/tables`, `figures` and `manifests` available. The later two-dataset cells describe the earlier release. Their hypothesis table and archive status remain historical.
+
 Open [the notebook](QACS_IDS_Colab_and_Jupyter.ipynb) in JupyterLab or Colab. The report reads saved evidence. Run cells from the top with the repository root available, including `results/tables`, `results/predictions`, `results/graphs` and `results/dataset_audit`. The optional historical section reads `experiments/E1_baseline_v2`.
 
 ## Run the report

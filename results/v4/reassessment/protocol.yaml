@@ -1,0 +1,23 @@
+version: V4.1
+design: corrected retrospective analysis of V3
+seeds: [11, 22, 42]
+directions: {E1: [cic, unsw], E2: [cic, ton], E3: [unsw, cic], E4: [unsw, ton], E5: [ton, cic], E6: [ton, unsw]}
+trees: 200
+source_fpr_cap: 0.05
+alpha: 0.05
+unit: mean of three paired seed differences per transfer direction
+inference: exact signed ranks with zero differences dropped, averaged tied ranks, 12 decimal differences and p=1 if all zero
+multiplicity: separate Holm families per research question, missing comparisons retained as non-rejections
+H1: {tail: two-sided, effect: cross minus within macro F1, family: 1}
+H2: {tail: greater, effect: baseline minus A7 accepted error, family: 12, levels: [50, 70, 80, 90], arms: [A1_U_only, A2_D_only, A3_V_only]}
+H3: {tail: greater, effect: ungated minus original QACS rate, family: 6, levels: [70, 80, 90], endpoints: [selective_risk, fpr_accepted]}
+tie_salts: [primary, alternate1, alternate2]
+ranking: floor of total N times requested coverage among eligible rows
+H2_keys: hash of feature-only cohort digest and seed and salt with original row ID
+H3_keys: original V3 deterministic keys and frozen policies, with corrected source calibration separately
+interval: pointwise 95 percent percentile, paired by sampled six-decimal feature group within target benchmark across all runs and methods
+bootstrap: {draws: 1999, seed: 421512}
+practical_margins: null
+review_capacity: null
+allowed_recall_loss: null
+candidate: source only, exploratory, no deployment verdict
