@@ -1,8 +1,4 @@
 """Rebuild the six-direction analysis from the fixed offline V3 observations."""
-import os
-from pathlib import Path
-import json
-import sys
 from itertools import product
 import matplotlib
 
@@ -15,14 +11,12 @@ from extension_audit import (
     V3,
     ROOT,
     FOLDER as V3_G4_EXT_DIR,
-    LOCK,
     SEEDS,
     NEW,
     FEATURE_COLS,
     require,
     sha,
     write,
-    load,
     verify,
     preflight,
     row_input_sha256,
@@ -47,9 +41,7 @@ def holm_adjust(p):
 
 def observations():
     def read(f):
-        return pd.read_csv(
-            f, dtype={"target_group_hash": str}, float_precision="round_trip"
-        )
+        return pd.read_csv(f, dtype={"target_group_hash": str})
 
     base = read(V3 / "gap4/phase3/attack_flow_results.csv")
     parts = [DEST.parent / f"partial_{e}_s{s}.csv" for e, s in product(NEW, SEEDS)]
@@ -289,36 +281,62 @@ def run_all():
     h4_df["significant_holm_0_05"] = h4_df["p_holm"] < 0.05
     h4_df.to_csv(V3_G4_EXT_DIR / "phase5/h4_6dir_statistical_results.csv", index=False)
 
-    # 6-direction figure
-    fig, axes = plt.subplots(2, 3, figsize=(13, 7.5), sharey=True)
+    chart(agg_df)
+    write(V3_G4_EXT_DIR / "manifests/protected_files_verification.json", verify())
+    print(audit_res, "H4", int(h4_df.significant_holm_0_05.sum()), "of 42")
+
+
+def chart(agg_df):
+    fig, axes = plt.subplots(2, 3, figsize=(12, 6.7), sharey=True)
+    names = [
+        "CIC → UNSW",
+        "CIC → ToN",
+        "UNSW → CIC",
+        "UNSW → ToN",
+        "ToN → CIC",
+        "ToN → UNSW",
+    ]
+    colors = ["#4265A6", "#117C79", "#B65324"]
     for ax, exp in zip(axes.flat, ALL_DIRECTIONS):
         sub = agg_df[agg_df["experiment"] == exp]
-        for atk_type in ATTACK_TYPES:
+        for atk_type, color in zip(ATTACK_TYPES, colors):
             s2 = sub[sub["attack_type"] == atk_type].sort_values("budget")
             ax.plot(
                 s2["budget"],
                 s2["unconditional_valid_evasion_rate"],
                 marker="o",
+                color=color,
+                markerfacecolor="white",
                 label=f"{atk_type} (QACS)",
             )
             ax.plot(
                 s2["budget"],
                 s2["rf_evasion_rate_valid"],
                 marker="x",
+                color=color,
                 linestyle="--",
                 label=f"{atk_type} (RF)",
             )
-        ax.set_title(f"{exp} Evasion (200-Tree)")
-        ax.set_xlabel("Query Budget Q")
-        ax.set_ylabel("Valid Evasion Rate")
-        ax.grid(alpha=0.3)
-        ax.legend(fontsize=7)
-    plt.tight_layout()
+        ax.set_title(
+            f"{exp}   {names[ALL_DIRECTIONS.index(exp)]}", loc="left", fontweight="bold"
+        )
+        ax.set_xticks(BUDGETS)
+        ax.set_ylim(-0.02, 1.06)
+        ax.spines[["right", "top"]].set_visible(False)
+        ax.grid(axis="y", alpha=0.25)
+    fig.supylabel("Miss rate on valid observations", x=0.015, fontsize=11)
+    fig.supxlabel("Query budget", y=0.115, fontsize=11)
+    fig.legend(
+        *axes[0, 0].get_legend_handles_labels(),
+        loc="lower center",
+        frameon=False,
+        ncol=6,
+        fontsize=9,
+        bbox_to_anchor=(0.5, 0.03),
+    )
+    fig.tight_layout(rect=(0.025, 0.14, 1, 1))
     fig.savefig(V3_G4_EXT_DIR / "figures/attack_vs_budget_6dir.png", dpi=150)
     plt.close(fig)
-
-    write(V3_G4_EXT_DIR / "manifests/protected_files_verification.json", verify())
-    print(audit_res, "H4", int(h4_df.significant_holm_0_05.sum()), "of 42")
 
 
 if __name__ == "__main__":
