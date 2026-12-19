@@ -1,0 +1,5 @@
+comparison,n_runs,mean_aurc_diff,wilcoxon_stat,p_raw,p_holm
+A1_U_only_vs_A2_D_only,9,-0.1929677863471403,0.0,0.00390625,0.015625
+A1_U_only_vs_A4_U_D,9,-0.05576179428785369,11.0,0.203125,0.609375
+A1_U_only_vs_A7_U_D_V,9,-0.05576179428785369,11.0,0.203125,0.609375
+A1_U_only_vs_logistic_group,9,0.0008734697741922316,17.0,0.5703125,0.609375

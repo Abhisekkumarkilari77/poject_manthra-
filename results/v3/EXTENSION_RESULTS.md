@@ -1,6 +1,6 @@
 # V3 six-direction evaluation of robustness and explanation stability
 
-The [executed notebook](../../notebooks/QACS_IDS_Colab_and_Jupyter.ipynb) contains the overview in Section 8 and the six-direction evidence in Sections 12 and 13. The [HTML export](../../notebooks/QACS_IDS_Colab_and_Jupyter.html) includes both figures. Earlier two-direction reports remain historical records.
+The [executed notebook](../../notebooks/QACS_IDS_Colab_and_Jupyter.ipynb) contains **Evaluation overview**, **Query-limited robustness** and **SHAP explanation reliability**. The [HTML export](../../notebooks/QACS_IDS_Colab_and_Jupyter.html) includes both figures. Earlier two-direction reports remain historical records.
 
 ## Findings
 
@@ -19,7 +19,7 @@ The [executed notebook](../../notebooks/QACS_IDS_Colab_and_Jupyter.ipynb) contai
 
 The largest adjusted p-values were 2.12 × 10⁻⁹⁰ by flow and 1.62 × 10⁻³³ by feature group, rounded up. These estimates are conditional on the observed benchmark cohorts. The six directions reuse three datasets. New, independent network captures are still needed to assess transfer beyond those datasets. The V6 analysis uses a different noise control and inferential unit.
 
-## Gap 4 evidence
+## Query-limited robustness
 
 - The [preflight manifest](gap4_ext/manifests/preflight.json) binds the 12 additional 200-tree forests to their metadata, preprocessing, six ordered features and leakage audits. All 164 protected file hashes matched the reference before and after evaluation.
 - The runner reused the 12 existing per-seed observation files for E2, E4, E5 and E6. It combined 28,800 fixed records with the 14,400 historical E1 and E3 records. It issued no new model queries for generating the archive. The [shared validation and additional checks](gap4_ext/phase2/integrity_audit_6dir.json) verified all 43,200 scored-input hashes, 18 model identities, exact configuration coverage, arithmetic identities, observation keys and query accounting.
@@ -28,7 +28,7 @@ The largest adjusted p-values were 2.12 × 10⁻⁹⁰ by flow and 1.62 × 10⁻
 
 ![Miss rates by budget](gap4_ext/figures/attack_vs_budget_6dir.png)
 
-## Gap 5 evidence
+## SHAP explanation reliability
 
 The [V3 pairing protocol](gap5/H5_PROTOCOL.md) supplies the noise model, background, reference matching and repeated-measure reduction. Each run has 200 source identity pairs, 200 noise pairs, 200 nearest-source pairs and 2,400 archived comparisons. The [72 cells](gap5_ext/phase3/shap_reliability_6dir.csv) combine 36,000 newly evaluated pairs and 18,000 historical pairs. The original 50-background draft checkpoints were excluded.
 
@@ -42,7 +42,7 @@ The installed SHAP 0.51.0 interventional implementation stores split thresholds 
 
 ## Reproduction
 
-Run these commands from the repository root with the original byte-preserved benchmark inputs. The accelerated backend uses Numba. Notebook execution uses nbclient, nbconvert, nbformat and a Python 3 kernel. The Gap 4 runner reads the merged archive when the local partial files are absent. Gap 5 reuses only checkpoints with matching input, code, lineage and pair-file checksums. The optional `--native` flag evaluates every unique vector through the installed RFShap implementation and replaces the local extension checkpoints.
+Run these commands from the repository root with the original byte-preserved benchmark inputs. The accelerated backend uses Numba. Notebook execution uses nbclient, nbconvert, nbformat and a Python 3 kernel. The robustness runner reads the merged archive when the local partial files are absent. The SHAP analysis reuses only checkpoints with matching input, code, lineage and pair-file checksums. The optional `--native` flag evaluates every unique vector through the installed RFShap implementation and replaces the local extension checkpoints.
 
 ```powershell
 python -B results/v3/gap4/run_v3_gap4_ext.py
@@ -56,4 +56,4 @@ foreach ($gap in 1,3,4,5) {
 python -B -m pytest -q -p no:cacheprovider
 ```
 
-Section 8 exports the HTML after the requested cells have executed. The other notebook sections retain their saved outputs. The preflight lock uses file bytes, so line-ending conversion of historical inputs can invalidate a checkout. Investigate any mismatch before using the measurements.
+The overview command exports the HTML after the requested cells have executed. The other notebook sections retain their saved outputs. The preflight lock uses file bytes, so line-ending conversion of historical inputs can invalidate a checkout. Investigate any mismatch before using the measurements.

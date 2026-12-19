@@ -1,0 +1,4 @@
+lightgbm==4.7.0
+optuna==5.1.0
+xgboost==3.2.0
+catboost==1.2.10

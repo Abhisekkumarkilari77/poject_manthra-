@@ -1,0 +1,2 @@
+gap,metric,reference,candidate,baseline,estimate,benefit,wins,ci_low,ci_high,wilcoxon,permutation,rank_biserial,holm
+5,cosine,1,10,0.8361432592990766,0.8309560478066591,-0.005187211492417431,2,-0.01194504727800988,0.001570624293175017,0.3125,0.25,-0.5238095238095238,0.625

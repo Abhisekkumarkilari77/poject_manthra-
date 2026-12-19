@@ -1,41 +1,41 @@
 experiment,hypothesis_part,comparison,n_matched_flows,stat,p_raw,effect_summary,p_holm,significant_holm_0_05
-E1,H4a_budget_effect,transfer: Q=25..250,597,0.0,1.0,Q25=0.2563 -> Q250=0.2563,1.0,False
+E1,H4a_budget_effect,transfer: Q=25..250,597,,,Q25=0.2563 -> Q250=0.2563,,False
 E1,H4a_budget_effect,score: Q=25..250,597,43.63932448733942,1.8003235838323655e-09,Q25=0.5879 -> Q250=0.7111,5.4009707514970966e-08,True
 E1,H4a_budget_effect,label: Q=25..250,597,0.9284833538886829,0.8185492433208071,Q25=0.5142 -> Q250=0.5101,1.0,False
 E1,H4b_attack_type_effect,Q=250: transfer vs score vs label,597,285.8666666666665,8.410891938784834e-63,"transfer=0.2563, score=0.7111, label=0.5101",3.1961389367382366e-61,True
 E1,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,597,98790.0,7.292407093385427e-99,blocked_by_inspect=0.7437,2.916962837354171e-97,True
 E1,H4c_qacs_vs_ungated_rf,score @ Q=250: rf_evasion - silent_evasion,597,12561.0,2.5274992096839762e-36,blocked_by_inspect=0.2638,9.098997154862315e-35,True
 E1,H4c_qacs_vs_ungated_rf,label @ Q=250: rf_evasion - silent_evasion,597,43071.0,9.053262073400337e-66,blocked_by_inspect=0.4899,3.530772208626131e-64,True
-E2,H4a_budget_effect,transfer: Q=25..250,600,0.0,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
-E2,H4a_budget_effect,score: Q=25..250,600,0.0,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
-E2,H4a_budget_effect,label: Q=25..250,600,0.0,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
-E2,H4b_attack_type_effect,Q=250: transfer vs score vs label,600,0.0,1.0,"transfer=1.0000, score=1.0000, label=1.0000",1.0,False
+E2,H4a_budget_effect,transfer: Q=25..250,600,,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
+E2,H4a_budget_effect,score: Q=25..250,600,,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
+E2,H4a_budget_effect,label: Q=25..250,600,,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
+E2,H4b_attack_type_effect,Q=250: transfer vs score vs label,600,,1.0,"transfer=1.0000, score=1.0000, label=1.0000",1.0,False
 E2,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E2,H4c_qacs_vs_ungated_rf,score @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E2,H4c_qacs_vs_ungated_rf,label @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
-E3,H4a_budget_effect,transfer: Q=25..250,598,0.0,1.0,Q25=0.1154 -> Q250=0.1154,1.0,False
+E3,H4a_budget_effect,transfer: Q=25..250,598,,,Q25=0.1154 -> Q250=0.1154,,False
 E3,H4a_budget_effect,score: Q=25..250,598,131.59063941990672,2.4562456458046765e-28,Q25=0.6639 -> Q250=0.8687,8.596859760316367e-27,True
 E3,H4a_budget_effect,label: Q=25..250,598,6.636734693872424,0.08442322503904157,Q25=0.5786 -> Q250=0.5970,1.0,False
 E3,H4b_attack_type_effect,Q=250: transfer vs score vs label,598,663.7064220183481,7.550603357454822e-145,"transfer=0.1154, score=0.8687, label=0.5970",3.171253410131025e-143,True
 E3,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,598,133903.0,9.51054091049609e-115,blocked_by_inspect=0.8645,3.899321773303397e-113,True
 E3,H4c_qacs_vs_ungated_rf,score @ Q=250: rf_evasion - silent_evasion,598,3160.0,5.026355001799876e-19,blocked_by_inspect=0.1313,1.708960700611958e-17,True
 E3,H4c_qacs_vs_ungated_rf,label @ Q=250: rf_evasion - silent_evasion,598,29403.0,1.9189367103804073e-54,blocked_by_inspect=0.4030,7.100065828407506e-53,True
-E4,H4a_budget_effect,transfer: Q=25..250,600,0.0,1.0,Q25=0.9967 -> Q250=0.9967,1.0,False
-E4,H4a_budget_effect,score: Q=25..250,600,0.0,1.0,Q25=0.9983 -> Q250=0.9983,1.0,False
-E4,H4a_budget_effect,label: Q=25..250,600,0.0,1.0,Q25=0.9983 -> Q250=0.9983,1.0,False
+E4,H4a_budget_effect,transfer: Q=25..250,600,,,Q25=0.9967 -> Q250=0.9967,,False
+E4,H4a_budget_effect,score: Q=25..250,600,,,Q25=0.9983 -> Q250=0.9983,,False
+E4,H4a_budget_effect,label: Q=25..250,600,,,Q25=0.9983 -> Q250=0.9983,,False
 E4,H4b_attack_type_effect,Q=250: transfer vs score vs label,600,0.666666666802479,0.7165313105251323,"transfer=0.9967, score=0.9983, label=0.9983",1.0,False
 E4,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E4,H4c_qacs_vs_ungated_rf,score @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E4,H4c_qacs_vs_ungated_rf,label @ Q=250: rf_evasion - silent_evasion,600,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
-E5,H4a_budget_effect,transfer: Q=25..250,598,0.0,1.0,Q25=0.9716 -> Q250=0.9716,1.0,False
+E5,H4a_budget_effect,transfer: Q=25..250,598,,,Q25=0.9716 -> Q250=0.9716,,False
 E5,H4a_budget_effect,score: Q=25..250,598,71.23076923074066,2.326389262131452e-15,Q25=0.9356 -> Q250=1.0000,7.677084565033792e-14,True
 E5,H4a_budget_effect,label: Q=25..250,598,3.1379310344737887,0.3708439342120966,Q25=0.9013 -> Q250=0.9156,1.0,False
 E5,H4b_attack_type_effect,Q=250: transfer vs score vs label,598,59.500000000002565,1.2015425731756378e-13,"transfer=0.9716, score=1.0000, label=0.9156",3.844936234162041e-12,True
 E5,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,598,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E5,H4c_qacs_vs_ungated_rf,score @ Q=250: rf_evasion - silent_evasion,598,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
 E5,H4c_qacs_vs_ungated_rf,label @ Q=250: rf_evasion - silent_evasion,598,0.0,1.0,blocked_by_inspect=0.0000,1.0,False
-E6,H4a_budget_effect,transfer: Q=25..250,598,0.0,1.0,Q25=0.9615 -> Q250=0.9615,1.0,False
-E6,H4a_budget_effect,score: Q=25..250,598,0.0,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
+E6,H4a_budget_effect,transfer: Q=25..250,598,,,Q25=0.9615 -> Q250=0.9615,,False
+E6,H4a_budget_effect,score: Q=25..250,598,,1.0,Q25=1.0000 -> Q250=1.0000,1.0,False
 E6,H4a_budget_effect,label: Q=25..250,598,2.9999999994834754,0.3916251763507267,Q25=1.0000 -> Q250=1.0000,1.0,False
 E6,H4b_attack_type_effect,Q=250: transfer vs score vs label,598,45.99999999999271,1.026187963173928e-10,"transfer=0.9615, score=1.0000, label=1.0000",3.1811826858391766e-09,True
 E6,H4c_qacs_vs_ungated_rf,transfer @ Q=250: rf_evasion - silent_evasion,598,0.0,1.0,blocked_by_inspect=0.0000,1.0,False

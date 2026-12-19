@@ -1,0 +1,10 @@
+dataset,seed,separate_test_file,train_cal,train_val,train_test,cal_val,cal_test,val_test
+WITHIN_CIC,11,False,0,0,0,0,0,0
+WITHIN_CIC,22,False,0,0,0,0,0,0
+WITHIN_CIC,42,False,0,0,0,0,0,0
+WITHIN_TON,11,False,0,0,0,0,0,0
+WITHIN_TON,22,False,0,0,0,0,0,0
+WITHIN_TON,42,False,0,0,0,0,0,0
+WITHIN_UNSW,11,True,0,0,1023,0,193,168
+WITHIN_UNSW,22,True,0,0,1030,0,191,169
+WITHIN_UNSW,42,True,0,0,1050,0,183,170

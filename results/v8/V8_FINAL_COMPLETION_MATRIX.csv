@@ -1,0 +1,5 @@
+gap,status,finding
+2,Unsupported,RF8 ranks errors worse than RF0
+3,Unsupported,Coverage and false alarm limits fail to transfer consistently
+4,Partial,"Measurement tests complete, original robustness question open"
+5,Partial,"Reconstruction verified, similarity depends on matching"

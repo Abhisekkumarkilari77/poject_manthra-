@@ -1,0 +1,5 @@
+gap,status,finding
+2,Unsupported,"Scores vary, but average AURC worsens"
+3,Unsupported,Recall gains carry high false alarm costs
+4,Partial,"Mild noise tested, original question open"
+5,Partial,"Additivity passes, no confirmed gain"

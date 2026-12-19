@@ -1,0 +1,8 @@
+{
+  "experiment": "E6",
+  "seed": 42,
+  "clean_attacks": 45332,
+  "detected_accepted": 1979,
+  "detected_inspected": 0,
+  "already_missed": 43353
+}

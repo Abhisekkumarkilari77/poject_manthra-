@@ -1,0 +1,3 @@
+field,status,reason
+protocol,excluded,CIC row identity unresolved
+directional_bytes,excluded,Payload and IP byte counters lack verified layer equivalence across exporters

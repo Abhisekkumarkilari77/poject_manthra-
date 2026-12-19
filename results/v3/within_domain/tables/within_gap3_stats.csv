@@ -1,0 +1,5 @@
+contrast,n_runs,mean_risk_reduction,wilcoxon_stat,p_raw,p_holm
+qacs_original_vs_random_at_80pct,9,0.019754419177685143,8.0,0.09765625,0.29296875
+logistic_group_vs_random_at_80pct,9,0.049486695960876646,1.0,0.0078125,0.03125
+qacs_original_vs_confidence_at_80pct,9,-0.027071641101097683,17.0,0.5703125,1.0
+logistic_group_vs_confidence_at_80pct,9,0.0026606356820938247,18.0,0.65234375,1.0

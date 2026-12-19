@@ -1,0 +1,2 @@
+gap,metric,reference,candidate,baseline,estimate,benefit,wins,ci_low,ci_high,wilcoxon,permutation,rank_biserial,holm
+3,auto_recall,P1,P4,0.09539820557425732,0.45950267998875444,0.36410447441449706,6,0.23684620174346208,0.4850231802173801,0.03125,0.03125,1.0,0.125

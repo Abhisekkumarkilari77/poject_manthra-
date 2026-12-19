@@ -1,0 +1,105 @@
+{
+  "all_unchanged": true,
+  "models": {
+    "WITHIN_CIC_s11": {
+      "model_path": "results/runs/gap_evidence/E1_s11/5b57a5bf-aa79-4452-a3da-1d88d7125313/model/rf.joblib",
+      "model_sha256": "a9a630ebec17ab55fd3b94873e6003104112a1cef4a1c69baa007b0dab5a10b7",
+      "seed": 11,
+      "source_exp": "E1",
+      "tau": 0.1007954478263855,
+      "test_attacks": 7860,
+      "test_rows": 40157,
+      "threshold": 0.5,
+      "trees": 200
+    },
+    "WITHIN_CIC_s22": {
+      "model_path": "results/runs/gap_evidence/E1_s22/fa7eb196-e1c4-46b7-9b92-69b0ca0e3a1b/model/rf.joblib",
+      "model_sha256": "5109a1df17c01397df52e9ef880b1322c93edd2d8f0e0e1daceb9c5001ece823",
+      "seed": 22,
+      "source_exp": "E1",
+      "tau": 0.21768508851528168,
+      "test_attacks": 7947,
+      "test_rows": 40891,
+      "threshold": 0.51,
+      "trees": 200
+    },
+    "WITHIN_CIC_s42": {
+      "model_path": "results/runs/gap_evidence/E1_s42/267a6ab2-33ec-4e48-b804-b3f300ec8b4b/model/rf.joblib",
+      "model_sha256": "fefed3864731cbf443003f20c419c99d0d2e1302c60b32514780b5d52cedfaf1",
+      "seed": 42,
+      "source_exp": "E1",
+      "tau": 0.12355618178844452,
+      "test_attacks": 7924,
+      "test_rows": 40194,
+      "threshold": 0.59,
+      "trees": 200
+    },
+    "WITHIN_TON_s11": {
+      "model_path": "results/v3/gap1/runs/E5_s11/model/rf.joblib",
+      "model_sha256": "bf4985376f25f9855563bc999b0820a9aa78fc8c3fad526059718fff89e16eff",
+      "seed": 11,
+      "source_exp": "E5",
+      "tau": 0.0,
+      "test_attacks": 32371,
+      "test_rows": 34131,
+      "threshold": 0.99,
+      "trees": 200
+    },
+    "WITHIN_TON_s22": {
+      "model_path": "results/v3/gap1/runs/E5_s22/model/rf.joblib",
+      "model_sha256": "78bf979302761d526ff99da5b8514cdb3ef79a656c6db9e2fc5c1bc7aa86533a",
+      "seed": 22,
+      "source_exp": "E5",
+      "tau": 0.0,
+      "test_attacks": 31556,
+      "test_rows": 33282,
+      "threshold": 0.97,
+      "trees": 200
+    },
+    "WITHIN_TON_s42": {
+      "model_path": "results/v3/gap1/runs/E5_s42/model/rf.joblib",
+      "model_sha256": "036b32e2aac3d4741a2e7adef9fef527bbeed9b5abec2373f3efe11c936dea05",
+      "seed": 42,
+      "source_exp": "E5",
+      "tau": 0.0,
+      "test_attacks": 31458,
+      "test_rows": 33160,
+      "threshold": 0.993,
+      "trees": 200
+    },
+    "WITHIN_UNSW_s11": {
+      "model_path": "results/runs/gap_evidence/E3_s11/08a6bea0-156d-4b40-8fb6-acf14c3e371d/model/rf.joblib",
+      "model_sha256": "98dc97714fb75c02502a76a9732a27d42235ff70e37d72cc88f8526672cdd2fe",
+      "seed": 11,
+      "source_exp": "E3",
+      "tau": 0.21646204590797424,
+      "test_attacks": 45332,
+      "test_rows": 82332,
+      "threshold": 0.97,
+      "trees": 200
+    },
+    "WITHIN_UNSW_s22": {
+      "model_path": "results/runs/gap_evidence/E3_s22/da8f3183-a7ea-40ac-b8b0-a798c058ed70/model/rf.joblib",
+      "model_sha256": "e2d30c38d3010c499d32590e8adc19a8395c0f1990b0edc2453b2ed73ccc7608",
+      "seed": 22,
+      "source_exp": "E3",
+      "tau": 0.6009972095489502,
+      "test_attacks": 45332,
+      "test_rows": 82332,
+      "threshold": 0.97,
+      "trees": 200
+    },
+    "WITHIN_UNSW_s42": {
+      "model_path": "results/runs/gap_evidence/E3_s42/9e35fd89-b3f9-4fc8-92b6-78c55fb8b063/model/rf.joblib",
+      "model_sha256": "76dde7d36c1dd60c6788b1cb0943b89189f9017eb8b9606d391885e109984177",
+      "seed": 42,
+      "source_exp": "E3",
+      "tau": 0.2718038260936737,
+      "test_attacks": 45332,
+      "test_rows": 82332,
+      "threshold": 0.95,
+      "trees": 200
+    }
+  },
+  "protected_file_count": 164
+}
