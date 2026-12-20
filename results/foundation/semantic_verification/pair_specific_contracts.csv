@@ -1,0 +1,4 @@
+pair,directions,retained,candidate,pending
+CIC / UNSW,E1 E3,"duration, forward and backward packets",protocol,"byte layer, directional timing"
+CIC / ToN,E2 E5,"duration, forward and backward packets",protocol,byte layer
+UNSW / ToN,E4 E6,"duration, forward and backward packets",protocol,"byte layer, service and state taxonomies"

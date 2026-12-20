@@ -1,10 +1,11 @@
-"""Evidence runner for Gaps 2-7 across supported experiments and seeds.
+"""Evidence runner for Gaps 2-7 across E1-E6 and frozen seeds.
 
 Produces per-gap evidence artifacts required by the traceability matrix:
-  Gap 2  -> results/tables/ablation_results.csv        (A1-A7 x E1,E3 x seeds)
+  Gap 2  -> results/tables/ablation_results.csv        (A1-A7 x E1-E6 x seeds)
   Gap 3  -> results/tables/selective_results.csv       (RF/U-only/QACS x coverages)
              results/graphs/risk_coverage_<exp>.png
-  Gap 4  -> results/tables/attack_results.csv          (transfer/score/label x budgets)
+  Gap 4  -> results/tables/robustness_quality.csv      (200 matched valid mild-noise pairs)
+             results/tables/attack_results.csv          (transfer/score/label x budgets)
              results/graphs/attack_vs_budget.png
   Gap 5  -> results/tables/shap_reliability.csv        (4 conditions x 4 dimensions)
   Gap 6  -> results/tables/xai_latency.csv             (3 strategies x latency/memory)
@@ -13,8 +14,8 @@ Produces per-gap evidence artifacts required by the traceability matrix:
              results/runs/gap_evidence/<pair>/<id>/processed/<tag>_s<seed>_4way_*_idx.npy
              results/runs/gap_evidence/<pair>/<id>/processed/<tag>_s<seed>_4way_split_manifest.json
 
-Only E1 (CIC->UNSW) and E3 (UNSW->CIC) are run; E2/E4/E5/E6 are blocked
-until the ToN-IoT archive passes integrity checks.
+ToN-IoT directions use only the separately CRC-verified processed-network
+archive. The truncated raw ToN-IoT archive remains blocked.
 
 Usage:
     python scripts/run_gap_evidence.py
@@ -96,8 +97,15 @@ from src.utils.seed import set_seed
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SUPPORTED_EXPERIMENTS = {"E1": ("cic", "unsw"), "E3": ("unsw", "cic")}
-BLOCKED_EXPERIMENTS = {"E2", "E4", "E5", "E6"}
+SUPPORTED_EXPERIMENTS = {
+    "E1": ("cic", "unsw"),
+    "E2": ("cic", "ton"),
+    "E3": ("unsw", "cic"),
+    "E4": ("unsw", "ton"),
+    "E5": ("ton", "cic"),
+    "E6": ("ton", "unsw"),
+}
+BLOCKED_EXPERIMENTS = set()
 FROZEN_SEEDS = [11, 22, 42]
 ALL_GAPS = [2, 3, 4, 5, 6, 7]
 _ARCHIVE_HASH_CACHE: dict[str, tuple[int, int, str]] = {}
@@ -152,6 +160,80 @@ def _recorded_archives(
     integrity_df = pd.read_csv(audit_path)
     records = {}
     for key in datasets:
+        if key == "ton":
+            dataset = ds_cfg["datasets"][key]
+            foundation_audit = ROOT / dataset["integrity_source"]
+            hash_source = ROOT / dataset["hash_source"]
+            member_source = ROOT / "results" / "foundation" / "archive_audit" / "member_integrity.csv"
+            for path in (foundation_audit, hash_source, member_source):
+                if not path.exists():
+                    raise RuntimeError(f"Processed ToN-IoT integrity evidence is missing: {path}")
+            archive_rows = pd.read_csv(foundation_audit)
+            archive_rows = archive_rows[archive_rows["dataset"] == dataset["integrity_key"]]
+            hashes = pd.read_csv(hash_source)
+            hashes = hashes[hashes["file_path"].astype(str).str.replace("\\", "/").eq(
+                str(dataset["dir"]).replace("\\", "/")
+            )]
+            members = pd.read_csv(member_source)
+            expected_members = {f"Network_dataset_{index}.csv" for index in range(1, 24)}
+            members = members[
+                (members["dataset"] == dataset["integrity_key"])
+                & members["member"].astype(str).isin(expected_members)
+            ]
+            if len(archive_rows) != 1 or len(hashes) != 1:
+                raise RuntimeError("Processed ToN-IoT archive requires one unique integrity/hash record.")
+            record = archive_rows.iloc[0].to_dict()
+            hash_record = hashes.iloc[0]
+            recorded_sha256 = str(hash_record.get("sha256", "")).lower()
+            if (
+                record.get("status") != "valid"
+                or record.get("integrity_check") != "central_dir_passed"
+                or int(record.get("total_members", 0)) != 23
+                or int(record.get("csv_members", 0)) != 23
+                or int(hash_record.get("file_size", -1)) != int(record.get("bytes", -2))
+                or len(members) != 23
+                or set(members["member"].astype(str)) != expected_members
+                or not members["check"].eq("crc_passed").all()
+                or hash_record.get("artifact_type") != "dataset_archive"
+                or hash_record.get("verification_status") != "present"
+                or len(recorded_sha256) != 64
+                or not all(char in "0123456789abcdef" for char in recorded_sha256)
+            ):
+                raise RuntimeError("Processed ToN-IoT archive/member integrity evidence is incomplete.")
+            record.update(
+                dataset_key=key,
+                archive=str(dataset["dir"]),
+                bytes=int(hash_record["file_size"]),
+                sha256=recorded_sha256,
+                status="valid",
+                integrity_check="23_members_crc_passed",
+            )
+            if not synthetic:
+                archive_path = ROOT / dataset["dir"]
+                if not archive_path.is_file():
+                    raise FileNotFoundError(f"Processed ToN-IoT archive is missing: {archive_path}")
+                if archive_path.stat().st_size != int(record["bytes"]):
+                    raise RuntimeError(
+                        "Processed ToN-IoT archive size differs from the verified hash manifest."
+                    )
+                stat = archive_path.stat()
+                cache_key = str(archive_path.resolve())
+                cached = _ARCHIVE_HASH_CACHE.get(cache_key)
+                if cached and cached[:2] == (stat.st_size, stat.st_mtime_ns):
+                    actual_sha256 = cached[2]
+                else:
+                    digest = hashlib.sha256()
+                    with archive_path.open("rb") as archive_file:
+                        for block in iter(lambda: archive_file.read(1 << 20), b""):
+                            digest.update(block)
+                    actual_sha256 = digest.hexdigest()
+                    _ARCHIVE_HASH_CACHE[cache_key] = (
+                        stat.st_size, stat.st_mtime_ns, actual_sha256
+                    )
+                if actual_sha256.lower() != str(record["sha256"]).lower():
+                    raise RuntimeError("Processed ToN-IoT SHA-256 differs from the verified manifest.")
+            records[key] = record
+            continue
         rows = integrity_df[integrity_df["dataset_key"] == key]
         if rows.empty:
             raise RuntimeError(f"No recorded archive integrity row for {key}.")
@@ -211,11 +293,12 @@ def _run_metadata(exp_cfg: dict, ds_cfg: dict) -> dict:
         "sampling_seed": 11,
         "supported_experiments": list(SUPPORTED_EXPERIMENTS),
         "blocked_experiments": list(BLOCKED_EXPERIMENTS),
-        "blocked_reason": exp_cfg.get("blocked_reason", "ToN-IoT archive truncated"),
+        "blocked_reason": exp_cfg.get("blocked_reason", "Raw ToN-IoT archive is truncated; processed network only."),
         "archive_integrity": {
             "cic": "crc_passed",
             "unsw": "stream_listing_passed_sha256_recorded_no_full_crc",
-            "ton": "stream_listing_FAILED_truncated_BLOCKED",
+            "ton": "processed_network_23_members_crc_passed_sha256_verified",
+            "ton_raw": "stream_listing_FAILED_truncated_BLOCKED",
         },
     }
 
@@ -344,6 +427,20 @@ def run_one(
     split_indices, identity = inspect_split_bundle(
         processed_dir, tag, seed, X_src, y_src, splits
     )
+    group_sets = {
+        role: set(np.asarray(source_groups[index]).tolist())
+        for role, index in split_indices.items()
+    }
+    source_groups_disjoint = all(
+        group_sets[left].isdisjoint(group_sets[right])
+        for left, right in (
+            ("train", "calibration"), ("train", "selection"),
+            ("train", "final_validation"), ("calibration", "selection"),
+            ("calibration", "final_validation"), ("selection", "final_validation"),
+        )
+    )
+    if not source_groups_disjoint:
+        raise RuntimeError("Source group leakage detected across four-way partitions.")
     manifest = split_manifest(
         tag, seed, splits,
         groups={name: source_groups[idx] for name, idx in split_indices.items()},
@@ -648,6 +745,8 @@ def run_one(
             if any(k in row and row[k] != v for k, v in lineage.items()):
                 raise ValueError(f"Run identity mismatch in {key}")
             row.update(lineage)
+            if key == "risk_rows":
+                row["source_groups_disjoint"] = source_groups_disjoint
 
     masks_path = run_dir / "acceptance_masks.npz"
     np.savez_compressed(masks_path, **res["acceptance_masks"])
@@ -663,6 +762,13 @@ def run_one(
             f"LEAKAGE AUDIT FAILED: {exp_id} seed={seed}. "
             f"See {audit_path} for violations."
         )
+    leakage_audit_sha256 = hashlib.sha256(audit_path.read_bytes()).hexdigest()
+    for key in ("risk_rows", "selective_rows", "robustness_quality_rows",
+                "xai_rel_rows", "xai_pair_rows", "xai_lat_rows",
+                "xai_latency_flow_rows"):
+        for row in res.get(key, []):
+            row["leakage_passed"] = True
+            row["leakage_audit_sha256"] = leakage_audit_sha256
 
     freeze_tables(experiment_manifest, run_dir, res, gaps)
     freeze_output(experiment_manifest, run_dir, "leakage_audit", audit_path)
@@ -687,9 +793,11 @@ def run_one(
 
     return {
         "ablation_rows": res["ablation_rows"],
+        "risk_rows": res["risk_rows"],
         "selective_rows": res["selective_rows"],
         "attack_rows": res["attack_rows"],
         "attack_flow_rows": res["attack_flow_rows"],
+        "robustness_quality_rows": res["robustness_quality_rows"],
         "xai_rel_rows": res["xai_rel_rows"],
         "xai_pair_rows": res["xai_pair_rows"],
         "xai_lat_rows": res["xai_lat_rows"],
@@ -767,22 +875,41 @@ def publish_explanations(all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_fl
         summary.to_csv(
             ROOT / "results" / "tables" / "shap_reliability_summary.csv", index=False
         )
-        pair_counts = registry.groupby(
-            ["experiment", "seed", "condition"], as_index=False
-        ).agg(
+        pair_count_keys = ["experiment", "seed", "condition"]
+        pair_count_keys.extend(
+            key for key in (
+                "run_id", "model_hash", "feature_mapping_hash", "data_mode",
+                "leakage_passed", "leakage_audit_sha256",
+            ) if key in registry.columns
+        )
+        pair_counts = registry.groupby(pair_count_keys, as_index=False).agg(
             n_samples=("n_samples", "sum"),
             matched_pairs=("n_matched_pairs", "sum"),
             invalid_pair_count=("invalid_pair_count", "sum"),
         )
+        if "original_sample_id" not in pairs:
+            raise ValueError(
+                "SHAP pair manifest is missing original_sample_id for independent-pair counts."
+            )
+        independent_pairs = pairs.groupby(
+            ["experiment", "seed", "condition"], as_index=False
+        ).agg(independent_pairs=("original_sample_id", "nunique"))
+        pair_counts = pair_counts.merge(
+            independent_pairs,
+            on=["experiment", "seed", "condition"],
+            how="left",
+            validate="one_to_one",
+        )
+        pair_counts["independent_pairs"] = pair_counts["independent_pairs"].fillna(0).astype(int)
         pair_counts["condition_status"] = np.select(
-            [pair_counts["n_samples"].eq(0), pair_counts["matched_pairs"].ge(MIN_PAIRS)],
+            [pair_counts["n_samples"].eq(0), pair_counts["independent_pairs"].ge(MIN_PAIRS)],
             ["not_run", "complete"], default="insufficient_samples")
         pair_counts.to_csv(
             ROOT / "results" / "tables" / "shap_pair_counts.csv", index=False
         )
         required_conditions = {"clean_source", "small_noise", "cross_benchmark", "valid_adversarial"}
         missing_rows = []
-        for exp in ("E1", "E3"):
+        for exp in SUPPORTED_EXPERIMENTS:
             for seed in (11, 22, 42):
                 present = set(rel_df[
                     (rel_df["experiment"] == exp) & (rel_df["seed"] == seed)
@@ -936,7 +1063,8 @@ def _execute(args, run_manifests):
             print(f"WARNING: {blocked} is blocked (ToN-IoT archive truncated). Skipping.")
 
     reports = {"feature_compatibility": [], "domain_shift_report": []}
-    all_ablations, all_selective, all_attacks, all_attack_flows = [], [], [], []
+    all_ablations, all_risk_rows, all_selective, all_attacks, all_attack_flows = [], [], [], [], []
+    all_robustness_quality = []
     all_xai_rel, all_xai_pairs, all_xai_lat, all_xai_lat_flows, all_main = [], [], [], [], []
 
     for exp_id in args.experiments:
@@ -957,9 +1085,11 @@ def _execute(args, run_manifests):
                 )
                 elapsed = time.perf_counter() - t0
                 all_ablations.extend(result["ablation_rows"])
+                all_risk_rows.extend(result["risk_rows"])
                 all_selective.extend(result["selective_rows"])
                 all_attacks.extend(result["attack_rows"])
                 all_attack_flows.extend(result["attack_flow_rows"])
+                all_robustness_quality.extend(result["robustness_quality_rows"])
                 all_xai_rel.extend(result["xai_rel_rows"])
                 all_xai_pairs.extend(result["xai_pair_rows"])
                 all_xai_lat.extend(result["xai_lat_rows"])
@@ -993,6 +1123,13 @@ def _execute(args, run_manifests):
             ["experiment", "seed", "ablation", "mode", "target_coverage"],
         )
         print(f"\nGap 2: {len(all_ablations)} ablation rows -> {abl_path}")
+        risk_path = ROOT / "results" / "tables" / "risk_evidence.csv"
+        _merge_table(
+            risk_path,
+            all_risk_rows,
+            ["experiment", "seed", "method"],
+        )
+        print(f"Gap 2: {len(all_risk_rows)} risk rows -> {risk_path}")
 
     # --- Write Gap 3 evidence ---
     if all_selective and 3 in gaps:
@@ -1005,6 +1142,12 @@ def _execute(args, run_manifests):
         print(f"Gap 3: {len(all_selective)} selective rows -> {sel_path}")
 
     # --- Write Gap 4 evidence ---
+    if all_robustness_quality and ({4, 5} & gaps):
+        _merge_table(
+            ROOT / "results" / "tables" / "robustness_quality.csv",
+            all_robustness_quality,
+            ["experiment", "seed", "condition"],
+        )
     if all_attacks and ({4, 5} & gaps):
         atk_path = ROOT / "results" / "tables" / "attack_results.csv"
         all_attacks_df = _merge_table(

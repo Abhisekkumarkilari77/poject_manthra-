@@ -1,0 +1,51 @@
+scientific_gates:
+  gap2:
+    primary_metric: aurc
+    improvement_fraction: 0.10
+    require_no_risk_collapse: true
+    require_disjoint_source_groups: true
+    fusion_method: A7_U_D_V
+    single_signal_methods: [A1_U_only, A2_D_only, A3_V_only]
+    required_methods:
+      - A1_U_only
+      - A2_D_only
+      - A3_V_only
+      - A4_U_D
+      - A5_U_V
+      - A6_D_V
+      - A7_U_D_V
+      - A8_equal_weight
+  gap3:
+    coverages: [0.80, 0.95]
+    accepted_fpr_limits: [0.10, 0.15]
+    methods:
+      automatic: rf_no_abstention
+      comparator: uncertainty_only
+      fusion: qacs_three_signal
+    frozen_mode: source_calibrated
+    auto_recall_noninferiority_margin: 0.0
+    minimum_accepted_recall_gain: 0.0
+    require_auto_recall_non_inferiority: true
+    require_accepted_recall_improvement: true
+    require_frozen_source_threshold: true
+  gap4:
+    required_conditions: [small_noise]
+    minimum_matched_pairs: 200
+    mild_noise_margin:
+      balanced_accuracy_loss: 0.05
+      recall_loss: 0.05
+      fpr_increase: 0.05
+    require_valid_only: true
+    require_matched_pairs: true
+  gap5:
+    minimum_independent_pairs_per_condition: 500
+    maximum_additivity_rmse: 0.001
+    maximum_randomisation_cosine: 0.50
+    minimum_correctness_separation: 0.05
+    require_correct_incorrect_reporting: true
+    correctness_conditions: [cross_benchmark]
+    required_conditions:
+      - clean_source
+      - small_noise
+      - cross_benchmark
+      - valid_adversarial

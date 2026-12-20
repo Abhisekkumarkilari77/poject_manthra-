@@ -1,0 +1,14 @@
+feature,CIC,UNSW,ToN,status,reason
+duration,Flow Duration,dur,duration,B,CIC microseconds to seconds. Retain source units for UNSW and ToN.
+forward packets,Total Fwd Packets,spkts,src_pkts,A,Retain historical directional count contract.
+backward packets,Total Backward Packets,dpkts,dst_pkts,A,Retain historical directional count contract.
+protocol,Protocol via alternate export,proto,proto,B,Candidate restricted vocabulary. Code 0 and all unverified tokens stay unknown. Test new cohort separately.
+forward bytes,Total Length of Fwd Packets,sbytes,src_bytes / src_ip_bytes,D,Two ToN counters exist. Payload and header inclusion across exporters unresolved.
+backward bytes,Total Length of Bwd Packets,dbytes,dst_bytes / dst_ip_bytes,D,Layer and retransmission treatment unverified.
+mean size,Average Packet Size,smean / dmean,derived only,D,Direction and byte layer differ or remain unknown.
+timing,Flow IAT Mean,sinpkt / dinpkt,absent,D,Aggregate and directional timing differ.
+flags,SYN Flag Count,no equivalent count,absent,D,Timing fields cannot substitute for a flag count.
+connection state,absent,state,conn_state,D,State taxonomy equivalence unresolved.
+service,absent,service,service,D,Need equivalent service identification and shortcut analysis.
+active and idle,Active Mean / Idle Mean,absent,absent,D,No common calculation.
+identity and labels,Label / Destination Port,id / label / attack_cat,uid / IP / label / type,E,"Ground truth, identifiers and endpoint shortcuts excluded."

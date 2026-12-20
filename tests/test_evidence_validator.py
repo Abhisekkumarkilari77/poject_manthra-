@@ -6,7 +6,7 @@ from src.evaluation.evidence_validator import validate_gap6
 def test_gap6_validator_recomputes_percentiles_from_per_flow_records(tmp_path):
     latency_rows = []
     flow_rows = []
-    for experiment in ("E1", "E3"):
+    for experiment in ("E1", "E2", "E3", "E4", "E5", "E6"):
         for seed in (11, 22, 42):
             for strategy in ("always_on", "risk_triggered", "event_triggered"):
                 latency_rows.append({

@@ -1,0 +1,1782 @@
+dataset,csv_file,original_column,sample_rows,missing_count,missing_pct
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Flow Bytes/s,50000,9,0.018
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Wednesday-workingHours.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Flow Bytes/s,50000,30,0.06
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Tuesday-WorkingHours.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Flow Bytes/s,50000,5,0.01
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Flow Bytes/s,50000,1,0.002
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Flow Bytes/s,50000,10,0.02
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Monday-WorkingHours.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Flow Bytes/s,50000,9,0.018
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Morning.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Flow Bytes/s,50000,4,0.008
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv, Label,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Destination Port,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow Duration,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Total Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Total Backward Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Total Length of Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Total Length of Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Bwd Packet Length Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Packet Length Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Flow Bytes/s,50000,3,0.006
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Flow IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Fwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Bwd IAT Total,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd IAT Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd IAT Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd IAT Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd IAT Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Fwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd PSH Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd URG Flags,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Header Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Fwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Packets/s,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Min Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Max Packet Length,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Packet Length Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Packet Length Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Packet Length Variance,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,FIN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, SYN Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, RST Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, PSH Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, ACK Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, URG Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, CWE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, ECE Flag Count,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Down/Up Ratio,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Average Packet Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Avg Fwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Avg Bwd Segment Size,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Header Length.1,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Fwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Fwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Avg Bytes/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Bwd Avg Packets/Bulk,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Bwd Avg Bulk Rate,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Subflow Fwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Subflow Fwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Subflow Bwd Packets,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Subflow Bwd Bytes,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Init_Win_bytes_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Init_Win_bytes_backward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, act_data_pkt_fwd,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, min_seg_size_forward,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Active Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Active Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Active Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Active Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Idle Mean,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Idle Std,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Idle Max,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Idle Min,50000,0,0.0
+CIC-IDS2017,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv, Label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_1.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_10.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_11.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_12.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_13.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_14.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_15.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_16.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_17.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_18.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_19.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_2.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_20.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_21.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_22.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_23.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_3.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_4.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_5.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,uid,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_6.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_7.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_8.csv,type,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ï»¿ts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,src_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,src_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dst_ip,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dst_port,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,proto,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,service,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,duration,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,src_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dst_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,conn_state,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,missed_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,src_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,src_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dst_pkts,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dst_ip_bytes,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_query,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_qclass,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_qtype,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_rcode,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_AA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_RD,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_RA,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,dns_rejected,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_cipher,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_resumed,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_established,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_subject,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,ssl_issuer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_trans_depth,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_method,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_uri,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_referrer,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_version,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_request_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_response_body_len,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_status_code,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_user_agent,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_orig_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,http_resp_mime_types,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,weird_name,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,weird_addl,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,weird_notice,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,label,50000,0,0.0
+ToN-IoT-Network,Network_dataset_9.csv,type,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ï»¿id,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dur,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,proto,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,service,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,state,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,spkts,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dpkts,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sbytes,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dbytes,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,rate,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sload,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dload,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sloss,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dloss,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sinpkt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dinpkt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,sjit,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,djit,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,swin,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,stcpb,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dtcpb,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dwin,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,tcprtt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,synack,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ackdat,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,smean,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,dmean,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,trans_depth,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,response_body_len,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_srv_src,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_state_ttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_dst_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_src_dport_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_dst_sport_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_dst_src_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,is_ftp_login,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_ftp_cmd,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_flw_http_mthd,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_src_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,ct_srv_dst,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,is_sm_ips_ports,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,attack_cat,50000,0,0.0
+UNSW-NB15,UNSW_NB15_testing-set.csv,label,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ï»¿id,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dur,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,proto,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,service,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,state,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,spkts,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dpkts,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sbytes,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dbytes,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,rate,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sload,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dload,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sloss,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dloss,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sinpkt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dinpkt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,sjit,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,djit,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,swin,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,stcpb,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dtcpb,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dwin,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,tcprtt,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,synack,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ackdat,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,smean,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,dmean,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,trans_depth,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,response_body_len,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_srv_src,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_state_ttl,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_dst_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_src_dport_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_dst_sport_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_dst_src_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,is_ftp_login,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_ftp_cmd,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_flw_http_mthd,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_src_ltm,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,ct_srv_dst,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,is_sm_ips_ports,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,attack_cat,50000,0,0.0
+UNSW-NB15,UNSW_NB15_training-set.csv,label,50000,0,0.0

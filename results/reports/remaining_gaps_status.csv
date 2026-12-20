@@ -1,0 +1,5 @@
+gap,status,reason
+2,blocked,"missing columns: ['aurc', 'collapse', 'experiment', 'method', 'seed', 'source_groups_disjoint']"
+3,blocked,"missing columns: ['auto_recall', 'mode']"
+4,blocked,"missing columns: ['balanced_loss', 'balanced_loss_ci95_upper', 'condition', 'experiment', 'fpr_gain', 'fpr_gain_ci95_upper', 'matched_pairs', 'paired', 'recall_loss', 'recall_loss_ci95_upper', 'seed', 'valid_only']"
+5,blocked,"missing pair columns: ['independent_pairs']; missing reliability columns: ['additivity_rmse', 'correct_mean', 'incorrect_mean', 'model_randomisation_cosine']"

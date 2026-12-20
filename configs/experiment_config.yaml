@@ -6,26 +6,24 @@ test_size_within: 0.2
 max_rows_per_dataset: 200000    # cap per dataset for tractable CPU execution; null for full files
 source_fpr_cap: 0.05            # threshold is selected on source validation only
 
-# Archive integrity status (do not alter — reflects recorded checks):
-#   cic:  crc_passed  — fully verified
-#   unsw: stream_listing_passed, sha256 recorded — full CRC not yet done
-#   ton:  stream_listing_FAILED (truncated) — BLOCKED; E2/E4/E5/E6 must not run
-verified_datasets: [cic, unsw]
-blocked_datasets: [ton]          # ToN-IoT archive is truncated; do not use
-blocked_reason: "ToN-IoT stream listing failed: truncated input (1127 entries listed before error)"
+# ToN-IoT's raw archive is truncated. The separate processed-network ZIP is
+# CRC-verified member-by-member and has its own recorded SHA-256. Only that
+# network-only cohort is approved for the six directional experiments.
+verified_datasets: [cic, unsw, ton_processed_network]
+blocked_datasets: [ton_raw]
+blocked_reason: "Raw ToN-IoT archive is truncated; use only the verified processed-network ZIP."
 
 datasets: [cic, unsw, ton]
 
-# Supported experiments (verified archives only):
+# Supported experiments (verified archive/cohort contracts only):
 experiments:
   E1: [cic, unsw]
   E1-FE2: [cic, unsw]
+  E2: [cic, ton]
   E3: [unsw, cic]
-# Blocked until ToN-IoT archive is replaced and passes integrity + schema checks:
-# E2: [cic, ton]
-# E4: [unsw, ton]
-# E5: [ton, cic]
-# E6: [ton, unsw]
+  E4: [unsw, ton]
+  E5: [ton, cic]
+  E6: [ton, unsw]
 
 model:
   name: random_forest
@@ -45,7 +43,12 @@ risk:
   max_ref: 50000
   shift_validation: true # hold out a source-internal shift slice for D(x) calibration
 
-coverage_points: [0.5, 0.7, 0.8, 0.9]
+coverage_points: [0.5, 0.7, 0.8, 0.9, 0.95]
+
+robustness:
+  n_pairs: 200
+  noise_scale: 0.05
+  max_attempts_per_pair: 25
 
 attacks:
   types: [transfer, score, label]

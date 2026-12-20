@@ -31,7 +31,7 @@ def plot_cross_benchmark_heatmap(main_df: pd.DataFrame, out_path: str | Path) ->
 
 def plot_cross_benchmark_macro_f1(main_df: pd.DataFrame, out_path: str | Path) -> Path:
     sub = main_df[
-        main_df["experiment"].astype(str).isin(["E1", "E3"])
+        main_df["experiment"].astype(str).isin(["E1", "E2", "E3", "E4", "E5", "E6"])
     ].copy()
     fig, ax = plt.subplots(figsize=(7, 4.5))
     sns.barplot(data=sub, x="experiment", y="macro_f1", hue="seed", ax=ax)
@@ -47,7 +47,7 @@ def plot_cross_benchmark_macro_f1(main_df: pd.DataFrame, out_path: str | Path) -
 
 def plot_cross_benchmark_recall_fpr(main_df: pd.DataFrame, out_path: str | Path) -> Path:
     sub = main_df[
-        main_df["experiment"].astype(str).isin(["E1", "E3"])
+        main_df["experiment"].astype(str).isin(["E1", "E2", "E3", "E4", "E5", "E6"])
     ].copy()
     fig, axes = plt.subplots(1, 2, figsize=(9, 4.5))
     sns.barplot(data=sub, x="experiment", y="attack_recall", hue="seed", ax=axes[0])

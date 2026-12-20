@@ -22,16 +22,16 @@ common_features:
     columns: {cic: "Total Fwd Packets", unsw: "spkts", ton: "src_pkts"}
     dtype:   float32
     unit:    "packets"
-    status:  {cic: transformable, unsw: equivalent, ton: needs_verification}
+    status:  {cic: transformable, unsw: equivalent, ton: transformable}
     allowed_range: [0, null]
-    notes:   "Directional packet counts; CIC forward is aligned to UNSW source-to-destination packets. No unit conversion."
+    notes:   "Directional packet counts; approved for the processed-network contract based on the verified cohort joins. No unit conversion; byte-layer compatibility remains unresolved."
   bwd_packets:
     columns: {cic: "Total Backward Packets", unsw: "dpkts", ton: "dst_pkts"}
     dtype:   float32
     unit:    "packets"
-    status:  {cic: transformable, unsw: equivalent, ton: needs_verification}
+    status:  {cic: transformable, unsw: equivalent, ton: transformable}
     allowed_range: [0, null]
-    notes:   "Directional packet counts; CIC backward is aligned to UNSW destination-to-source packets. No unit conversion."
+    notes:   "Directional packet counts; approved for the processed-network contract based on the verified cohort joins. No unit conversion; byte-layer compatibility remains unresolved."
   fwd_bytes:
     columns: {cic: "Total Length of Fwd Packets", unsw: "sbytes", ton: "src_bytes"}
     dtype:   float32
@@ -57,6 +57,26 @@ common_features:
     status:  {cic: needs_verification, unsw: equivalent, ton: equivalent}
     notes:   "MachineLearningCSV.zip has no Protocol column; verify against another CIC archive before using. UNSW/ToN use lowercase strings."
 
+# Pair contracts are intentionally stricter than the global status table.
+# Only these primitive inputs may be used for the six directional experiments;
+# derived columns are created from them by the shared harmonisation formulas.
+pair_specific_contracts:
+  cic_unsw:
+    datasets: [cic, unsw]
+    features: [flow_duration_s, fwd_packets, bwd_packets]
+    directions: [E1, E3]
+    rationale: "Retain duration and directional packet counts; exclude unresolved bytes and CIC protocol."
+  cic_ton:
+    datasets: [cic, ton]
+    features: [flow_duration_s, fwd_packets, bwd_packets]
+    directions: [E2, E5]
+    rationale: "Retain duration and directional packet counts; exclude unresolved byte-layer semantics and CIC protocol."
+  unsw_ton:
+    datasets: [unsw, ton]
+    features: [flow_duration_s, fwd_packets, bwd_packets]
+    directions: [E4, E6]
+    rationale: "Retain duration and directional packet counts; exclude unresolved bytes and service/state taxonomy."
+
 derived:
   total_packets: "fwd_packets + bwd_packets"
   total_bytes: "fwd_bytes + bwd_bytes"
@@ -79,7 +99,8 @@ derived_metadata:
   packet_rate: {unit: "packets per second", inputs: [total_packets, flow_duration_s]}
   compatibility: "Formula is shared; validity still depends on semantic compatibility of each input feature."
 
-# Features cleared across every configured dataset; pair-specific features are
-# resolved from their status for the selected experiment.
+# All six directional contracts currently share these verified primitive inputs.
 used:
   - flow_duration_s
+  - fwd_packets
+  - bwd_packets

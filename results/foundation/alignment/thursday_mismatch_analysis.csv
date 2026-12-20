@@ -1,0 +1,3 @@
+member,original,empty_padding,exact_accepted,alternate,ordered_equal,missing,extra_alternate,count_mismatch,conflicting,accepted,coverage
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,170366,288602,170366,170366,170366,0,0,0,0,170366,1.0
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,288602,0,288602,288602,288602,0,0,0,0,288602,1.0

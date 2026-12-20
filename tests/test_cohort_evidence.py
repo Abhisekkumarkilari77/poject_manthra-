@@ -49,7 +49,7 @@ def test_ablation_and_selective_masks_exclude_all_hard_invalid():
                             y, x, x, x, x, hard, masks=masks)
     arms = compare_selective_methods(y, x, x, x, hard, source_U=x, source_R=x,
                                      source_hard=hard, masks=masks)
-    assert len(rows) == 35 and len(arms) == 9 and len(masks) == 44
+    assert len(rows) == 40 and len(arms) == 9 and len(masks) == 49
     assert masks["rf_no_abstention"].all()
     assert len({row["fpr_all"] for row in rows + arms}) == 1
     for row in rows + arms:
@@ -116,7 +116,7 @@ def test_wrong_mapping_and_unverified_role_are_rejected():
 
 def shap_tables():
     summaries, pairs = [], []
-    for exp in ("E1", "E3"):
+    for exp in ("E1", "E2", "E3", "E4", "E5", "E6"):
         for seed in (11, 22, 42):
             for condition in ("clean_source", "valid_adversarial"):
                 meta = dict(experiment=exp, seed=seed, condition=condition, run_id=f"{exp}{seed}",
@@ -125,7 +125,8 @@ def shap_tables():
                 summaries.append(dict(**meta, n_matched_pairs=100, condition_status="complete",
                                       fidelity_gap=.10, stability_cosine=1., stability_overlap=1.,
                                       stability_spearman=1., consistency_cosine=.50))
-                pairs.extend(dict(**meta, pair_id=f"{exp}{seed}{condition}{i}", validity_status="valid")
+                pairs.extend(dict(**meta, pair_id=f"{exp}{seed}{condition}{i}",
+                                  original_sample_id=i, validity_status="valid")
                              for i in range(100))
     return pd.DataFrame(summaries), pd.DataFrame(pairs)
 
@@ -162,7 +163,10 @@ def test_h5_requires_comparison_and_does_not_infer_support_from_presence():
 def test_h1_requires_same_model_and_held_out_partition():
     s, _ = shap_tables()
     cross = s[s.condition == "clean_source"].copy()
-    cross["source"] = cross.experiment.map({"E1": "cic", "E3": "unsw"})
+    cross["source"] = cross.experiment.map({
+        "E1": "cic", "E2": "cic", "E3": "unsw",
+        "E4": "unsw", "E5": "ton", "E6": "ton",
+    })
     cross["macro_f1"] = 0.5
     within = cross.assign(target=cross.source, partition="source_final_validation",
                           experiment="WITHIN_" + cross.experiment)
@@ -191,7 +195,7 @@ def test_partial_condition_registry_is_explicit_and_never_counts_missing_pairs(t
     runner.publish_explanations(s.to_dict("records"), p.to_dict("records"), [], [], {6})
     registry = pd.read_csv(dest / "shap_reliability.csv")
     missing = registry[registry.condition_status == "not_run"]
-    assert len(missing) == len(pd.read_csv(dest / "shap_missing_conditions.csv")) == 18
+    assert len(missing) == len(pd.read_csv(dest / "shap_missing_conditions.csv")) == 54
     assert missing.n_matched_pairs.eq(0).all() and missing.fidelity_gap.isna().all()
     assert set(pd.read_csv(dest / "shap_reliability_summary.csv").condition) == {"clean_source"}
     check_shap_lineage(registry, p)
@@ -203,7 +207,10 @@ def test_partial_condition_registry_is_explicit_and_never_counts_missing_pairs(t
 def test_h3_distinguishes_achieved_from_nominal_coverage():
     s, _ = shap_tables()
     cross = s[s.condition == "clean_source"].copy()
-    cross["source"] = cross.experiment.map({"E1": "cic", "E3": "unsw"})
+    cross["source"] = cross.experiment.map({
+        "E1": "cic", "E2": "cic", "E3": "unsw",
+        "E4": "unsw", "E5": "ton", "E6": "ton",
+    })
     cross["macro_f1"] = .7
     base = cross.assign(method="rf_no_abstention", target_coverage=1.,
                         coverage=1., selective_risk=.4, fpr_accepted=.2)
@@ -212,4 +219,4 @@ def test_h3_distinguishes_achieved_from_nominal_coverage():
     results, details = evaluate_classification(cross, None, pd.concat([base, *arms]), POLICY)
     assert "insufficient" in results["H3"]["outcome"]
     assert {r["n_pairs"] for r in details if r["id"] == "H3"} == {0}
-    assert {r["n_pairs"] for r in details if r["id"] == "H3_exploratory"} == {6}
+    assert {r["n_pairs"] for r in details if r["id"] == "H3_exploratory"} == {18}

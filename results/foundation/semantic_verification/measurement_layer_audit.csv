@@ -1,0 +1,19 @@
+exporter,question,status,decision
+CICFlowMeter,IP header,Unverified across exporters,Exclude byte-derived measurements
+CICFlowMeter,transport header,Unverified across exporters,Exclude byte-derived measurements
+CICFlowMeter,application payload,Unverified across exporters,Exclude byte-derived measurements
+CICFlowMeter,retransmission,Unverified across exporters,Exclude byte-derived measurements
+CICFlowMeter,zero-payload counting,Unverified across exporters,Exclude byte-derived measurements
+CICFlowMeter,export settings,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,IP header,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,transport header,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,application payload,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,retransmission,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,zero-payload counting,Unverified across exporters,Exclude byte-derived measurements
+Argus/Bro,export settings,Unverified across exporters,Exclude byte-derived measurements
+Zeek,IP header,Unverified across exporters,Exclude byte-derived measurements
+Zeek,transport header,Unverified across exporters,Exclude byte-derived measurements
+Zeek,application payload,Unverified across exporters,Exclude byte-derived measurements
+Zeek,retransmission,Unverified across exporters,Exclude byte-derived measurements
+Zeek,zero-payload counting,Unverified across exporters,Exclude byte-derived measurements
+Zeek,export settings,Unverified across exporters,Exclude byte-derived measurements

@@ -1,0 +1,26 @@
+dataset,semantic_group,column_count
+CIC-IDS2017,Byte volume / intensity,96
+CIC-IDS2017,Endpoint information,8
+CIC-IDS2017,Ground truth,8
+CIC-IDS2017,Other flow metric,32
+CIC-IDS2017,Packet volume / stats,208
+CIC-IDS2017,TCP information,96
+CIC-IDS2017,Temporal,184
+ToN-IoT-Network,Byte volume / intensity,161
+ToN-IoT-Network,Connection behaviour,46
+ToN-IoT-Network,Endpoint information,46
+ToN-IoT-Network,Ground truth,46
+ToN-IoT-Network,Network identity / timestamp,47
+ToN-IoT-Network,Other flow metric,621
+ToN-IoT-Network,Packet volume / stats,46
+ToN-IoT-Network,Protocol,23
+ToN-IoT-Network,Temporal,23
+UNSW-NB15,Byte volume / intensity,12
+UNSW-NB15,Connection behaviour,4
+UNSW-NB15,Endpoint information,6
+UNSW-NB15,Ground truth,4
+UNSW-NB15,Other flow metric,48
+UNSW-NB15,Packet volume / stats,8
+UNSW-NB15,Protocol,2
+UNSW-NB15,TCP information,4
+UNSW-NB15,Temporal,2

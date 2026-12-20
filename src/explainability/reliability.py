@@ -5,6 +5,61 @@ from scipy.stats import spearmanr
 from sklearn.neighbors import NearestNeighbors
 
 
+def numerical_additivity(
+    original_probability: np.ndarray,
+    background_probability: np.ndarray,
+    shap_values: np.ndarray,
+) -> dict:
+    """Return signed and absolute numerical additivity errors for SHAP outputs."""
+    original = np.asarray(original_probability, dtype=float)
+    background = np.asarray(background_probability, dtype=float)
+    phi = np.asarray(shap_values, dtype=float)
+    if phi.ndim != 2 or original.shape != background.shape:
+        raise ValueError("Probabilities and SHAP array shapes must align")
+    if len(original) != len(phi):
+        raise ValueError("Probability and SHAP sample counts must align")
+    signed = original - (background + phi.sum(axis=1))
+    return {
+        "additivity_mean_error": float(signed.mean()),
+        "additivity_max_error": float(np.abs(signed).max()),
+        "additivity_rmse": float(np.sqrt(np.mean(signed ** 2))),
+    }
+
+
+def model_randomisation_cosine(
+    original_phi: np.ndarray,
+    randomised_phi: np.ndarray,
+) -> dict:
+    """Measure whether explanations remain aligned after model randomisation."""
+    original = np.asarray(original_phi, dtype=float)
+    randomised = np.asarray(randomised_phi, dtype=float)
+    if original.shape != randomised.shape:
+        raise ValueError("Original and randomised SHAP arrays must have the same shape")
+    value = cosine(original, randomised)
+    return {
+        "model_randomisation_cosine": float(np.nanmean(value)),
+        "model_randomisation_disagreement": float(np.mean(value < 0.5)),
+    }
+
+
+def explanation_reliability_by_correctness(
+    correct: np.ndarray,
+    reliability_score: np.ndarray,
+) -> dict:
+    """Summarise reliability discrimination for correct and incorrect decisions."""
+    correct = np.asarray(correct, dtype=bool)
+    score = np.asarray(reliability_score, dtype=float)
+    if len(correct) != len(score):
+        raise ValueError("correct and reliability_score must have the same length")
+    if not np.isfinite(score).all():
+        raise ValueError("Reliability scores must be finite")
+    result = {
+        "correct_mean": float(score[correct].mean()) if correct.any() else float("nan"),
+        "incorrect_mean": float(score[~correct].mean()) if (~correct).any() else float("nan"),
+    }
+    return result
+
+
 def topk(phi: np.ndarray, k: int) -> np.ndarray:
     """Return indices of top-k absolute SHAP attributions per sample."""
     k = min(k, phi.shape[1])

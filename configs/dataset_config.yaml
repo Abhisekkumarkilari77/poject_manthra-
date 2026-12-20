@@ -33,11 +33,14 @@ datasets:
     attack_cat_col: "attack_cat"
     group_cols: ["srcip", "dstip", "stime"]
   ton:
-    name: ToN-IoT
-    dir: Data_sets/ToN-IoT.zip
+    name: ToN-IoT Processed Network
+    dir: Data_sets/ToN-IoT-Processed-Network.zip
     archive_members: ["TON_IoT datasets/Processed_datasets/Processed_Network_dataset/*.csv"]
+    integrity_source: results/foundation/archive_audit/archive_integrity.csv
+    integrity_key: ToN-IoT-Network
+    hash_source: results/foundation/manifests/dataset_hashes.csv
     source_url: "https://research.unsw.edu.au/projects/toniot-datasets"
-    version: "Train_Test_Network_dataset"
+    version: "Processed_Network_dataset (23 CRC-verified network CSV members)"
     licence: "Academic research use (verify UNSW terms)"
     citation: "Moustafa, IEEE Access / ToN-IoT"
     download_date: ""

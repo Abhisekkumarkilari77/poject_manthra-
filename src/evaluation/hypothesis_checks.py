@@ -9,7 +9,8 @@ from src.evaluation.statistical_tests import decide, holm, paired_test
 from src.explainability.shap_conditions import MIN_PAIRS
 
 KEYS = ["experiment", "seed", "run_id", "model_hash", "feature_mapping_hash"]
-EXPECTED = {(e, s) for e in ("E1", "E3") for s in (11, 22, 42)}
+EXPERIMENTS = ("E1", "E2", "E3", "E4", "E5", "E6")
+EXPECTED = {(e, s) for e in EXPERIMENTS for s in (11, 22, 42)}
 
 
 def missing(reason):
@@ -67,12 +68,12 @@ def _summarize(records, policy):
 def evaluate_classification(main, ablations, selective, policy):
     records = []
     results = {k: missing("Missing matched real runs") for k in ("H1", "H2", "H3")}
-    cross = main[main.experiment.isin(["E1", "E3"])].copy()
-    within = main[main.experiment.isin(["WITHIN_E1", "WITHIN_E3"])].copy()
+    cross = main[main.experiment.isin(EXPERIMENTS)].copy()
+    within = main[main.experiment.isin([f"WITHIN_{e}" for e in EXPERIMENTS])].copy()
     within["experiment"] = within.experiment.str.removeprefix("WITHIN_")
-    if not _complete(cross) or len(cross) != 6:
+    if not _complete(cross) or len(cross) != len(EXPECTED):
         return results, records
-    if (_complete(within) and len(within) == 6 and "partition" in within
+    if (_complete(within) and len(within) == len(EXPECTED) and "partition" in within
             and within.partition.eq("source_final_validation").all()
             and within.source.eq(within.target).all()
             and cross.set_index(KEYS).source.sort_index().equals(within.set_index(KEYS).source.sort_index())):
@@ -141,7 +142,7 @@ def evaluate_h4(summary, flows, policy):
         return missing("Feature identities are missing or inconsistent"), []
     records = []
     budgets = policy["H4"]["budgets"]
-    if len(summary) != 72 or len(flows) != 14400:
+    if len(summary) != 216 or len(flows) != 43200:
         return missing("Incomplete robustness grid"), []
     keys = KEYS + ["attack_type", "budget"]
     counts = flows.groupby(keys).size().sort_index()
@@ -151,7 +152,7 @@ def evaluate_h4(summary, flows, policy):
     for kind in ("transfer", "score", "label"):
         at = summary[summary.attack_type == kind]
         values = at.pivot(index=KEYS, columns="budget", values="evasion_rate_valid").reindex(columns=budgets)
-        if values.shape != (6, len(budgets)) or not np.isfinite(values.to_numpy()).all():
+        if values.shape != (len(EXPECTED), len(budgets)) or not np.isfinite(values.to_numpy()).all():
             return missing("Incomplete paired observations"), []
         p = 1.0 if values.nunique(axis=1).eq(1).all() else float(friedmanchisquare(*values.to_numpy().T).pvalue)
         records.append({"id": "H4", "comparison": kind, "metric": "evasion_rate_valid",

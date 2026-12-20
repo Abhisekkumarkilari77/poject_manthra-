@@ -36,7 +36,30 @@ def load_mapping(path: str = "configs/feature_mapping.yaml") -> dict:
 def resolve_common_features(
     mapping: dict, datasets: list[str], allow_unverified: bool = False
 ) -> list[str]:
-    """Return ordered list of common features usable across ALL specified datasets."""
+    """Return ordered common features, enforcing an exact pair contract when present."""
+    if len(set(datasets)) == 2:
+        contracts = mapping.get("pair_specific_contracts", {})
+        for contract in contracts.values():
+            if set(contract["datasets"]) != set(datasets):
+                continue
+            features = list(contract["features"])
+            unknown = [feature for feature in features if feature not in mapping["common_features"]]
+            if unknown:
+                raise ValueError(f"Pair contract references unknown features: {unknown}")
+            unusable = [
+                feature
+                for feature in features
+                if not all(
+                    mapping["common_features"][feature]["status"][dataset] in USABLE
+                    for dataset in datasets
+                )
+            ]
+            if unusable:
+                raise ValueError(
+                    f"Pair contract includes features without verified status: {unusable}"
+                )
+            return features
+
     allowed = USABLE | ({"needs_verification"} if allow_unverified else set())
     keep = []
     for f, spec in mapping["common_features"].items():

@@ -132,7 +132,7 @@ def main() -> None:
             )
         pd.DataFrame(summary_rows).to_csv("results/tables/main_summary.csv", index=False)
         cross_seed_rows = main_df[
-            main_df["experiment"].astype(str).isin(["E1", "E3"])
+            main_df["experiment"].astype(str).isin(["E1", "E2", "E3", "E4", "E5", "E6"])
         ].copy()
         cross_seed_rows.to_csv(
             "results/tables/cross_benchmark_seed_metrics.csv", index=False

@@ -1,0 +1,34 @@
+dataset,archive,member,compressed_bytes,uncompressed_bytes,crc32,is_csv
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,59764995,225166395,0xe1f2470a,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,39026474,135078995,0x363470ea,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,14922144,52023263,0x845b14a0,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,20407406,83102436,0x848513ce,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv,52891939,176927918,0x64f755ee,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv,16599123,58316725,0xe2fba72a,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,13281038,76906168,0x41de7382,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,18207604,77123859,0x57439907,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_testing-set.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_training-set.csv,-1,0,streaming_zip,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv,146725605,146725605,0xba26206b,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv,146536008,146536008,0x44847535,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv,148428210,148428210,0xbfc81e5d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv,153629818,153629818,0x9ca4fab1,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv,151016885,151016885,0x98d5d26d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv,153329384,153329384,0xd25e649e,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv,153194923,153194923,0x3414c270,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv,153017885,153017885,0x90f11100,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv,149859400,149859400,0x9b8dddf9,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv,150807171,150807171,0x6429b586,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv,156962122,156962122,0x7fd8dd52,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv,145496506,145496506,0x5e095863,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv,157610648,157610648,0x71315b1c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv,158679239,158679239,0xbf1ea82c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv,153268181,153268181,0xf40bbc36,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv,51705634,51705634,0xf7ff7c7c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv,145618265,145618265,0xdf797e06,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv,145220077,145220077,0x6b97122d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv,145230697,145230697,0x70c0396d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv,165814042,165814042,0x9b253373,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv,147175352,147175352,0x386484f2,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv,146639523,146639523,0x45a6ff7e,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv,146509873,146509873,0xff211a3,True

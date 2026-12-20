@@ -13,7 +13,37 @@ ABLATIONS = {
     "A5_U_V": (1, 0, 1),
     "A6_D_V": (0, 1, 1),
     "A7_U_D_V": (1, 1, 1),
+    "A8_equal_weight": (1, 1, 1),
 }
+
+
+def collapse_diagnostics(risk: np.ndarray) -> dict:
+    """Detect unusable constant or saturated risk distributions."""
+    risk = np.asarray(risk, dtype=float)
+    if risk.size == 0:
+        raise ValueError("Risk diagnostics require at least one score")
+    finite = risk[np.isfinite(risk)]
+    if finite.size == 0:
+        return {
+            "std": float("nan"),
+            "iqr": float("nan"),
+            "unique_fraction": 0.0,
+            "saturation_fraction": 1.0,
+            "collapse": True,
+        }
+    q25, q75 = np.quantile(finite, [0.25, 0.75])
+    return {
+        "std": float(np.std(finite)),
+        "iqr": float(q75 - q25),
+        "unique_fraction": float(np.unique(finite).size / finite.size),
+        "saturation_fraction": float(
+            np.mean((finite <= 1e-12) | (finite >= 1.0 - 1e-12))
+        ),
+        "collapse": bool(
+            np.std(finite) <= 1e-12
+            or np.unique(finite).size == 1
+        ),
+    }
 
 
 def run_ablations(
@@ -40,17 +70,29 @@ def run_ablations(
     calibrated = {}
 
     for name, mask in ABLATIONS.items():
-        cal = calibrate_weights_and_tau(
-            U_val,
-            D_val,
-            V_val,
-            hard_val,
-            correct_val,
-            s_val,
-            target_coverage=target_cov_cal,
-            step=step,
-            active=mask,
-        )
+        if name == "A8_equal_weight":
+            R_val_equal = (U_val + D_val + V_val) / 3.0
+            sr_equal, tau_equal, coverage_equal = selective_risk_at_coverage(
+                R_val_equal, hard_val, correct_val, target_cov_cal
+            )
+            cal = {
+                "weights": (1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0),
+                "tau": tau_equal,
+                "val_selective_risk": float(sr_equal),
+                "val_coverage": coverage_equal,
+            }
+        else:
+            cal = calibrate_weights_and_tau(
+                U_val,
+                D_val,
+                V_val,
+                hard_val,
+                correct_val,
+                s_val,
+                target_coverage=target_cov_cal,
+                step=step,
+                active=mask,
+            )
         calibrated[name] = cal
         w = cal["weights"]
         R_tgt = w[0] * U_tgt + w[1] * D_tgt + w[2] * V_tgt

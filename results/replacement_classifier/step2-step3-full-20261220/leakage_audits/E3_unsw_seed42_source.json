@@ -1,0 +1,271 @@
+{
+  "n_events": 44,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1797747803.741567,
+      "event": "preprocessing_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747810.8519242,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747811.0722418,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747811.076246,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.1180093,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.1575499,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747811.167287,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.1990921,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.235161,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747811.434122,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747811.434122,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.4673219,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.501052,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747811.501052,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.5345514,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747811.5667121,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747823.1775362,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747823.1780941,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747823.1946507,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747823.2279131,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747823.2459476,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747823.2777746,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747823.3102238,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747835.45384,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747835.4545407,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747835.4881008,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747835.5054824,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747835.5342464,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747835.570743,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747835.6186783,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747838.352942,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747838.352942,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747838.4032,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747838.4679546,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747838.4856732,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747838.5342724,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747838.5679169,
+      "event": "replacement_classifier_fit",
+      "split": "E3_unsw_train",
+      "role": "source_train"
+    },
+    {
+      "t": 1797747846.6150618,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747846.6322796,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747846.6752338,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747846.7282877,
+      "event": "probability_calibration",
+      "split": "E3_unsw_cal",
+      "role": "source_calibration"
+    },
+    {
+      "t": 1797747846.747802,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747846.7816374,
+      "event": "source_fpr_threshold_selection",
+      "split": "E3_unsw_sel",
+      "role": "source_val"
+    },
+    {
+      "t": 1797747847.0770304,
+      "event": "final_source_validation",
+      "split": "E3_unsw_fval",
+      "role": "source_final_validation"
+    }
+  ]
+}

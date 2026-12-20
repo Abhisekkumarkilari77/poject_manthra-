@@ -1,7 +1,7 @@
 """Strict evidence validator for Gaps 4, 5, and 6 (Stage 8).
 
 Checks:
-  Gap 4: all 72 attack configurations present, 200 flows each, budgets respected
+  Gap 4: all 216 attack configurations present, 200 flows each, budgets respected
   Gap 5: all 4 conditions present, matched_pairs >= MIN_PAIRS, no invalid in metrics
   Gap 6: all 3 strategies present, per-flow records exist, P50/P95/P99 computable
 """
@@ -17,7 +17,7 @@ import pandas as pd
 from src.attacks.query_budget import VALID_BUDGETS
 from src.explainability.shap_conditions import MIN_PAIRS, CONDITION_NAMES
 
-SUPPORTED_EXPERIMENTS = ["E1", "E3"]
+SUPPORTED_EXPERIMENTS = ["E1", "E2", "E3", "E4", "E5", "E6"]
 FROZEN_SEEDS = [11, 22, 42]
 ATTACK_TYPES = ["transfer", "score", "label"]
 REQUIRED_STRATEGIES = ["always_on", "risk_triggered", "event_triggered"]

@@ -1,0 +1,274 @@
+{
+  "status": "completed",
+  "phase": "Steps 2 and 3: pair contracts and replacement classifier",
+  "seeds": [
+    11,
+    22,
+    42
+  ],
+  "full_frozen_seed_set": true,
+  "directions": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "pair_features": {
+    "cic_unsw": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets"
+    ],
+    "cic_ton": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets"
+    ],
+    "unsw_ton": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets"
+    ]
+  },
+  "derived_feature_set": "legacy",
+  "source_split": {
+    "train": 0.6,
+    "calibration": 0.1,
+    "selection": 0.1,
+    "final_validation": 0.2,
+    "group_disjoint": true
+  },
+  "model_families": [
+    "LogisticRegression",
+    "ExtraTrees",
+    "HistGradientBoosting"
+  ],
+  "class_weight_candidates": [
+    "unweighted",
+    "balanced"
+  ],
+  "calibration_methods": [
+    "isotonic",
+    "platt"
+  ],
+  "fpr_caps": [
+    0.05,
+    0.1
+  ],
+  "threshold_objective": "maximum source attack recall under each source FPR cap",
+  "model_selection": "source selection attack recall at the 10% FPR cap; ties by balanced accuracy, macro-F1, lower FPR, then deterministic candidate name",
+  "target_prior_adjustment": "not applied; requires a predeclared external deployment prior",
+  "target_data_used_for_selection": false,
+  "target_evaluation": "after all source candidate selection and model freezing",
+  "archive_records": {
+    "cic": {
+      "dataset_key": "cic",
+      "dataset": "CIC-IDS2017",
+      "archive": "Data_sets\\CIC-IDS2017.zip",
+      "bytes": 235102953,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "crc_passed",
+      "member_count": 9,
+      "csv_member_count": 8,
+      "selected_csv_member_count": 8,
+      "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+      "error": NaN
+    },
+    "unsw": {
+      "dataset_key": "unsw",
+      "dataset": "UNSW-NB15",
+      "archive": "Data_sets\\UNSW-NB15.zip",
+      "bytes": 20615186474,
+      "format": "streaming_zip",
+      "status": "valid",
+      "integrity_check": "stream_listing_passed",
+      "member_count": 739,
+      "csv_member_count": 54,
+      "selected_csv_member_count": 2,
+      "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+      "error": NaN
+    },
+    "ton": {
+      "dataset": "ToN-IoT-Network",
+      "archive": "Data_sets/ToN-IoT-Processed-Network.zip",
+      "bytes": 3372481236,
+      "format": "zip",
+      "status": "valid",
+      "integrity_check": "23_members_crc_passed",
+      "total_members": 23,
+      "csv_members": 23,
+      "error": NaN,
+      "dataset_key": "ton",
+      "sha256": "28407e1ab57fcfe39424629bc577acb55712ebdf1c91ebad4021e38c7d779a52"
+    }
+  },
+  "results_directory": "D:\\final_year_sample\\results\\replacement_classifier\\step2-step3-full-20261220",
+  "target_summary": [
+    {
+      "experiment": "E1",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.5756462507243854,
+      "worst_balanced_accuracy": 0.4975543092284908,
+      "mean_attack_recall": 0.21081502397129326,
+      "worst_attack_recall": 0.003838348186711374,
+      "mean_fpr": 0.05952252252252252,
+      "worst_fpr": 0.13545945945945945,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E1",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.6097515407845859,
+      "worst_balanced_accuracy": 0.5561886848023352,
+      "mean_attack_recall": 0.318737315803406,
+      "worst_attack_recall": 0.1886746669019677,
+      "mean_fpr": 0.09923423423423423,
+      "worst_fpr": 0.14340540540540542,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E2",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.5249695694901934,
+      "worst_balanced_accuracy": 0.49797841700103124,
+      "mean_attack_recall": 0.16719037224770775,
+      "worst_attack_recall": 0.00781509293063392,
+      "mean_fpr": 0.11725123326732091,
+      "worst_fpr": 0.33046016960934244,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E2",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.5390488580175273,
+      "worst_balanced_accuracy": 0.5298348155018728,
+      "mean_attack_recall": 0.41092322396606035,
+      "worst_attack_recall": 0.4023035595751742,
+      "mean_fpr": 0.3328255079310058,
+      "worst_fpr": 0.34263392857142855,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E3",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.41068625400899567,
+      "worst_balanced_accuracy": 0.3849159560236637,
+      "mean_attack_recall": 0.1082376942232061,
+      "worst_attack_recall": 0.0679528077371006,
+      "mean_fpr": 0.2868651862052149,
+      "worst_fpr": 0.35464913374049606,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E3",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.4029349504905166,
+      "worst_balanced_accuracy": 0.3724508453163563,
+      "mean_attack_recall": 0.22719683795951304,
+      "worst_attack_recall": 0.1833510557496582,
+      "mean_fpr": 0.42132693697847995,
+      "worst_fpr": 0.4384493651169456,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E4",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.3218807212971315,
+      "worst_balanced_accuracy": 0.3096418704548082,
+      "mean_attack_recall": 0.146937199250147,
+      "worst_attack_recall": 0.057563060073016925,
+      "mean_fpr": 0.5031757566558839,
+      "worst_fpr": 0.692478798832198,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E4",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.32970742909136463,
+      "worst_balanced_accuracy": 0.31224797640284957,
+      "mean_attack_recall": 0.20730297588068392,
+      "worst_attack_recall": 0.07734193494855626,
+      "mean_fpr": 0.5478881176979545,
+      "worst_fpr": 0.7305713888502711,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E5",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.5940542840575235,
+      "worst_balanced_accuracy": 0.5357997013643943,
+      "mean_attack_recall": 0.6232197192355383,
+      "worst_attack_recall": 0.492539200809307,
+      "mean_fpr": 0.4351111511204914,
+      "worst_fpr": 0.46732720128038263,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E5",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.5810420862585985,
+      "worst_balanced_accuracy": 0.5379611433895382,
+      "mean_attack_recall": 0.753988421689633,
+      "worst_attack_recall": 0.6515174506828528,
+      "mean_fpr": 0.5919042491724359,
+      "worst_fpr": 0.6097012648137654,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E6",
+      "source_fpr_cap": 0.05,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.4049913451349523,
+      "worst_balanced_accuracy": 0.3869253412063789,
+      "mean_attack_recall": 0.12993764522485954,
+      "worst_attack_recall": 0.10125297802876555,
+      "mean_fpr": 0.31995495495495496,
+      "worst_fpr": 0.3858378378378378,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    },
+    {
+      "experiment": "E6",
+      "source_fpr_cap": 0.1,
+      "seeds": 3,
+      "mean_balanced_accuracy": 0.4149700360821424,
+      "worst_balanced_accuracy": 0.38385766513005554,
+      "mean_attack_recall": 0.2439851172093297,
+      "worst_attack_recall": 0.18368922615371042,
+      "mean_fpr": 0.414045045045045,
+      "worst_fpr": 0.424972972972973,
+      "gate_passes": 0,
+      "gate_evaluations": 3
+    }
+  ],
+  "git_commit": "7236ca1",
+  "package_versions": {
+    "numpy": "2.0.2",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

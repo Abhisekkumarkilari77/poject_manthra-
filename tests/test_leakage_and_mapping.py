@@ -124,13 +124,15 @@ def test_default_resolve_excludes_needs_verification():
         assert "incompatible" not in mp["common_features"][f]["status"].values()
 
 
-def test_pairwise_features_preserve_verified_features_without_ton_collapse():
+def test_pairwise_features_preserve_verified_packet_contract_for_ton():
     mp = load_mapping("configs/feature_mapping.yaml")
     cic_unsw = resolve_common_features(mp, ["cic", "unsw"])
     cic_ton = resolve_common_features(mp, ["cic", "ton"])
+    unsw_ton = resolve_common_features(mp, ["unsw", "ton"])
 
     assert cic_unsw == ["flow_duration_s", "fwd_packets", "bwd_packets"]
-    assert cic_ton == ["flow_duration_s"]
+    assert cic_ton == ["flow_duration_s", "fwd_packets", "bwd_packets"]
+    assert unsw_ton == ["flow_duration_s", "fwd_packets", "bwd_packets"]
     assert harmonised_feature_columns(cic_unsw) == [
         "flow_duration_s",
         "fwd_packets",
@@ -139,7 +141,26 @@ def test_pairwise_features_preserve_verified_features_without_ton_collapse():
         "packet_rate",
         "fwd_bwd_pkt_ratio",
     ]
-    assert harmonised_feature_columns(cic_ton) == ["flow_duration_s"]
+    assert harmonised_feature_columns(cic_ton) == [
+        "flow_duration_s",
+        "fwd_packets",
+        "bwd_packets",
+        "total_packets",
+        "packet_rate",
+        "fwd_bwd_pkt_ratio",
+    ]
+    assert harmonised_feature_columns(unsw_ton) == harmonised_feature_columns(cic_ton)
+
+
+def test_pair_contract_cannot_be_widened_by_allow_unverified():
+    mp = load_mapping("configs/feature_mapping.yaml")
+
+    for pair in (["cic", "unsw"], ["cic", "ton"], ["unsw", "ton"]):
+        assert resolve_common_features(mp, pair, allow_unverified=True) == [
+            "flow_duration_s",
+            "fwd_packets",
+            "bwd_packets",
+        ]
 
 
 def test_harmonised_loader_keeps_unsw_train_and_test_members_separate(monkeypatch):

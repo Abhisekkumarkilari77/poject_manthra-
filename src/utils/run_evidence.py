@@ -65,11 +65,13 @@ def freeze_tables(manifest, run_dir, result, gaps):
             tables[key] = result[key]
     if 2 in gaps:
         tables["ablation_results"] = result["ablation_rows"]
+        tables["risk_evidence"] = result["risk_rows"]
     if 3 in gaps:
         tables["selective_results"] = result["selective_rows"]
     if gaps & {4, 5}:
         tables["attack_results"] = result["attack_rows"]
         tables["attack_flow_results"] = result["attack_flow_rows"]
+        tables["robustness_quality"] = result["robustness_quality_rows"]
     if 5 in gaps or (6 in gaps and result.get("xai_rel_rows")):
         tables["shap_reliability"] = result["xai_rel_rows"]
         tables["shap_pairs"] = result["xai_pair_rows"]

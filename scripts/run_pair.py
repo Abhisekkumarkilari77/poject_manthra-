@@ -22,6 +22,7 @@ from src.attacks.attack_evaluation import (
     active_controllable,
     bounds_from_source,
     is_valid_flow,
+    paired_robustness_metrics,
     perturb,
     recompute_derived,
 )
@@ -52,7 +53,8 @@ from src.defense.selective_gate import (
     risk_coverage_curve,
 )
 from src.defense.uncertainty import uncertainty
-from src.evaluation.ablation import run_ablations
+from src.evaluation.ablation import ABLATIONS, collapse_diagnostics, run_ablations
+from src.defense.risk_fusion import aurc
 from src.evaluation.cohort_evidence import feature_log
 from src.evaluation.metrics import classification_metrics, cost_metrics
 from src.evaluation.plotting import plot_rc
@@ -770,10 +772,11 @@ def evaluate_target_pair(
     }
 
     ablation_rows = []
+    risk_rows = []
     selective_rows = []
     if stages & {"risk_engine", "all"}:
         covs = exp_cfg.get("coverage_points", [0.5, 0.7, 0.8, 0.9])
-        ablation_rows, _ = run_ablations(
+        ablation_rows, calibrated = run_ablations(
             src_bundle["U_val"],
             src_bundle["D_val"],
             src_bundle["V_val"],
@@ -793,6 +796,20 @@ def evaluate_target_pair(
         )
         for r in ablation_rows:
             r.update({"experiment": exp_id, "source": src, "target": tgt, "seed": seed})
+        correct = dec["label"] == t_test.y
+        risk_signals = (dec["U"], dec["D"], dec["V"])
+        for name in ABLATIONS:
+            weights = calibrated[name]["weights"]
+            risk = sum(weight * signal for weight, signal in zip(weights, risk_signals))
+            risk_rows.append({
+                "method": name,
+                "aurc": aurc(correct, risk),
+                "collapse": collapse_diagnostics(risk)["collapse"],
+                "experiment": exp_id,
+                "source": src,
+                "target": tgt,
+                "seed": seed,
+            })
 
         selective_rows = compare_selective_methods(
             t_test.y,
@@ -811,7 +828,13 @@ def evaluate_target_pair(
             source_hard=src_bundle["hard_val"], masks=masks,
         )
         for r in selective_rows:
-            r.update({"experiment": exp_id, "source": src, "target": tgt, "seed": seed})
+            r.update({
+                "experiment": exp_id,
+                "source": src,
+                "target": tgt,
+                "seed": seed,
+                "auto_recall": main_row["attack_recall"],
+            })
 
         if make_plots:
             c_u, r_u = risk_coverage_curve(
@@ -841,6 +864,7 @@ def evaluate_target_pair(
 
     attack_rows = []
     attack_flow_rows = []
+    robustness_quality_rows = []
     adv_valid_raw = None
     if stages & {"attacks", "all"}:
         acfg = exp_cfg.get("attacks", {})
@@ -1176,6 +1200,96 @@ def evaluate_target_pair(
     else:
         adv_clean_raw = None
 
+    if stages & {"attacks", "all"}:
+        robustness_config = exp_cfg.get("robustness", {})
+        pair_count = int(robustness_config.get("n_pairs", 200))
+        attempts_per_pair = int(robustness_config.get("max_attempts_per_pair", 25))
+        noise_scale = float(robustness_config.get("noise_scale", 0.05))
+        if pair_count <= 0 or pair_count % 2:
+            raise ValueError("Robustness n_pairs must be a positive even number.")
+        if attempts_per_pair <= 0 or not 0 < noise_scale <= 0.1:
+            raise ValueError("Invalid mild-noise robustness configuration.")
+        ctrl = active_controllable(src_bundle["s_train"].raw.columns)
+        if not ctrl:
+            raise RuntimeError("No controllable features are available for robustness evaluation.")
+        bounds = bounds_from_source(src_bundle["s_train"].raw, ctrl)
+        rng = np.random.default_rng(seed + 2718)
+        selected = []
+        for label in (0, 1):
+            candidates = np.flatnonzero(t_test.y == label)
+            per_class = pair_count // 2
+            if len(candidates) < per_class:
+                raise RuntimeError(
+                    f"{exp_id} seed={seed} requires {per_class} target rows of label {label} "
+                    "for paired robustness evaluation."
+                )
+            selected.extend(rng.choice(candidates, per_class, replace=False).tolist())
+        rng.shuffle(selected)
+        degraded_rows = []
+        matched_indices = []
+        invalid_attempts = 0
+        for target_index in selected:
+            clean_row = t_test.raw.iloc[target_index]
+            for _ in range(attempts_per_pair):
+                candidate = recompute_derived(
+                    perturb(clean_row, ctrl, bounds, noise_scale, rng).to_frame().T
+                )
+                candidate.attrs = {}
+                if is_valid_flow(system.val, candidate):
+                    degraded_rows.append(candidate.iloc[0].copy())
+                    matched_indices.append(target_index)
+                    break
+                invalid_attempts += 1
+        degraded_predictions = np.array([], dtype=int)
+        if degraded_rows:
+            degraded_frame = pd.DataFrame(degraded_rows, columns=t_test.raw.columns)
+            degraded_frame.attrs = {}
+            degraded_X = system.pre.transform(degraded_frame)
+            degraded_predictions = (
+                system.clf.predict_proba(degraded_X)[:, 1] >= system.cfg.threshold
+            ).astype(int)
+        matched = len(matched_indices)
+        clean_predictions = dec["label"][matched_indices]
+        matched_labels = t_test.y[matched_indices]
+        metrics = (
+            paired_robustness_metrics(
+                clean_predictions, degraded_predictions, matched_labels
+            )
+            if matched
+            else {
+                "balanced_accuracy_loss": float("nan"),
+                "balanced_accuracy_loss_ci95_upper": float("nan"),
+                "attack_recall_loss": float("nan"),
+                "attack_recall_loss_ci95_upper": float("nan"),
+                "fpr_increase": float("nan"),
+                "fpr_increase_ci95_upper": float("nan"),
+                "prediction_consistency": float("nan"),
+            }
+        )
+        matched_ids_hash = hashlib.sha256(
+            np.asarray(matched_indices, dtype=np.int64).tobytes()
+        ).hexdigest()
+        robustness_quality_rows.append({
+            "experiment": exp_id,
+            "source": src,
+            "target": tgt,
+            "seed": seed,
+            "condition": "small_noise",
+            "noise_scale": noise_scale,
+            "matched_pairs": matched,
+            "paired": matched == len(matched_indices) and matched == pair_count,
+            "valid_only": matched == pair_count,
+            "invalid_attempts": invalid_attempts,
+            "matched_target_indices_sha256": matched_ids_hash,
+            **metrics,
+            "balanced_loss": metrics["balanced_accuracy_loss"],
+            "balanced_loss_ci95_upper": metrics["balanced_accuracy_loss_ci95_upper"],
+            "recall_loss": metrics["attack_recall_loss"],
+            "recall_loss_ci95_upper": metrics["attack_recall_loss_ci95_upper"],
+            "fpr_gain": metrics["fpr_increase"],
+            "fpr_gain_ci95_upper": metrics["fpr_increase_ci95_upper"],
+        })
+
     xai_rel_rows, xai_pair_rows, xai_lat_rows, xai_latency_flow_rows = evaluate_explanations(
         exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, stages,
         adv_valid_raw, adv_clean_raw, collected_adv_pairs if adv_valid_raw is not None else {},
@@ -1190,10 +1304,12 @@ def evaluate_target_pair(
     return {
         "main_row": main_row,
         "ablation_rows": ablation_rows,
+        "risk_rows": risk_rows,
         "selective_rows": selective_rows,
         "acceptance_masks": masks,
         "attack_rows": attack_rows,
         "attack_flow_rows": attack_flow_rows,
+        "robustness_quality_rows": robustness_quality_rows,
         "xai_latency_flow_rows": xai_latency_flow_rows,
         "xai_rel_rows": xai_rel_rows,
         "xai_pair_rows": xai_pair_rows,
@@ -1205,6 +1321,13 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                           adv_valid_raw=None, adv_clean_raw=None, collected_adv_pairs=None,
                           attack_flow_rows=None):
     """Measure explanations on a frozen system, independently of model training."""
+    from sklearn.base import clone
+    from src.explainability.reliability import (
+        explanation_reliability_by_correctness,
+        model_randomisation_cosine,
+        numerical_additivity,
+    )
+
     system = src_bundle["system"]
     xai_latency_flow_rows = []
     xai_rel_rows = []
@@ -1231,6 +1354,16 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                 system.clf,
                 src_bundle["s_train"].X,
                 max_bg=int(xcfg.get("background", 200)),
+                seed=seed,
+            )
+            randomized_clf = clone(system.clf)
+            shuffled_labels = np.asarray(src_bundle["s_train"].y).copy()
+            np.random.default_rng(seed + 1009).shuffle(shuffled_labels)
+            randomized_clf.fit(src_bundle["s_train"].X, shuffled_labels)
+            randomized_shap = RFShap(
+                randomized_clf,
+                shap_exp.bg,
+                max_bg=len(shap_exp.bg),
                 seed=seed,
             )
             # Deduplicate identical inputs only in offline reliability batches.
@@ -1273,9 +1406,15 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
             if len(raw_clean_src):
                 X_clean_src = system.pre.transform(raw_clean_src)
                 phi_clean_src = attribute(X_clean_src)
+                clean_source_labels = np.asarray(src_bundle["s_val"].y)[clean_source_idx]
+                clean_source_predictions = (
+                    system.clf.predict_proba(X_clean_src)[:, 1] >= system.cfg.threshold
+                ).astype(int)
             else:
                 X_clean_src = np.empty((0, len(shap_exp.bg[0])))
                 phi_clean_src = np.empty_like(X_clean_src)
+                clean_source_labels = np.empty(0, dtype=int)
+                clean_source_predictions = np.empty(0, dtype=int)
 
             # Condition (b) small valid perturbation on matched clean source rows.
             ctrl = active_controllable(raw_clean_src.columns)
@@ -1306,12 +1445,20 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                 phi_noisy = attribute(X_noisy)
                 # Reuse exactly the same clean source attributions for matched IDs.
                 positions = np.searchsorted(clean_source_idx, noise_source_ids)
-                if not np.array_equal(X_clean_src[positions], X_clean_noise):
+                if not np.allclose(
+                    X_clean_src[positions], X_clean_noise,
+                    rtol=1e-6, atol=1e-8, equal_nan=True,
+                ):
                     raise ValueError("Clean source pair alignment changed")
                 phi_clean_noise = phi_clean_src[positions]
+                noise_labels = np.asarray(src_bundle["s_val"].y)[noise_source_ids]
+                noise_predictions = (
+                    system.clf.predict_proba(X_noisy)[:, 1] >= system.cfg.threshold
+                ).astype(int)
             else:
                 X_clean_noise = X_noisy = np.empty((0, len(shap_exp.bg[0])))
                 phi_noisy = phi_clean_noise = np.empty_like(X_noisy)
+                noise_labels = noise_predictions = np.empty(0, dtype=int)
 
             # Compare target explanations with matched nearest source examples.
             X_tgt_sub = t_test.X[sub_idx]
@@ -1327,22 +1474,26 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                 attribute(src_bundle["s_train"].X[source_match_idx])
                 if len(source_match_idx) else np.empty_like(X_tgt_sub)
             )
+            target_labels = np.asarray(t_test.y)[sub_idx]
+            target_predictions = (
+                system.clf.predict_proba(X_tgt_sub)[:, 1] >= system.cfg.threshold
+            ).astype(int)
 
             cond_map = {
                 "clean_source": (
                     X_clean_src, phi_clean_src, phi_clean_src,
                     clean_source_idx.tolist(), clean_source_idx.tolist(),
-                    "not_applicable", 0,
+                    "not_applicable", 0, clean_source_labels, clean_source_predictions,
                 ),
                 "small_noise": (
                     X_noisy, phi_noisy, phi_clean_noise,
                     noise_source_ids, noise_source_ids, "valid",
-                    noise_invalid_count,
+                    noise_invalid_count, noise_labels, noise_predictions,
                 ),
                 "cross_benchmark": (
                     X_tgt_sub, phi_tgt, phi_source_match,
                     sub_idx.tolist(), source_match_idx.tolist(), "not_applicable",
-                    0,
+                    0, target_labels, target_predictions,
                 ),
             }
             if adv_valid_raw is not None and adv_clean_raw is not None:
@@ -1351,19 +1502,23 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                 X_adv_clean = system.pre.transform(adv_clean_raw)
                 phi_adv_clean = shap_exp.phi(X_adv_clean)
                 adv_source_ids = [int(key[0]) for key in collected_adv_pairs]
+                adversarial_labels = np.asarray(t_test.y)[adv_source_ids]
+                adversarial_predictions = (
+                    system.clf.predict_proba(X_adv)[:, 1] >= system.cfg.threshold
+                ).astype(int)
                 adversarial_invalid_count = sum(
                     int(flow.get("invalid", 0)) for flow in attack_flow_rows
                 )
                 cond_map["valid_adversarial"] = (
                     X_adv, phi_adv, phi_adv_clean,
                     adv_source_ids, adv_source_ids, "valid",
-                    adversarial_invalid_count,
+                    adversarial_invalid_count, adversarial_labels, adversarial_predictions,
                 )
             else:
                 empty_X = np.empty((0, len(shap_exp.bg[0])))
                 cond_map["valid_adversarial"] = (
                     empty_X, np.empty_like(empty_X), np.empty_like(empty_X),
-                    [], [], "valid", 0,
+                    [], [], "valid", 0, np.empty(0, dtype=int), np.empty(0, dtype=int),
                 )
 
             for cond in CONDITION_NAMES:
@@ -1371,7 +1526,7 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                     continue
                 (
                     Xc, phic, phi_ref, original_ids, modified_ids,
-                    validity, invalid_pair_count,
+                    validity, invalid_pair_count, actual_labels, predicted_labels,
                 ) = cond_map[cond]
                 n_aligned = min(
                     len(Xc), len(phic), len(phi_ref),
@@ -1396,6 +1551,31 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                         X_valid, phi_valid,
                         n_neighbors=min(5, max(len(X_valid) - 1, 1)),
                     )
+                    expected_value = np.asarray(shap_exp.exp.expected_value, dtype=float)
+                    base_value = float(expected_value[-1] if expected_value.ndim else expected_value)
+                    probabilities = system.clf.predict_proba(X_valid)[:, 1]
+                    additivity = numerical_additivity(
+                        probabilities,
+                        np.full(usable_count, base_value),
+                        phi_valid,
+                    )
+                    random_count = min(500, usable_count)
+                    randomized_values = randomized_shap.phi(X_valid[:random_count])
+                    randomisation = model_randomisation_cosine(
+                        phi_valid[:random_count], randomized_values
+                    )
+                    correct = (
+                        actual_labels[:n_aligned][valid_pair_mask]
+                        == predicted_labels[:n_aligned][valid_pair_mask]
+                    )
+                    dot = np.einsum("ij,ij->i", phi_ref_valid, phi_valid)
+                    norms = np.linalg.norm(phi_ref_valid, axis=1) * np.linalg.norm(phi_valid, axis=1)
+                    reliability_score = np.divide(
+                        dot, norms, out=np.zeros_like(dot), where=norms > 0
+                    )
+                    correctness = explanation_reliability_by_correctness(
+                        correct, reliability_score
+                    )
                 else:
                     fid = {
                         "fidelity_gap": float("nan"),
@@ -1408,6 +1588,12 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                         "spearman": float("nan"),
                     }
                     cons = float("nan")
+                    additivity = {
+                        "additivity_rmse": float("nan"),
+                        "additivity_max_error": float("nan"),
+                    }
+                    randomisation = {"model_randomisation_cosine": float("nan")}
+                    correctness = {"correct_mean": float("nan"), "incorrect_mean": float("nan")}
                 xai_rel_rows.append(
                     {
                         "experiment": exp_id,
@@ -1431,6 +1617,9 @@ def evaluate_explanations(exp_id, src, tgt, src_bundle, t_test, seed, exp_cfg, s
                         "stability_cosine": stab["cosine"],
                         "stability_spearman": stab["spearman"],
                         "consistency_cosine": cons,
+                        **additivity,
+                        **randomisation,
+                        **correctness,
                     }
                 )
                 for pair_index in np.flatnonzero(valid_pair_mask):

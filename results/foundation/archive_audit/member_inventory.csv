@@ -1,0 +1,1175 @@
+dataset,archive,member,compressed_bytes,uncompressed_bytes,crc32,is_csv
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/,0,0,0x0,False
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv,59764995,225166395,0xe1f2470a,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv,39026474,135078995,0x363470ea,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,14922144,52023263,0x845b14a0,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,20407406,83102436,0x848513ce,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv,52891939,176927918,0x64f755ee,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv,16599123,58316725,0xe2fba72a,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,13281038,76906168,0x41de7382,True
+CIC-IDS2017,CIC-IDS2017.zip,MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,18207604,77123859,0x57439907,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /,0,0,0x0,False
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv,68978549,285642925,0x1990958f,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Tuesday-WorkingHours.pcap_ISCX.csv,46075117,174696560,0xdaabfbe5,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,17316012,92030223,0xc995921,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,23809665,108723183,0x804ba156,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Monday-WorkingHours.pcap_ISCX.csv,71569690,268649908,0xfa9c1530,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Friday-WorkingHours-Morning.pcap_ISCX.csv,19194378,75386737,0x42a77a4f,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,20198898,96101069,0x68df40a,True
+CIC-IDS2017-Alt,GeneratedLabelledFlows.zip,TrafficLabelling /Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,16731967,101874777,0x5bd8ef3f,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/ReadMe.pdf,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/1.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/1.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/10.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/11.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/12.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/13.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/14.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/15.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/16.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/17.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/18.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/19.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/2.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/20.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/21.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/22.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/23.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/24.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/25.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/26.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/27.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/3.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/4.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/5.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/6.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/7.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/8.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/9.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/10.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/11.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/12.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/13.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/14.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/15.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/16.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/17.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/18.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/19.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/2.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/20.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/21.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/22.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/23.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/24.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/25.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/26.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/27.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/3.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/4.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/5.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/6.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/7.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/8.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/9.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/1.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/1.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/10.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/11.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/12.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/13.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/14.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/15.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/16.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/17.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/18.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/2.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/3.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/4.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/5.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/6.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/7.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/8.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/CSV of Argus/9.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/10.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/11.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/12.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/13.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/14.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/15.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/16.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/17.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/18.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/2.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/3.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/4.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/5.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/6.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/7.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/8.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/Argus Files/Argus Files 22-1-2015/9.argus,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/1/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/10/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/11/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/12/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/13/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/14/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/15/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/tunnel.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/16/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/17/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/18/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/19/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/2/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/20/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/tunnel.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/21/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/22/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/23/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/24/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/tunnel.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/25/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/26/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/27/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/tunnel.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/3/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/4/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/5/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/6/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/tunnel.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/7/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/8/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/reporter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 17-2-2015/9/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/dhcp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/irc.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/1/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/10/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/split.exe,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/11/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/12/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/13/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/14/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/15/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/16/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/17/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/18/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/2/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/4/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/radius.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/ssl.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/5/x509.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/snmp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/syslog.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/3/6/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/4/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/5/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/socks.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/6/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/dns7.txt,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/7/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/8/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/conn.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/dns.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/dpd.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/files.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/ftp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/http.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/packet_filter.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/smtp.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/ssh.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/BRO Files/BRO Files 22-1-2015/9/weird.log,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/NUSW-NB15_features.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_testing-set.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/Training and Testing Sets/UNSW_NB15_training-set.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/NUSW-NB15_GT.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/The UNSW-NB15 description.pdf,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/UNSW-NB15_1.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/UNSW-NB15_2.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/UNSW-NB15_3.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/UNSW-NB15_4.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/CSV Files/UNSW-NB15_LIST_EVENTS.csv,-1,0,streaming_zip,True
+UNSW-NB15,UNSW-NB15.zip,UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/1.pcap,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,META-INF/MANIFEST.MF,-1,0,streaming_zip,False
+UNSW-NB15,UNSW-NB15.zip,pkg/KTrRvs.class,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/ReadMe.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features- Description.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features-Description.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features-Description.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description-old.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/New Microsoft Visio Drawing.vsdx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/New Microsoft Word Document.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/bro_log_vars.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 10 Features.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 10 Features.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 7 Features.docx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 7 Features.pdf,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows Features.xlsx,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Fridge.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Garage_Door.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_GPS_Tracker.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Modbus.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Motion_Light.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Thermostat.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Weather.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_disk_2.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_memory1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_memory2.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/Linux_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/Linux_process_2.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Windows_dataset/windows10_dataset.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Processed_datasets/Processed_Windows_dataset/windows7_dataset.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Disk-features/Ubuntu14_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Disk-features/Ubuntu18_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Memory-features/Ubuntu14_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Memory-features/Ubuntu18_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Process-features/Ubuntu14_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Process-features/Ubuntu18_normal_process-1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_DDoS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_DoS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_injection_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_MITM_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_password_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_scanning_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_XSS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_DDoS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_DoS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_injection_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_MITM_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_password_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_password_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_scanning_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_XSS_normal_disk_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_DDoS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_DoS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_injection_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_MITM_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_password_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_scanning_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_XSS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_DDoS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_DoS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_injection_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_MITM_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_password_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_scanning_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_XSS_normal_memory_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_DDoS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_DoS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_injection_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_MITM_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_password_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_scanning_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_XSS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_DDoS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_DoS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_injection_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_MITM_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_scanning_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_XSS_normal_process_1.csv,-1,0,streaming_zip,True
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_1.txt,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_2.txt,-1,4311132,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_3.txt,-1,13647464,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_1.txt,-1,95731595,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_2.txt,-1,5779937,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_3.txt,-1,18080383,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_1.txt,-1,98692301,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_2.txt,-1,5992572,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_3.txt,-1,18686055,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_1.txt,-1,97362844,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_2.txt,-1,5888368,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_3.txt,-1,18343763,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_1.txt,-1,54164552,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_2.txt,-1,10931485,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_3.txt,-1,122185772,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_4.txt,-1,33680268,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_1.txt,-1,394592752,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_2.txt,-1,56054843,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_3.txt,-1,251036824,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_4.txt,-1,888750222,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_1.txt,-1,67277171,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_2.txt,-1,14170459,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_3.txt,-1,41909788,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_4.txt,-1,151893079,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_1.txt,-1,67935868,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_2.txt,-1,14313493,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_3.txt,-1,42273462,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_4.txt,-1,153221750,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_1.txt,-1,12220816,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_disk_1.txt,-1,12220816,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_disk_11.txt,-1,16939400,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_memory_1.txt,-1,48694340,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_memory_11.txt,-1,49335055,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_network_1.txt,-1,51244880,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_network_11.txt,-1,51885441,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_process_1.txt,-1,49982868,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_process_11.txt,-1,50623674,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_disk_1.txt,-1,2433984,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_disk_11.txt,-1,2477448,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_memory_1.txt,-1,22524040,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_memory_11.txt,-1,22816560,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_network_1.txt,-1,3375216,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_network_11.txt,-1,3418488,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_process-1.txt,-1,2140701,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_process-11.txt,-1,3460720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_11.txt,-1,16939400,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_22.txt,-1,2073043,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_33.txt,-1,6356721,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_1.txt,-1,48694340,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_11.txt,-1,49335055,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_22.txt,-1,3259316,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_33.txt,-1,10034178,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_1.txt,-1,51244880,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_11.txt,-1,51885441,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_22.txt,-1,3422083,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_33.txt,-1,10555849,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_1.txt,-1,49982868,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_11.txt,-1,50623674,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_22.txt,-1,3343042,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_33.txt,-1,10290517,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_1.txt,-1,2433984,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_11.txt,-1,2477448,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_33.txt,-1,2477448,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_44.txt,-1,24624,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_1.txt,-1,22524040,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_11.txt,-1,22816560,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_33.txt,-1,94302,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_44.txt,-1,22816560,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_1.txt,-1,3375216,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_11.txt,-1,3418488,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_33.txt,-1,35708,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_44.txt,-1,3418488,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_11.txt,-1,1701200,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_33.txt,-1,36240,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_44.txt,-1,3460720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process-1.txt,-1,2140701,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process-11.txt,-1,3460720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_disk_1.txt,-1,16604153,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_memory_1.txt,-1,21913430,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_network_1.txt,-1,22682848,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_process_1.txt,-1,22329824,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_disk_1.txt,-1,11768151,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_memory_1.txt,-1,15399406,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_network_1.txt,-1,15910784,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_process_1.txt,-1,15685609,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_disk_1.txt,-1,5160811,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_memory_1.txt,-1,6907861,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_network_1.txt,-1,7169448,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_process_1.txt,-1,7039073,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_disk_1.txt,-1,3177199,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_memory_1.txt,-1,4198131,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_network_1.txt,-1,4350079,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_process_1.txt,-1,4273880,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_disk_1.txt,-1,25222576,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_memory_1.txt,-1,36022177,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_network_1.txt,-1,37572099,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_process_1.txt,-1,36800289,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_disk_1.txt,-1,47115285,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_disk_2.txt,-1,6590433,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_memory_1.txt,-1,64432543,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_memory_2.txt,-1,9446370,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_network_1.txt,-1,66858626,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_network_2.txt,-1,9830965,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_process_1.txt,-1,65606176,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_process_2.txt,-1,9640761,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_disk_1.txt,-1,10330772,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_memory_1.txt,-1,14148445,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_network_1.txt,-1,14734116,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_process_1.txt,-1,14449904,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_disk_1.txt,-1,25889709,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_memory_1.txt,-1,242204684,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_network_1.txt,-1,30933144,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_process_1.txt,-1,31184911,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_disk_1.txt,-1,32088297,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_memory_1.txt,-1,217361089,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_network_1.txt,-1,41452204,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_process_1.txt,-1,41913276,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_disk_1.txt,-1,11552267,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_memory_1.txt,-1,103220681,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_network_1.txt,-1,13933882,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_process_1.txt,-1,14031171,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_disk_1.txt,-1,5271224,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_memory_1.txt,-1,42329873,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_network_1.txt,-1,6438548,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_process_1.txt,-1,6495854,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_disk_1.txt,-1,4297055,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_memory_1.txt,-1,36525812,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_network_1.txt,-1,5242720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_process_1.txt,-1,5276799,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_disk_1.txt,-1,32479344,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_memory_1.txt,-1,239122434,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_network_1.txt,-1,40198994,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_process_1.txt,-1,40540509,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_disk_1.txt,-1,1795482,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_memory_1.txt,-1,15521260,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_network_1.txt,-1,2179446,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_process_1.txt,-1,2202980,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_disk_1.txt,-1,23654400,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_disk_2.txt,-1,10054936,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_memory_1.txt,-1,193224704,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_memory_2.txt,-1,75016739,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_network_1.txt,-1,29040640,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_network_2.txt,-1,12541742,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_process_1.txt,-1,29274112,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_process_2.txt,-1,12653771,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_disk_1.txt,-1,4871505,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_memory_1.txt,-1,76384774,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_network_1.txt,-1,12820931,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_process_1.txt,-1,12960575,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_disk_1.txt,-1,6654960,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_disk_11.txt,-1,6793605,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_memory_1.txt,-1,10543632,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_memory_11.txt,-1,10682364,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_network_1.txt,-1,11134000,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_network_11.txt,-1,11273175,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_process_1.txt,-1,10857522,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_process_11.txt,-1,10996721,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_disk_1.txt,-1,4535376,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_disk_11.txt,-1,4629863,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_memory_1.txt,-1,7176908,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_memory_11.txt,-1,7271341,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_network_1.txt,-1,7555680,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_network_11.txt,-1,7650126,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_process_1.txt,-1,7372716,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_process_11.txt,-1,7467238,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_disk_1.txt,-1,2323728,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_disk_11.txt,-1,2372139,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_memory_1.txt,-1,3666088,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_memory_11.txt,-1,3714326,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_network_1.txt,-1,3870640,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_network_11.txt,-1,3919023,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_process_1.txt,-1,3769506,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_process_11.txt,-1,3817833,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_disk_1.txt,-1,1268352,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_disk_11.txt,-1,1294776,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_memory_1.txt,-1,2009288,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_memory_11.txt,-1,2035726,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_network_1.txt,-1,2120640,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_network_11.txt,-1,2147148,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_process_1.txt,-1,2059746,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_process_11.txt,-1,2086153,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_disk_1.txt,-1,9065808,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_disk_11.txt,-1,9254679,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_memory_1.txt,-1,14331776,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_memory_11.txt,-1,14520352,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_network_1.txt,-1,15104720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_network_11.txt,-1,15293529,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_process_1.txt,-1,14711112,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_process_11.txt,-1,14899716,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_disk_1.txt,-1,24311328,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_disk_11.txt,-1,24817814,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_memory_1.txt,-1,38521132,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_memory_11.txt,-1,39027989,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_network_1.txt,-1,40525360,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_network_11.txt,-1,41031927,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_process_1.txt,-1,39486174,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_process_11.txt,-1,39992407,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_disk_1.txt,-1,5351280,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_disk_11.txt,-1,5462765,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_memory_1.txt,-1,8450592,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_memory_11.txt,-1,8561784,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_network_1.txt,-1,8930320,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_network_11.txt,-1,9041949,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_process_1.txt,-1,8702226,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_process_11.txt,-1,8813793,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_disk_1.txt,-1,9658656,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_disk_11.txt,-1,9831132,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_memory_1.txt,-1,84308994,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_memory_11.txt,-1,85403916,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_network_1.txt,-1,13447044,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_network_11.txt,-1,13619442,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_process_1.txt,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_process_11.txt,-1,0,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_disk_1.txt,-1,12260752,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_disk_11.txt,-1,12479694,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_memory_1.txt,-1,63457009,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_memory_11.txt,-1,64281126,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_network_1.txt,-1,17106180,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_network_11.txt,-1,17325490,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_process_1.txt,-1,17352982,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_process_11.txt,-1,17572640,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_disk_1.txt,-1,4195184,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_disk_11.txt,-1,4270098,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_memory_1.txt,-1,34284866,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_memory_11.txt,-1,34730124,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_network_1.txt,-1,5854446,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_network_11.txt,-1,5929503,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_process_1.txt,-1,5921287,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_process_11.txt,-1,5996240,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_disk_1.txt,-1,2146592,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_disk_11.txt,-1,2184924,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_memory_1.txt,-1,14828121,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_memory_11.txt,-1,15020694,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_network_1.txt,-1,2986620,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_network_11.txt,-1,3024910,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_process_1.txt,-1,3026727,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_process_11.txt,-1,3065040,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_disk_1.txt,-1,1541288,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_disk_11.txt,-1,1568811,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_memory_1.txt,-1,11636933,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_memory_11.txt,-1,11788062,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_network_1.txt,-1,2150694,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_network_11.txt,-1,2178267,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_process_1.txt,-1,2177161,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_process_11.txt,-1,2204720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_disk_1.txt,-1,14635544,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_disk_11.txt,-1,14896893,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_memory_1.txt,-1,81331096,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_memory_11.txt,-1,82387344,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_network_1.txt,-1,20391306,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_network_11.txt,-1,20652733,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_process_1.txt,-1,20651469,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_process_11.txt,-1,20912880,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_disk_1.txt,-1,650104,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_disk_11.txt,-1,661713,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_memory_1.txt,-1,5072144,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_memory_11.txt,-1,5138016,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_network_1.txt,-1,907920,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_network_11.txt,-1,919560,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_process_1.txt,-1,922562,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_process_11.txt,-1,934240,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_disk_1.txt,-1,10744720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_disk_11.txt,-1,10936590,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_memory_1.txt,-1,69587749,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_memory_11.txt,-1,70491486,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_network_1.txt,-1,14962038,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_network_11.txt,-1,15153859,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_process_1.txt,-1,15152911,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_process_11.txt,-1,15344720,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_disk_1.txt,-1,4786040,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_disk_11.txt,-1,4871505,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_memory_1.txt,-1,29097453,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_memory_11.txt,-1,29475342,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_network_1.txt,-1,6653322,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_network_11.txt,-1,6738621,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_process_1.txt,-1,6754579,streaming_zip,False
+ToN-IoT-Raw,TON-IOT.zip,TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_process_11.txt,-1,6840080,streaming_zip,False
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv,146725605,146725605,0xba26206b,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv,146536008,146536008,0x44847535,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv,148428210,148428210,0xbfc81e5d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv,153629818,153629818,0x9ca4fab1,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv,151016885,151016885,0x98d5d26d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv,153329384,153329384,0xd25e649e,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv,153194923,153194923,0x3414c270,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv,153017885,153017885,0x90f11100,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv,149859400,149859400,0x9b8dddf9,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv,150807171,150807171,0x6429b586,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv,156962122,156962122,0x7fd8dd52,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv,145496506,145496506,0x5e095863,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv,157610648,157610648,0x71315b1c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv,158679239,158679239,0xbf1ea82c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv,153268181,153268181,0xf40bbc36,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv,51705634,51705634,0xf7ff7c7c,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv,145618265,145618265,0xdf797e06,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv,145220077,145220077,0x6b97122d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv,145230697,145230697,0x70c0396d,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv,165814042,165814042,0x9b253373,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv,147175352,147175352,0x386484f2,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv,146639523,146639523,0x45a6ff7e,True
+ToN-IoT-Network,ToN-IoT-Processed-Network.zip,TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv,146509873,146509873,0xff211a3,True

@@ -21,13 +21,14 @@ was extracted or downloaded.
 |---|---|---|
 | CIC-IDS2017 `MachineLearningCSV.zip` | Conventional ZIP; all member CRC checks passed. | Available for source/target experiments using verified mappings. |
 | UNSW-NB15 `OneDrive_2026-11-21.zip` | Non-standard streaming ZIP; `tar -tf` listed all 739 entries and exited successfully. | The project can stream it with the existing fallback. The listing check is structural and is not reported as per-member ZIP CRC validation. |
-| ToN-IoT `OneDrive_2026-11-21 (1).zip` | Streaming listing failed: the reader reported truncated input after listing 1,127 entries. | ToN-IoT experiments are blocked; do not train/evaluate using partial archive contents. |
+| ToN-IoT raw `TON-IOT.zip` | Streaming listing failed: truncated input. | Raw archive remains blocked; never use partial contents. |
+| ToN-IoT processed network `ToN-IoT-Processed-Network.zip` | Central directory passed; 23/23 selected network CSV members passed CRC checks; SHA-256 is recorded separately. | Approved for network-only cohorts in E2/E4/E5/E6, subject to the feature contract. |
 
-The configured feature mapping currently permits flow duration in CIC↔UNSW
-and only flow duration for pairs involving ToN-IoT. ToN-IoT packet-count
-semantics remain explicitly unverified. Therefore, the planned six-direction
-evaluation cannot be considered complete until the existing ToN-IoT archive is
-readable and its schema is verified.
+The configured mapping permits flow duration and directional packet counts
+under the processed-network feature contract. Byte counts and CIC protocol
+remain excluded. E1-E6 execution is enabled, but complete six-direction
+scientific evidence is not claimed until the frozen real-data runs and
+validation gates have completed.
 
 ## Implemented audit safeguards
 
@@ -47,11 +48,11 @@ This change establishes the required dataset-integrity gate; it does not claim
 that the full research plan has been completed or that model accuracy improved.
 The remaining work depends on usable data and controlled experiments:
 
-1. Restore/verify the existing ToN-IoT archive before running its four transfer
-   directions.
+1. Keep the processed-network archive's CRC, member, and SHA-256 provenance
+   checks separate from the failed raw archive record.
 2. Verify feature units and semantics for every participating dataset before
    expanding the common feature set.
-3. Generate complete, reproducible baseline and multi-seed results before
+3. Generate complete, reproducible six-direction and multi-seed results before
    retaining feature selection, resampling, domain adaptation, or ensemble
    changes.
 4. Compare the QACS risk signals, selective gate, valid perturbation tests, and

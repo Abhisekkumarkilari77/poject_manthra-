@@ -1,0 +1,33 @@
+member,label,status,protocol,rows
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,11
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,15942
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,20925
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,2
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,4319
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,4464
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Web Attack ï¿½ Brute Force,consistent_duplicate,6.0,62
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,71
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,38857
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,6123
+Wednesday-workingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,28
+Wednesday-workingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,13073
+Wednesday-workingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,19190
+Wednesday-workingHours.pcap_ISCX.csv,DoS GoldenEye,consistent_duplicate,6.0,14
+Wednesday-workingHours.pcap_ISCX.csv,DoS Hulk,consistent_duplicate,6.0,59714
+Wednesday-workingHours.pcap_ISCX.csv,DoS Slowhttptest,consistent_duplicate,6.0,323
+Wednesday-workingHours.pcap_ISCX.csv,DoS slowloris,consistent_duplicate,6.0,514
+Tuesday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,12
+Tuesday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,11938
+Tuesday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,15182
+Tuesday-WorkingHours.pcap_ISCX.csv,FTP-Patator,consistent_duplicate,6.0,2457
+Tuesday-WorkingHours.pcap_ISCX.csv,SSH-Patator,consistent_duplicate,6.0,2826
+Friday-WorkingHours-Morning.pcap_ISCX.csv,BENIGN,consistent_duplicate,0.0,2
+Friday-WorkingHours-Morning.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,4174
+Friday-WorkingHours-Morning.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,5921
+Friday-WorkingHours-Morning.pcap_ISCX.csv,Bot,consistent_duplicate,6.0,19
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,3432
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,2771
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,PortScan,consistent_duplicate,6.0,101501
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,BENIGN,consistent_duplicate,6.0,1173
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,BENIGN,consistent_duplicate,17.0,2749
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,DDoS,consistent_duplicate,6.0,39

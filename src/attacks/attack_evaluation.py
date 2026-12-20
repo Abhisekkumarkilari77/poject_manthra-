@@ -101,6 +101,91 @@ def is_successful_evasion(label: int, accepted: bool) -> bool:
     return label == 0 and accepted
 
 
+def paired_robustness_metrics(
+    clean_predictions: np.ndarray,
+    degraded_predictions: np.ndarray,
+    y: np.ndarray,
+    bootstrap_iterations: int = 2000,
+) -> dict:
+    """Compare matched clean/degraded predictions and report class-specific losses."""
+    clean = np.asarray(clean_predictions, dtype=int)
+    degraded = np.asarray(degraded_predictions, dtype=int)
+    y = np.asarray(y, dtype=int)
+    if not (len(clean) == len(degraded) == len(y)):
+        raise ValueError("Predictions and labels must be aligned")
+    benign = np.flatnonzero(y == 0)
+    attack = np.flatnonzero(y == 1)
+
+    def metrics(indices: np.ndarray) -> dict:
+        sample_y = y[indices]
+        sample_clean = clean[indices]
+        sample_degraded = degraded[indices]
+        b = sample_y == 0
+        a = sample_y == 1
+        if not b.any() or not a.any():
+            return {
+                "balanced_accuracy_loss": float("nan"),
+                "attack_recall_loss": float("nan"),
+                "fpr_increase": float("nan"),
+            }
+        clean_attack_recall = float((sample_clean[a] == 1).mean())
+        degraded_attack_recall = float((sample_degraded[a] == 1).mean())
+        clean_benign_recall = float((sample_clean[b] == 0).mean())
+        degraded_benign_recall = float((sample_degraded[b] == 0).mean())
+        return {
+            "balanced_accuracy_loss": (
+                clean_attack_recall + clean_benign_recall
+                - degraded_attack_recall - degraded_benign_recall
+            ) / 2.0,
+            "attack_recall_loss": clean_attack_recall - degraded_attack_recall,
+            "fpr_increase": float((sample_degraded[b] == 1).mean())
+            - float((sample_clean[b] == 1).mean()),
+        }
+
+    point = metrics(np.arange(len(y)))
+    clean_recall = float((clean[attack] == 1).mean()) if attack.size else float("nan")
+    degraded_recall = float((degraded[attack] == 1).mean()) if attack.size else float("nan")
+    clean_fpr = float((clean[benign] == 1).mean()) if benign.size else float("nan")
+    degraded_fpr = float((degraded[benign] == 1).mean()) if benign.size else float("nan")
+    result = {
+        "prediction_consistency": float((clean == degraded).mean()),
+        **point,
+        "fpr_increase": (
+            degraded_fpr - clean_fpr
+            if np.isfinite(clean_fpr) and np.isfinite(degraded_fpr)
+            else float("nan")
+        ),
+        "clean_attack_recall": clean_recall,
+        "degraded_attack_recall": degraded_recall,
+    }
+    if bootstrap_iterations <= 0:
+        raise ValueError("bootstrap_iterations must be positive")
+    if benign.size and attack.size:
+        rng = np.random.default_rng(2026)
+        boot = {name: np.empty(bootstrap_iterations) for name in (
+            "balanced_accuracy_loss", "attack_recall_loss", "fpr_increase"
+        )}
+        for iteration in range(bootstrap_iterations):
+            sample = np.concatenate((
+                rng.choice(benign, size=benign.size, replace=True),
+                rng.choice(attack, size=attack.size, replace=True),
+            ))
+            values = metrics(sample)
+            for name in boot:
+                boot[name][iteration] = values[name]
+        result.update({
+            f"{name}_ci95_upper": float(np.quantile(values, 0.975))
+            for name, values in boot.items()
+        })
+    else:
+        result.update({
+            "balanced_accuracy_loss_ci95_upper": float("nan"),
+            "attack_recall_loss_ci95_upper": float("nan"),
+            "fpr_increase_ci95_upper": float("nan"),
+        })
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Legacy QueryCounter kept for backward compatibility with existing callers
 # ---------------------------------------------------------------------------

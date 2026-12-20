@@ -1,0 +1,9 @@
+member,original,empty_padding,exact_accepted,alternate,ordered_equal,missing,extra_alternate,count_mismatch,conflicting,accepted,coverage
+Monday-WorkingHours.pcap_ISCX.csv,529918,0,10746,529918,529918,0,0,0,0,529918,1.0
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,170366,288602,170366,170366,170366,0,0,0,0,170366,1.0
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,288602,0,288602,288602,288602,0,0,0,0,288602,1.0
+Wednesday-workingHours.pcap_ISCX.csv,692703,0,692703,692703,692703,0,0,0,0,692703,1.0
+Tuesday-WorkingHours.pcap_ISCX.csv,445909,0,445909,445909,445909,0,0,0,0,445909,1.0
+Friday-WorkingHours-Morning.pcap_ISCX.csv,191033,0,191033,191033,191033,0,0,0,0,191033,1.0
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,286467,0,286467,286467,286467,0,0,0,0,286467,1.0
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,225745,0,225745,225745,225745,0,0,0,0,225745,1.0

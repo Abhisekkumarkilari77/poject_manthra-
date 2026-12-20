@@ -4,6 +4,48 @@ import numpy as np
 from src.defense.risk_fusion import selective_risk_at_coverage
 
 
+def evaluate_selective_policy(
+    y: np.ndarray,
+    p: np.ndarray,
+    risk: np.ndarray,
+    hard: np.ndarray,
+    source_threshold: float,
+    minimum_coverage: float,
+    maximum_fpr: float,
+    threshold: float = 0.5,
+) -> dict:
+    """Evaluate one frozen source threshold against target outcomes."""
+    y = np.asarray(y, dtype=int)
+    p = np.asarray(p, dtype=float)
+    risk = np.asarray(risk, dtype=float)
+    hard = np.asarray(hard, dtype=bool)
+    if not (0.0 <= minimum_coverage <= 1.0):
+        raise ValueError("minimum_coverage must be in [0, 1]")
+    if not (0.0 <= maximum_fpr <= 1.0):
+        raise ValueError("maximum_fpr must be in [0, 1]")
+    if not (0.0 <= source_threshold <= 1.0):
+        raise ValueError("source_threshold must be in [0, 1]")
+
+    accept = (risk <= source_threshold) & (~hard)
+    result = evaluate_selective(
+        y, p, risk, hard, source_threshold, threshold=threshold
+    )
+    coverage = float(accept.mean())
+    accepted_fpr = result["fpr_accepted"]
+    result.update(
+        source_threshold=float(source_threshold),
+        minimum_coverage=float(minimum_coverage),
+        maximum_fpr=float(maximum_fpr),
+        coverage=float(coverage),
+        feasible=bool(
+            coverage >= minimum_coverage
+            and np.isfinite(accepted_fpr)
+            and accepted_fpr <= maximum_fpr
+        ),
+    )
+    return result
+
+
 def evaluate_selective(
     y: np.ndarray,
     p: np.ndarray,
@@ -104,7 +146,12 @@ def compare_selective_methods(
         tau=1.0, masks=masks, mask_id="rf_no_abstention",
         threshold=threshold,
     )
-    rows.append({"method": "rf_no_abstention", "target_coverage": 1.0, **base})
+    rows.append({
+        "method": "rf_no_abstention",
+        "mode": "automatic",
+        "target_coverage": 1.0,
+        **base,
+    })
 
     if source_U is None or source_R is None or source_hard is None:
         raise ValueError("Source U, R, and hard-invalid arrays are required for calibration.")
@@ -126,6 +173,7 @@ def compare_selective_methods(
         rows.append(
             {
                 "method": "uncertainty_only",
+                "mode": "source_calibrated",
                 "target_coverage": cov,
                 "source_calibrated_coverage": source_cov_u,
                 "source_threshold": tau_u,
@@ -141,6 +189,7 @@ def compare_selective_methods(
         rows.append(
             {
                 "method": "qacs_three_signal",
+                "mode": "source_calibrated",
                 "target_coverage": cov,
                 "source_calibrated_coverage": source_cov_r,
                 "source_threshold": tau_r,

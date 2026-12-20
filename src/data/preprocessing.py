@@ -166,7 +166,9 @@ def build_source(
     return pipe, s_train, s_val
 
 
-FOUR_WAY_TAGS = {"E1_cic", "E3_unsw"}
+FOUR_WAY_TAGS = {
+    "E1_cic", "E2_cic", "E3_unsw", "E4_unsw", "E5_ton", "E6_ton",
+}
 PARTITIONS = {"train": "train", "calibration": "cal", "selection": "sel",
               "final_validation": "fval"}
 

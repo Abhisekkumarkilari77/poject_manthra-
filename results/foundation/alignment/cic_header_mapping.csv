@@ -1,0 +1,633 @@
+member,position,column,used
+Monday-WorkingHours.pcap_ISCX.csv,0,Destination Port,True
+Monday-WorkingHours.pcap_ISCX.csv,1,Flow Duration,True
+Monday-WorkingHours.pcap_ISCX.csv,2,Total Fwd Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,3,Total Backward Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Monday-WorkingHours.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Monday-WorkingHours.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Monday-WorkingHours.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Monday-WorkingHours.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Monday-WorkingHours.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Monday-WorkingHours.pcap_ISCX.csv,14,Flow Bytes/s,True
+Monday-WorkingHours.pcap_ISCX.csv,15,Flow Packets/s,True
+Monday-WorkingHours.pcap_ISCX.csv,16,Flow IAT Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,17,Flow IAT Std,True
+Monday-WorkingHours.pcap_ISCX.csv,18,Flow IAT Max,True
+Monday-WorkingHours.pcap_ISCX.csv,19,Flow IAT Min,True
+Monday-WorkingHours.pcap_ISCX.csv,20,Fwd IAT Total,True
+Monday-WorkingHours.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,22,Fwd IAT Std,True
+Monday-WorkingHours.pcap_ISCX.csv,23,Fwd IAT Max,True
+Monday-WorkingHours.pcap_ISCX.csv,24,Fwd IAT Min,True
+Monday-WorkingHours.pcap_ISCX.csv,25,Bwd IAT Total,True
+Monday-WorkingHours.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,27,Bwd IAT Std,True
+Monday-WorkingHours.pcap_ISCX.csv,28,Bwd IAT Max,True
+Monday-WorkingHours.pcap_ISCX.csv,29,Bwd IAT Min,True
+Monday-WorkingHours.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Monday-WorkingHours.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Monday-WorkingHours.pcap_ISCX.csv,32,Fwd URG Flags,True
+Monday-WorkingHours.pcap_ISCX.csv,33,Bwd URG Flags,True
+Monday-WorkingHours.pcap_ISCX.csv,34,Fwd Header Length,True
+Monday-WorkingHours.pcap_ISCX.csv,35,Bwd Header Length,True
+Monday-WorkingHours.pcap_ISCX.csv,36,Fwd Packets/s,True
+Monday-WorkingHours.pcap_ISCX.csv,37,Bwd Packets/s,True
+Monday-WorkingHours.pcap_ISCX.csv,38,Min Packet Length,True
+Monday-WorkingHours.pcap_ISCX.csv,39,Max Packet Length,True
+Monday-WorkingHours.pcap_ISCX.csv,40,Packet Length Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,41,Packet Length Std,True
+Monday-WorkingHours.pcap_ISCX.csv,42,Packet Length Variance,True
+Monday-WorkingHours.pcap_ISCX.csv,43,FIN Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,44,SYN Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,45,RST Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,46,PSH Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,47,ACK Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,48,URG Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,49,CWE Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,50,ECE Flag Count,True
+Monday-WorkingHours.pcap_ISCX.csv,51,Down/Up Ratio,True
+Monday-WorkingHours.pcap_ISCX.csv,52,Average Packet Size,True
+Monday-WorkingHours.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Monday-WorkingHours.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Monday-WorkingHours.pcap_ISCX.csv,55,Fwd Header Length,True
+Monday-WorkingHours.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Monday-WorkingHours.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Monday-WorkingHours.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Monday-WorkingHours.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Monday-WorkingHours.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Monday-WorkingHours.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Monday-WorkingHours.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Monday-WorkingHours.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Monday-WorkingHours.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Monday-WorkingHours.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Monday-WorkingHours.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Monday-WorkingHours.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Monday-WorkingHours.pcap_ISCX.csv,69,min_seg_size_forward,True
+Monday-WorkingHours.pcap_ISCX.csv,70,Active Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,71,Active Std,True
+Monday-WorkingHours.pcap_ISCX.csv,72,Active Max,True
+Monday-WorkingHours.pcap_ISCX.csv,73,Active Min,True
+Monday-WorkingHours.pcap_ISCX.csv,74,Idle Mean,True
+Monday-WorkingHours.pcap_ISCX.csv,75,Idle Std,True
+Monday-WorkingHours.pcap_ISCX.csv,76,Idle Max,True
+Monday-WorkingHours.pcap_ISCX.csv,77,Idle Min,True
+Monday-WorkingHours.pcap_ISCX.csv,78,Label,False
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,0,Destination Port,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,1,Flow Duration,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,2,Total Fwd Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,3,Total Backward Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,14,Flow Bytes/s,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,15,Flow Packets/s,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,16,Flow IAT Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,17,Flow IAT Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,18,Flow IAT Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,19,Flow IAT Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,20,Fwd IAT Total,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,22,Fwd IAT Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,23,Fwd IAT Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,24,Fwd IAT Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,25,Bwd IAT Total,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,27,Bwd IAT Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,28,Bwd IAT Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,29,Bwd IAT Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,32,Fwd URG Flags,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,33,Bwd URG Flags,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,34,Fwd Header Length,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,35,Bwd Header Length,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,36,Fwd Packets/s,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,37,Bwd Packets/s,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,38,Min Packet Length,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,39,Max Packet Length,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,40,Packet Length Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,41,Packet Length Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,42,Packet Length Variance,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,43,FIN Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,44,SYN Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,45,RST Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,46,PSH Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,47,ACK Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,48,URG Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,49,CWE Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,50,ECE Flag Count,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,51,Down/Up Ratio,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,52,Average Packet Size,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,55,Fwd Header Length,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,69,min_seg_size_forward,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,70,Active Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,71,Active Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,72,Active Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,73,Active Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,74,Idle Mean,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,75,Idle Std,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,76,Idle Max,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,77,Idle Min,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,78,Label,False
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,0,Destination Port,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,1,Flow Duration,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,2,Total Fwd Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,3,Total Backward Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,14,Flow Bytes/s,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,15,Flow Packets/s,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,16,Flow IAT Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,17,Flow IAT Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,18,Flow IAT Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,19,Flow IAT Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,20,Fwd IAT Total,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,22,Fwd IAT Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,23,Fwd IAT Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,24,Fwd IAT Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,25,Bwd IAT Total,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,27,Bwd IAT Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,28,Bwd IAT Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,29,Bwd IAT Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,32,Fwd URG Flags,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,33,Bwd URG Flags,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,34,Fwd Header Length,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,35,Bwd Header Length,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,36,Fwd Packets/s,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,37,Bwd Packets/s,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,38,Min Packet Length,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,39,Max Packet Length,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,40,Packet Length Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,41,Packet Length Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,42,Packet Length Variance,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,43,FIN Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,44,SYN Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,45,RST Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,46,PSH Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,47,ACK Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,48,URG Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,49,CWE Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,50,ECE Flag Count,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,51,Down/Up Ratio,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,52,Average Packet Size,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,55,Fwd Header Length,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,69,min_seg_size_forward,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,70,Active Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,71,Active Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,72,Active Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,73,Active Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,74,Idle Mean,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,75,Idle Std,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,76,Idle Max,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,77,Idle Min,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,78,Label,False
+Wednesday-workingHours.pcap_ISCX.csv,0,Destination Port,True
+Wednesday-workingHours.pcap_ISCX.csv,1,Flow Duration,True
+Wednesday-workingHours.pcap_ISCX.csv,2,Total Fwd Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,3,Total Backward Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Wednesday-workingHours.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Wednesday-workingHours.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Wednesday-workingHours.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Wednesday-workingHours.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Wednesday-workingHours.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Wednesday-workingHours.pcap_ISCX.csv,14,Flow Bytes/s,True
+Wednesday-workingHours.pcap_ISCX.csv,15,Flow Packets/s,True
+Wednesday-workingHours.pcap_ISCX.csv,16,Flow IAT Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,17,Flow IAT Std,True
+Wednesday-workingHours.pcap_ISCX.csv,18,Flow IAT Max,True
+Wednesday-workingHours.pcap_ISCX.csv,19,Flow IAT Min,True
+Wednesday-workingHours.pcap_ISCX.csv,20,Fwd IAT Total,True
+Wednesday-workingHours.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,22,Fwd IAT Std,True
+Wednesday-workingHours.pcap_ISCX.csv,23,Fwd IAT Max,True
+Wednesday-workingHours.pcap_ISCX.csv,24,Fwd IAT Min,True
+Wednesday-workingHours.pcap_ISCX.csv,25,Bwd IAT Total,True
+Wednesday-workingHours.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,27,Bwd IAT Std,True
+Wednesday-workingHours.pcap_ISCX.csv,28,Bwd IAT Max,True
+Wednesday-workingHours.pcap_ISCX.csv,29,Bwd IAT Min,True
+Wednesday-workingHours.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Wednesday-workingHours.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Wednesday-workingHours.pcap_ISCX.csv,32,Fwd URG Flags,True
+Wednesday-workingHours.pcap_ISCX.csv,33,Bwd URG Flags,True
+Wednesday-workingHours.pcap_ISCX.csv,34,Fwd Header Length,True
+Wednesday-workingHours.pcap_ISCX.csv,35,Bwd Header Length,True
+Wednesday-workingHours.pcap_ISCX.csv,36,Fwd Packets/s,True
+Wednesday-workingHours.pcap_ISCX.csv,37,Bwd Packets/s,True
+Wednesday-workingHours.pcap_ISCX.csv,38,Min Packet Length,True
+Wednesday-workingHours.pcap_ISCX.csv,39,Max Packet Length,True
+Wednesday-workingHours.pcap_ISCX.csv,40,Packet Length Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,41,Packet Length Std,True
+Wednesday-workingHours.pcap_ISCX.csv,42,Packet Length Variance,True
+Wednesday-workingHours.pcap_ISCX.csv,43,FIN Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,44,SYN Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,45,RST Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,46,PSH Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,47,ACK Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,48,URG Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,49,CWE Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,50,ECE Flag Count,True
+Wednesday-workingHours.pcap_ISCX.csv,51,Down/Up Ratio,True
+Wednesday-workingHours.pcap_ISCX.csv,52,Average Packet Size,True
+Wednesday-workingHours.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Wednesday-workingHours.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Wednesday-workingHours.pcap_ISCX.csv,55,Fwd Header Length,True
+Wednesday-workingHours.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Wednesday-workingHours.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Wednesday-workingHours.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Wednesday-workingHours.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Wednesday-workingHours.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Wednesday-workingHours.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Wednesday-workingHours.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Wednesday-workingHours.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Wednesday-workingHours.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Wednesday-workingHours.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Wednesday-workingHours.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Wednesday-workingHours.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Wednesday-workingHours.pcap_ISCX.csv,69,min_seg_size_forward,True
+Wednesday-workingHours.pcap_ISCX.csv,70,Active Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,71,Active Std,True
+Wednesday-workingHours.pcap_ISCX.csv,72,Active Max,True
+Wednesday-workingHours.pcap_ISCX.csv,73,Active Min,True
+Wednesday-workingHours.pcap_ISCX.csv,74,Idle Mean,True
+Wednesday-workingHours.pcap_ISCX.csv,75,Idle Std,True
+Wednesday-workingHours.pcap_ISCX.csv,76,Idle Max,True
+Wednesday-workingHours.pcap_ISCX.csv,77,Idle Min,True
+Wednesday-workingHours.pcap_ISCX.csv,78,Label,False
+Tuesday-WorkingHours.pcap_ISCX.csv,0,Destination Port,True
+Tuesday-WorkingHours.pcap_ISCX.csv,1,Flow Duration,True
+Tuesday-WorkingHours.pcap_ISCX.csv,2,Total Fwd Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,3,Total Backward Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,14,Flow Bytes/s,True
+Tuesday-WorkingHours.pcap_ISCX.csv,15,Flow Packets/s,True
+Tuesday-WorkingHours.pcap_ISCX.csv,16,Flow IAT Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,17,Flow IAT Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,18,Flow IAT Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,19,Flow IAT Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,20,Fwd IAT Total,True
+Tuesday-WorkingHours.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,22,Fwd IAT Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,23,Fwd IAT Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,24,Fwd IAT Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,25,Bwd IAT Total,True
+Tuesday-WorkingHours.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,27,Bwd IAT Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,28,Bwd IAT Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,29,Bwd IAT Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Tuesday-WorkingHours.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Tuesday-WorkingHours.pcap_ISCX.csv,32,Fwd URG Flags,True
+Tuesday-WorkingHours.pcap_ISCX.csv,33,Bwd URG Flags,True
+Tuesday-WorkingHours.pcap_ISCX.csv,34,Fwd Header Length,True
+Tuesday-WorkingHours.pcap_ISCX.csv,35,Bwd Header Length,True
+Tuesday-WorkingHours.pcap_ISCX.csv,36,Fwd Packets/s,True
+Tuesday-WorkingHours.pcap_ISCX.csv,37,Bwd Packets/s,True
+Tuesday-WorkingHours.pcap_ISCX.csv,38,Min Packet Length,True
+Tuesday-WorkingHours.pcap_ISCX.csv,39,Max Packet Length,True
+Tuesday-WorkingHours.pcap_ISCX.csv,40,Packet Length Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,41,Packet Length Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,42,Packet Length Variance,True
+Tuesday-WorkingHours.pcap_ISCX.csv,43,FIN Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,44,SYN Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,45,RST Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,46,PSH Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,47,ACK Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,48,URG Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,49,CWE Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,50,ECE Flag Count,True
+Tuesday-WorkingHours.pcap_ISCX.csv,51,Down/Up Ratio,True
+Tuesday-WorkingHours.pcap_ISCX.csv,52,Average Packet Size,True
+Tuesday-WorkingHours.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Tuesday-WorkingHours.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Tuesday-WorkingHours.pcap_ISCX.csv,55,Fwd Header Length,True
+Tuesday-WorkingHours.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Tuesday-WorkingHours.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Tuesday-WorkingHours.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Tuesday-WorkingHours.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Tuesday-WorkingHours.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Tuesday-WorkingHours.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Tuesday-WorkingHours.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Tuesday-WorkingHours.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Tuesday-WorkingHours.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Tuesday-WorkingHours.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Tuesday-WorkingHours.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Tuesday-WorkingHours.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Tuesday-WorkingHours.pcap_ISCX.csv,69,min_seg_size_forward,True
+Tuesday-WorkingHours.pcap_ISCX.csv,70,Active Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,71,Active Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,72,Active Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,73,Active Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,74,Idle Mean,True
+Tuesday-WorkingHours.pcap_ISCX.csv,75,Idle Std,True
+Tuesday-WorkingHours.pcap_ISCX.csv,76,Idle Max,True
+Tuesday-WorkingHours.pcap_ISCX.csv,77,Idle Min,True
+Tuesday-WorkingHours.pcap_ISCX.csv,78,Label,False
+Friday-WorkingHours-Morning.pcap_ISCX.csv,0,Destination Port,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,1,Flow Duration,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,2,Total Fwd Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,3,Total Backward Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,14,Flow Bytes/s,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,15,Flow Packets/s,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,16,Flow IAT Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,17,Flow IAT Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,18,Flow IAT Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,19,Flow IAT Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,20,Fwd IAT Total,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,22,Fwd IAT Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,23,Fwd IAT Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,24,Fwd IAT Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,25,Bwd IAT Total,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,27,Bwd IAT Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,28,Bwd IAT Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,29,Bwd IAT Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,32,Fwd URG Flags,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,33,Bwd URG Flags,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,34,Fwd Header Length,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,35,Bwd Header Length,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,36,Fwd Packets/s,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,37,Bwd Packets/s,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,38,Min Packet Length,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,39,Max Packet Length,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,40,Packet Length Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,41,Packet Length Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,42,Packet Length Variance,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,43,FIN Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,44,SYN Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,45,RST Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,46,PSH Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,47,ACK Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,48,URG Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,49,CWE Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,50,ECE Flag Count,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,51,Down/Up Ratio,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,52,Average Packet Size,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,55,Fwd Header Length,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,69,min_seg_size_forward,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,70,Active Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,71,Active Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,72,Active Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,73,Active Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,74,Idle Mean,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,75,Idle Std,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,76,Idle Max,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,77,Idle Min,True
+Friday-WorkingHours-Morning.pcap_ISCX.csv,78,Label,False
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,0,Destination Port,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,1,Flow Duration,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,2,Total Fwd Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,3,Total Backward Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,14,Flow Bytes/s,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,15,Flow Packets/s,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,16,Flow IAT Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,17,Flow IAT Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,18,Flow IAT Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,19,Flow IAT Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,20,Fwd IAT Total,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,22,Fwd IAT Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,23,Fwd IAT Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,24,Fwd IAT Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,25,Bwd IAT Total,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,27,Bwd IAT Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,28,Bwd IAT Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,29,Bwd IAT Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,32,Fwd URG Flags,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,33,Bwd URG Flags,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,34,Fwd Header Length,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,35,Bwd Header Length,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,36,Fwd Packets/s,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,37,Bwd Packets/s,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,38,Min Packet Length,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,39,Max Packet Length,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,40,Packet Length Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,41,Packet Length Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,42,Packet Length Variance,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,43,FIN Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,44,SYN Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,45,RST Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,46,PSH Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,47,ACK Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,48,URG Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,49,CWE Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,50,ECE Flag Count,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,51,Down/Up Ratio,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,52,Average Packet Size,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,55,Fwd Header Length,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,69,min_seg_size_forward,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,70,Active Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,71,Active Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,72,Active Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,73,Active Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,74,Idle Mean,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,75,Idle Std,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,76,Idle Max,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,77,Idle Min,True
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,78,Label,False
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,0,Destination Port,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,1,Flow Duration,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,2,Total Fwd Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,3,Total Backward Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,4,Total Length of Fwd Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,5,Total Length of Bwd Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,6,Fwd Packet Length Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,7,Fwd Packet Length Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,8,Fwd Packet Length Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,9,Fwd Packet Length Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,10,Bwd Packet Length Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,11,Bwd Packet Length Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,12,Bwd Packet Length Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,13,Bwd Packet Length Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,14,Flow Bytes/s,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,15,Flow Packets/s,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,16,Flow IAT Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,17,Flow IAT Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,18,Flow IAT Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,19,Flow IAT Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,20,Fwd IAT Total,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,21,Fwd IAT Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,22,Fwd IAT Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,23,Fwd IAT Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,24,Fwd IAT Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,25,Bwd IAT Total,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,26,Bwd IAT Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,27,Bwd IAT Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,28,Bwd IAT Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,29,Bwd IAT Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,30,Fwd PSH Flags,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,31,Bwd PSH Flags,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,32,Fwd URG Flags,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,33,Bwd URG Flags,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,34,Fwd Header Length,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,35,Bwd Header Length,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,36,Fwd Packets/s,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,37,Bwd Packets/s,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,38,Min Packet Length,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,39,Max Packet Length,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,40,Packet Length Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,41,Packet Length Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,42,Packet Length Variance,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,43,FIN Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,44,SYN Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,45,RST Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,46,PSH Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,47,ACK Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,48,URG Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,49,CWE Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,50,ECE Flag Count,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,51,Down/Up Ratio,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,52,Average Packet Size,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,53,Avg Fwd Segment Size,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,54,Avg Bwd Segment Size,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,55,Fwd Header Length,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,56,Fwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,57,Fwd Avg Packets/Bulk,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,58,Fwd Avg Bulk Rate,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,59,Bwd Avg Bytes/Bulk,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,60,Bwd Avg Packets/Bulk,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,61,Bwd Avg Bulk Rate,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,62,Subflow Fwd Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,63,Subflow Fwd Bytes,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,64,Subflow Bwd Packets,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,65,Subflow Bwd Bytes,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,66,Init_Win_bytes_forward,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,67,Init_Win_bytes_backward,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,68,act_data_pkt_fwd,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,69,min_seg_size_forward,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,70,Active Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,71,Active Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,72,Active Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,73,Active Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,74,Idle Mean,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,75,Idle Std,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,76,Idle Max,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,77,Idle Min,True
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,78,Label,False

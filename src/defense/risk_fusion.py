@@ -1,7 +1,53 @@
 """Risk fusion and source-validation calibration of (wu, wd, wv) and tau (Gap 2)."""
 
 import numpy as np
+from sklearn.metrics import average_precision_score, roc_auc_score
 from src.utils.leakage import DataSplit, require_source
+
+
+def aurc(correct: np.ndarray, risk: np.ndarray, tie: np.ndarray | None = None) -> float:
+    """Area under the risk-coverage curve; lower is better."""
+    correct = np.asarray(correct, dtype=bool)
+    risk = np.asarray(risk, dtype=float)
+    if len(correct) != len(risk):
+        raise ValueError("correct and risk must have the same length")
+    if len(correct) == 0:
+        raise ValueError("AURC requires at least one row")
+    if not np.isfinite(risk).all():
+        raise ValueError("risk must contain only finite values")
+    rng = np.random.default_rng(0)
+    tie = rng.random(len(risk)) if tie is None else np.asarray(tie, dtype=float)
+    order = np.lexsort((tie, risk))
+    error = (~correct).astype(float)
+    cumulative_error = np.cumsum(error[order])
+    coverage_error = cumulative_error / np.arange(1, len(error) + 1)
+    return float(coverage_error.mean())
+
+
+def risk_evaluation_metrics(
+    correct: np.ndarray,
+    risk: np.ndarray,
+    tie: np.ndarray | None = None,
+    capture_fraction: float = 0.20,
+) -> dict:
+    """AURC plus discrimination and highest-risk capture diagnostics."""
+    correct = np.asarray(correct, dtype=bool)
+    risk = np.asarray(risk, dtype=float)
+    error = (~correct).astype(int)
+    if len(np.unique(error)) < 2:
+        raise ValueError("Both prediction outcomes are required for error AUROC/AP")
+    rng = np.random.default_rng(0)
+    tie = rng.random(len(risk)) if tie is None else np.asarray(tie, dtype=float)
+    order = np.lexsort((tie, risk))
+    k = max(1, int(round(capture_fraction * len(error))))
+    captured = error[order[-k:]].sum() / max(error.sum(), 1)
+    return {
+        "aurc": aurc(correct, risk, tie),
+        "error_auc": float(roc_auc_score(error, risk)),
+        "error_ap": float(average_precision_score(error, risk)),
+        "highest_risk_error_capture": float(captured),
+        "risk_collapse": bool(np.ptp(risk) == 0),
+    }
 
 
 def selective_risk_at_coverage(

@@ -1,0 +1,36 @@
+2026-12-20T06:17:35.070187+00:00 Loading source cohort cic, seed 11.
+2026-12-20T06:18:46.573758+00:00 Selected cic/seed11: HistGradientBoosting_unweighted_platt, source selection recall=0.9369.
+2026-12-20T06:18:46.576006+00:00 Loading source cohort cic, seed 22.
+2026-12-20T06:19:54.520963+00:00 Selected cic/seed22: HistGradientBoosting_balanced_isotonic, source selection recall=0.9033.
+2026-12-20T06:19:54.520963+00:00 Loading source cohort cic, seed 42.
+2026-12-20T06:21:07.980938+00:00 Selected cic/seed42: ExtraTrees_balanced_platt, source selection recall=0.8647.
+2026-12-20T06:21:07.980938+00:00 Loading source cohort unsw, seed 11.
+2026-12-20T06:22:10.119258+00:00 Selected unsw/seed11: HistGradientBoosting_balanced_platt, source selection recall=0.8731.
+2026-12-20T06:22:10.121276+00:00 Loading source cohort unsw, seed 22.
+2026-12-20T06:23:09.785203+00:00 Selected unsw/seed22: HistGradientBoosting_unweighted_platt, source selection recall=0.8447.
+2026-12-20T06:23:09.785203+00:00 Loading source cohort unsw, seed 42.
+2026-12-20T06:24:09.296324+00:00 Selected unsw/seed42: HistGradientBoosting_unweighted_platt, source selection recall=0.8957.
+2026-12-20T06:24:09.296324+00:00 Loading source cohort ton, seed 11.
+2026-12-20T06:25:50.458189+00:00 Selected ton/seed11: HistGradientBoosting_unweighted_platt, source selection recall=0.9626.
+2026-12-20T06:25:50.458189+00:00 Loading source cohort ton, seed 22.
+2026-12-20T06:27:27.487957+00:00 Selected ton/seed22: HistGradientBoosting_unweighted_platt, source selection recall=0.9640.
+2026-12-20T06:27:27.495986+00:00 Loading source cohort ton, seed 42.
+2026-12-20T06:29:21.061753+00:00 Selected ton/seed42: HistGradientBoosting_unweighted_platt, source selection recall=0.9628.
+2026-12-20T06:29:46.035970+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E1/seed11.
+2026-12-20T06:29:58.062349+00:00 Evaluated frozen HistGradientBoosting_balanced_isotonic on E1/seed22.
+2026-12-20T06:30:27.681780+00:00 Evaluated frozen ExtraTrees_balanced_platt on E1/seed42.
+2026-12-20T06:30:40.700651+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E2/seed11.
+2026-12-20T06:30:50.932267+00:00 Evaluated frozen HistGradientBoosting_balanced_isotonic on E2/seed22.
+2026-12-20T06:31:01.150004+00:00 Evaluated frozen ExtraTrees_balanced_platt on E2/seed42.
+2026-12-20T06:31:08.616666+00:00 Evaluated frozen HistGradientBoosting_balanced_platt on E3/seed11.
+2026-12-20T06:31:17.355215+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E3/seed22.
+2026-12-20T06:31:28.301612+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E3/seed42.
+2026-12-20T06:31:41.216979+00:00 Evaluated frozen HistGradientBoosting_balanced_platt on E4/seed11.
+2026-12-20T06:31:49.680967+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E4/seed22.
+2026-12-20T06:32:02.660564+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E4/seed42.
+2026-12-20T06:32:12.104908+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E5/seed11.
+2026-12-20T06:32:22.873186+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E5/seed22.
+2026-12-20T06:32:37.977647+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E5/seed42.
+2026-12-20T06:32:44.148496+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E6/seed11.
+2026-12-20T06:32:49.039250+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E6/seed22.
+2026-12-20T06:32:53.775995+00:00 Evaluated frozen HistGradientBoosting_unweighted_platt on E6/seed42.

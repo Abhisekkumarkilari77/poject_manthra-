@@ -1,4 +1,4 @@
-"""Measure clean SHAP reliability and per-flow latency from sealed E1/E3 runs."""
+"""Measure SHAP reliability and per-flow latency for sealed E1-E6 runs."""
 
 import argparse
 import hashlib

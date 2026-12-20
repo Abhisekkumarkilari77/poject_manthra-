@@ -1,0 +1,7 @@
+member,label,status,protocol,rows
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,0,11
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,6,15942
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,consistent_duplicate,17,20925
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,unique,0,306
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,unique,6,289481
+Monday-WorkingHours.pcap_ISCX.csv,BENIGN,unique,17,203253

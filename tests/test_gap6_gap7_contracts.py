@@ -235,7 +235,7 @@ def h6_fixture():
         dict(experiment=e, seed=seed, strategy=method, data_mode="real", run_id=f"{e}-{seed}",
              flagged_ids_sha256="f" * 64, n_flagged=2, n_flagged_explained=2, n_flows=10,
              flagged_fidelity_gap=0.2, shap_time_s=cost, total_latency_ms_per_flow=cost)
-        for e in ("E1", "E3") for seed in (11, 22, 42)
+        for e in ("E1", "E2", "E3", "E4", "E5", "E6") for seed in (11, 22, 42)
         for method, cost in (("always_on", 10.), ("risk_triggered", 7.))
     ])
 

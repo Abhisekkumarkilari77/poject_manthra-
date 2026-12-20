@@ -1,0 +1,4 @@
+feature,CIC,UNSW,ToN,status,reason
+forward bytes,Total Length of Fwd Packets,sbytes,src_bytes / src_ip_bytes,D,Two ToN counters exist. Payload and header inclusion across exporters unresolved.
+backward bytes,Total Length of Bwd Packets,dbytes,dst_bytes / dst_ip_bytes,D,Layer and retransmission treatment unverified.
+mean size,Average Packet Size,smean / dmean,derived only,D,Direction and byte layer differ or remain unknown.

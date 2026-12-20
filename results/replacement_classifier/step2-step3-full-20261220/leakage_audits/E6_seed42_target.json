@@ -1,0 +1,13 @@
+{
+  "n_events": 1,
+  "violations": [],
+  "passed": true,
+  "events": [
+    {
+      "t": 1797748371.500198,
+      "event": "final_evaluation",
+      "split": "E6_target_seed42",
+      "role": "target_test"
+    }
+  ]
+}

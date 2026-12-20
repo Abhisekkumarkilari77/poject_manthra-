@@ -1,4 +1,4 @@
-"""Strict evidence-artifact completeness checker for supported E1/E3 runs."""
+"""Strict evidence-artifact completeness checker for supported E1-E6 runs."""
 
 import json
 import sys
@@ -10,13 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.evaluation.evidence_validator import run_all_validations
 
 
-SUPPORTED = {"E1", "E3"}
+SUPPORTED = {"E1", "E2", "E3", "E4", "E5", "E6"}
 SEEDS = {11, 22, 42}
 ATTACK_TYPES = {"transfer", "score", "label"}
 BUDGETS = {25, 50, 100, 250}
 SHAP_CONDITIONS = {"clean_source", "small_noise", "cross_benchmark", "valid_adversarial"}
 XAI_STRATEGIES = {"always_on", "risk_triggered", "event_triggered"}
-BLOCKED = {"E2", "E4", "E5", "E6"}
 
 
 def main() -> None:
@@ -39,12 +38,14 @@ def main() -> None:
         "results/tables/cross_benchmark_seed_metrics.csv",
         "results/tables/cross_benchmark_summary.csv",
         "results/tables/ablation_results.csv",
+        "results/tables/risk_evidence.csv",
         "results/tables/selective_results.csv",
         "results/tables/attack_results.csv",
         "results/tables/attack_validity.csv",
         "results/tables/attack_summary.csv",
         "results/tables/attack_seed_summary.csv",
         "results/tables/attack_flow_results.csv",
+        "results/tables/robustness_quality.csv",
         "results/tables/shap_reliability.csv",
         "results/tables/shap_reliability_summary.csv",
         "results/tables/shap_pair_counts.csv",
@@ -90,9 +91,9 @@ def main() -> None:
             ("shap", shap),
             ("xai", xai),
         ):
-            found_blocked = BLOCKED & set(df["experiment"].astype(str).unique())
-            if found_blocked:
-                errors.append(f"{name} table contains blocked experiments: {sorted(found_blocked)}")
+            unexpected = set(df["experiment"].astype(str).unique()) - SUPPORTED
+            if unexpected:
+                errors.append(f"{name} table contains unsupported experiments: {sorted(unexpected)}")
 
         for exp in SUPPORTED:
             for seed in SEEDS:
@@ -191,7 +192,7 @@ def main() -> None:
         for error in errors:
             print(f"- {error}")
         raise SystemExit(1)
-    print("All required E1/E3 evidence artifacts are complete.")
+    print("All required E1-E6 evidence artifacts are complete.")
 
 
 if __name__ == "__main__":
