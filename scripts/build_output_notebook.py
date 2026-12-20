@@ -106,37 +106,32 @@ def main() -> None:
             "show_md('### `F_COMMON_V2` (14 Harmonized CSV Features) Feasibility')\n"
             "show_df(fc[['experiment','model','balanced_accuracy','attack_recall','fpr','roc_auc','gate_pass']].round(4))\n"
             "v11 = pd.read_csv(ROOT / 'results/gap1_v11_optimized/screening/gap1_v11_screening_results.csv')\n"
-            "v11_eff = pd.read_csv(ROOT / 'results/gap1_v11_optimized/efficiency/training_and_inference_efficiency.csv')\n"
-            "show_md('### Gap 1 V11 (`F01`–`F05` Screening & Computational Efficiency)')\n"
+            "show_md('### Gap 1 V11 Screening (`F01`–`F05` × 3 Models)')\n"
             "show_df(v11.groupby(['config','model'], as_index=False)[['balanced_accuracy','attack_recall','fpr','roc_auc']].mean().round(4))\n"
-            "show_df(v11_eff.groupby('model', as_index=False)[['fit_time_s','throughput_flows_per_s','peak_mem_mb','model_bytes']].mean().round(2))\n"
-            "adv_s = pd.read_csv(ROOT / 'results/advanced_v7/protocol_S_results.csv')\n"
-            "adv_u = pd.read_csv(ROOT / 'results/advanced_v7/protocol_U_results.csv')\n"
-            "show_md('### Advanced V7 (`Protocol S` Source-Only & `Protocol U` CORAL + EM)')\n"
-            "show_df(adv_s.groupby(['experiment','source_fpr_cap'], as_index=False)[['balanced_accuracy','attack_recall','fpr','roc_auc']].mean().round(4))\n"
-            "show_df(adv_u.groupby(['experiment','source_fpr_cap'], as_index=False)[['balanced_accuracy','attack_recall','fpr','roc_auc']].mean().round(4))",
+            "gdro = pd.read_csv(ROOT / 'results/uniform_resolution/protocol_s/protocol_experts_groupdro_results.csv')\n"
+            "show_md('### Phases 5–7: Protocol Experts & GroupDRO (`F_COMMON_V3C`, 18 Runs)')\n"
+            "show_df(gdro.groupby(['model','source_fpr_cap'], as_index=False)[['balanced_accuracy','attack_recall','fpr','roc_auc','gate_pass']].mean().round(4))",
             {},
         ),
-        _md("## 3. Gap 2 — Three-Signal Risk Fusion, `V_soft`, & `V_pca + I2` Residual Fusion"),
+        _md("## 3. Gap 2 — Three-Signal Risk Fusion & `V_soft` Ablation"),
         _rich_cell(
             "g2 = pd.read_csv(ROOT / 'results/unified/gap2/v_soft_ablation_18runs.csv')\n"
-            "show_md('### `V_soft` 18-Run Mean AURC, Error-Detection AUROC, and Collapse Rate')\n"
+            "show_md('### Mean AURC, Error-Detection AUROC, and Collapse Rate Across 18 Runs')\n"
             "show_df(g2.groupby('method', as_index=False)[['aurc','error_auroc','collapsed']].mean().round(4))\n"
-            "g2_imp = pd.read_csv(ROOT / 'results/hybrid_gaps/gap2/gap2_improved_ablation.csv')\n"
-            "show_md('### Improved `D + Rank-2 V_pca` (`I2: +7.76%` Relative Gain vs. `D_only`)')\n"
-            "show_df(g2_imp.groupby('config', as_index=False)[['aurc','rel_gain_vs_d_pct','error_auroc','collapsed']].mean().round(4))\n"
             "show_md('### Paired Bootstrap 95% CI & Holm-Adjusted Wilcoxon Tests')\n"
-            "show_df(pd.read_csv(ROOT / 'results/hybrid_gaps/gap2/gap2_improved_stats.csv').round(4))",
+            "show_df(pd.read_csv(ROOT / 'results/unified/gap2/v_soft_stats.csv').round(4))\n"
+            "show_md('### Improved Gap 2: Rank-1/2 `V_pca` + Source-Weighted `D + V_pca` (`I2: +7.76%` Gain)')\n"
+            "g2_imp = pd.read_csv(ROOT / 'results/hybrid_gaps/gap2/gap2_improved_ablation.csv')\n"
+            "show_df(g2_imp.groupby('config', as_index=False)[['aurc','rel_gain_vs_d_pct','error_auroc','collapsed']].mean().round(4))",
             {},
         ),
-        _md("## 4. Gap 3 — Selective Prediction (`P6` & Exact Conformal/Pareto `P_I2_Pareto`)"),
+        _md("## 4. Gap 3 — Selective Prediction (`80%` & `95%` Target Coverage)"),
         _rich_cell(
             "g3 = pd.read_csv(ROOT / 'results/unified/gap3/selective_v_soft_18runs.csv')\n"
             "show_md('### Selective Policies (`P1`, `P3`, `P5`, `P6 Class-Conditional V_soft`)')\n"
             "show_df(g3.groupby(['target_coverage','policy'], as_index=False)[['coverage','auto_recall','accepted_recall','accepted_fpr','auto_recall_loss']].mean().round(4))\n"
-            "g3_par = pd.read_csv(ROOT / 'results/hybrid_gaps/gap3/per_run_metrics.csv')\n"
-            "show_md('### Split Conformal + Exact Discrete Pareto (`P_I2_Pareto`: `18/18` Zero Recall Loss)')\n"
-            "show_df(g3_par.groupby(['target_coverage','policy'], as_index=False)[['coverage','accepted_fpr','auto_recall','auto_recall_loss','passes_fpr_cap','passes_zero_recall_loss']].mean().round(4))",
+            "show_md('### Gap 3: Split Conformal + Exact Discrete Pareto (`P_I2_Pareto`: `0.0000` Recall Loss)')\n"
+            "show_df(pd.read_csv(ROOT / 'results/hybrid_gaps/gap3/gate_results.csv').round(4))",
             {},
         ),
         _md("## 5. Gap 4 — Measurement Robustness (Mild Noise Paired 95% CI)"),
@@ -146,15 +141,14 @@ def main() -> None:
             "show_df(g4[['experiment','seed','matched_pairs','balanced_loss','balanced_loss_ci95_upper','recall_loss_ci95_upper','fpr_gain_ci95_upper']].round(4))",
             {},
         ),
-        _md("## 6. Gap 5 — SHAP Reliability (`500` Pairs/Run + Mixed-Class Normalized Fidelity `X3`)"),
+        _md("## 6. Gap 5 — SHAP Reliability (`500` Valid Adversarial Pairs/Run = `9,000` Total)"),
         _rich_cell(
             "g5 = pd.read_csv(ROOT / 'results/root_cause_fix/gap5/gap5_500_reliability.csv')\n"
             "show_md('### 500-Pair Path-Dependent TreeSHAP Additivity, Randomisation & Stability Across 18 Runs')\n"
             "show_df(g5[['experiment','seed','n_pairs','additivity_rmse','model_randomisation_cosine','stability_cosine','correct_mean','incorrect_mean']].round(6))\n"
-            "g5_mix = pd.read_csv(ROOT / 'results/hybrid_gaps/gap5/extension_results.csv')\n"
-            "show_md('### Mixed `250 Benign + 250 Attack` Cohort (`18/18` Defined, Normalized `X3`)')\n"
-            "show_df(g5_mix[['experiment','seed','n_benign','n_attack','x1_mixed_orig_sep','x3_mixed_norm_sep','additivity_rmse','rand_cosine']].round(6))\n"
-            "show_img('results/unified/figures/shap_additivity_precision_ablation.png', 'SHAP Additivity Precision Ablation')",
+            "show_img('results/unified/figures/shap_additivity_precision_ablation.png', 'SHAP Additivity Precision Ablation')\n"
+            "show_md('### Gap 5 Mixed-Class (`250 Benign + 250 Attack`) & Normalized Fidelity (`18/18` Defined)')\n"
+            "show_df(pd.read_csv(ROOT / 'results/hybrid_gaps/gap5/extension_results.csv').round(6))",
             {},
         ),
         _md("## 7. Gaps 6, 7 & 8 — XAI Cost, Leakage Audits & Feature Compatibility"),
