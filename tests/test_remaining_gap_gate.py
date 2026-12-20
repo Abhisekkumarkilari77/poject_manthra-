@@ -97,6 +97,8 @@ def test_gap3_checks_frozen_policy_matrix_at_each_direction_and_coverage():
     })
     assert result["status"] == "filled"
     assert result["coverage_gates_passed"] == [True, True]
+    inconsistent = pd.DataFrame(rows).assign(accepted_tp=1, total_attacks=10)
+    assert evaluate_gap3(inconsistent, {})["reason"] == "inconsistent automatic recall counts"
 
 
 def test_gap5_requires_complete_independent_pair_and_reliability_matrices():
@@ -125,6 +127,10 @@ def test_gap5_requires_complete_independent_pair_and_reliability_matrices():
     })
     assert result["status"] == "filled"
 
+    wrong_counts = pd.DataFrame(reliability).assign(n_correct=400, n_incorrect=101)
+    assert evaluate_gap5(pd.DataFrame(pairs), wrong_counts, {
+        "required_conditions": list(conditions),
+    })["reason"] == "SHAP correctness counts disagree with pairs"
     pairs.pop()
     assert evaluate_gap5(pd.DataFrame(pairs), pd.DataFrame(reliability), {
         "required_conditions": list(conditions),

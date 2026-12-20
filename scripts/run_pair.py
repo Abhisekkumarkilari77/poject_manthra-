@@ -833,7 +833,6 @@ def evaluate_target_pair(
                 "source": src,
                 "target": tgt,
                 "seed": seed,
-                "auto_recall": main_row["attack_recall"],
             })
 
         if make_plots:

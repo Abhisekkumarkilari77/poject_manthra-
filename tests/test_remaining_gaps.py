@@ -4,6 +4,7 @@ import pytest
 from src.attacks.attack_evaluation import paired_robustness_metrics
 from src.defense.risk_fusion import aurc, risk_evaluation_metrics
 from src.defense.selective_gate import evaluate_selective_policy
+from src.evaluation.remaining_replay import diagnostics, quality
 from src.explainability.reliability import (
     explanation_reliability_by_correctness,
     model_randomisation_cosine,
@@ -35,7 +36,27 @@ def test_selective_policy_freezes_source_threshold_and_enforces_limits():
         minimum_coverage=0.5, maximum_fpr=0.5,
     )
     assert result["coverage"] == 0.75
+    assert result["auto_recall"] == 0.5
+    assert result["attack_recall_accepted"] == 1
+    assert result["inspection_rate"] == 0.25
     assert result["feasible"]
+
+
+def test_target_diagnostics_distinguish_rank_and_quantile_ties():
+    y = np.ones(10, dtype=int)
+    d = dict(p=np.ones(10), R=np.zeros(10), hard_invalid=np.zeros(10, dtype=bool))
+    fixed, adaptive = diagnostics(y, d, .5, 11)
+    assert fixed["mode"] == "fixed_80" and fixed["auto_recall"] == .8
+    assert adaptive["mode"] == "adaptive_q80" and adaptive["auto_recall"] == 1
+
+
+def test_quality_rejects_duplicate_pairs_and_exports_bounds():
+    y = np.array([0, 0, 1, 1])
+    with pytest.raises(ValueError, match="distinct"):
+        quality(y, y, y, [1, 2, 3, 3])
+    row = quality(y, 1 - y, y, np.arange(4))
+    for key in ["balanced_loss", "recall_loss", "fpr_gain"]:
+        assert row[key] == row[key + "_ci95_upper"] == 1
 
 
 def test_paired_robustness_reports_prediction_consistency_and_loss():

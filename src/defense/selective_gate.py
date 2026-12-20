@@ -67,6 +67,8 @@ def evaluate_selective(
             raise ValueError(f"Duplicate acceptance mask: {mask_id}")
         masks[mask_id] = accept.copy()
     cov = float(accept.mean())
+    attacks = int((y == 1).sum())
+    accepted_tp = int((accept & (yhat == 1) & (y == 1)).sum())
 
     fp_all = int(((yhat == 1) & (y == 0)).sum())
     tn_all = int(((yhat == 0) & (y == 0)).sum())
@@ -90,6 +92,10 @@ def evaluate_selective(
         **({"mask_id": mask_id} if masks is not None else {}),
         "risk_status": "defined" if accept.any() else "undefined_zero_accepted",
         "coverage": cov,
+        "auto_recall": accepted_tp / attacks if attacks else float("nan"),
+        "accepted_tp": accepted_tp,
+        "total_attacks": attacks,
+        "inspection_rate": float((~accept).mean()),
         "selective_risk": sel_risk,
         "fpr_accepted": fpr_acc,
         "fpr_all": fpr_all,

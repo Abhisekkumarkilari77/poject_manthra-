@@ -132,7 +132,41 @@ Gap 5 is complete only when:
 
 ## Executable release command
 
-First generate the real all-direction evidence using the frozen seeds:
+### Single-command frozen replay
+
+```powershell
+python -B scripts/evaluate_remaining_gaps.py --replay
+```
+
+This reads the sealed E1/E3 runs, V3 Gap 1 checkpoints and parquet caches,
+and the archived six-direction Gap 4 flow table. Outputs go under
+`results/tables/remaining_gaps/`. Running without arguments checks these
+tables once present. Use `--tables results/tables` to check the older release.
+
+- Gap 2 checks exact duplicate feature groups across four source partitions.
+  This cannot establish device/session independence. AURC uses eligible rows
+  and seeded tie breaking. The configured A8 control stays in the gate.
+  Group-weighted logistic regression is an additional source-fitted comparator.
+- Gap 3 uses the gate's `source_calibrated` name for frozen policies.
+  Automatic recall counts accepted true positives over all attacks.
+  The separate target diagnostics use exact rank with seeded tie breaking
+  and the inclusive 80th percentile. Ties can raise quantile coverage.
+- Gap 4 measures 5% Gaussian duration noise with rates recomputed, retaining
+  changed valid target pairs. Class-stratified paired resampling uses 2,000
+  draws and the 97.5th percentile. This assesses measurement noise only.
+- Gap 5 pairs each original input with its top-three-feature deletion for
+  fidelity (absolute change in raw forest attack probability). Conditions
+  use source final validation, noisy target, clean target and the first
+  archived valid variant per target flow ID. Counts are distinct within
+  each condition. Interventional TreeSHAP uses eight seeded training rows
+  and the same background after shuffling leaf values within each tree.
+  This is a separate replay from the historical 200-background study.
+  Additivity compares attributions with raw forest probabilities. Correctness
+  uses calibrated decisions. An absent correctness class has an undefined mean.
+
+### Full training workflow
+
+To generate new real all-direction evidence using the frozen seeds:
 
 ```powershell
 python -B scripts/run_gap_evidence.py --experiments E1 E2 E3 E4 E5 E6 --seeds 11 22 42
@@ -145,7 +179,7 @@ audit before any ToN real-data run. It never uses the truncated raw archive.
 After the evidence tables have been generated, run:
 
 ```powershell
-python -B scripts/evaluate_remaining_gaps.py
+python -B scripts/evaluate_remaining_gaps.py --tables results/tables
 ```
 
 The command writes both machine-readable JSON and a CSV status table:

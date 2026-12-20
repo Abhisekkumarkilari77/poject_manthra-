@@ -126,5 +126,6 @@ def iter_all_18_bundles():
                     X_src, y_src, FEATURES_6, [], seed=seed, train_size=0.6, cal_size=0.1, sel_size=0.1
                 )
                 test = DataSplit(tgt_name, "target_test", pre.transform(X_tgt), y_tgt, X_tgt)
-                bundle = {"system": system, "s_train": s_train, "s_val": s_sel, "s_fval": s_fval}
+                bundle = {"system": system, "s_train": s_train, "s_cal": s_cal,
+                          "s_val": s_sel, "s_fval": s_fval}
                 yield exp, src_name, tgt_name, seed, bundle, test

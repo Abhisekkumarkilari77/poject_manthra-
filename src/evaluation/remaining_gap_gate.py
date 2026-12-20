@@ -168,6 +168,13 @@ def evaluate_gap3(
     real_issue = _real_evidence(policy_rows)
     if real_issue:
         return {"gap": 3, "status": "blocked", "reason": real_issue}
+    if {"accepted_tp", "total_attacks"} <= set(policy_rows):
+        tp = pd.to_numeric(policy_rows.accepted_tp, errors="coerce")
+        attacks = pd.to_numeric(policy_rows.total_attacks, errors="coerce")
+        reported = pd.to_numeric(policy_rows.auto_recall, errors="coerce")
+        if (not attacks.gt(0).all() or not tp.between(0, attacks).all()
+                or not np.allclose(tp / attacks, reported, rtol=1e-10, atol=1e-12)):
+            return {"gap": 3, "status": "blocked", "reason": "inconsistent automatic recall counts"}
 
     method_cfg = config.get("methods", {})
     automatic_name = method_cfg.get("automatic", "rf_no_abstention")
@@ -294,6 +301,7 @@ def evaluate_gap4(
         return {"gap": 4, "status": "blocked", "reason": "no valid perturbation evidence"}
 
     metric_values = valid[[
+        "balanced_loss", "recall_loss", "fpr_gain",
         "balanced_loss_ci95_upper", "recall_loss_ci95_upper", "fpr_gain_ci95_upper"
     ]].apply(
         pd.to_numeric, errors="coerce"
@@ -365,7 +373,7 @@ def evaluate_gap5(
             or len(rel_keys) != len(set(rel_keys)) or set(rel_keys) != expected):
         return {"gap": 5, "status": "blocked",
                 "reason": "incomplete or duplicated direction/seed/condition matrix"}
-    identity = ["run_id", "model_hash", "feature_mapping_hash"]
+    identity = ["run_id", "model_hash", "feature_mapping_hash", "leakage_audit_sha256"]
     aligned = pair_rows[["experiment", "seed", "condition", *identity]].merge(
         reliability_rows[["experiment", "seed", "condition", *identity]],
         on=["experiment", "seed", "condition"], suffixes=("_pair", "_reliability"),
@@ -376,6 +384,18 @@ def evaluate_gap5(
         return {"gap": 5, "status": "blocked", "reason": "pair/reliability lineage mismatch"}
     pair_rows = pair_rows.copy()
     pair_counts = pd.to_numeric(pair_rows["independent_pairs"], errors="coerce")
+    matched = pd.to_numeric(pair_rows["matched_pairs"], errors="coerce")
+    if not pair_counts.between(0, matched).all():
+        return {"gap": 5, "status": "blocked", "reason": "invalid independent pair count"}
+    if {"n_correct", "n_incorrect"} <= set(reliability_rows):
+        keys = ["experiment", "seed", "condition"]
+        classes = reliability_rows.set_index(keys)[["n_correct", "n_incorrect"]].apply(
+            pd.to_numeric, errors="coerce"
+        )
+        expected_counts = pair_rows.assign(matched=matched).set_index(keys).matched
+        if (not classes.ge(0).all().all()
+                or not classes.sum(axis=1).eq(expected_counts.reindex(classes.index)).all()):
+            return {"gap": 5, "status": "blocked", "reason": "SHAP correctness counts disagree with pairs"}
     counts = pair_rows.assign(usable_pairs=pair_counts).groupby("condition")["usable_pairs"].min()
     minimum = int(
         config["minimum_independent_pairs_per_condition"]
