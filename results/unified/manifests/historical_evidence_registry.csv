@@ -1,0 +1,8 @@
+artifact_root,exists,file_count
+results/v3,True,2372
+results/v8,True,149
+results/v9,True,27
+results/v10,True,4
+results/foundation,True,210
+results/replacement_classifier,True,133
+results/tables/remaining_gaps,True,6

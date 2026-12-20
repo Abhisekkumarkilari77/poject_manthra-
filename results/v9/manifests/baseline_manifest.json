@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-12-20T08:23:15.617705+00:00",
+  "git_commit": "429f0022f95580c2e2bbba60398a518197976c77",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "directions": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "seeds": [
+    11,
+    22,
+    42
+  ],
+  "baseline_files": [
+    {
+      "source": "results/reports/remaining_gaps_status.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps_status.csv",
+      "sha256": "a74f1cc546e21738f3ea4c202ad8d40743d13de83be9f238d2f1500148fc668f",
+      "bytes": 917
+    },
+    {
+      "source": "results/reports/remaining_gaps_status.json",
+      "dest": "results\\v9\\baseline\\remaining_gaps_status.json",
+      "sha256": "95bda973b07a15ef83a1f563b7cb1c702b7f6c1caa560e020ac726fa2f979925",
+      "bytes": 2760
+    },
+    {
+      "source": "configs/remaining_gaps.yaml",
+      "dest": "results\\v9\\baseline\\remaining_gaps.yaml",
+      "sha256": "b82f6460448bbaa4bc4d334610555de9deb95f13af1881dfee41abca540845e2",
+      "bytes": 1524
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\risk_evidence.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\risk_evidence.csv",
+      "sha256": "85273e7a9c16429a8f968d29b5ab54714d7c032f65529f2253f739810064d664",
+      "bytes": 61964
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\robustness_quality.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\robustness_quality.csv",
+      "sha256": "e81b22950ab2efcce8719e0e73a84eeadc1ec8f3dc24748ba601db9991f69364",
+      "bytes": 7512
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\selective_results.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\selective_results.csv",
+      "sha256": "1865a7b0749a8783d2a7678e1f12420c00c053062c22326edf98e4e451ba1173",
+      "bytes": 44714
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\shap_pair_counts.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\shap_pair_counts.csv",
+      "sha256": "8b619feb15c465f23b3edc9865d59779c99e7e5d43451321e0d87947a1128c54",
+      "bytes": 23593
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\shap_reliability.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\shap_reliability.csv",
+      "sha256": "2ab8a32bba326c16aa8fb0d8a62413ef61f1a7b225fc3b16e04ceabf29d260ef",
+      "bytes": 32397
+    },
+    {
+      "source": "results\\tables\\remaining_gaps\\target_diagnostics.csv",
+      "dest": "results\\v9\\baseline\\remaining_gaps\\target_diagnostics.csv",
+      "sha256": "a1176e212acf12cf7772e95876f4ffe97d1b8ed3c4bf93df6ed95ff93785f60b",
+      "bytes": 17255
+    }
+  ]
+}

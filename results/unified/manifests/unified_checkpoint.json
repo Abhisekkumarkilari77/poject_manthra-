@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "unified_config_sha256": "948cbc137486cda5b2798ee9c6484eaaa923a3d88370dee9859d60fe1b240253",
+    "v9_config_sha256": "1613276c7ddd8ed5fb574fe5b9fa0f3f5a8a92559edf3bfe8632995978aee53e",
+    "code_sha256": "403c9112bca2b65c678711def548610d5d114c2515d5dadcadb79bc8dc27cbd3",
+    "track": "a"
+  },
+  "results": {
+    "gap1": {
+      "gap": 1,
+      "name": "Cross-domain generalisation",
+      "status": "not_supported",
+      "key_metric": "gate_passes=0/36 (0.0%)"
+    },
+    "gap2": {
+      "gap": 2,
+      "name": "Three-signal risk fusion",
+      "status": "not_supported",
+      "key_metric": "mean_gain=-14.12%, req=10%, fusion_collapsed=0, A3_V_collapsed=18"
+    },
+    "gap3": {
+      "gap": 3,
+      "name": "Selective prediction",
+      "status": "not_supported",
+      "key_metric": "cov=0.80:max_fpr=93.5%(>10%:16/36); cov=0.95:max_fpr=65.2%(>15%:8/36)"
+    },
+    "gap4": {
+      "gap": 4,
+      "name": "Measurement robustness (mild noise)",
+      "status": "passed",
+      "key_metric": "bal_ci=0.0215, rec_ci=0.0430, fpr_ci=0.0455"
+    },
+    "gap5": {
+      "gap": 5,
+      "name": "SHAP reliability",
+      "status": "not_supported",
+      "key_metric": "add_fail=34/72, rand_fail=1/72, sep_pass=8/18, min_pairs=200/500"
+    },
+    "gap6": {
+      "gap": 6,
+      "name": "Risk-triggered XAI cost (historical)",
+      "status": "passed",
+      "key_metric": "shap_mean=82.18%, min=12.22%, fid_diff=0.0000, p_holm_run18=1.144e-05"
+    },
+    "gap7": {
+      "gap": 7,
+      "name": "Leakage prevention",
+      "status": "passed",
+      "key_metric": "leakage_audits=27/27 passed, violations=0"
+    },
+    "gap8": {
+      "gap": 8,
+      "name": "Feature semantic compatibility (3 original datasets)",
+      "status": "passed",
+      "key_metric": "archives=4/4 present, F6 verified, 6 candidate mappings"
+    }
+  }
+}

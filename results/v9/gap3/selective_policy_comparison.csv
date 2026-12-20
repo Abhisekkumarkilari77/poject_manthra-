@@ -1,0 +1,4 @@
+mode,target_coverage,mean_auto_recall,n_runs
+automatic,1.0,0.12213332843586862,18
+source_calibrated,0.8,0.09644656399584224,36
+source_calibrated,0.95,0.1192168722965101,36

@@ -1,0 +1,9 @@
+gap,topic,v9_status,next_action
+1,Cross-domain generalisation,historical_evidence,Track B NetFlow v2 datasets needed
+2,Three-signal risk fusion,not_filled,Redesign V(x) soft consistency; current V collapses
+3,Selective prediction,not_filled,Improve E3 base classifier recall
+4,Measurement robustness,filled_mild_noise,Preserve & revalidate on Track B
+5,SHAP reliability,fix_applied_pending_replay,RFShap switched to float64; replay 72 conditions
+6,XAI computational cost,historical_supported,Revalidate on updated system
+7,Leakage prevention,historical_supported,Maintain 4-way source isolation
+8,Feature compatibility,historical_evidence,Expand features via Track B

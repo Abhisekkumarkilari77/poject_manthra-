@@ -1,0 +1,9 @@
+gap,name,status,key_metric,source_file
+1,Cross-domain generalisation,addressed_negative_transfer,Track A 0/36 gate passes; Track B datasets present: 0/3,results/replacement_classifier/step2-step3-full-20261220/metrics/target_summary.csv
+2,Three-signal risk fusion,not_supported,"best_mean_gain=-14.12%, A3_V_collapsed=18",results/v9/gap2/risk_fusion_summary.csv
+3,Selective prediction,not_supported,"rows=90, E3_mean_auto_recall=0.0026",results/v9/gap3/selective_policy_summary.csv
+4,Measurement robustness (mild noise),passed_mild_noise,"bal_ci=0.0215, rec_ci=0.0430, fpr_ci=0.0455",results/v9/gap4/robustness_quality_preserved.csv
+5,SHAP reliability,not_supported,"additivity_fail=34/72 (max=0.0377), rand_fail=1/72 (max=0.5042), sep_pass=8/18, min_pairs=200",results/v9/gap5/shap_reliability_diagnostics.csv
+6,Risk-triggered XAI cost,supported_historical,82.18% mean SHAP saving (0.0 fidelity diff),results/v3/gap6/GAP6_V3_REPORT.md
+7,Leakage prevention,supported,"4-way 60/10/10/20 splits, 0 leakage violations",results/foundation/manifests/protected_files.csv
+8,Feature semantic compatibility,restricted_track_a,6 shared Track A features; Track B pending,results/v9/datasets/track_b_status.json

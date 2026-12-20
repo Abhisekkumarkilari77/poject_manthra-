@@ -1,0 +1,9 @@
+{
+  "track_b_expected": [
+    "NF-UNSW-NB15-v2",
+    "NF-ToN-IoT-v2",
+    "NF-CSE-CIC-IDS2018-v2"
+  ],
+  "track_b_present": [],
+  "ready": false
+}

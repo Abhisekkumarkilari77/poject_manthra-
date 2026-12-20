@@ -1,0 +1,9 @@
+{
+  "config_path": "configs\\v9_config.yaml",
+  "config_sha256": "d48a5a2e1e36fea133710e51d7229f0c9cd979bbf64f75f6727767c828071677",
+  "track_b_discovered": {
+    "unsw": null,
+    "ton": null,
+    "cic": null
+  }
+}

@@ -1,0 +1,5 @@
+gap,status,improvement_fraction,paired_improvement_ci95_lower,direction_improvements,control_aurc,fusion_aurc,risk_collapse,coverage_gates_passed,accepted_recall_gain_ci95_lower,max_balanced_loss,max_recall_loss,max_fpr_increase,condition_counts,condition_ok,additivity_ok,randomisation_ok,correct_incorrect_reported
+2,not_filled,-0.14121528055950586,-0.2685904886042076,"{'E1': -0.018894625663321136, 'E2': -0.0943422647061568, 'E3': -0.3362201492591827, 'E4': -0.000815262595799449, 'E5': -0.3919805682636653, 'E6': -0.0050388128689099415}",0.5508373028443843,0.5998394126232196,False,,,,,,,,,,
+3,not_filled,,,,,,,"[False, False]","[-0.2837446834683506, -0.11899808467673129]",,,,,,,,
+4,filled,,,,,,,,,0.021505376344086058,0.04301075268817206,0.04545454545454547,,,,,
+5,not_filled,,,,,,,,,,,,"{'clean_source': 500, 'cross_benchmark': 500, 'small_noise': 500, 'valid_adversarial': 200}",False,False,False,False

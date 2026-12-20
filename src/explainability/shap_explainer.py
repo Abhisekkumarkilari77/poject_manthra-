@@ -38,12 +38,14 @@ class RFShap:
         max_bg: int = 200,
         seed: int = 42,
         feature_names: list[str] | None = None,
+        dtype=np.float64,
     ):
         if not _SHAP:
             raise ImportError("The 'shap' package is required for RFShap.")
 
         rng = np.random.default_rng(seed)
-        bg_arr = np.asarray(background, dtype=np.float32)
+        self.dtype = np.dtype(dtype)
+        bg_arr = np.asarray(background, dtype=self.dtype)
         idx = rng.choice(len(bg_arr), min(max_bg, len(bg_arr)), replace=False)
         self.rf = rf
         self.bg = bg_arr[idx]
@@ -64,7 +66,7 @@ class RFShap:
         if not np.array_equal(self.exp.data, self.bg):
             raise ValueError("TreeSHAP background differs from the recorded sample")
 
-    def phi(self, X) -> np.ndarray:
+    def phi(self, X, check_additivity: bool = False) -> np.ndarray:
         """Compute SHAP attributions of shape (n_samples, n_features) for Attack class.
 
         Validates:
@@ -72,7 +74,7 @@ class RFShap:
         - No NaN or Inf in output.
         - Correct class dimension selected.
         """
-        arr = np.asarray(X, dtype=np.float32)
+        arr = np.asarray(X, dtype=self.dtype)
 
         if arr.ndim == 1:
             arr = arr.reshape(1, -1)
@@ -82,7 +84,7 @@ class RFShap:
                 f"Feature count mismatch: expected {self.n_features}, got {arr.shape[1]}"
             )
 
-        sv = self.exp.shap_values(arr, check_additivity=False)
+        sv = self.exp.shap_values(arr, check_additivity=check_additivity)
 
         # Select Attack class (class 1) attributions
         if isinstance(sv, list):
@@ -90,7 +92,7 @@ class RFShap:
         elif sv.ndim == 3:
             sv = sv[:, :, 1]
 
-        result = np.asarray(sv, dtype=np.float32)
+        result = np.asarray(sv, dtype=self.dtype)
 
         # Guard: no NaN or Inf
         if not np.isfinite(result).all():
@@ -101,6 +103,23 @@ class RFShap:
             )
 
         return result
+
+    def additivity_report(self, X) -> dict[str, float]:
+        """Measure raw TreeSHAP additivity error without modifying attributions."""
+        arr = np.asarray(X, dtype=self.dtype)
+        if arr.ndim == 1:
+            arr = arr.reshape(1, -1)
+        vals = self.phi(arr, check_additivity=False)
+        ev = np.asarray(self.exp.expected_value, dtype=np.float64)
+        base = float(ev[1] if ev.size > 1 else ev.reshape(-1)[0])
+        preds = np.asarray(self.rf.predict_proba(arr), dtype=np.float64)[:, 1]
+        reconstructed = base + np.sum(np.asarray(vals, dtype=np.float64), axis=1)
+        abs_err = np.abs(preds - reconstructed)
+        return {
+            "additivity_mean_error": float(np.mean(abs_err)),
+            "additivity_max_error": float(np.max(abs_err)),
+            "additivity_rmse": float(np.sqrt(np.mean((preds - reconstructed) ** 2))),
+        }
 
     def phi_safe(self, X) -> tuple[np.ndarray | None, str]:
         """Like phi() but returns (None, error_message) instead of raising."""
