@@ -1,6 +1,6 @@
 # QACS_IDS_UNIFIED — Final Status Report
 
-- Inventory: `{'inventory': 135, 'datasets': 9, 'historical_roots': 7}`
+- Inventory: `{'inventory': 145, 'datasets': 9, 'historical_roots': 7}`
 - Track selected: `a`
 
 | Gap | Research Area | Status | Verified Metric |
