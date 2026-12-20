@@ -1,0 +1,71 @@
+{
+  "root": "Data_sets",
+  "families": {
+    "CIC-IDS2017": {
+      "archives": [
+        {
+          "name": "CIC-IDS2017.zip",
+          "exists": true,
+          "bytes": 235102953,
+          "sha256": "skipped_fast_mode",
+          "total_members": 9,
+          "pcap_count": 0,
+          "sample_pcaps": []
+        },
+        {
+          "name": "GeneratedLabelledFlows.zip",
+          "exists": true,
+          "bytes": 283876488,
+          "sha256": "skipped_fast_mode",
+          "total_members": 9,
+          "pcap_count": 0,
+          "sample_pcaps": []
+        }
+      ],
+      "original_pcap_dir_files": [],
+      "gate_a_status": "blocked_missing_capture"
+    },
+    "UNSW-NB15": {
+      "archives": [
+        {
+          "name": "UNSW-NB15.zip",
+          "exists": true,
+          "bytes": 20615186474,
+          "sha256": "skipped_fast_mode",
+          "total_members": 739,
+          "pcap_count": 1,
+          "sample_pcaps": [
+            "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/1.pcap"
+          ]
+        }
+      ],
+      "original_pcap_dir_files": [],
+      "gate_a_status": "ready"
+    },
+    "ToN-IoT": {
+      "archives": [
+        {
+          "name": "ToN-IoT-Processed-Network.zip",
+          "exists": true,
+          "bytes": 3372481236,
+          "sha256": "skipped_fast_mode",
+          "total_members": 23,
+          "pcap_count": 0,
+          "sample_pcaps": []
+        },
+        {
+          "name": "TON-IOT.zip",
+          "exists": true,
+          "bytes": 12235189771,
+          "sha256": "skipped_fast_mode",
+          "total_members": 394,
+          "pcap_count": 0,
+          "sample_pcaps": []
+        }
+      ],
+      "original_pcap_dir_files": [],
+      "gate_a_status": "blocked_missing_capture"
+    }
+  },
+  "nfstream_installed": false
+}
