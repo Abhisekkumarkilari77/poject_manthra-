@@ -67,5 +67,5 @@
       "gate_a_status": "blocked_missing_capture"
     }
   },
-  "nfstream_installed": false
+  "nfstream_installed": true
 }

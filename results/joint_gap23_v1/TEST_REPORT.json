@@ -1,0 +1,6 @@
+{
+  "ran": true,
+  "returncode": 0,
+  "stdout": ".....                                                                    [100%]\n============================== warnings summary ===============================\ntests/test_joint_gap23.py::test_multiview_consistency_finite_and_bounded\n  C:\\Users\\abhis\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\sklearn\\neural_network\\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (150) reached and the optimization hasn't converged yet.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n5 passed, 1 warning in 9.13s\n",
+  "stderr": ""
+}

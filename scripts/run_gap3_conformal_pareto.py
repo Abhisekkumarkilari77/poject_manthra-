@@ -20,7 +20,8 @@ from src.defense.conformal_sets import SplitConformalSelector
 from src.defense.pareto_optimizer import exact_pareto_search
 from src.defense.pca_consistency import BenignPCAConsistency
 from src.defense.selective_policies import evaluate_selective_mask
-from src.evaluation.remaining_replay import iter_all_18_bundles
+from src.evaluation.remaining_gap_gate import evaluate_gap3, load_remaining_gap_config
+from src.evaluation.remaining_replay import iter_all_18_bundles, provenance
 from src.evaluation.statistical_validation import apply_holm_to_results, paired_comparison
 
 OUT = ROOT / "results" / "hybrid_gaps" / "gap3"
@@ -50,10 +51,13 @@ def main() -> None:
     frontier_rows = []
     infeasible_log = []
     conformal_log = []
+    frozen_policies = []
+    prov_rows = []
 
     for exp, src, tgt, seed, bundle, test in iter_all_18_bundles():
         if seed not in args.seeds:
             continue
+        prov_rows.append(provenance(exp, seed, bundle))
         system = bundle["system"]
         s_train = bundle["s_train"]
         s_cal = bundle["s_cal"]
@@ -108,6 +112,18 @@ def main() -> None:
 
             for pname, pinfo in [("D_Pareto", par_d), ("I2_Pareto", par_i2), ("Strict_Hybrid_3B_3A", par_hyb)]:
                 frontier_rows.append({"experiment": exp, "seed": seed, "target_coverage": cov_t, "policy": pname, **pinfo})
+                frozen_policies.append(
+                    {
+                        "experiment": exp,
+                        "seed": seed,
+                        "target_coverage": cov_t,
+                        "policy": pname,
+                        "w_d": float(best_w),
+                        "tau_0": float(pinfo["tau_0"]),
+                        "tau_1": float(pinfo["tau_1"]),
+                        "feasible": bool(pinfo["feasible"]),
+                    }
+                )
                 if not pinfo["feasible"]:
                     infeasible_log.append({"experiment": exp, "seed": seed, "target_coverage": cov_t, "policy": pname, "reason": pinfo["reason"]})
 
@@ -118,8 +134,17 @@ def main() -> None:
                 "P_Conformal_only": conf_te,
                 "P_Strict_Hybrid_3B_3A": apply_conformal_pareto_policy(r_i2_te, yp_te, par_hyb["tau_0"], par_hyb["tau_1"], conf_te),
             }
+            policy_thresh = {
+                "P1_automatic": 1.0,
+                "P_D_Pareto": float(max(par_d["tau_0"], par_d["tau_1"])),
+                "P_I2_Pareto": float(max(par_i2["tau_0"], par_i2["tau_1"])),
+                "P_Conformal_only": float(max(conf.q_0_, conf.q_1_)),
+                "P_Strict_Hybrid_3B_3A": float(max(par_hyb["tau_0"], par_hyb["tau_1"])),
+            }
+            total_attacks = int((y_te == 1).sum())
             for pname, mask in masks.items():
                 m = evaluate_selective_mask(y_te, yp_te, mask)
+                accepted_tp = int(((y_te == 1) & (yp_te == 1) & mask).sum())
                 run_rows.append(
                     {
                         "experiment": exp,
@@ -127,6 +152,12 @@ def main() -> None:
                         "target_coverage": cov_t,
                         "fpr_cap": cap,
                         "policy": pname,
+                        "mode": "source_calibrated",
+                        "source_threshold": policy_thresh[pname],
+                        "accepted_tp": accepted_tp,
+                        "total_attacks": total_attacks,
+                        "attack_recall_accepted": m["accepted_recall"],
+                        "fpr_accepted": m["accepted_fpr"],
                         "base_recall": base_recall,
                         "auto_recall_loss": base_recall - m["auto_recall"],
                         "passes_fpr_cap": m["accepted_fpr"] <= cap,
@@ -136,11 +167,27 @@ def main() -> None:
                 )
         print(f"[gap3-pareto] {exp} s{seed}: done", flush=True)
 
-    df = pd.DataFrame(run_rows)
+    df = pd.DataFrame(run_rows).merge(pd.DataFrame(prov_rows), on=["experiment", "seed"], how="left")
     df.to_csv(OUT / "per_run_metrics.csv", index=False)
     pd.DataFrame(frontier_rows).to_csv(OUT / "source_frontiers.csv", index=False)
     (OUT / "conformal_calibration.json").write_text(json.dumps(conformal_log, indent=2), encoding="utf-8")
+    (OUT / "frozen_policies.json").write_text(json.dumps(frozen_policies, indent=2), encoding="utf-8")
     (OUT / "infeasibility.json").write_text(json.dumps(infeasible_log, indent=2), encoding="utf-8")
+
+    # Registered Gap 3 scientific gate evaluation (evaluate_gap3)
+    gate3_cfg = load_remaining_gap_config()["gap3"]
+    registered_gate3 = {}
+    auto_df = df[(df["policy"] == "P1_automatic") & (df["target_coverage"] == float(args.coverage[0]))].copy()
+    auto_df["method"] = "rf_no_abstention"
+    auto_df["target_coverage"] = 1.0
+    for fusion_pname in ["P_I2_Pareto", "P_Strict_Hybrid_3B_3A"]:
+        comp_df = df[df["policy"] == "P_D_Pareto"].copy()
+        comp_df["method"] = "uncertainty_only"
+        fus_df = df[df["policy"] == fusion_pname].copy()
+        fus_df["method"] = "qacs_three_signal"
+        g3_df = pd.concat([auto_df, comp_df, fus_df], ignore_index=True)
+        registered_gate3[fusion_pname] = evaluate_gap3(g3_df, gate3_cfg)
+    (OUT / "registered_gate_eval.json").write_text(json.dumps(registered_gate3, indent=2), encoding="utf-8")
 
     # Paired stats vs P1_automatic on accepted_fpr and auto_recall_loss
     stat_rows = []
@@ -158,6 +205,8 @@ def main() -> None:
 
     print(f"Done in {time.perf_counter() - t0:.1f}s")
     print(summary.to_string())
+    print("\n=== Registered Gap 3 Gate (evaluate_gap3) ===")
+    print(json.dumps(registered_gate3, indent=2))
 
 
 if __name__ == "__main__":

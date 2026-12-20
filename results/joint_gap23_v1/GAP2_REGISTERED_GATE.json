@@ -1,0 +1,36 @@
+{
+  "J12_JCRS_3Sig": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.3153299541029629,
+    "paired_improvement_ci95_lower": -0.5992164594883227,
+    "direction_improvements": {
+      "E1": -0.08322034772344862,
+      "E2": -0.10866739882760894,
+      "E3": -0.7363090304408249,
+      "E4": -0.009699602865213626,
+      "E5": -0.8890339933126846,
+      "E6": -0.06504935144799646
+    },
+    "control_aurc": 0.5419569142003543,
+    "fusion_aurc": 0.6248151185063517,
+    "risk_collapse": false
+  },
+  "J17_JCRS_Full": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.3798894701384141,
+    "paired_improvement_ci95_lower": -0.7453531269856788,
+    "direction_improvements": {
+      "E1": -0.08284107589510577,
+      "E2": -0.10862040412638348,
+      "E3": -1.1382756195296067,
+      "E4": -0.0009282220805199222,
+      "E5": -0.844592308816627,
+      "E6": -0.10407919038224145
+    },
+    "control_aurc": 0.5419569142003543,
+    "fusion_aurc": 0.635694533129675,
+    "risk_collapse": false
+  }
+}

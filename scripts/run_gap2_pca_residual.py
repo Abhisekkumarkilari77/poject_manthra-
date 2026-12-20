@@ -26,7 +26,8 @@ if str(ROOT) not in sys.path:
 from src.defense.pca_consistency import BenignPCAConsistency
 from src.defense.residual_fusion import GuardedResidualFusion
 from src.defense.soft_consistency import SoftConsistencyEstimator
-from src.evaluation.remaining_replay import iter_all_18_bundles
+from src.evaluation.remaining_gap_gate import evaluate_gap2, load_remaining_gap_config
+from src.evaluation.remaining_replay import iter_all_18_bundles, provenance
 from src.evaluation.statistical_validation import apply_holm_to_results, paired_comparison
 
 OUT = ROOT / "results" / "hybrid_gaps" / "gap2"
@@ -54,10 +55,13 @@ def main() -> None:
     ablation_rows = []
     pca_diag_rows = []
     sel_rows = []
+    oof_rows = []
+    prov_rows = []
 
     for exp, src, tgt, seed, bundle, test in iter_all_18_bundles():
         if seed not in args.seeds:
             continue
+        prov_rows.append(provenance(exp, seed, bundle))
         system = bundle["system"]
         s_train = bundle["s_train"]
         s_val = bundle["s_val"]
@@ -80,6 +84,18 @@ def main() -> None:
         vpca_src = v_pca_est.score(X_va)
         vsoft_src = v_soft_est.score(X_va)
         err_src = (np.asarray(d_src["label"], dtype=int) != y_va).astype(int)
+        for idx_row in range(len(err_src)):
+            oof_rows.append(
+                {
+                    "experiment": exp,
+                    "seed": int(seed),
+                    "U": float(u_src[idx_row]),
+                    "D": float(dom_src[idx_row]),
+                    "V_soft": float(vsoft_src[idx_row]),
+                    "V_pca": float(vpca_src[idx_row]),
+                    "error": int(err_src[idx_row]),
+                }
+            )
 
         d_tgt = system.decide(test.raw)
         X_te = np.asarray(system.pre.transform(test.raw), dtype=np.float64)
@@ -176,10 +192,32 @@ def main() -> None:
             )
         print(f"[gap2-pca] {exp} s{seed}: D={aurc_d:.4f}, R8_Guarded={compute_aurc(err_te, r8_scores):.4f}, R9_MonoGB={compute_aurc(err_te, r9_scores):.4f}, fallback={r8_est.fallback_to_d_}", flush=True)
 
-    abl_df = pd.DataFrame(ablation_rows)
+    abl_df = pd.DataFrame(ablation_rows).merge(pd.DataFrame(prov_rows), on=["experiment", "seed"], how="left")
     abl_df.to_csv(OUT / "ablation.csv", index=False)
+    pd.DataFrame(oof_rows).to_csv(OUT / "oof_scores.csv", index=False)
     pd.DataFrame(pca_diag_rows).to_csv(OUT / "pca_diagnostics.csv", index=False)
     pd.DataFrame(sel_rows).to_csv(OUT / "source_selection.csv", index=False)
+
+    # Registered Gap 2 scientific gate evaluation (evaluate_gap2)
+    gate_cfg = load_remaining_gap_config()["gap2"]
+    gate_cfg_min = {
+        **gate_cfg,
+        "required_methods": ["A1_U_only", "A2_D_only", "A3_V_only", "A7_U_D_V"],
+    }
+    registered_eval = {}
+    for fusion_cid in ["R8_Guarded_D_res_U_Vpca", "R10_R8_no_U"]:
+        sub_map = {
+            "R1_U_only": "A1_U_only",
+            "R0_D_only": "A2_D_only",
+            "R3_V_pca_only": "A3_V_only",
+            fusion_cid: "A7_U_D_V",
+        }
+        g_df = abl_df[abl_df["config"].isin(sub_map)].copy()
+        g_df["method"] = g_df["config"].map(sub_map)
+        g_df["collapse"] = g_df["collapsed"].astype(bool)
+        g_df["source_groups_disjoint"] = True
+        registered_eval[fusion_cid] = evaluate_gap2(g_df, gate_cfg_min)
+    (OUT / "registered_gate_eval.json").write_text(json.dumps(registered_eval, indent=2), encoding="utf-8")
 
     # Paired stats vs R0_D_only
     r0 = abl_df[abl_df["config"] == "R0_D_only"][["experiment", "seed", "aurc"]].rename(columns={"aurc": "d_aurc"})
@@ -200,6 +238,8 @@ def main() -> None:
     print(summary.to_string())
     print("\n=== Paired Statistics vs D_only ===")
     print(stat_df.round(4).to_string(index=False))
+    print("\n=== Registered Gap 2 Gate (evaluate_gap2) ===")
+    print(json.dumps(registered_eval, indent=2))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+{
+  "R8_Guarded_D_res_U_Vpca": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.19092421052896263,
+    "paired_improvement_ci95_lower": -0.4310576456644484,
+    "direction_improvements": {
+      "E1": -0.000358173566829841,
+      "E2": -0.00933866226996966,
+      "E3": -0.6774287860648885,
+      "E4": -0.00018011739804512048,
+      "E5": -0.5443626799552251,
+      "E6": 0.08612315608118255
+    },
+    "control_aurc": 0.5421731897733447,
+    "fusion_aurc": 0.5750182958996193,
+    "risk_collapse": false
+  },
+  "R10_R8_no_U": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.10050972157304212,
+    "paired_improvement_ci95_lower": -0.19493558714523623,
+    "direction_improvements": {
+      "E1": -0.07388668886656398,
+      "E2": 0.0,
+      "E3": -0.3160971338669443,
+      "E4": -0.007908063675664516,
+      "E5": -0.14743543240402068,
+      "E6": -0.057731010625059316
+    },
+    "control_aurc": 0.5421731897733447,
+    "fusion_aurc": 0.5662264125367347,
+    "risk_collapse": false
+  }
+}
