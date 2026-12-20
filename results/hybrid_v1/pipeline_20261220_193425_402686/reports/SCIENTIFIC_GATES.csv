@@ -1,0 +1,49 @@
+protocol,cap,gap,passed,detail
+S,0.05,1,False,0 of 18 operating points passed
+S,0.05,2,False,2 of 18 transfer runs have diagnostics
+S,0.05,3,False,2 of 18 transfer runs have diagnostics
+S,0.05,4,False,2 of 18 transfer runs have diagnostics
+S,0.05,5,False,2 of 18 transfer runs have diagnostics
+S,0.05,6,False,2 of 18 transfer runs have diagnostics
+S,0.05,7,False,Session identifiers unavailable for all cohorts
+S,0.05,8,False,Exploratory aligned protocol and incomplete session metadata
+S,0.1,1,False,0 of 18 operating points passed
+S,0.1,2,False,12 of 18 transfer runs have diagnostics
+S,0.1,3,False,12 of 18 transfer runs have diagnostics
+S,0.1,4,False,12 of 18 transfer runs have diagnostics
+S,0.1,5,False,12 of 18 transfer runs have diagnostics
+S,0.1,6,False,12 of 18 transfer runs have diagnostics
+S,0.1,7,False,Session identifiers unavailable for all cohorts
+S,0.1,8,False,Exploratory aligned protocol and incomplete session metadata
+U,0.05,1,False,0 of 18 operating points passed
+U,0.05,2,False,2 of 18 transfer runs have diagnostics
+U,0.05,3,False,2 of 18 transfer runs have diagnostics
+U,0.05,4,False,2 of 18 transfer runs have diagnostics
+U,0.05,5,False,2 of 18 transfer runs have diagnostics
+U,0.05,6,False,2 of 18 transfer runs have diagnostics
+U,0.05,7,False,Session identifiers unavailable for all cohorts
+U,0.05,8,False,Exploratory aligned protocol and incomplete session metadata
+U,0.1,1,False,0 of 18 operating points passed
+U,0.1,2,False,8 of 18 transfer runs have diagnostics
+U,0.1,3,False,8 of 18 transfer runs have diagnostics
+U,0.1,4,False,8 of 18 transfer runs have diagnostics
+U,0.1,5,False,8 of 18 transfer runs have diagnostics
+U,0.1,6,False,8 of 18 transfer runs have diagnostics
+U,0.1,7,False,Session identifiers unavailable for all cohorts
+U,0.1,8,False,Exploratory aligned protocol and incomplete session metadata
+combined,0.05,1,False,0 of 18 operating points passed
+combined,0.05,2,False,2 of 18 transfer runs have diagnostics
+combined,0.05,3,False,2 of 18 transfer runs have diagnostics
+combined,0.05,4,False,2 of 18 transfer runs have diagnostics
+combined,0.05,5,False,2 of 18 transfer runs have diagnostics
+combined,0.05,6,False,2 of 18 transfer runs have diagnostics
+combined,0.05,7,False,Session identifiers unavailable for all cohorts
+combined,0.05,8,False,Exploratory aligned protocol and incomplete session metadata
+combined,0.1,1,False,0 of 18 operating points passed
+combined,0.1,2,False,12 of 18 transfer runs have diagnostics
+combined,0.1,3,False,12 of 18 transfer runs have diagnostics
+combined,0.1,4,False,12 of 18 transfer runs have diagnostics
+combined,0.1,5,False,12 of 18 transfer runs have diagnostics
+combined,0.1,6,False,12 of 18 transfer runs have diagnostics
+combined,0.1,7,False,Session identifiers unavailable for all cohorts
+combined,0.1,8,False,Exploratory aligned protocol and incomplete session metadata

@@ -1,0 +1,64 @@
+{
+  "CIC-IDS2017.zip": {
+    "exists": true,
+    "size_mb": 224.21,
+    "total_members": 9,
+    "pcap_count": 0,
+    "csv_count": 8,
+    "sample_pcaps": [],
+    "sample_csvs": [
+      "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+      "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv",
+      "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv"
+    ]
+  },
+  "GeneratedLabelledFlows.zip": {
+    "exists": true,
+    "size_mb": 270.73,
+    "total_members": 9,
+    "pcap_count": 0,
+    "csv_count": 8,
+    "sample_pcaps": [],
+    "sample_csvs": [
+      "TrafficLabelling /Wednesday-workingHours.pcap_ISCX.csv",
+      "TrafficLabelling /Tuesday-WorkingHours.pcap_ISCX.csv",
+      "TrafficLabelling /Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "TrafficLabelling /Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "TrafficLabelling /Monday-WorkingHours.pcap_ISCX.csv"
+    ]
+  },
+  "UNSW-NB15.zip": {
+    "exists": true,
+    "size_mb": 19660.17,
+    "total_members": 739,
+    "pcap_count": 1,
+    "csv_count": 54,
+    "sample_pcaps": [
+      "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/1.pcap"
+    ],
+    "sample_csvs": [
+      "UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/1.csv",
+      "UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/10.csv",
+      "UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/11.csv",
+      "UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/12.csv",
+      "UNSW-NB15 dataset/Argus Files/Argus Files 17-2-2015/CSV of Argus/13.csv"
+    ]
+  },
+  "ToN-IoT-Processed-Network.zip": {
+    "exists": true,
+    "size_mb": 3216.25,
+    "total_members": 23,
+    "pcap_count": 0,
+    "csv_count": 23,
+    "sample_pcaps": [],
+    "sample_csvs": [
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv",
+      "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv"
+    ]
+  }
+}

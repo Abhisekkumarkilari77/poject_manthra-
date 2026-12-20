@@ -1,0 +1,14 @@
+{
+  "contract": "F_HYBRID_SCALE_FREE_V1",
+  "primitive": [
+    "fwd_packets",
+    "bwd_packets",
+    "aligned_protocol"
+  ],
+  "excluded": [
+    "bytes",
+    "mean_packet_size"
+  ],
+  "verified": false,
+  "reason": "Exploratory aligned protocol and incomplete session metadata"
+}

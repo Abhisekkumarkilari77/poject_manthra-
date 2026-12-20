@@ -1,0 +1,92 @@
+{
+  "cic": {
+    "exists": true,
+    "sample_rows": 2000,
+    "columns": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes",
+      "total_packets",
+      "total_bytes",
+      "mean_packet_bytes",
+      "packet_rate",
+      "byte_rate",
+      "fwd_bwd_pkt_ratio",
+      "fwd_bwd_byte_ratio",
+      "log_duration_s",
+      "log_total_bytes"
+    ],
+    "nulls": 0,
+    "means": {
+      "flow_duration_s": 25.085,
+      "fwd_packets": 309.247,
+      "bwd_packets": 390.032,
+      "fwd_bytes": 3752.379,
+      "bwd_bytes": 852006.923,
+      "total_packets": 699.279,
+      "total_bytes": 855759.302
+    }
+  },
+  "unsw": {
+    "exists": true,
+    "sample_rows": 2000,
+    "columns": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes",
+      "total_packets",
+      "total_bytes",
+      "mean_packet_bytes",
+      "packet_rate",
+      "byte_rate",
+      "fwd_bwd_pkt_ratio",
+      "fwd_bwd_byte_ratio",
+      "log_duration_s",
+      "log_total_bytes"
+    ],
+    "nulls": 0,
+    "means": {
+      "flow_duration_s": 4.1657,
+      "fwd_packets": 22.932,
+      "bwd_packets": 26.99,
+      "fwd_bytes": 2529.89,
+      "bwd_bytes": 15092.331,
+      "total_packets": 49.922,
+      "total_bytes": 17622.221
+    }
+  },
+  "ton": {
+    "exists": true,
+    "sample_rows": 2000,
+    "columns": [
+      "flow_duration_s",
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_bytes",
+      "bwd_bytes",
+      "total_packets",
+      "total_bytes",
+      "mean_packet_bytes",
+      "packet_rate",
+      "byte_rate",
+      "fwd_bwd_pkt_ratio",
+      "fwd_bwd_byte_ratio",
+      "log_duration_s",
+      "log_total_bytes"
+    ],
+    "nulls": 0,
+    "means": {
+      "flow_duration_s": 41.2503,
+      "fwd_packets": 126.4325,
+      "bwd_packets": 0.2455,
+      "fwd_bytes": 889.242,
+      "bwd_bytes": 21002.579,
+      "total_packets": 126.678,
+      "total_bytes": 21891.821
+    }
+  }
+}

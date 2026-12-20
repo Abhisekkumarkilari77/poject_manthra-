@@ -1,0 +1,6 @@
+{
+  "partitions_checked": true,
+  "session_disjointness_verified": false,
+  "target_label_adaptation": false,
+  "independent_leakage_certification": false
+}
