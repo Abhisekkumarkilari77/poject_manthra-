@@ -1,5 +1,22 @@
 # Extended QACS-IDS
 
+## Scientific review of Gaps 1–8, 21 December 2026
+
+**All eight gaps remain open at full uniform PCAP scope.** See the [v9 report](results/final_gap_resolution_v9/FINAL_SCIENTIFIC_REPORT.md), [completion matrix](results/final_gap_resolution_v9/FINAL_GAP_COMPLETION_MATRIX.csv), [test results](results/final_gap_resolution_v9/TEST_REPORT.json) and [output notebook](notebooks/OUTPUT.ipynb). Earlier release summaries below retain their original scope.
+
+Five CIC capture hashes matched. The annotation replay reproduced 2,086,291 of 2,221,016 extracted rows and excluded 134,725. Eight complete UNSW captures survived the truncated archive. Exact temporal matching produced 115,958 candidate labels across 315,244 flows. ToN-IoT network captures remain missing. The uniform six-direction experiment is blocked. Historical CSV, CIC development and Track B results are reported separately.
+
+### Reproduce the v9 review
+
+Use Python 3.11 in a dedicated environment. Run from the repository root with the original archives in `Data_sets`, the existing CIC extraction and label caches in `results/uniform_resolution`, and the historical result directories intact. The historical replay reads `results/foundation/optimized`, `results/tables/remaining_gaps`, `results/v4/reassessment/cache`, `results/proposed_gaps`, `results/root_cause_fix/gap5` and `results/track_b_v3`.
+
+```powershell
+python -m pip install -r requirements.txt nfstream==6.6.0 nbformat
+python scripts/run_final_gap_resolution_v9.py --resume
+```
+
+Omit `--resume` for a fresh integrity and CIC mapping pass. Use `--report-only` to regenerate the report and notebook from completed results. NFStream requires multiprocessing support. Scratch space must accommodate one uncompressed capture plus at least 2 GB free. Raw archives are read in place. The runner does not download datasets. It preserves earlier notebook cells, stores a pre-v9 notebook copy and writes generated tables under `results/final_gap_resolution_v9/`. Review the [blockers](results/final_gap_resolution_v9/REMAINING_BLOCKERS.md) before using candidate labels.
+
 ## V6 Complete Three-Benchmark Validation · 15 December 2026
 
 [V6 Scientific Report](results/v6/docs/V6_SCIENTIFIC_REPORT.md) · [Final Gap Status](results/v6/docs/FINAL_GAP_STATUS.md) · [Final Limitations](results/v6/docs/FINAL_LIMITATIONS.md) · [IEEE Summary](results/v6/docs/IEEE_RESULTS_SUMMARY.md) · [Completion Matrix](results/v6/FINAL_COMPLETION_MATRIX.csv)

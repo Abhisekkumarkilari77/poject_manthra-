@@ -1,0 +1,40 @@
+{
+  "gap2": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.2610157571349646,
+    "paired_improvement_ci95_lower": -0.48106514419768737,
+    "direction_improvements": {
+      "E1": -0.02765155481505337,
+      "E2": -0.0664413760241829,
+      "E3": -0.6973706779743133,
+      "E4": -0.0080036575481068,
+      "E5": -0.5883871253658467,
+      "E6": -0.1782401510822843
+    },
+    "control_aurc": 0.5419569142003543,
+    "fusion_aurc": 0.6117057531895843,
+    "risk_collapse": false
+  },
+  "gap3": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      -0.014306542920892515,
+      -0.014306542920892515
+    ],
+    "actual_coverage_pass": false
+  },
+  "gap5": {
+    "mixed_mean_pass": 5,
+    "mixed_balanced_pass": 4,
+    "contrast_diagnostic_pass": 4,
+    "mixed_joint_pass": 4,
+    "status": "extension_only",
+    "randomization": "historical mixed cohort, unchanged classifier and TreeSHAP"
+  }
+}

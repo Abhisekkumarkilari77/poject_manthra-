@@ -1,10 +1,12 @@
-# Common NetFlow v2 feature contract for Track B
-# (NF-UNSW-NB15-v2, NF-ToN-IoT-v2, NF-CSE-CIC-IDS2018-v2)
+# Common NetFlow v3 / v2 feature contract for Track B
+# (NF-UNSW-NB15-v3, NF-ToN-IoT-v3, NF-CSE-CIC-IDS2018-v3)
 
 label_column: Label
 attack_category_column: Attack
 
 excluded_leakage_columns:
+  - FLOW_START_MILLISECONDS
+  - FLOW_END_MILLISECONDS
   - IPV4_SRC_ADDR
   - IPV4_DST_ADDR
   - L4_SRC_PORT
@@ -53,3 +55,11 @@ required_common_features:
   - DNS_QUERY_TYPE
   - DNS_TTL_ANSWER
   - FTP_COMMAND_RET_CODE
+  - SRC_TO_DST_IAT_MIN
+  - SRC_TO_DST_IAT_MAX
+  - SRC_TO_DST_IAT_AVG
+  - SRC_TO_DST_IAT_STDDEV
+  - DST_TO_SRC_IAT_MIN
+  - DST_TO_SRC_IAT_MAX
+  - DST_TO_SRC_IAT_AVG
+  - DST_TO_SRC_IAT_STDDEV

@@ -22,8 +22,10 @@
           "sample_pcaps": []
         }
       ],
-      "original_pcap_dir_files": [],
-      "gate_a_status": "blocked_missing_capture"
+      "original_pcap_dir_files": [
+        "Original_PCAP\\CIC-IDS2017\\Friday-WorkingHours.pcap"
+      ],
+      "gate_a_status": "ready"
     },
     "UNSW-NB15": {
       "archives": [

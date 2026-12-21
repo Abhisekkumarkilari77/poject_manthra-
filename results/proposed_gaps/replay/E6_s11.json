@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "run_id": "E6_s11",
+    "data_mode": "real",
+    "model_hash": "bf4985376f25f9855563bc999b0820a9aa78fc8c3fad526059718fff89e16eff",
+    "feature_mapping_hash": "0d18cae2509dbf311a19574c4e777be91c9ca619c0bfabbe3d46cc61ca5ccb63",
+    "experiment": "E6",
+    "seed": 11,
+    "leakage_audit_sha256": "423a6bf81fe599be43cffe6029e60c4e6d94f482d835af1b62e812d61272e84e",
+    "leakage_passed": true,
+    "source_groups_disjoint": true
+  },
+  "signature": [
+    "01e5cb4d097de566a71d0573298bc306620430d2d0775be45a4ff7644f164eac",
+    "163bc6e5d301f4377876a352a520ad75c6baf1ca9573ead5c7c9a2fdbd32a7b0",
+    "bf4985376f25f9855563bc999b0820a9aa78fc8c3fad526059718fff89e16eff",
+    "423a6bf81fe599be43cffe6029e60c4e6d94f482d835af1b62e812d61272e84e"
+  ],
+  "digest": "ef42c64c3c1992f7a040b2700c28313fc5e774dee5fcf2bfcb351893b23f972b",
+  "shap": {
+    "additivity_mean_error": -2.209969104824362e-14,
+    "additivity_max_error": 4.599098879509711e-14,
+    "additivity_rmse": 2.5195732268656468e-14,
+    "mean_separation": -0.12538737734719038,
+    "n_correct": 230,
+    "n_incorrect": 270,
+    "unique_rows": 500,
+    "balanced_separation": -0.16010203485314708
+  }
+}

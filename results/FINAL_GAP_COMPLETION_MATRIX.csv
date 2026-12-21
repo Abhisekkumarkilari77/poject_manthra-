@@ -1,0 +1,9 @@
+gap,area,status,track_a_csv,track_a_uniform_cic_crossday,track_b_v3
+Gap 1,Cross-Benchmark Generalization,failed_csv_blocked_full_pcap,0/36 passes (H1 p_holm=0.03125),2/6 passes (65.07% BalAcc; E1-E6 PCAP blocked),0/36 passes (51.95% BalAcc; best E5 s11=77.9%)
+Gap 2,Three-Signal Risk Fusion,failed,not_filled (R8 0.5750 vs 0.5420 ctrl),0.0838 beats D 0.0862 / Vpca 0.0944 / U 0.3264,not_filled (0.4407 vs 0.3645 ctrl)
+Gap 3,Selective Prediction,failed,not_filled (1/18 & 3/18 oracle infeasible),95.67% cov at 5.95% accepted FPR,not_filled (0/2 coverage gates)
+Gap 4,Measurement Robustness,filled,passed (<=5% mild-noise margins),passed (0.0 loss; 0.000067 fpr_inc),max_bal_acc_loss=3.86%
+Gap 5,SHAP Explanation Reliability,partially_filled,3/4 pass (5/18 sep >=0.05; RMSE 5.18e-14),RMSE 2.54e-16; sep 0/3 >=0.05,3/4 pass (9/18 sep >=0.05; RMSE 6.39e-16)
+Gap 6,XAI Computational Cost,filled,passed (>=10% savings),passed (73.36% mean saving),passed (56.10% mean saving)
+Gap 7,Data Leakage Prevention,filled,passed (0 violations),passed (0 violations; 5-day capture_split),passed (0 violations)
+Gap 8,Semantic Feature Compatibility,filled_audit_blocked_full_pcap,passed (F6 audited),2221016 uniform flows (UNSW zip truncated),47 shared NetFlow v3 features

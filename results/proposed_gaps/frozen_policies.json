@@ -1,0 +1,812 @@
+{
+  "E1_s11": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9999951720237732,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.04675308331235842,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9999951720237732,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.04675308331235842,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9303152381911572,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.04675308331235842,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9303152381911572,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.04675308331235842,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E1_s22": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.991374671459198,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.014577622726140044,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.991374671459198,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.014577622726140044,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9422418525727404,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.014577622726140044,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9422418525727404,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.014577622726140044,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E1_s42": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.97611004114151,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.01394520211328173,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.97611004114151,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.01394520211328173,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8792354154390101,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.01394520211328173,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8792354154390101,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.01394520211328173,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E2_s11": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9976301789283752,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.014248704663212436,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9976301789283752,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.014248704663212436,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9816941870697241,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.014248704663212436,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9816941870697241,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.014248704663212436,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E2_s22": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9986188411712646,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.034732363959616486,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9986188411712646,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.034732363959616486,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9943761814744801,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.034732363959616486,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9943761814744801,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.034732363959616486,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E2_s42": {
+    "weights": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9891753196716309,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.026674093328382227,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.9891753196716309,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.026674093328382227,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9346796588316969,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.026674093328382227,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.9346796588316969,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.026674093328382227,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E3_s11": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.19143325090408325,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.19143325090408325,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.551459781529295,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.551459781529295,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E3_s22": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.11058084666728973,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.11058084666728973,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.5014634715176958,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.5014634715176958,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E3_s42": {
+    "weights": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.22925704717636108,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.22925704717636108,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6122852852852853,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6122852852852853,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E4_s11": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.19143325090408325,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.19143325090408325,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.551459781529295,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.551459781529295,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0016816143497757848,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E4_s22": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.11058084666728973,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.11058084666728973,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.5014634715176958,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.5014634715176958,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0014928158238477329,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E4_s42": {
+    "weights": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.22925704717636108,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.22925704717636108,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6122852852852853,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6122852852852853,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.0031232776042623553,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E5_s11": {
+    "weights": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.03905617445707321,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.03905617445707321,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.676235596888343,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.676235596888343,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E5_s22": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.1767663061618805,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.1767663061618805,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8563354713784339,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8563354713784339,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E5_s42": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.004806584678590298,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.004806584678590298,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6935147336953207,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6935147336953207,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E6_s11": {
+    "weights": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.03905617445707321,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.03905617445707321,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.676235596888343,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.676235596888343,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.024128686327077747,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E6_s22": {
+    "weights": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.1767663061618805,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.1767663061618805,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8563354713784339,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.8563354713784339,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.043243243243243246,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  },
+  "E6_s42": {
+    "weights": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "policies": [
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.004806584678590298,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "uncertainty_only",
+        "source_threshold": 0.004806584678590298,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6935147336953207,
+        "target_coverage": 0.8,
+        "cap": 0.1,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      },
+      {
+        "method": "qacs_three_signal",
+        "source_threshold": 0.6935147336953207,
+        "target_coverage": 0.95,
+        "cap": 0.15,
+        "source_fpr": 0.015503875968992248,
+        "source_coverage": 1.0,
+        "source_feasible": true
+      }
+    ]
+  }
+}

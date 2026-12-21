@@ -1,0 +1,53 @@
+{
+  "gap1": {
+    "passes": 0,
+    "total": 36,
+    "mean_bal_acc": 0.5194618055555555,
+    "mean_recall": 0.2770300925925926,
+    "mean_fpr": 0.2381064814814815
+  },
+  "gap2": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.3153961119858195,
+    "paired_improvement_ci95_lower": -0.6058921032652272,
+    "direction_improvements": {
+      "E1": 0.030127372383573728,
+      "E2": -0.1697302320144067,
+      "E3": -0.22277306558668997,
+      "E4": -0.2131355204960538,
+      "E5": -0.9922236559739765,
+      "E6": -0.3246415702273637
+    },
+    "control_aurc": 0.3645000442768389,
+    "fusion_aurc": 0.4407419331833228,
+    "risk_collapse": false
+  },
+  "gap3": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      -0.043741240334385964,
+      -0.043741240334385964
+    ]
+  },
+  "gap4": {
+    "max_bal_acc_loss": 0.03862500000000013,
+    "max_recall_loss": 0.06816666666666671,
+    "max_fpr_increase": 0.009083333333333332
+  },
+  "gap5": {
+    "n_runs": 18,
+    "max_rmse": 6.389198465131311e-16,
+    "max_rand_cosine": 0.5710165812579335,
+    "sep_passes_005": 9
+  },
+  "gap6": {
+    "mean_saving_pct": 56.103689921330165
+  },
+  "elapsed_s": 324.43
+}

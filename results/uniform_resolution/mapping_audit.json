@@ -1,0 +1,57 @@
+[
+  {
+    "capture_id": "monday_workinghours",
+    "n_extracted": 404013,
+    "n_matched_unambiguous": 403103,
+    "n_excluded_unmatched_or_ambiguous": 910,
+    "coverage_pct": 99.77,
+    "n_ambiguous_5tuple_keys": 0,
+    "n_benign": 403103,
+    "n_attack": 0,
+    "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\monday_workinghours_labeled.parquet"
+  },
+  {
+    "capture_id": "tuesday_workinghours",
+    "n_extracted": 344772,
+    "n_matched_unambiguous": 342149,
+    "n_excluded_unmatched_or_ambiguous": 2623,
+    "coverage_pct": 99.24,
+    "n_ambiguous_5tuple_keys": 1600,
+    "n_benign": 336758,
+    "n_attack": 5391,
+    "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\tuesday_workinghours_labeled.parquet"
+  },
+  {
+    "capture_id": "wednesday_workinghours",
+    "n_extracted": 530416,
+    "n_matched_unambiguous": 459123,
+    "n_excluded_unmatched_or_ambiguous": 71293,
+    "coverage_pct": 86.56,
+    "n_ambiguous_5tuple_keys": 5174,
+    "n_benign": 341985,
+    "n_attack": 117138,
+    "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\wednesday_workinghours_labeled.parquet"
+  },
+  {
+    "capture_id": "thursday_workinghours",
+    "n_extracted": 376429,
+    "n_matched_unambiguous": 373580,
+    "n_excluded_unmatched_or_ambiguous": 2849,
+    "coverage_pct": 99.24,
+    "n_ambiguous_5tuple_keys": 1833,
+    "n_benign": 373361,
+    "n_attack": 219,
+    "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\thursday_workinghours_labeled.parquet"
+  },
+  {
+    "capture_id": "friday_workinghours",
+    "n_extracted": 565386,
+    "n_matched_unambiguous": 508336,
+    "n_excluded_unmatched_or_ambiguous": 57050,
+    "coverage_pct": 89.91,
+    "n_ambiguous_5tuple_keys": 20189,
+    "n_benign": 310382,
+    "n_attack": 197954,
+    "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\friday_workinghours_labeled.parquet"
+  }
+]
