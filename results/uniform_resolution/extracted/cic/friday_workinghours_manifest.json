@@ -1,0 +1,21 @@
+{
+  "capture_id": "friday_workinghours",
+  "source_path": "D:\\final_year_sample\\Data_sets\\Original_PCAP\\CIC-IDS2017\\Friday-WorkingHours.pcap",
+  "bytes": 8839309056,
+  "magic_hex": "0a0d0d0a",
+  "pcap_sha256": "beff0dcce1eebc9b2454582f4dc8ed0ba0112b2c619a710bf03af93147254cd0",
+  "nfstream_version": "6.6.0",
+  "settings": {
+    "idle_timeout": 30,
+    "active_timeout": 120,
+    "accounting_mode": 1,
+    "statistical_analysis": true,
+    "n_dissections": 0,
+    "n_meters": 1
+  },
+  "n_flows": 565386,
+  "max_nflows": 0,
+  "features_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\extracted\\cic\\friday_workinghours_features.parquet",
+  "meta_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\extracted\\cic\\friday_workinghours_meta.parquet",
+  "elapsed_s": 123.02
+}

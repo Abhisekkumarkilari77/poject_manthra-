@@ -1,0 +1,191 @@
+{
+  "gap": 4,
+  "area": "Measurement robustness",
+  "status": "PARTIALLY FILLED",
+  "evidence": "Historical CSV passes. Full uniform regression unavailable.",
+  "uniform_six_direction": "BLOCKED",
+  "results": {
+    "csv": {
+      "gap": 4,
+      "status": "filled",
+      "max_balanced_loss": 0.021505376344086058,
+      "max_recall_loss": 0.04301075268817206,
+      "max_fpr_increase": 0.04545454545454547
+    },
+    "track_b_separate": [
+      {
+        "experiment": "E5",
+        "seed": 42,
+        "bal_acc_clean": 0.6926666666666668,
+        "bal_acc_noisy": 0.6540416666666666,
+        "bal_acc_loss": 0.03862500000000013,
+        "recall_loss": 0.06816666666666671,
+        "fpr_increase": 0.009083333333333332
+      }
+    ],
+    "unsw_temporal_development_only": [
+      {
+        "seed": 11,
+        "threshold": 0.0097301836,
+        "metric": "ba_loss",
+        "lower": -0.0023980815,
+        "upper": 0.0,
+        "mean": -0.0011990408,
+        "clusters": 2
+      },
+      {
+        "seed": 11,
+        "threshold": 0.0097301836,
+        "metric": "recall_loss",
+        "lower": -0.0047961631,
+        "upper": 0.0,
+        "mean": -0.0023980815,
+        "clusters": 2
+      },
+      {
+        "seed": 11,
+        "threshold": 0.0097301836,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "clusters": 2
+      },
+      {
+        "seed": 11,
+        "threshold": 0.5,
+        "metric": "ba_loss",
+        "lower": -0.0010655829,
+        "upper": 0.0,
+        "mean": -0.0005327914,
+        "clusters": 2
+      },
+      {
+        "seed": 11,
+        "threshold": 0.5,
+        "metric": "recall_loss",
+        "lower": -0.0023980815,
+        "upper": 0.0,
+        "mean": -0.0011990408,
+        "clusters": 2
+      },
+      {
+        "seed": 11,
+        "threshold": 0.5,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0002669158,
+        "mean": 0.0001334579,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.0082057107,
+        "metric": "ba_loss",
+        "lower": 0.0,
+        "upper": 0.0012657697,
+        "mean": 0.0006328849,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.0082057107,
+        "metric": "recall_loss",
+        "lower": 0.0,
+        "upper": 0.0023980815,
+        "mean": 0.0011990408,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.0082057107,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0001334579,
+        "mean": 6.67289e-05,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.5,
+        "metric": "ba_loss",
+        "lower": -0.0035971223,
+        "upper": 0.0,
+        "mean": -0.0017985612,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.5,
+        "metric": "recall_loss",
+        "lower": -0.0071942446,
+        "upper": 0.0,
+        "mean": -0.0035971223,
+        "clusters": 2
+      },
+      {
+        "seed": 22,
+        "threshold": 0.5,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.0195029251,
+        "metric": "ba_loss",
+        "lower": 0.0,
+        "upper": 0.0001334579,
+        "mean": 6.67289e-05,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.0195029251,
+        "metric": "recall_loss",
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.0195029251,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0002669158,
+        "mean": 0.0001334579,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.5,
+        "metric": "ba_loss",
+        "lower": 0.0,
+        "upper": 0.0001334579,
+        "mean": 6.67289e-05,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.5,
+        "metric": "recall_loss",
+        "lower": 0.0,
+        "upper": 0.0,
+        "mean": 0.0,
+        "clusters": 2
+      },
+      {
+        "seed": 42,
+        "threshold": 0.5,
+        "metric": "fpr_increase",
+        "lower": 0.0,
+        "upper": 0.0002669158,
+        "mean": 0.0001334579,
+        "clusters": 2
+      }
+    ]
+  }
+}

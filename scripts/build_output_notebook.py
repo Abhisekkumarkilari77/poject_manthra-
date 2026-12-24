@@ -13,6 +13,25 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 NB_PATH = ROOT / "notebooks" / "OUTPUT.ipynb"
+SETUP = """import json
+from pathlib import Path
+import pandas as pd
+from IPython.display import Image, Markdown, display
+
+ROOT = Path.cwd().resolve()
+if not (ROOT / 'results').is_dir():
+    ROOT = ROOT.parent
+
+def show_md(text):
+    display(Markdown(text))
+
+def show_df(frame):
+    display(frame)
+
+def show_img(path, caption=''):
+    if (ROOT / path).exists():
+        display(Image(filename=str(ROOT / path)))
+"""
 
 
 def _md(text: str) -> dict:
@@ -81,12 +100,13 @@ def main() -> None:
             "**18 frozen runs across six transfer directions (`E1`–`E6`) + LODO (`L1`–`L3`) + `F_COMMON_V2` + `9,000`-pair Gap 5** · "
             "`CIC-IDS2017`, `UNSW-NB15`, and `ToN-IoT`."
         ),
+        dict(cell_type="code", execution_count=1, metadata={}, outputs=[],
+             source=SETUP.splitlines(keepends=True)),
         _md("## 1. Final 8-Gap Completion Matrix"),
         _rich_cell(
-            "df = pd.read_csv(ROOT / 'results/final_resolution/final_report/FINAL_GAP_COMPLETION_MATRIX.csv')\n"
+            "df = pd.read_csv(ROOT / 'results/final_gap_resolution_v9/FINAL_GAP_COMPLETION_MATRIX.csv')\n"
             "show_md('### Final Scientific Status Across Gaps 1–8')\n"
-            "show_df(df)\n"
-            "show_img('results/unified/figures/final_gap_completion_matrix.png', 'Final Gap Completion Matrix')",
+            "show_df(df)",
             {},
         ),
         _md("## 2. Gap 1 — Cross-Benchmark Transfer (`E1`–`E6` Accuracies, Macro-F1, Recall, FPR, ROC-AUC)"),
@@ -157,7 +177,7 @@ def main() -> None:
             "show_df(pd.read_csv(ROOT / 'results/final_resolution/gap6/FINAL_XAI_EFFICIENCY_RESULTS.csv').round(6))\n"
             "g7 = json.loads((ROOT / 'results/final_resolution/gap7/FINAL_LEAKAGE_AUDIT.json').read_text())\n"
             "g8 = json.loads((ROOT / 'results/final_resolution/gap8/FINAL_FEATURE_COMPATIBILITY.json').read_text())\n"
-            "show_md('### Gap 7 (Leakage Audits) & Gap 8 (Feature Contract) Summary')\n"
+            "show_md('### Historical Checks for Gap 7 & Gap 8 (not the overall gap status, see section 1)')\n"
             "show_df(pd.DataFrame([\n"
             "    {'gap': 7, 'audit_files': g7['audit_files'], 'passed': g7['passed'], 'violations': g7['violations'], 'status': g7['status']},\n"
             "    {'gap': 8, 'audit_files': 3, 'passed': 3 if g8['all_3_datasets_present'] else 0, 'violations': 0, 'status': g8['status']}\n"

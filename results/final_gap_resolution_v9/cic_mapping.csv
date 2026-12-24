@@ -1,0 +1,6 @@
+day,extracted,replayed,benign,attack,absent,conflicts,conflict_review_only,unique_one_to_one,duration_difference_over_1s,median_packets_kept,median_packets_excluded
+monday_workinghours,404013,403103,403103,0,910,0,0,91984,0,4.0,13.0
+tuesday_workinghours,344772,342149,336758,5391,1022,1601,113,81048,0,4.0,28.0
+wednesday_workinghours,530416,459123,341985,117138,808,70485,1419,87467,2,6.0,14.0
+thursday_workinghours,376429,373580,373361,219,950,1899,102,144471,0,4.0,6.0
+friday_workinghours,565386,508336,310382,197954,1347,55703,131,241405,1,4.0,14.0

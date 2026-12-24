@@ -121,6 +121,11 @@ class ConstraintValidator:
                 "check_ast": check_ast,
             })
 
+    def skipped_rules(self, columns) -> list[str]:
+        """Names of rules that score() ignores because their input columns are absent."""
+        present = set(columns)
+        return [c["rule"]["name"] for c in self._compiled if not c["needed"] <= present]
+
     def score(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
         """Return (V in [0, 1], hard_invalid boolean array) for raw harmonised flows."""
         n = len(df)

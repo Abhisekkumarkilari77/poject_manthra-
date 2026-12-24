@@ -1,0 +1,37 @@
+[
+  {
+    "day": "monday_workinghours",
+    "remaining": 18000,
+    "removed": 0,
+    "start": 1499083042327,
+    "end": 1499112094263
+  },
+  {
+    "day": "tuesday_workinghours",
+    "remaining": 10698,
+    "removed": 7302,
+    "start": 1499169250131,
+    "end": 1499198430396
+  },
+  {
+    "day": "wednesday_workinghours",
+    "remaining": 11533,
+    "removed": 6467,
+    "start": 1499254962733,
+    "end": 1499285297324
+  },
+  {
+    "day": "thursday_workinghours",
+    "remaining": 10663,
+    "removed": 7337,
+    "start": 1499342443230,
+    "end": 1499371435689
+  },
+  {
+    "day": "friday_workinghours",
+    "remaining": 9378,
+    "removed": 8622,
+    "start": 1499428790315,
+    "end": 1499457740461
+  }
+]

@@ -1,0 +1,3823 @@
+[
+  {
+    "member": "TON_IoT datasets/ReadMe.pdf",
+    "offset": 57,
+    "verified": true,
+    "bytes": 117357,
+    "sha256": "c7a00bef793cb34aaad012233face252f20bd364af623fd0c3dc06440218d5c7",
+    "expected_crc32": "71199d9c",
+    "computed_crc32": "71199d9c"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features- Description.xlsx",
+    "offset": 117564,
+    "verified": true,
+    "bytes": 19607,
+    "sha256": "859a76514ef8f7a62ac4584c5e3e01f541d6609b557af18e1607da18ef78f901",
+    "expected_crc32": "da6da7d1",
+    "computed_crc32": "da6da7d1"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features-Description.docx",
+    "offset": 137320,
+    "verified": true,
+    "bytes": 25316,
+    "sha256": "da65aa2d0310bb1ddc786f4099e58695d30f75d6cfa77b27533804c378c03535",
+    "expected_crc32": "d36a86b8",
+    "computed_crc32": "d36a86b8"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/IoT Features-Description.pdf",
+    "offset": 162784,
+    "verified": true,
+    "bytes": 132249,
+    "sha256": "4caac6c8260cc94da3f5f133a4a6f5b4a6ab8afabdaad721eefa388dee6692b5",
+    "expected_crc32": "6ff4649b",
+    "computed_crc32": "6ff4649b"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.docx",
+    "offset": 295183,
+    "verified": true,
+    "bytes": 27135,
+    "sha256": "6b1af5f1c15c4d59a7c9ba6d9b16c81eb06a0503dc8bcc585e2ee67621d3d304",
+    "expected_crc32": "62bb0cbc",
+    "computed_crc32": "62bb0cbc"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.pdf",
+    "offset": 322467,
+    "verified": true,
+    "bytes": 149002,
+    "sha256": "942cfb01c431e78546e04813aba9359ffd03ab8be442497ff8be7cd293c66584",
+    "expected_crc32": "334f38e2",
+    "computed_crc32": "334f38e2"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_IoT_dataset/Statistics of IoT Records.xlsx",
+    "offset": 471619,
+    "verified": true,
+    "bytes": 12609,
+    "sha256": "33fb1cabf1ab25ce8e6ec35348839df72d15ab9362d6b54f2f9d6388e3b2279d",
+    "expected_crc32": "6adb4228",
+    "computed_crc32": "6adb4228"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.docx",
+    "offset": 484381,
+    "verified": true,
+    "bytes": 22098,
+    "sha256": "97d084b58f228a146a5d9a8b662f0b9b8b0c10ffc28733db39279cb15984303d",
+    "expected_crc32": "6d687b02",
+    "computed_crc32": "6d687b02"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.pdf",
+    "offset": 506631,
+    "verified": true,
+    "bytes": 130791,
+    "sha256": "2a2373ea3b7a80cc5adb3e3047e67a58cca0bd5e7442d3d1d2f6c10ddeba0cbf",
+    "expected_crc32": "b7ddeb61",
+    "computed_crc32": "b7ddeb61"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description.xlsx",
+    "offset": 637575,
+    "verified": true,
+    "bytes": 21633,
+    "sha256": "a2af0208abf2ead14702e4723042b6bd5298cfe57608d380e6e4046866ff0d3f",
+    "expected_crc32": "0e8f7bb5",
+    "computed_crc32": "0e8f7bb5"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Linux Features-Description-old.docx",
+    "offset": 659365,
+    "verified": true,
+    "bytes": 26161,
+    "sha256": "1e54f58605af28b79bfd85bf9fb077646e9ce700569c05b64e1082f8c759a567",
+    "expected_crc32": "c34ea5d9",
+    "computed_crc32": "c34ea5d9"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/New Microsoft Visio Drawing.vsdx",
+    "offset": 685680,
+    "verified": true,
+    "bytes": 18010,
+    "sha256": "7846d402c4bfa2e32f64f0b6f3c327dbf04a703c191c0c9c4ad8720c2e4aacf2",
+    "expected_crc32": "dff9966a",
+    "computed_crc32": "dff9966a"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/New Microsoft Word Document.docx",
+    "offset": 703844,
+    "verified": true,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_crc32": "00000000",
+    "computed_crc32": "00000000"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.docx",
+    "offset": 703998,
+    "verified": true,
+    "bytes": 19820,
+    "sha256": "5743d15846df3475266e7126e6f469edd25fac5582a5ceb0d6f7ae4e70f77a06",
+    "expected_crc32": "d440a344",
+    "computed_crc32": "d440a344"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.pdf",
+    "offset": 723971,
+    "verified": true,
+    "bytes": 107330,
+    "sha256": "3d51e2efb8eb46a113a28ad714d846a32baa530d2c2b68fbb6d9ecfd6372d8ba",
+    "expected_crc32": "408de241",
+    "computed_crc32": "408de241"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Linux_dataset/Statistics of Linux Records.xlsx",
+    "offset": 831455,
+    "verified": true,
+    "bytes": 10859,
+    "sha256": "16ec65f4635322b990cfa13f7b6067467216ecbf6a826b976be2934b27ce7d32",
+    "expected_crc32": "7b552a9f",
+    "computed_crc32": "7b552a9f"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/bro_log_vars.pdf",
+    "offset": 842454,
+    "verified": true,
+    "bytes": 767759,
+    "sha256": "eb18ca0eba85bd5991e681eac8a9692a63526355d33b9f0d14eaf7661415039c",
+    "expected_crc32": "d126775f",
+    "computed_crc32": "d126775f"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.docx",
+    "offset": 1610370,
+    "verified": true,
+    "bytes": 26785,
+    "sha256": "b918706d383e20d81ed91b8f79ca05c2fd39c6482cabbdaa156aa9c003506e89",
+    "expected_crc32": "afe8cca8",
+    "computed_crc32": "afe8cca8"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.pdf",
+    "offset": 1637311,
+    "verified": true,
+    "bytes": 146319,
+    "sha256": "b1f63453029855e084290a2f79554eaa7e3b85f8d53fb0ea4605966ef25ebe3b",
+    "expected_crc32": "7fffb71b",
+    "computed_crc32": "7fffb71b"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Network Features-Description.xlsx",
+    "offset": 1783787,
+    "verified": true,
+    "bytes": 17734,
+    "sha256": "92908edb6490c583ef66838a5beae1b278bf9e12d98354d773fb1584024d8c36",
+    "expected_crc32": "66e4ecf7",
+    "computed_crc32": "66e4ecf7"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.docx",
+    "offset": 1801679,
+    "verified": true,
+    "bytes": 17409,
+    "sha256": "db6c55d605bf3035147569844fa6384c061ee100082209484ee039abe2195561",
+    "expected_crc32": "691eca6c",
+    "computed_crc32": "691eca6c"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.pdf",
+    "offset": 1819245,
+    "verified": true,
+    "bytes": 94931,
+    "sha256": "4a98908fa5b2c9b22380522e30dc9fe89ec8245676622426d7160fcefab06b3e",
+    "expected_crc32": "02bfc989",
+    "computed_crc32": "02bfc989"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Network_dataset/Statistics of Network Records.xlsx",
+    "offset": 1914334,
+    "verified": true,
+    "bytes": 108425,
+    "sha256": "19f960dc6e24dec4b10c488fee6a119fceeb526ba215c5b708467ba1a4873a54",
+    "expected_crc32": "c184c98b",
+    "computed_crc32": "c184c98b"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.docx",
+    "offset": 2022917,
+    "verified": true,
+    "bytes": 19245,
+    "sha256": "9571c4a7e107e9be2123feb5b568ff456a00b984762ed3817bb2a9656359850c",
+    "expected_crc32": "ec443307",
+    "computed_crc32": "ec443307"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.pdf",
+    "offset": 2042319,
+    "verified": true,
+    "bytes": 103598,
+    "sha256": "7f83e9868fa6d22658031913e1e1c586d5e47ce7f94de3449673b782dead0ef5",
+    "expected_crc32": "6eaeaa1b",
+    "computed_crc32": "6eaeaa1b"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Statistics of Windows Records.xlsx",
+    "offset": 2146075,
+    "verified": true,
+    "bytes": 10471,
+    "sha256": "9dc44919a2b74be26fbe1dc0485e56016a73fb196dc71237f3dc501189826984",
+    "expected_crc32": "52fbc8c4",
+    "computed_crc32": "52fbc8c4"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 10 Features.docx",
+    "offset": 2156694,
+    "verified": true,
+    "bytes": 41028,
+    "sha256": "2ea807230f1115b431ea57ce43f6b16bff94a3dbbf5c33b14e3ece8309506cd8",
+    "expected_crc32": "709f01da",
+    "computed_crc32": "709f01da"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 10 Features.pdf",
+    "offset": 2197869,
+    "verified": true,
+    "bytes": 232419,
+    "sha256": "9bab06b823e1e8d694b1e62405b97e24591e1b14fc9191a79be19c4eb4b8cbb2",
+    "expected_crc32": "5df7b29f",
+    "computed_crc32": "5df7b29f"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 7 Features.docx",
+    "offset": 2430435,
+    "verified": true,
+    "bytes": 43057,
+    "sha256": "e3a8a429ca86daee439b9340ec6a23d3962be2ae7273885af8745e4b42e642f0",
+    "expected_crc32": "5e747c82",
+    "computed_crc32": "5e747c82"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows 7 Features.pdf",
+    "offset": 2473638,
+    "verified": true,
+    "bytes": 236377,
+    "sha256": "927efb5dc7a99d39b0f937628a0524602314a8b2fa81b34950258db5f7ba4647",
+    "expected_crc32": "32462dc2",
+    "computed_crc32": "32462dc2"
+  },
+  {
+    "member": "TON_IoT datasets/Description_stats_datasets/Description_stats_Windows_dataset/Windows Features.xlsx",
+    "offset": 2710160,
+    "verified": true,
+    "bytes": 29911,
+    "sha256": "48cfbfa5d2abdca6a2e24cbb1f1db46fec0ddb0a782de0c2f3e23c66b496b222",
+    "expected_crc32": "c63268e5",
+    "computed_crc32": "c63268e5"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Fridge.csv",
+    "offset": 2740189,
+    "verified": true,
+    "bytes": 24965618,
+    "sha256": "e5c7fd42c1d44898eb8afe6800d7a335a38a6a8394c6af083407b9f581736272",
+    "expected_crc32": "8a6a95f8",
+    "computed_crc32": "8a6a95f8"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Garage_Door.csv",
+    "offset": 27705930,
+    "verified": true,
+    "bytes": 25760262,
+    "sha256": "76639fd3e4b5a800d7e3216aefc6398c11a3f87a6b3bfcebf3f2a893f135e204",
+    "expected_crc32": "d78b7cd2",
+    "computed_crc32": "d78b7cd2"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_GPS_Tracker.csv",
+    "offset": 53466315,
+    "verified": true,
+    "bytes": 31423494,
+    "sha256": "aa1146435bd964b7d247736d5c8a12221b0e9d16734d33f80b7e7a8153ebe917",
+    "expected_crc32": "1e63ca62",
+    "computed_crc32": "1e63ca62"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Modbus.csv",
+    "offset": 84889927,
+    "verified": true,
+    "bytes": 15347014,
+    "sha256": "1cdb245661db3f15be52c3e8aeba5b1a3af37b8eed3f9132a7f1a03d8111aa16",
+    "expected_crc32": "b56a31c3",
+    "computed_crc32": "b56a31c3"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Motion_Light.csv",
+    "offset": 100237065,
+    "verified": true,
+    "bytes": 16561568,
+    "sha256": "6bdd41ac3c3e9fc2e70766691db000a063c73cbc85be7d5f6ce17a4d66dc346e",
+    "expected_crc32": "5eae6e47",
+    "computed_crc32": "5eae6e47"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Thermostat.csv",
+    "offset": 116798755,
+    "verified": true,
+    "bytes": 19046111,
+    "sha256": "abb919eb3816d30036ad54bfd65bbbdf1e7b527bdb2993c22d9a36a21aa3a5c2",
+    "expected_crc32": "ac697182",
+    "computed_crc32": "ac697182"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_IoT_dataset/IoT_Weather.csv",
+    "offset": 135844985,
+    "verified": true,
+    "bytes": 42002630,
+    "sha256": "1b5e379011d37a1b4bf3598f3c06eb554b207a30787ddcb6a30833092c6ca9a1",
+    "expected_crc32": "0eee9753",
+    "computed_crc32": "0eee9753"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_disk_1.csv",
+    "offset": 177847737,
+    "verified": true,
+    "bytes": 44541585,
+    "sha256": "f7e314c7ff01285a2001237fd9a4e87516c4959bd3d65fcef2800d1334f72c8b",
+    "expected_crc32": "6254a809",
+    "computed_crc32": "6254a809"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_disk_2.csv",
+    "offset": 222389444,
+    "verified": true,
+    "bytes": 40109807,
+    "sha256": "0c43702c3eeb47bef4e40cca083d42b0a0b86672474ae6def64dfd6b85b383e6",
+    "expected_crc32": "7bd028c9",
+    "computed_crc32": "7bd028c9"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_memory1.csv",
+    "offset": 262499374,
+    "verified": true,
+    "bytes": 60714835,
+    "sha256": "7588cd7c21ffe66261b7ff97dad13964885bd948f23321b05775c377899b4216",
+    "expected_crc32": "ba5bda03",
+    "computed_crc32": "ba5bda03"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/linux_memory2.csv",
+    "offset": 323214332,
+    "verified": true,
+    "bytes": 60871429,
+    "sha256": "da7341144cea6819273815b044259002b0768e59029cfec15b5e9fb986a85360",
+    "expected_crc32": "7dfd0007",
+    "computed_crc32": "7dfd0007"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/Linux_process_1.csv",
+    "offset": 384085886,
+    "verified": true,
+    "bytes": 64777970,
+    "sha256": "71ad491da40a83dfe262382062c57a33bdbe1ba78fb7736fc06356cba6efcb65",
+    "expected_crc32": "6af283e8",
+    "computed_crc32": "6af283e8"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Linux_dataset/Linux_process_2.csv",
+    "offset": 448863981,
+    "verified": true,
+    "bytes": 60619695,
+    "sha256": "462d8e5eef2f99851566044eab285ea16a1ed3766b0e5ff53507203058ee75e5",
+    "expected_crc32": "2abba30f",
+    "computed_crc32": "2abba30f"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_1.csv",
+    "offset": 509483805,
+    "verified": true,
+    "bytes": 146725605,
+    "sha256": "37ea5238fcd2a7a18574b8e37e0427086c6c34d03a22f690256fc925946c0448",
+    "expected_crc32": "ba26206b",
+    "computed_crc32": "ba26206b"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_10.csv",
+    "offset": 656209540,
+    "verified": true,
+    "bytes": 146536008,
+    "sha256": "c33290654db525d0f926d4bc010d27f82c615e1ba87cff0c9e87b1cff673d2ad",
+    "expected_crc32": "44847535",
+    "computed_crc32": "44847535"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_11.csv",
+    "offset": 802745678,
+    "verified": true,
+    "bytes": 148428210,
+    "sha256": "ffd77ddb051852facd348ec189cf1204a01c0cc840da312c1a440fd0d8c287cf",
+    "expected_crc32": "bfc81e5d",
+    "computed_crc32": "bfc81e5d"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_12.csv",
+    "offset": 951174018,
+    "verified": true,
+    "bytes": 153629818,
+    "sha256": "80fd7d6782d4acdd9c528085d38823e1036b530c551d3b646bc7d0eeb5298512",
+    "expected_crc32": "9ca4fab1",
+    "computed_crc32": "9ca4fab1"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_13.csv",
+    "offset": 1104803966,
+    "verified": true,
+    "bytes": 151016885,
+    "sha256": "fc295ee26ebee93e3ab0b0e61ae7ab567fb86c1b67cbcd1d8025944c9e5ad24c",
+    "expected_crc32": "98d5d26d",
+    "computed_crc32": "98d5d26d"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_14.csv",
+    "offset": 1255820981,
+    "verified": true,
+    "bytes": 153329384,
+    "sha256": "8eb759212e6b36c29478b5e45102814438b48e7929477a5bb8e734390cdc3ab0",
+    "expected_crc32": "d25e649e",
+    "computed_crc32": "d25e649e"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_15.csv",
+    "offset": 1409150495,
+    "verified": true,
+    "bytes": 153194923,
+    "sha256": "f7dded78b7670900cfa9c56e4b3df1c6c6f8ec3d82262c1b184af7f9d87e9f43",
+    "expected_crc32": "3414c270",
+    "computed_crc32": "3414c270"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_16.csv",
+    "offset": 1562345548,
+    "verified": true,
+    "bytes": 153017885,
+    "sha256": "415376cfbd6a4592b717b5e756ca5c1548d4491121e01fb0bab79555d8665cae",
+    "expected_crc32": "90f11100",
+    "computed_crc32": "90f11100"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_17.csv",
+    "offset": 1715363563,
+    "verified": true,
+    "bytes": 149859400,
+    "sha256": "d933a39088804258386441d83e4dec29ad14b97378b2a216f9919b0f5180143a",
+    "expected_crc32": "9b8dddf9",
+    "computed_crc32": "9b8dddf9"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_18.csv",
+    "offset": 1865223093,
+    "verified": true,
+    "bytes": 150807171,
+    "sha256": "32d04d9cfefee40774e979c600ec322e2da6518bb6d8974999075007794c3934",
+    "expected_crc32": "6429b586",
+    "computed_crc32": "6429b586"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_19.csv",
+    "offset": 2016030394,
+    "verified": true,
+    "bytes": 156962122,
+    "sha256": "162203394dc41b3020bdc70b99e213f620fd66bacd333dbdf1cd5279adbd5f5d",
+    "expected_crc32": "7fd8dd52",
+    "computed_crc32": "7fd8dd52"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_2.csv",
+    "offset": 2172992645,
+    "verified": true,
+    "bytes": 145496506,
+    "sha256": "63b70bb96a95499b477b890674b74cc207ccb638b68ea4cc3a3dea9a448772c1",
+    "expected_crc32": "5e095863",
+    "computed_crc32": "5e095863"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_20.csv",
+    "offset": 2318489281,
+    "verified": true,
+    "bytes": 157610648,
+    "sha256": "ca793a8ff6860c2a8b8e8b4bc72271bbbfc011b0b6c523765658949e1513fd0f",
+    "expected_crc32": "71315b1c",
+    "computed_crc32": "71315b1c"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_21.csv",
+    "offset": 2476100059,
+    "verified": true,
+    "bytes": 158679239,
+    "sha256": "63fe9f2c91c48c0f30721eda03864675e1d87103a36cd61c19a3ac68d8ac077b",
+    "expected_crc32": "bf1ea82c",
+    "computed_crc32": "bf1ea82c"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_22.csv",
+    "offset": 2634779428,
+    "verified": true,
+    "bytes": 153268181,
+    "sha256": "a1f6009f2be53bc1fba90f044d07ff5a9c5cfe4912b56690d8f02fb75aa335c0",
+    "expected_crc32": "f40bbc36",
+    "computed_crc32": "f40bbc36"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_23.csv",
+    "offset": 2788047739,
+    "verified": true,
+    "bytes": 51705634,
+    "sha256": "e89c54673961c2b260265cdd3f6c50355369f8a80e63c31999df04b0a757f213",
+    "expected_crc32": "f7ff7c7c",
+    "computed_crc32": "f7ff7c7c"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_3.csv",
+    "offset": 2839753502,
+    "verified": true,
+    "bytes": 145618265,
+    "sha256": "7c8710722f26679c5d795b60019975945a81730934c768083261e66e3b1ee366",
+    "expected_crc32": "df797e06",
+    "computed_crc32": "df797e06"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_4.csv",
+    "offset": 2985371896,
+    "verified": true,
+    "bytes": 145220077,
+    "sha256": "a20b2aed18fa474681f3614d35d4a23554272d6424cf6148596015440fb84a91",
+    "expected_crc32": "6b97122d",
+    "computed_crc32": "6b97122d"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_5.csv",
+    "offset": 3130592102,
+    "verified": true,
+    "bytes": 145230697,
+    "sha256": "2cfccfbc2816418b49ab8bf26bcd45f0a4796f634512f7e5dff9def7b601778e",
+    "expected_crc32": "70c0396d",
+    "computed_crc32": "70c0396d"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_6.csv",
+    "offset": 3275822928,
+    "verified": true,
+    "bytes": 165814042,
+    "sha256": "e8aa726d8551ffe59ea816bb1199455c0ebd53f44993a8bbec67ef0843bab229",
+    "expected_crc32": "9b253373",
+    "computed_crc32": "9b253373"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_7.csv",
+    "offset": 3441637099,
+    "verified": true,
+    "bytes": 147175352,
+    "sha256": "e5d3303520909b2e90e57199aa2159f8b2bef287b56502f453df2a6407ca39ab",
+    "expected_crc32": "386484f2",
+    "computed_crc32": "386484f2"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_8.csv",
+    "offset": 3588812580,
+    "verified": true,
+    "bytes": 146639523,
+    "sha256": "485c53e676016c730018ec51ef885efa584546f6930035c75876b5ba520814be",
+    "expected_crc32": "45a6ff7e",
+    "computed_crc32": "45a6ff7e"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Network_dataset/Network_dataset_9.csv",
+    "offset": 3735452232,
+    "verified": true,
+    "bytes": 146509873,
+    "sha256": "ed86e18cd03c6b9e1963964e400a04c4b7684356f2ca7d3acca172c942c4dfba",
+    "expected_crc32": "0ff211a3",
+    "computed_crc32": "0ff211a3"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Windows_dataset/windows10_dataset.csv",
+    "offset": 3881962234,
+    "verified": true,
+    "bytes": 37260185,
+    "sha256": "b66bef4541ad3b4a3c934633b517cf05b29be47d6fd72482d09425b2fff05210",
+    "expected_crc32": "14ff7eb8",
+    "computed_crc32": "14ff7eb8"
+  },
+  {
+    "member": "TON_IoT datasets/Processed_datasets/Processed_Windows_dataset/windows7_dataset.csv",
+    "offset": 3919222547,
+    "verified": true,
+    "bytes": 25113159,
+    "sha256": "5f36c505cb3df800874b636e78f0627729baf6e1f5676d03f973a956b45abefc",
+    "expected_crc32": "9158eb8b",
+    "computed_crc32": "9158eb8b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Disk-features/Ubuntu14_normal_disk_1.csv",
+    "offset": 3944335872,
+    "verified": true,
+    "bytes": 11892226,
+    "sha256": "398b11024cd35696d5aa00d5694d96c025e4917e101c66ccea42b9fdeebfe39f",
+    "expected_crc32": "9ced40d0",
+    "computed_crc32": "9ced40d0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Disk-features/Ubuntu18_normal_disk_1.csv",
+    "offset": 3956228264,
+    "verified": true,
+    "bytes": 1220718,
+    "sha256": "aaafc1a066458688bec414723ec5efa2cf8bbf85144628c654e89e6b354f4c4c",
+    "expected_crc32": "1f4bce10",
+    "computed_crc32": "1f4bce10"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Memory-features/Ubuntu14_normal_memory_1.csv",
+    "offset": 3957449152,
+    "verified": true,
+    "bytes": 25828540,
+    "sha256": "e35d0f259ff81c631fbb0ac637a1d2624de626c5d33fc75f6472bbcc253c34ed",
+    "expected_crc32": "fa99b942",
+    "computed_crc32": "fa99b942"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Memory-features/Ubuntu18_normal_memory_1.csv",
+    "offset": 3983277862,
+    "verified": true,
+    "bytes": 10278270,
+    "sha256": "ba4f18d533c6e407021f6b385201781f890960551e1a0bd725261ba8a06478f3",
+    "expected_crc32": "bb8d97ef",
+    "computed_crc32": "bb8d97ef"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Process-features/Ubuntu14_normal_process_1.csv",
+    "offset": 3993556304,
+    "verified": true,
+    "bytes": 27720217,
+    "sha256": "dc918b0f9700709a8840e860da123e407b61c86bf6e53cd1bf3e31ae96637205",
+    "expected_crc32": "4f563da1",
+    "computed_crc32": "4f563da1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal/Process-features/Ubuntu18_normal_process-1.csv",
+    "offset": 4021276693,
+    "verified": true,
+    "bytes": 2039398,
+    "sha256": "d8d75e593e9d930f2ec0fd4ea29813612d6f2f59216903b68a7300fc1e371c29",
+    "expected_crc32": "a1c192c9",
+    "computed_crc32": "a1c192c9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_DDoS_normal_disk_1.csv",
+    "offset": 4023316269,
+    "verified": true,
+    "bytes": 3362534,
+    "sha256": "98359d3ac8065983a1ff62c3ea9ded668f91629dab6425700e57f0c548928a77",
+    "expected_crc32": "8f02e436",
+    "computed_crc32": "8f02e436"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_DoS_normal_disk_1.csv",
+    "offset": 4026678980,
+    "verified": true,
+    "bytes": 2235027,
+    "sha256": "81832f8334360993203b90791cdba7dd77b133497bd270b5a81437dc7b106f01",
+    "expected_crc32": "ebfc1b1d",
+    "computed_crc32": "ebfc1b1d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_injection_normal_disk_1.csv",
+    "offset": 4028914190,
+    "verified": true,
+    "bytes": 1151784,
+    "sha256": "fdde72ccc5d5098bb96f96c5a588e3a3551e65ce484d30cfffee281a61a80899",
+    "expected_crc32": "8128f337",
+    "computed_crc32": "8128f337"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_MITM_normal_disk_1.csv",
+    "offset": 4030066152,
+    "verified": true,
+    "bytes": 651121,
+    "sha256": "72ec25e7e9f5177cf453e51d3d185f045ee9ac4b64f856cf59d902b233a6ce41",
+    "expected_crc32": "5ea52c9f",
+    "computed_crc32": "5ea52c9f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_password_normal_disk_1.csv",
+    "offset": 4030717455,
+    "verified": true,
+    "bytes": 4575765,
+    "sha256": "6093051b6156e860a13f349a0f9bc9b599e9fb573ab54d23eee5c7abc0ed4d97",
+    "expected_crc32": "80980e21",
+    "computed_crc32": "80980e21"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_scanning_normal_disk_1.csv",
+    "offset": 4035293402,
+    "verified": true,
+    "bytes": 12498888,
+    "sha256": "4d2c1db82262f454370cf42332ac5f93f8a5ec61dd9f488cf5a7fd71ead6c5cd",
+    "expected_crc32": "08d7fd2f",
+    "computed_crc32": "08d7fd2f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu14_XSS_normal_disk_1.csv",
+    "offset": 4047792467,
+    "verified": true,
+    "bytes": 2722068,
+    "sha256": "d2ca739f2de6f2b4a5776fc163f13972fbc22e701e9ec1450b21d17cdfcf2dd8",
+    "expected_crc32": "8dd2bca4",
+    "computed_crc32": "8dd2bca4"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_DDoS_normal_disk_1.csv",
+    "offset": 4050514713,
+    "verified": true,
+    "bytes": 5169747,
+    "sha256": "c003a39ed7d34875a520638c699d2b054bfae7fcbcece666ed1ece6d58400c74",
+    "expected_crc32": "5eb9fc62",
+    "computed_crc32": "5eb9fc62"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_DoS_normal_disk_1.csv",
+    "offset": 4055684637,
+    "verified": true,
+    "bytes": 2113095,
+    "sha256": "37e6f0e1542b05846d89455a3e0b340965c4abb52492666615db0faa7147ee40",
+    "expected_crc32": "f550686b",
+    "computed_crc32": "f550686b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_injection_normal_disk_1.csv",
+    "offset": 4057797915,
+    "verified": true,
+    "bytes": 948174,
+    "sha256": "a56297788e3710bd57558b5096cf478811d38e6c2aff9131aeb21cd9ae37d29e",
+    "expected_crc32": "e6477020",
+    "computed_crc32": "e6477020"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_MITM_normal_disk_1.csv",
+    "offset": 4058746267,
+    "verified": true,
+    "bytes": 674112,
+    "sha256": "65edbc43f4f0038e643bc8d7b86a5d88696ac59b1c4af3bddf4e5ddfd246521a",
+    "expected_crc32": "0bf4c8f9",
+    "computed_crc32": "0bf4c8f9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_password_normal_disk_1.csv",
+    "offset": 4059420561,
+    "verified": true,
+    "bytes": 6205723,
+    "sha256": "b505f192e6e196965c236acbbfcbc43d3dc8cbd6ce2df7042191fa4a5cca4234",
+    "expected_crc32": "8bf02abd",
+    "computed_crc32": "8bf02abd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_password_normal_process_1.csv",
+    "offset": 4065626469,
+    "verified": true,
+    "bytes": 11550943,
+    "sha256": "563974bfc79b4a68afbd1fcbe2899f7b0c9ec21c2b754e248ed1a64dacf672d3",
+    "expected_crc32": "b0a95fd6",
+    "computed_crc32": "b0a95fd6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_scanning_normal_disk_1.csv",
+    "offset": 4077177594,
+    "verified": true,
+    "bytes": 4716855,
+    "sha256": "0362bce21ca6a2561572294cd5441cb8c03b06ec3302459f927eb8906ee01a3b",
+    "expected_crc32": "d2f26988",
+    "computed_crc32": "d2f26988"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Disk-features/Ubuntu18_XSS_normal_disk_1.csv",
+    "offset": 4081894626,
+    "verified": true,
+    "bytes": 2123567,
+    "sha256": "c879668a41790e3d4224a6f349f25d2d06448327eb59aeba33f54ce163391666",
+    "expected_crc32": "f485e3a8",
+    "computed_crc32": "f485e3a8"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_DDoS_normal_memory_1.csv",
+    "offset": 4084018375,
+    "verified": true,
+    "bytes": 5784079,
+    "sha256": "fad12ceb554309f7dec0c72f575bcca8a55a64252a4867169ee21bf95118015e",
+    "expected_crc32": "c99ebc58",
+    "computed_crc32": "c99ebc58"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_DoS_normal_memory_1.csv",
+    "offset": 4089802635,
+    "verified": true,
+    "bytes": 3959120,
+    "sha256": "2d8ce86065e791c07f7e58d996fe64e68217040fb82a9379cfdf8cc0371a92d8",
+    "expected_crc32": "e4ab46de",
+    "computed_crc32": "e4ab46de"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_injection_normal_memory_1.csv",
+    "offset": 4093761942,
+    "verified": true,
+    "bytes": 1993827,
+    "sha256": "fd32a02e93db93e763b0a665522a43412520d5d698b19ccebc66350cd9cd81ac",
+    "expected_crc32": "1628dbd8",
+    "computed_crc32": "1628dbd8"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_MITM_normal_memory_1.csv",
+    "offset": 4095755951,
+    "verified": true,
+    "bytes": 1109067,
+    "sha256": "12f688941758f1061281d55f7fe32df2e8a022bc027957cc5e9a2a2e566c269a",
+    "expected_crc32": "595eba33",
+    "computed_crc32": "595eba33"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_password_normal_memory_1.csv",
+    "offset": 4096865204,
+    "verified": true,
+    "bytes": 7778695,
+    "sha256": "df09d5e88b29c91f976d0d3445ac94a025d04c79aa1594bcd120a9fdf83ee186",
+    "expected_crc32": "3ad79c5f",
+    "computed_crc32": "3ad79c5f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_scanning_normal_memory_1.csv",
+    "offset": 4104644085,
+    "verified": true,
+    "bytes": 20391115,
+    "sha256": "56d6fa860b435d9aba77fd9046b9b7841ac5b2fffa9f30f69c2b6b68011cb85f",
+    "expected_crc32": "d9ca6f11",
+    "computed_crc32": "d9ca6f11"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu14_XSS_normal_memory_1.csv",
+    "offset": 4125035381,
+    "verified": true,
+    "bytes": 4574228,
+    "sha256": "7855a337a810d11e99649427a3a7189a3760883b5224e3aca8613e3e6eea6fa0",
+    "expected_crc32": "4c6b87e3",
+    "computed_crc32": "4c6b87e3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_DDoS_normal_memory_1.csv",
+    "offset": 4129609791,
+    "verified": true,
+    "bytes": 575751,
+    "sha256": "39b1322292e8f9c33a7d7e67c03fff788072d884199c602e076292438d9a107d",
+    "expected_crc32": "3157ea28",
+    "computed_crc32": "3157ea28"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_DoS_normal_memory_1.csv",
+    "offset": 4130185723,
+    "verified": true,
+    "bytes": 19675008,
+    "sha256": "e75a82a65b2c2f0ada2fffa0565cbdb356d8775d1c717492eeaedae1ba0d4daf",
+    "expected_crc32": "7e2e6111",
+    "computed_crc32": "7e2e6111"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_injection_normal_memory_1.csv",
+    "offset": 4149860918,
+    "verified": true,
+    "bytes": 8043813,
+    "sha256": "5d4b83475f60f534d16323376f219d16212f38a731162c17025c453398273528",
+    "expected_crc32": "8296292c",
+    "computed_crc32": "8296292c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_MITM_normal_memory_1.csv",
+    "offset": 4157904913,
+    "verified": true,
+    "bytes": 6373802,
+    "sha256": "4b99a8871ae4fb56b563c4394e649aef6b745e671e45375c0bb9b3f3fee67c19",
+    "expected_crc32": "1dc6d53e",
+    "computed_crc32": "1dc6d53e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_password_normal_memory_1.csv",
+    "offset": 4164278901,
+    "verified": true,
+    "bytes": 699452,
+    "sha256": "dcd6d65ce56f9730050a6538bc14b7363b8fd6e9ec432c49e2a998a693e34aba",
+    "expected_crc32": "a612ca5b",
+    "computed_crc32": "a612ca5b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_scanning_normal_memory_1.csv",
+    "offset": 4164978539,
+    "verified": true,
+    "bytes": 596526,
+    "sha256": "e3625cfc8ea607d4dc4a5844d92097ca4bc3bce2ff3de073647c8d28fb3abdb5",
+    "expected_crc32": "b5841bdb",
+    "computed_crc32": "b5841bdb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Memory-features/Ubuntu18_XSS_normal_memory_1.csv",
+    "offset": 4165575246,
+    "verified": true,
+    "bytes": 634649,
+    "sha256": "1c796126dd9e7c6bf89ecb378e75bfad8d4d285c9d9aa0ccc6ef5cbf36fd3656",
+    "expected_crc32": "fcaec7c9",
+    "computed_crc32": "fcaec7c9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_DDoS_normal_process_1.csv",
+    "offset": 4166210079,
+    "verified": true,
+    "bytes": 6287767,
+    "sha256": "a8884d2fc43bed49ef08fc6856de9b500cc9f01e809a319ae3b166423877db99",
+    "expected_crc32": "ea7f58d5",
+    "computed_crc32": "ea7f58d5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_DoS_normal_process_1.csv",
+    "offset": 4172498029,
+    "verified": true,
+    "bytes": 4357083,
+    "sha256": "26da667b8f71e89f90cf933163e9441f3d12cd57ae94edab7a60397c8f77dddd",
+    "expected_crc32": "c2d6aa23",
+    "computed_crc32": "c2d6aa23"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_injection_normal_process_1.csv",
+    "offset": 4176855301,
+    "verified": true,
+    "bytes": 2218110,
+    "sha256": "a7efa9c456782b4ba7007a0e102639f5032daf4017c3412439ff233a38d06616",
+    "expected_crc32": "07011850",
+    "computed_crc32": "07011850"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_MITM_normal_process_1.csv",
+    "offset": 4179073595,
+    "verified": true,
+    "bytes": 1195183,
+    "sha256": "7f8cf2828b2359e416c4950ef151a91a35e29f9befb47da7273eb8abb9dfa40c",
+    "expected_crc32": "63ae26a5",
+    "computed_crc32": "63ae26a5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_password_normal_process_1.csv",
+    "offset": 4180268966,
+    "verified": true,
+    "bytes": 8428645,
+    "sha256": "41efdb9f4412515214c9cb68bfcefdca3eef34c021c10379e1fc6811dec1ce14",
+    "expected_crc32": "4b4cb4b6",
+    "computed_crc32": "4b4cb4b6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_scanning_normal_process_1.csv",
+    "offset": 4188697799,
+    "verified": true,
+    "bytes": 22473180,
+    "sha256": "20f442d6c299a695d77dabc030067b1c74f99a4f8f3787b9a1c58474ad97a162",
+    "expected_crc32": "7a16ff8f",
+    "computed_crc32": "7a16ff8f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu14_XSS_normal_process_1.csv",
+    "offset": 4211171162,
+    "verified": true,
+    "bytes": 4998662,
+    "sha256": "36634376f454275ebbd78edd73d12236f898d473756aab54577248374bd556ee",
+    "expected_crc32": "fd7dc2ea",
+    "computed_crc32": "fd7dc2ea"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_DDoS_normal_process_1.csv",
+    "offset": 4216170008,
+    "verified": true,
+    "bytes": 9751809,
+    "sha256": "8e0f4270713eaa2f61bf293d99b934adef4d851084efde6fbe5409ff44fa3d25",
+    "expected_crc32": "546a7f93",
+    "computed_crc32": "546a7f93"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_DoS_normal_process_1.csv",
+    "offset": 4225922000,
+    "verified": true,
+    "bytes": 3396545,
+    "sha256": "1c68a4bec3d1a1a333c5c3c2ec1127c15c737db23c9e533c75608f07988fc43e",
+    "expected_crc32": "072ff806",
+    "computed_crc32": "072ff806"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_injection_normal_process_1.csv",
+    "offset": 4229318734,
+    "verified": true,
+    "bytes": 1731547,
+    "sha256": "0aeda7a21345413a32279b17c3867ac38bf71e15a9d53eceddee2b3e03133e39",
+    "expected_crc32": "2d478037",
+    "computed_crc32": "2d478037"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_MITM_normal_process_1.csv",
+    "offset": 4231050465,
+    "verified": true,
+    "bytes": 1236824,
+    "sha256": "d958fea96447a8dcfd2554fa901b4ef7151d0e027049363e19961d0d3ef67011",
+    "expected_crc32": "e1361dff",
+    "computed_crc32": "e1361dff"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_scanning_normal_process_1.csv",
+    "offset": 4232287477,
+    "verified": true,
+    "bytes": 8631179,
+    "sha256": "9474b4dac54ec835f2d3d37fe14947ec82ab9896425c3693cfc003aa6bbd58dc",
+    "expected_crc32": "0d449e66",
+    "computed_crc32": "0d449e66"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Filtered_Linux_dataset/Filtered-normal-attack/Process-features/Ubuntu18_XSS_normal_process_1.csv",
+    "offset": 4240918839,
+    "verified": true,
+    "bytes": 3817472,
+    "sha256": "130e19b3bbc597dc7c302afc84b4f605e357a4670cdb70fdc34c4e3ce420e944",
+    "expected_crc32": "2af56b01",
+    "computed_crc32": "2af56b01"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_1.txt",
+    "offset": 4244736475,
+    "verified": true,
+    "bytes": 73586155,
+    "sha256": "ff31874414fad2a91cafe20fe4cbeea9fbfc1ad66b10d4136c1017a32cb5bcb8",
+    "expected_crc32": "d56354cc",
+    "computed_crc32": "d56354cc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_2.txt",
+    "offset": 4318322814,
+    "verified": true,
+    "expected_bytes": 4311132,
+    "bytes": 4311132,
+    "sha256": "b0137ee232c80e4e18a3c98a50141183e27bb3415abbd82ea266433fd05753fa",
+    "expected_crc32": "c459c512",
+    "computed_crc32": "c459c512"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_disk_3.txt",
+    "offset": 4322634138,
+    "verified": true,
+    "expected_bytes": 13647464,
+    "bytes": 13647464,
+    "sha256": "c01b3f42decffed2e547050bee3333a0a6ac9e9140d2a4804bad0b112f5aa08a",
+    "expected_crc32": "d4951bbe",
+    "computed_crc32": "d4951bbe"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_1.txt",
+    "offset": 4336281796,
+    "verified": true,
+    "expected_bytes": 95731595,
+    "bytes": 95731595,
+    "sha256": "40202e4fa36feb68b43b06f900e8382538d04c022b357e17a8f09c2e65ce5b61",
+    "expected_crc32": "a4985fa2",
+    "computed_crc32": "a4985fa2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_2.txt",
+    "offset": 4432013585,
+    "verified": true,
+    "expected_bytes": 5779937,
+    "bytes": 5779937,
+    "sha256": "caee0f3b10abcda22c6b66549ca5be9d62370dd55729b6a4490bba33600b3e59",
+    "expected_crc32": "c7102e6a",
+    "computed_crc32": "c7102e6a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_memory_3.txt",
+    "offset": 4437793716,
+    "verified": true,
+    "expected_bytes": 18080383,
+    "bytes": 18080383,
+    "sha256": "ac35d454f97f5dd86dbf65b185c3668298ef451249bb5f1099e8513409805ba4",
+    "expected_crc32": "2ed3db74",
+    "computed_crc32": "2ed3db74"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_1.txt",
+    "offset": 4455874294,
+    "verified": true,
+    "expected_bytes": 98692301,
+    "bytes": 98692301,
+    "sha256": "ad192338cf195c2e5dc8c0311b8fe70b13e4cd1970b23946f1a6eef56816d35e",
+    "expected_crc32": "3664f0c2",
+    "computed_crc32": "3664f0c2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_2.txt",
+    "offset": 4554566790,
+    "verified": true,
+    "expected_bytes": 5992572,
+    "bytes": 5992572,
+    "sha256": "aa422a7945965675f7c506515274c359f82ff3e77e153f061785bd4a4e41dd82",
+    "expected_crc32": "f6280b6c",
+    "computed_crc32": "f6280b6c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_network_3.txt",
+    "offset": 4560559557,
+    "verified": true,
+    "expected_bytes": 18686055,
+    "bytes": 18686055,
+    "sha256": "970db0be6ed2b10ab5beb039f1620a1ba0ae28c3d1bb3dc216dc18136cd6a737",
+    "expected_crc32": "bf9b0c91",
+    "computed_crc32": "bf9b0c91"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_1.txt",
+    "offset": 4579245807,
+    "verified": true,
+    "expected_bytes": 97362844,
+    "bytes": 97362844,
+    "sha256": "82d15c8bf0f7b04208f9c572b692972e98a7479475d329395487ee33c5f3d486",
+    "expected_crc32": "675b1c06",
+    "computed_crc32": "675b1c06"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_2.txt",
+    "offset": 4676608846,
+    "verified": true,
+    "expected_bytes": 5888368,
+    "bytes": 5888368,
+    "sha256": "8ec9d3d4e41ae8ab1e5c7292859765770b79c80af19fae4ff7a981774e7aa2c8",
+    "expected_crc32": "e566c8ff",
+    "computed_crc32": "e566c8ff"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu14_normal/Ubuntu14_normal_process_3.txt",
+    "offset": 4682497409,
+    "verified": true,
+    "expected_bytes": 18343763,
+    "bytes": 18343763,
+    "sha256": "fcdf1f4a01576260ac7f791355b4558d7ee9c6108c6575f2fad6f6500e0b5864",
+    "expected_crc32": "69727df6",
+    "computed_crc32": "69727df6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_1.txt",
+    "offset": 4700841364,
+    "verified": true,
+    "expected_bytes": 54164552,
+    "bytes": 54164552,
+    "sha256": "a557469133d796f5dde261ba3d9ca788227e63602895033e240c0d9c128df036",
+    "expected_crc32": "bdbcd769",
+    "computed_crc32": "bdbcd769"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_2.txt",
+    "offset": 4755006108,
+    "verified": true,
+    "expected_bytes": 10931485,
+    "bytes": 10931485,
+    "sha256": "84d335fd61a91726afc77c51244ad006b6eef176a2175857787170098ce9b2b2",
+    "expected_crc32": "782ac1af",
+    "computed_crc32": "782ac1af"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_3.txt",
+    "offset": 4765937785,
+    "verified": true,
+    "expected_bytes": 122185772,
+    "bytes": 122185772,
+    "sha256": "10fb24a417bb1f3166589b7896f4332cae7a0a9d4d0058cff5c9fd1c5e8cc95b",
+    "expected_crc32": "56943543",
+    "computed_crc32": "56943543"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_disk_4.txt",
+    "offset": 4888123749,
+    "verified": true,
+    "expected_bytes": 33680268,
+    "bytes": 33680268,
+    "sha256": "ceaa203a8f16b9db2be039643e07ba24f3a1cf8aab53dc4db95302127ae2c2a1",
+    "expected_crc32": "ba37d6de",
+    "computed_crc32": "ba37d6de"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_1.txt",
+    "offset": 4921804211,
+    "verified": true,
+    "expected_bytes": 394592752,
+    "bytes": 394592752,
+    "sha256": "37775bbd988d2c261abca6fbb3c588073989a0bd9136808cd9bdf5c268fadd8d",
+    "expected_crc32": "3f4bcd4b",
+    "computed_crc32": "3f4bcd4b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_2.txt",
+    "offset": 5316397157,
+    "verified": true,
+    "expected_bytes": 56054843,
+    "bytes": 56054843,
+    "sha256": "e40b4c9e3d6dff48d974316267849ac432e6812b76afd086a8e600ca41309229",
+    "expected_crc32": "99f67305",
+    "computed_crc32": "99f67305"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_3.txt",
+    "offset": 5372452194,
+    "verified": true,
+    "expected_bytes": 251036824,
+    "bytes": 251036824,
+    "sha256": "c07c7dff69a800c916843470f686f0b29530b4ed0a9602b917dbdf2033a0de78",
+    "expected_crc32": "2adb6207",
+    "computed_crc32": "2adb6207"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_memory_4.txt",
+    "offset": 5623489212,
+    "verified": true,
+    "expected_bytes": 888750222,
+    "bytes": 888750222,
+    "sha256": "1f9122bc18273c2d8f3310cb3681fb9170da0250e5ea6cb31e97288a0c34f211",
+    "expected_crc32": "c4ade82f",
+    "computed_crc32": "c4ade82f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_1.txt",
+    "offset": 6512239629,
+    "verified": true,
+    "expected_bytes": 67277171,
+    "bytes": 67277171,
+    "sha256": "fbb018460d68313dc1a9b13dab8bcb980925861c860b70bcf1fe311b932adfe9",
+    "expected_crc32": "43db7fac",
+    "computed_crc32": "43db7fac"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_2.txt",
+    "offset": 6579516995,
+    "verified": true,
+    "expected_bytes": 14170459,
+    "bytes": 14170459,
+    "sha256": "b3e060bf00f0b6f9f1535b3156af49d1f0172638113d68841c555686708339ea",
+    "expected_crc32": "fe7950fa",
+    "computed_crc32": "fe7950fa"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_3.txt",
+    "offset": 6593687649,
+    "verified": true,
+    "expected_bytes": 41909788,
+    "bytes": 41909788,
+    "sha256": "3994ba007bd05221f6caf79feefe06015c16eb91e7f4046b6d376ff6cf1c5816",
+    "expected_crc32": "41fbc6cc",
+    "computed_crc32": "41fbc6cc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_network_4.txt",
+    "offset": 6635597632,
+    "verified": true,
+    "expected_bytes": 151893079,
+    "bytes": 151893079,
+    "sha256": "ac4448770d0e825f211835a8f78b261f0b3f0aa3518b888334811910b301f634",
+    "expected_crc32": "7c8839c6",
+    "computed_crc32": "7c8839c6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_1.txt",
+    "offset": 6787490906,
+    "verified": true,
+    "expected_bytes": 67935868,
+    "bytes": 67935868,
+    "sha256": "0a51e67a53de9b142c3b935b0cfea30459367067e66a728880763473b8437b67",
+    "expected_crc32": "9810446c",
+    "computed_crc32": "9810446c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_2.txt",
+    "offset": 6855426969,
+    "verified": true,
+    "expected_bytes": 14313493,
+    "bytes": 14313493,
+    "sha256": "51503d94baf2e06eaf4992327a0ace8e8d4c4a613eadfb917c90edaa93114286",
+    "expected_crc32": "89c7ea82",
+    "computed_crc32": "89c7ea82"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_3.txt",
+    "offset": 6869740657,
+    "verified": true,
+    "expected_bytes": 42273462,
+    "bytes": 42273462,
+    "sha256": "c71eac540554d4aa5afbad1477b80cb54d2c936f2186ee21ce089058d1b09cf4",
+    "expected_crc32": "62a1de49",
+    "computed_crc32": "62a1de49"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop_ubuntu18_normal/Ubuntu18_normal_process_4.txt",
+    "offset": 6912014314,
+    "verified": true,
+    "expected_bytes": 153221750,
+    "bytes": 153221750,
+    "sha256": "45775fa370389caa9a3d2a33e1864f5f67b973c010f1a25a5c39e36bc1b8d639",
+    "expected_crc32": "d1515fdd",
+    "computed_crc32": "d1515fdd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_1.txt",
+    "offset": 7065236253,
+    "verified": true,
+    "expected_bytes": 12220816,
+    "bytes": 12220816,
+    "sha256": "4728f8a19c758cdc1da801b1943379cd17353facff02e16c8b92337f8673125a",
+    "expected_crc32": "d44b001a",
+    "computed_crc32": "d44b001a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_disk_1.txt",
+    "offset": 7077457263,
+    "verified": true,
+    "expected_bytes": 12220816,
+    "bytes": 12220816,
+    "sha256": "4728f8a19c758cdc1da801b1943379cd17353facff02e16c8b92337f8673125a",
+    "expected_crc32": "d44b001a",
+    "computed_crc32": "d44b001a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_disk_11.txt",
+    "offset": 7089678274,
+    "verified": true,
+    "expected_bytes": 16939400,
+    "bytes": 16939400,
+    "sha256": "e9ece8505574cc4869726cc313669506853b7dfb8a904eb8da70e0984b943193",
+    "expected_crc32": "add8a796",
+    "computed_crc32": "add8a796"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_memory_1.txt",
+    "offset": 7106617870,
+    "verified": true,
+    "expected_bytes": 48694340,
+    "bytes": 48694340,
+    "sha256": "c7d59075106bb77c618ce406302fda7ff7731ba8e631c80489f04fa3922f1452",
+    "expected_crc32": "fd75a22d",
+    "computed_crc32": "fd75a22d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_memory_11.txt",
+    "offset": 7155312407,
+    "verified": true,
+    "expected_bytes": 49335055,
+    "bytes": 49335055,
+    "sha256": "59fa92f5f4b522ef25792838cb6192bad2464c1aa8a80f4b02aa9fc04b824ada",
+    "expected_crc32": "7128c37d",
+    "computed_crc32": "7128c37d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_network_1.txt",
+    "offset": 7204647659,
+    "verified": true,
+    "expected_bytes": 51244880,
+    "bytes": 51244880,
+    "sha256": "5820376528edb1e3587a998ec4ae98ea47c03a9100be6a12d4053bf4b2aa8366",
+    "expected_crc32": "3ec053b0",
+    "computed_crc32": "3ec053b0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_network_11.txt",
+    "offset": 7255892737,
+    "verified": true,
+    "expected_bytes": 51885441,
+    "bytes": 51885441,
+    "sha256": "0c67d56aaf93c25e6282aa9de755cd2365d8a7fd9b66d49917659a7df8d7fb25",
+    "expected_crc32": "5945b768",
+    "computed_crc32": "5945b768"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_process_1.txt",
+    "offset": 7307778375,
+    "verified": true,
+    "expected_bytes": 49982868,
+    "bytes": 49982868,
+    "sha256": "3f8d6b0a2f6ccb833df1cb8589ae4e309535e943b6a1e6d206f4561de568e436",
+    "expected_crc32": "b1d757ef",
+    "computed_crc32": "b1d757ef"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu14_normal_process_11.txt",
+    "offset": 7357761441,
+    "verified": true,
+    "expected_bytes": 50623674,
+    "bytes": 50623674,
+    "sha256": "39a3aeb73ae31a8a62bf49ab7640c6234700e2b8c570dd69fcaefbdcc79d2082",
+    "expected_crc32": "4bd47611",
+    "computed_crc32": "4bd47611"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_disk_1.txt",
+    "offset": 7408385309,
+    "verified": true,
+    "expected_bytes": 2433984,
+    "bytes": 2433984,
+    "sha256": "d31a662386ba23d0a7047b4f590917afbe05a7455aa50901e0fefd07bb73596f",
+    "expected_crc32": "3e5a5fc3",
+    "computed_crc32": "3e5a5fc3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_disk_11.txt",
+    "offset": 7410819488,
+    "verified": true,
+    "expected_bytes": 2477448,
+    "bytes": 2477448,
+    "sha256": "32e75381d57817eedc82ef8311c75f3fb93334d841e4a6ce905878c839b2ced7",
+    "expected_crc32": "9fc9b9f9",
+    "computed_crc32": "9fc9b9f9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_memory_1.txt",
+    "offset": 7413297132,
+    "verified": true,
+    "expected_bytes": 22524040,
+    "bytes": 22524040,
+    "sha256": "7578af8e35749accf9b097e3348c3cd85d4009dcfb26e8088145f2bd99107ca5",
+    "expected_crc32": "2b56a933",
+    "computed_crc32": "2b56a933"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_memory_11.txt",
+    "offset": 7435821369,
+    "verified": true,
+    "expected_bytes": 22816560,
+    "bytes": 22816560,
+    "sha256": "bf57aef5b2149876721514c7e6afb1a8942831303d44c40cf65df2bfd34b3c61",
+    "expected_crc32": "156cc5f3",
+    "computed_crc32": "156cc5f3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_network_1.txt",
+    "offset": 7458638126,
+    "verified": true,
+    "expected_bytes": 3375216,
+    "bytes": 3375216,
+    "sha256": "63016e80e48fa3f10441a4bc72bb944557b99b0e5005221e499279b8001f0139",
+    "expected_crc32": "d907c162",
+    "computed_crc32": "d907c162"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_network_11.txt",
+    "offset": 7462013540,
+    "verified": true,
+    "expected_bytes": 3418488,
+    "bytes": 3418488,
+    "sha256": "d2f49e9589a57117cdee914049ad2850f3d0613b92cfd228cc3d558c0788effc",
+    "expected_crc32": "ce264c71",
+    "computed_crc32": "ce264c71"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_process-1.txt",
+    "offset": 7465432225,
+    "verified": true,
+    "expected_bytes": 2140701,
+    "bytes": 2140701,
+    "sha256": "ce34dbb18e8ce79b5418a603109d4e7f6539df71a441c57a9dcd603000c0bae1",
+    "expected_crc32": "08b771cf",
+    "computed_crc32": "08b771cf"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/data/Ubuntu18_normal_process-11.txt",
+    "offset": 7467573124,
+    "verified": true,
+    "expected_bytes": 3460720,
+    "bytes": 3460720,
+    "sha256": "057a7fa322f789a8b707f05f69fbc2a55879a3fc7d898627095461c34c8cba21",
+    "expected_crc32": "7d3471e1",
+    "computed_crc32": "7d3471e1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_11.txt",
+    "offset": 7471034034,
+    "verified": true,
+    "expected_bytes": 16939400,
+    "bytes": 16939400,
+    "sha256": "e9ece8505574cc4869726cc313669506853b7dfb8a904eb8da70e0984b943193",
+    "expected_crc32": "add8a796",
+    "computed_crc32": "add8a796"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_22.txt",
+    "offset": 7487973624,
+    "verified": true,
+    "expected_bytes": 2073043,
+    "bytes": 2073043,
+    "sha256": "b36c08e4632d0b5852d6c64ea6c2d005e775b52e425daa284c4441d0beba8179",
+    "expected_crc32": "49dbf348",
+    "computed_crc32": "49dbf348"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_disk_33.txt",
+    "offset": 7490046857,
+    "verified": true,
+    "expected_bytes": 6356721,
+    "bytes": 6356721,
+    "sha256": "6f2e2cf6c335bee2d11fbd0ea9f83f89c21ad39a0835ec2020bd59cc2faca1e4",
+    "expected_crc32": "5c68f328",
+    "computed_crc32": "5c68f328"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_1.txt",
+    "offset": 7496403769,
+    "verified": true,
+    "expected_bytes": 48694340,
+    "bytes": 48694340,
+    "sha256": "c7d59075106bb77c618ce406302fda7ff7731ba8e631c80489f04fa3922f1452",
+    "expected_crc32": "fd75a22d",
+    "computed_crc32": "fd75a22d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_11.txt",
+    "offset": 7545098301,
+    "verified": true,
+    "expected_bytes": 49335055,
+    "bytes": 49335055,
+    "sha256": "59fa92f5f4b522ef25792838cb6192bad2464c1aa8a80f4b02aa9fc04b824ada",
+    "expected_crc32": "7128c37d",
+    "computed_crc32": "7128c37d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_22.txt",
+    "offset": 7594433548,
+    "verified": true,
+    "expected_bytes": 3259316,
+    "bytes": 3259316,
+    "sha256": "b1ff973d75bd8f70f915b48d922e1d4c5308c103b56a3b92f93ad83776a9fbe8",
+    "expected_crc32": "01337c00",
+    "computed_crc32": "01337c00"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_memory_33.txt",
+    "offset": 7597693056,
+    "verified": true,
+    "expected_bytes": 10034178,
+    "bytes": 10034178,
+    "sha256": "1fc5421323a52681c32d9d8d64741ad7c9b210c795a4ca011881ae37f1537d4e",
+    "expected_crc32": "299d8de7",
+    "computed_crc32": "299d8de7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_1.txt",
+    "offset": 7607727426,
+    "verified": true,
+    "expected_bytes": 51244880,
+    "bytes": 51244880,
+    "sha256": "5820376528edb1e3587a998ec4ae98ea47c03a9100be6a12d4053bf4b2aa8366",
+    "expected_crc32": "3ec053b0",
+    "computed_crc32": "3ec053b0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_11.txt",
+    "offset": 7658972499,
+    "verified": true,
+    "expected_bytes": 51885441,
+    "bytes": 51885441,
+    "sha256": "0c67d56aaf93c25e6282aa9de755cd2365d8a7fd9b66d49917659a7df8d7fb25",
+    "expected_crc32": "5945b768",
+    "computed_crc32": "5945b768"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_22.txt",
+    "offset": 7710858133,
+    "verified": true,
+    "expected_bytes": 3422083,
+    "bytes": 3422083,
+    "sha256": "4c86a03725c6082f5c6561bc155213a068985d3bf71ed3ff4670b3fbfe556d3c",
+    "expected_crc32": "9e01bc94",
+    "computed_crc32": "9e01bc94"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_network_33.txt",
+    "offset": 7714280409,
+    "verified": true,
+    "expected_bytes": 10555849,
+    "bytes": 10555849,
+    "sha256": "2431f607f3ee73e1be9df2e988eb5e69951d48f59b27f2915018173fff70380c",
+    "expected_crc32": "1546ca7d",
+    "computed_crc32": "1546ca7d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_1.txt",
+    "offset": 7724836450,
+    "verified": true,
+    "expected_bytes": 49982868,
+    "bytes": 49982868,
+    "sha256": "3f8d6b0a2f6ccb833df1cb8589ae4e309535e943b6a1e6d206f4561de568e436",
+    "expected_crc32": "b1d757ef",
+    "computed_crc32": "b1d757ef"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_11.txt",
+    "offset": 7774819511,
+    "verified": true,
+    "expected_bytes": 50623674,
+    "bytes": 50623674,
+    "sha256": "39a3aeb73ae31a8a62bf49ab7640c6234700e2b8c570dd69fcaefbdcc79d2082",
+    "expected_crc32": "4bd47611",
+    "computed_crc32": "4bd47611"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_22.txt",
+    "offset": 7825443378,
+    "verified": true,
+    "expected_bytes": 3343042,
+    "bytes": 3343042,
+    "sha256": "3292fb6f8b97631e86438b49549c4b8bc5ae0c7d2935094e22b568196caebb58",
+    "expected_crc32": "f2116c04",
+    "computed_crc32": "f2116c04"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu14_normal_process_33.txt",
+    "offset": 7828786613,
+    "verified": true,
+    "expected_bytes": 10290517,
+    "bytes": 10290517,
+    "sha256": "a57f4ce40bd23561b8b2c9ccbefe7ac5fdae571027ac19ff79c96a1585e0509d",
+    "expected_crc32": "57c9d4f7",
+    "computed_crc32": "57c9d4f7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_1.txt",
+    "offset": 7839077319,
+    "verified": true,
+    "expected_bytes": 2433984,
+    "bytes": 2433984,
+    "sha256": "d31a662386ba23d0a7047b4f590917afbe05a7455aa50901e0fefd07bb73596f",
+    "expected_crc32": "3e5a5fc3",
+    "computed_crc32": "3e5a5fc3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_11.txt",
+    "offset": 7841511493,
+    "verified": true,
+    "expected_bytes": 2477448,
+    "bytes": 2477448,
+    "sha256": "32e75381d57817eedc82ef8311c75f3fb93334d841e4a6ce905878c839b2ced7",
+    "expected_crc32": "9fc9b9f9",
+    "computed_crc32": "9fc9b9f9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_33.txt",
+    "offset": 7843989131,
+    "verified": true,
+    "expected_bytes": 2477448,
+    "bytes": 2477448,
+    "sha256": "32e75381d57817eedc82ef8311c75f3fb93334d841e4a6ce905878c839b2ced7",
+    "expected_crc32": "9fc9b9f9",
+    "computed_crc32": "9fc9b9f9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_disk_44.txt",
+    "offset": 7846466769,
+    "verified": true,
+    "expected_bytes": 24624,
+    "bytes": 24624,
+    "sha256": "2e7d2c5d191dff008c172dba5072324cfce75d5292d8e0a5a6b2b5058965f5c5",
+    "expected_crc32": "e0cbad57",
+    "computed_crc32": "e0cbad57"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_1.txt",
+    "offset": 7846491584,
+    "verified": true,
+    "expected_bytes": 22524040,
+    "bytes": 22524040,
+    "sha256": "7578af8e35749accf9b097e3348c3cd85d4009dcfb26e8088145f2bd99107ca5",
+    "expected_crc32": "2b56a933",
+    "computed_crc32": "2b56a933"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_11.txt",
+    "offset": 7869015816,
+    "verified": true,
+    "expected_bytes": 22816560,
+    "bytes": 22816560,
+    "sha256": "bf57aef5b2149876721514c7e6afb1a8942831303d44c40cf65df2bfd34b3c61",
+    "expected_crc32": "156cc5f3",
+    "computed_crc32": "156cc5f3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_33.txt",
+    "offset": 7891832568,
+    "verified": true,
+    "expected_bytes": 94302,
+    "bytes": 94302,
+    "sha256": "db0a9e3424a3c6a41947d2afcdee04ab379bcd089da803c4858baaf3b3f0c12d",
+    "expected_crc32": "63e1eae3",
+    "computed_crc32": "63e1eae3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_memory_44.txt",
+    "offset": 7891927062,
+    "verified": true,
+    "expected_bytes": 22816560,
+    "bytes": 22816560,
+    "sha256": "bf57aef5b2149876721514c7e6afb1a8942831303d44c40cf65df2bfd34b3c61",
+    "expected_crc32": "156cc5f3",
+    "computed_crc32": "156cc5f3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_1.txt",
+    "offset": 7914743814,
+    "verified": true,
+    "expected_bytes": 3375216,
+    "bytes": 3375216,
+    "sha256": "63016e80e48fa3f10441a4bc72bb944557b99b0e5005221e499279b8001f0139",
+    "expected_crc32": "d907c162",
+    "computed_crc32": "d907c162"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_11.txt",
+    "offset": 7918119223,
+    "verified": true,
+    "expected_bytes": 3418488,
+    "bytes": 3418488,
+    "sha256": "d2f49e9589a57117cdee914049ad2850f3d0613b92cfd228cc3d558c0788effc",
+    "expected_crc32": "ce264c71",
+    "computed_crc32": "ce264c71"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_33.txt",
+    "offset": 7921537904,
+    "verified": true,
+    "expected_bytes": 35708,
+    "bytes": 35708,
+    "sha256": "80e8b0c986fe7b05ddc4d48255fd96bc70486696a5c2a7192c116d5a7272a7a3",
+    "expected_crc32": "91c1d1bb",
+    "computed_crc32": "91c1d1bb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_network_44.txt",
+    "offset": 7921573805,
+    "verified": true,
+    "expected_bytes": 3418488,
+    "bytes": 3418488,
+    "sha256": "d2f49e9589a57117cdee914049ad2850f3d0613b92cfd228cc3d558c0788effc",
+    "expected_crc32": "ce264c71",
+    "computed_crc32": "ce264c71"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_11.txt",
+    "offset": 7924992486,
+    "verified": true,
+    "expected_bytes": 1701200,
+    "bytes": 1701200,
+    "sha256": "ae406bb1ae70b29d68e185d2689fb31783d92a48617f587c5dc107ba6bc09d48",
+    "expected_crc32": "2ab4201a",
+    "computed_crc32": "2ab4201a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_33.txt",
+    "offset": 7926693879,
+    "verified": true,
+    "expected_bytes": 36240,
+    "bytes": 36240,
+    "sha256": "6e3f1c39036bd11d825d2e86437adbddb0e318a6dd679ac4b051158fde86d276",
+    "expected_crc32": "92c3acb9",
+    "computed_crc32": "92c3acb9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process_44.txt",
+    "offset": 7926730312,
+    "verified": true,
+    "expected_bytes": 3460720,
+    "bytes": 3460720,
+    "sha256": "057a7fa322f789a8b707f05f69fbc2a55879a3fc7d898627095461c34c8cba21",
+    "expected_crc32": "7d3471e1",
+    "computed_crc32": "7d3471e1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process-1.txt",
+    "offset": 7930191224,
+    "verified": true,
+    "expected_bytes": 2140701,
+    "bytes": 2140701,
+    "sha256": "ce34dbb18e8ce79b5418a603109d4e7f6539df71a441c57a9dcd603000c0bae1",
+    "expected_crc32": "08b771cf",
+    "computed_crc32": "08b771cf"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal/atop-normal-files/Ubuntu18_normal_process-11.txt",
+    "offset": 7932332118,
+    "verified": true,
+    "expected_bytes": 3460720,
+    "bytes": 3460720,
+    "sha256": "057a7fa322f789a8b707f05f69fbc2a55879a3fc7d898627095461c34c8cba21",
+    "expected_crc32": "7d3471e1",
+    "computed_crc32": "7d3471e1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_disk_1.txt",
+    "offset": 7935793045,
+    "verified": true,
+    "expected_bytes": 16604153,
+    "bytes": 16604153,
+    "sha256": "6f0e7f4173b61afe4b913d06d6a55e5a86965aa453846aa802509206eb1d115a",
+    "expected_crc32": "d5b4e9a2",
+    "computed_crc32": "d5b4e9a2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_memory_1.txt",
+    "offset": 7952397407,
+    "verified": true,
+    "expected_bytes": 21913430,
+    "bytes": 21913430,
+    "sha256": "c194de4884ba85a59d14aa00a4352ca5228d5d1cc28463ecafc0e6ffa3ce7e9a",
+    "expected_crc32": "4f557b52",
+    "computed_crc32": "4f557b52"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_network_1.txt",
+    "offset": 7974311047,
+    "verified": true,
+    "expected_bytes": 22682848,
+    "bytes": 22682848,
+    "sha256": "f931a5fc5aa139b163bc52412110437aedd9520d56739c0213c3c775af5dea6c",
+    "expected_crc32": "6d3d2064",
+    "computed_crc32": "6d3d2064"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DDoS/Ubuntu14_DDoS_normal_process_1.txt",
+    "offset": 7996994105,
+    "verified": true,
+    "expected_bytes": 22329824,
+    "bytes": 22329824,
+    "sha256": "3919a0f5111917b845d3769abd69dd4d90a13fbdf1a2150baccbbdec215801b6",
+    "expected_crc32": "3c7c60be",
+    "computed_crc32": "3c7c60be"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_disk_1.txt",
+    "offset": 8019324134,
+    "verified": true,
+    "expected_bytes": 11768151,
+    "bytes": 11768151,
+    "sha256": "536ee227de14a71eed151e48b83548366d3413cf51e8c8b9fbe8e236cc2bcc1b",
+    "expected_crc32": "de0bf578",
+    "computed_crc32": "de0bf578"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_memory_1.txt",
+    "offset": 8031092492,
+    "verified": true,
+    "expected_bytes": 15399406,
+    "bytes": 15399406,
+    "sha256": "e5673d73e5458bab42e6b3aa9501fee07a7e433a92e9c9d86ee579c2bae07288",
+    "expected_crc32": "1e244866",
+    "computed_crc32": "1e244866"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_network_1.txt",
+    "offset": 8046492106,
+    "verified": true,
+    "expected_bytes": 15910784,
+    "bytes": 15910784,
+    "sha256": "d4528361b18c9cc48c51e113d65146f48b17b344c997cddd53df1d79a9d9edda",
+    "expected_crc32": "3cf747f9",
+    "computed_crc32": "3cf747f9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_DoS/Ubuntu14_DoS_normal_process_1.txt",
+    "offset": 8062403098,
+    "verified": true,
+    "expected_bytes": 15685609,
+    "bytes": 15685609,
+    "sha256": "0796efdd6e1c8e7f4f3beb84715e0882ceafa542cc03c775c4f2bb46648a43cd",
+    "expected_crc32": "ff205d8b",
+    "computed_crc32": "ff205d8b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_disk_1.txt",
+    "offset": 8078088924,
+    "verified": true,
+    "expected_bytes": 5160811,
+    "bytes": 5160811,
+    "sha256": "11d554d4fb577ed4eb4165cc24cce1675fbaa52a3b9b51150922c4ea990c9b0d",
+    "expected_crc32": "3746f365",
+    "computed_crc32": "3746f365"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_memory_1.txt",
+    "offset": 8083249954,
+    "verified": true,
+    "expected_bytes": 6907861,
+    "bytes": 6907861,
+    "sha256": "5ac1023a191638b8e0d88bbb81f233d59a8bf4724298d90a4014d9600438c01f",
+    "expected_crc32": "ea48a4d3",
+    "computed_crc32": "ea48a4d3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_network_1.txt",
+    "offset": 8090158035,
+    "verified": true,
+    "expected_bytes": 7169448,
+    "bytes": 7169448,
+    "sha256": "b2faca14f432936d23225a0e3a5fa250cf3c119c163c54ba68c428328b812b7d",
+    "expected_crc32": "95e3c990",
+    "computed_crc32": "95e3c990"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_Injection/Ubuntu14_injection_normal_process_1.txt",
+    "offset": 8097327703,
+    "verified": true,
+    "expected_bytes": 7039073,
+    "bytes": 7039073,
+    "sha256": "b891a63af9f6b4d310166bde2cff98ec92ac92157aed03c24c69fb846602de94",
+    "expected_crc32": "2e68e309",
+    "computed_crc32": "2e68e309"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_disk_1.txt",
+    "offset": 8104366983,
+    "verified": true,
+    "expected_bytes": 3177199,
+    "bytes": 3177199,
+    "sha256": "dcf7abde9800efdfc23b8fd37c453ad1638793b750cd1ec88b0557a4bf69f57e",
+    "expected_crc32": "25285929",
+    "computed_crc32": "25285929"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_memory_1.txt",
+    "offset": 8107544391,
+    "verified": true,
+    "expected_bytes": 4198131,
+    "bytes": 4198131,
+    "sha256": "ce5b9d99e3d8133653d75786d915e82b4cda03c5caad4bf788680748a26c26fd",
+    "expected_crc32": "3ed5f1ae",
+    "computed_crc32": "3ed5f1ae"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_network_1.txt",
+    "offset": 8111742732,
+    "verified": true,
+    "expected_bytes": 4350079,
+    "bytes": 4350079,
+    "sha256": "d5cec02f9d3ecc270baa451a6cfce10f82399537ded2eb25e6919da279871e64",
+    "expected_crc32": "f9bd52c6",
+    "computed_crc32": "f9bd52c6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_MITM/Ubuntu14_MITM_normal_process_1.txt",
+    "offset": 8116093021,
+    "verified": true,
+    "expected_bytes": 4273880,
+    "bytes": 4273880,
+    "sha256": "cecb560b63d78cc2cb442fe9feb16353c74615c5bad1f8a82d48811461bef485",
+    "expected_crc32": "a07b4a33",
+    "computed_crc32": "a07b4a33"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_disk_1.txt",
+    "offset": 8120367116,
+    "verified": true,
+    "expected_bytes": 25222576,
+    "bytes": 25222576,
+    "sha256": "70d109203639ebf4e3bac298f56df66672f0b7749aca1834c795fbbd64ec2baa",
+    "expected_crc32": "7de86735",
+    "computed_crc32": "7de86735"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_memory_1.txt",
+    "offset": 8145589909,
+    "verified": true,
+    "expected_bytes": 36022177,
+    "bytes": 36022177,
+    "sha256": "d73b56e98bda3b36884395562d55baf05cf6bca291aa151016eea23b830c931b",
+    "expected_crc32": "0f4cf23e",
+    "computed_crc32": "0f4cf23e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_network_1.txt",
+    "offset": 8181612304,
+    "verified": true,
+    "expected_bytes": 37572099,
+    "bytes": 37572099,
+    "sha256": "36547b1333f09d5eb44702993bf6104f3a63748042dc140cb03770790364fa01",
+    "expected_crc32": "8a386840",
+    "computed_crc32": "8a386840"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_password/Ubuntu14_password_normal_process_1.txt",
+    "offset": 8219184621,
+    "verified": true,
+    "expected_bytes": 36800289,
+    "bytes": 36800289,
+    "sha256": "f9342bba48bcc4fb5bfa96ce750d3454b23e7bd19e220d7e1a4e70d15db89d7e",
+    "expected_crc32": "1ea99f99",
+    "computed_crc32": "1ea99f99"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_disk_1.txt",
+    "offset": 8255985125,
+    "verified": true,
+    "expected_bytes": 47115285,
+    "bytes": 47115285,
+    "sha256": "a089b77f51fa1162d17bdabc4a6efa40a110a5ffaa5a0482f13141321bbe1961",
+    "expected_crc32": "0646b839",
+    "computed_crc32": "0646b839"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_disk_2.txt",
+    "offset": 8303100625,
+    "verified": true,
+    "expected_bytes": 6590433,
+    "bytes": 6590433,
+    "sha256": "aaca14895938390a51ba2956efb15aef467eb17cf318a7bc87c73c3a4209e05d",
+    "expected_crc32": "6594711c",
+    "computed_crc32": "6594711c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_memory_1.txt",
+    "offset": 8309691275,
+    "verified": true,
+    "expected_bytes": 64432543,
+    "bytes": 64432543,
+    "sha256": "d4d24575664b03d43ce665d534fbb0092ae991f448be1d68d9f73f3945d0201f",
+    "expected_crc32": "6ee4c5ea",
+    "computed_crc32": "6ee4c5ea"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_memory_2.txt",
+    "offset": 8374124035,
+    "verified": true,
+    "expected_bytes": 9446370,
+    "bytes": 9446370,
+    "sha256": "ae7fd4e49327d3c7d693fa59e1981f23201069b0c421cb63d59a9df671e1cebf",
+    "expected_crc32": "731c291b",
+    "computed_crc32": "731c291b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_network_1.txt",
+    "offset": 8383570623,
+    "verified": true,
+    "expected_bytes": 66858626,
+    "bytes": 66858626,
+    "sha256": "f884dcc9b2a8ea3544bc56cdfd58834bed628fdb048cead6443fc41358f0b608",
+    "expected_crc32": "f079d6eb",
+    "computed_crc32": "f079d6eb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_network_2.txt",
+    "offset": 8450429467,
+    "verified": true,
+    "expected_bytes": 9830965,
+    "bytes": 9830965,
+    "sha256": "ef55c86c4b6c13bce7e7be4e54fee73d49c83b5168133e1cbb307ad052000694",
+    "expected_crc32": "0506fbdb",
+    "computed_crc32": "0506fbdb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_process_1.txt",
+    "offset": 8460260650,
+    "verified": true,
+    "expected_bytes": 65606176,
+    "bytes": 65606176,
+    "sha256": "1e0db1bf7f568bfd04cf10e721681650c4a45e958c12c55b8badb81fb6b1d36c",
+    "expected_crc32": "f7458b4e",
+    "computed_crc32": "f7458b4e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_scanning/Ubuntu14_scanning_normal_process_2.txt",
+    "offset": 8525867044,
+    "verified": true,
+    "expected_bytes": 9640761,
+    "bytes": 9640761,
+    "sha256": "50b031dafe05e09aa863628cf4d7c05ff952910f19b1b8c9fd576c53d8478b82",
+    "expected_crc32": "dcce2918",
+    "computed_crc32": "dcce2918"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_disk_1.txt",
+    "offset": 8535508010,
+    "verified": true,
+    "expected_bytes": 10330772,
+    "bytes": 10330772,
+    "sha256": "dd4255477a7b7201f3c408358f20996de3c30c9f15ba31737ba8478fdb0505d8",
+    "expected_crc32": "75217934",
+    "computed_crc32": "75217934"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_memory_1.txt",
+    "offset": 8545838989,
+    "verified": true,
+    "expected_bytes": 14148445,
+    "bytes": 14148445,
+    "sha256": "a0097079b89c39f6f64ef4b7c0758b6c6914ec508a9fe9d1c57e4eee65c8ef45",
+    "expected_crc32": "d86aa6da",
+    "computed_crc32": "d86aa6da"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_network_1.txt",
+    "offset": 8559987642,
+    "verified": true,
+    "expected_bytes": 14734116,
+    "bytes": 14734116,
+    "sha256": "1bcb1519701005e44bee9920136ecfba80b3c978862b58429707d184b1de4881",
+    "expected_crc32": "de8dfad0",
+    "computed_crc32": "de8dfad0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu14/atop_XSS/Ubuntu14_XSS_normal_process_1.txt",
+    "offset": 8574721966,
+    "verified": true,
+    "expected_bytes": 14449904,
+    "bytes": 14449904,
+    "sha256": "86a2a46c6de7568ad5e963b214e76cc68eef5bc5e1cc6ac852aada41e4fba804",
+    "expected_crc32": "46e9b337",
+    "computed_crc32": "46e9b337"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_disk_1.txt",
+    "offset": 8589172085,
+    "verified": true,
+    "expected_bytes": 25889709,
+    "bytes": 25889709,
+    "sha256": "fe454c8c02f593da9b58c3b1638c1e64752433015f18227c6a8a99c6f012ec0a",
+    "expected_crc32": "052817e7",
+    "computed_crc32": "052817e7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_memory_1.txt",
+    "offset": 8615062011,
+    "verified": true,
+    "expected_bytes": 242204684,
+    "bytes": 242204684,
+    "sha256": "9e90e248ff5b5feb989df41bcd1a71f91f46c0ff12546ffbdcee1884a6eadbbe",
+    "expected_crc32": "261b7af7",
+    "computed_crc32": "261b7af7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_network_1.txt",
+    "offset": 8857266913,
+    "verified": true,
+    "expected_bytes": 30933144,
+    "bytes": 30933144,
+    "sha256": "aad09f394a73c5d48c2603c1a6b2b2c33a5fd9cc5acafe35b88a6f543715475a",
+    "expected_crc32": "eadc9910",
+    "computed_crc32": "eadc9910"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_backdoor/Ubuntu18_backdoor_normal_process_1.txt",
+    "offset": 8888200275,
+    "verified": true,
+    "expected_bytes": 31184911,
+    "bytes": 31184911,
+    "sha256": "788d6ac0fc4744cc067723aedca02e0d30f8e25eafdafb0853bce3951edc81c8",
+    "expected_crc32": "3f2c35da",
+    "computed_crc32": "3f2c35da"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_disk_1.txt",
+    "offset": 8919385393,
+    "verified": true,
+    "expected_bytes": 32088297,
+    "bytes": 32088297,
+    "sha256": "5dd149cd12e02d501dd9b64d4e03b155ccdd893cc2bb9b2f31bfbfd0c9e7248a",
+    "expected_crc32": "2eed83a9",
+    "computed_crc32": "2eed83a9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_memory_1.txt",
+    "offset": 8951473899,
+    "verified": true,
+    "expected_bytes": 217361089,
+    "bytes": 217361089,
+    "sha256": "24f452094c0614ec199f599de53d5b3ff40a573e54d9ee348edfa1ab3f2387a2",
+    "expected_crc32": "219daf95",
+    "computed_crc32": "219daf95"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_network_1.txt",
+    "offset": 9168835198,
+    "verified": true,
+    "expected_bytes": 41452204,
+    "bytes": 41452204,
+    "sha256": "c4de66099398ff9e28081096ebf13714380dcbd68ea1872e03982ed25c25c28b",
+    "expected_crc32": "d6d3c567",
+    "computed_crc32": "d6d3c567"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DDoS/Ubuntu18_DDoS_normal_process_1.txt",
+    "offset": 9210287612,
+    "verified": true,
+    "expected_bytes": 41913276,
+    "bytes": 41913276,
+    "sha256": "2357dc79ec8b117bc6349c4dd151762ce8c4aa4b88f977c7d054066dd2fd6794",
+    "expected_crc32": "06a9ae22",
+    "computed_crc32": "06a9ae22"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_disk_1.txt",
+    "offset": 9252201093,
+    "verified": true,
+    "expected_bytes": 11552267,
+    "bytes": 11552267,
+    "sha256": "38c603a232fc7dde1536ae0099cb7becace8410b120cbc1cddb933f398b74d3f",
+    "expected_crc32": "f499e651",
+    "computed_crc32": "f499e651"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_memory_1.txt",
+    "offset": 9263753567,
+    "verified": true,
+    "expected_bytes": 103220681,
+    "bytes": 103220681,
+    "sha256": "ede4d68d610034da69dec85195488618579e6ac7fee0f737129f7ade7508c62c",
+    "expected_crc32": "1cf1dba8",
+    "computed_crc32": "1cf1dba8"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_network_1.txt",
+    "offset": 9366974456,
+    "verified": true,
+    "expected_bytes": 13933882,
+    "bytes": 13933882,
+    "sha256": "f759a7bca30c0386056632714e77702b57e54ec6f592113ad6b229c7e4267ee9",
+    "expected_crc32": "6cb86829",
+    "computed_crc32": "6cb86829"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_DoS/Ubuntu18_DoS_normal_process_1.txt",
+    "offset": 9380908546,
+    "verified": true,
+    "expected_bytes": 14031171,
+    "bytes": 14031171,
+    "sha256": "d29d5b6524881289818a22550c7e7fcd184163f7293259c41c2fb035a185e231",
+    "expected_crc32": "889c7191",
+    "computed_crc32": "889c7191"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_disk_1.txt",
+    "offset": 9394939934,
+    "verified": true,
+    "expected_bytes": 5271224,
+    "bytes": 5271224,
+    "sha256": "cfbf4bdcbb144a8fbbce359f64138052ef01ab8f8251d2b0199fa937c1ee44a2",
+    "expected_crc32": "5e163fdc",
+    "computed_crc32": "5e163fdc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_memory_1.txt",
+    "offset": 9400211377,
+    "verified": true,
+    "expected_bytes": 42329873,
+    "bytes": 42329873,
+    "sha256": "c81e15ae72af291bc1ce83cc9676edaffd785baaf1a8132ad18f073dddd36854",
+    "expected_crc32": "73a56480",
+    "computed_crc32": "73a56480"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_network_1.txt",
+    "offset": 9442541470,
+    "verified": true,
+    "expected_bytes": 6438548,
+    "bytes": 6438548,
+    "sha256": "4ec7068eb31727646df6706a336b395013ef455b65bd802d09d9609d4286c4b7",
+    "expected_crc32": "5215d2c0",
+    "computed_crc32": "5215d2c0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_Injection/Ubuntu18_injection_normal_process_1.txt",
+    "offset": 9448980238,
+    "verified": true,
+    "expected_bytes": 6495854,
+    "bytes": 6495854,
+    "sha256": "c1243e13f386716723680f9bf0fbc98e6a3524f58a1276647b6cee833e51b5e3",
+    "expected_crc32": "36c46553",
+    "computed_crc32": "36c46553"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_disk_1.txt",
+    "offset": 9455476299,
+    "verified": true,
+    "expected_bytes": 4297055,
+    "bytes": 4297055,
+    "sha256": "e453e0e3b2ecd1fe0a80dc2eb2e0f9e7be2f525bd082b5467e022298ab6f353b",
+    "expected_crc32": "b5d97db0",
+    "computed_crc32": "b5d97db0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_memory_1.txt",
+    "offset": 9459773563,
+    "verified": true,
+    "expected_bytes": 36525812,
+    "bytes": 36525812,
+    "sha256": "7cbf11f76d5e313a3cd11fb9ae5263fd92a6c4b6d67f95b508991c0a95a2d66e",
+    "expected_crc32": "6d89c468",
+    "computed_crc32": "6d89c468"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_network_1.txt",
+    "offset": 9496299585,
+    "verified": true,
+    "expected_bytes": 5242720,
+    "bytes": 5242720,
+    "sha256": "3f0669c486bb79919f0552e98abf7426490d2f88693f1ff550b005a58ad99114",
+    "expected_crc32": "49311748",
+    "computed_crc32": "49311748"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_MITM/Ubuntu18_MITM_normal_process_1.txt",
+    "offset": 9501542515,
+    "verified": true,
+    "expected_bytes": 5276799,
+    "bytes": 5276799,
+    "sha256": "d651989fd06dd346bec989b21b45e99c8dd20f26571ee779013717603fad4b78",
+    "expected_crc32": "b3b6df56",
+    "computed_crc32": "b3b6df56"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_disk_1.txt",
+    "offset": 9506819529,
+    "verified": true,
+    "expected_bytes": 32479344,
+    "bytes": 32479344,
+    "sha256": "d3927fe58e3bbf53d433f427fa8218fd50ab40885fa0cfbf9f0867232054f740",
+    "expected_crc32": "a99690c2",
+    "computed_crc32": "a99690c2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_memory_1.txt",
+    "offset": 9539299090,
+    "verified": true,
+    "expected_bytes": 239122434,
+    "bytes": 239122434,
+    "sha256": "7ffc01ab0865c1daee1d643fc41fe1292ba1f7d4c34ddc07778b434127ab04d2",
+    "expected_crc32": "4960e549",
+    "computed_crc32": "4960e549"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_network_1.txt",
+    "offset": 9778421742,
+    "verified": true,
+    "expected_bytes": 40198994,
+    "bytes": 40198994,
+    "sha256": "649cd4724038649966f40060367c3ee347c99ea05c0380db8baa69f988034675",
+    "expected_crc32": "9828b49a",
+    "computed_crc32": "9828b49a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_password/Ubuntu18_password_normal_process_1.txt",
+    "offset": 9818620954,
+    "verified": true,
+    "expected_bytes": 40540509,
+    "bytes": 40540509,
+    "sha256": "3faa8148b88d5443d4b73e467b47c34eb6c88f6e182a11fb30563b46e23b59f8",
+    "expected_crc32": "11be85c0",
+    "computed_crc32": "11be85c0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_disk_1.txt",
+    "offset": 9859161683,
+    "verified": true,
+    "expected_bytes": 1795482,
+    "bytes": 1795482,
+    "sha256": "cbbf5828aba579c74ee4ab6003a8187f2738a49da47aaa2098c592264465ede6",
+    "expected_crc32": "69626019",
+    "computed_crc32": "69626019"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_memory_1.txt",
+    "offset": 9860957387,
+    "verified": true,
+    "expected_bytes": 15521260,
+    "bytes": 15521260,
+    "sha256": "a1f51d168a38148c1d50f22202df4f8cf8d1e1d6faf4c67612ee7ec1dc93dc40",
+    "expected_crc32": "5acbe769",
+    "computed_crc32": "5acbe769"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_network_1.txt",
+    "offset": 9876478870,
+    "verified": true,
+    "expected_bytes": 2179446,
+    "bytes": 2179446,
+    "sha256": "b9542b10f4d1677e4f0759a492e16ba5aae4ae693843c13d1198b1403abf4faa",
+    "expected_crc32": "786f6ce0",
+    "computed_crc32": "786f6ce0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_runsomware/Ubuntu18_runsomeware_normal_process_1.txt",
+    "offset": 9878658539,
+    "verified": true,
+    "expected_bytes": 2202980,
+    "bytes": 2202980,
+    "sha256": "19e35acb00b707ecd42e31f2f732e7613434cb598982cd09406d4ad820600ace",
+    "expected_crc32": "2e3b6677",
+    "computed_crc32": "2e3b6677"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_disk_1.txt",
+    "offset": 9880861734,
+    "verified": true,
+    "expected_bytes": 23654400,
+    "bytes": 23654400,
+    "sha256": "6b1bbde08513deeb8177e392fd8f317ad6706e8d344141112f9adb9be233e86b",
+    "expected_crc32": "63707ff2",
+    "computed_crc32": "63707ff2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_disk_2.txt",
+    "offset": 9904516349,
+    "verified": true,
+    "expected_bytes": 10054936,
+    "bytes": 10054936,
+    "sha256": "0d8653fe7d039c89cabe49a702791dc155ea133a0d32ba5facecc68beff6e5cb",
+    "expected_crc32": "288b8fcd",
+    "computed_crc32": "288b8fcd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_memory_1.txt",
+    "offset": 9914571502,
+    "verified": true,
+    "expected_bytes": 193224704,
+    "bytes": 193224704,
+    "sha256": "37044e8ca1573a6fc2c1be01a9199b8404d74b2e491f16aa7e42b200f7593ee0",
+    "expected_crc32": "b4dbed90",
+    "computed_crc32": "b4dbed90"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_memory_2.txt",
+    "offset": 10107796423,
+    "verified": true,
+    "expected_bytes": 75016739,
+    "bytes": 75016739,
+    "sha256": "b2e3d9218eb0a12062d094577bde1bca54bf34fd6e1edd42922ae93f9754fa1b",
+    "expected_crc32": "22aa58db",
+    "computed_crc32": "22aa58db"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_network_1.txt",
+    "offset": 10182813380,
+    "verified": true,
+    "expected_bytes": 29040640,
+    "bytes": 29040640,
+    "sha256": "f40e69f3fc93c89930f40fed27f29e28d908e1e827bda93960f70b1403fdf334",
+    "expected_crc32": "bd0adc46",
+    "computed_crc32": "bd0adc46"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_network_2.txt",
+    "offset": 10211854238,
+    "verified": true,
+    "expected_bytes": 12541742,
+    "bytes": 12541742,
+    "sha256": "d68473de7537a8ed67cb42fed00d6c12e2e8224601892f9a64d5249e89921e3f",
+    "expected_crc32": "ab571394",
+    "computed_crc32": "ab571394"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_process_1.txt",
+    "offset": 10224396198,
+    "verified": true,
+    "expected_bytes": 29274112,
+    "bytes": 29274112,
+    "sha256": "f7d63bb4fec837d9958c1f37fac6edb86f32af3d344accb935777522443507b9",
+    "expected_crc32": "bf399cdf",
+    "computed_crc32": "bf399cdf"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_scanning/Ubuntu18_scanning_normal_process_2.txt",
+    "offset": 10253670528,
+    "verified": true,
+    "expected_bytes": 12653771,
+    "bytes": 12653771,
+    "sha256": "4530594711fa663844b3f797cb7c8a66da4e31dd2f73238c618bfa0db42e50e1",
+    "expected_crc32": "55a5edbc",
+    "computed_crc32": "55a5edbc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_disk_1.txt",
+    "offset": 10266324504,
+    "verified": true,
+    "expected_bytes": 4871505,
+    "bytes": 4871505,
+    "sha256": "35377e1878520faec0aceb1d885c3075ee3ce41ef4332aec6a5601510235238e",
+    "expected_crc32": "8488c22b",
+    "computed_crc32": "8488c22b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_memory_1.txt",
+    "offset": 10271196216,
+    "verified": true,
+    "expected_bytes": 76384774,
+    "bytes": 76384774,
+    "sha256": "2312f626286f062efc2c2d45cdd3f4cdae054aaaf969a96eaa10d918af5c9bf1",
+    "expected_crc32": "ff8e8cb5",
+    "computed_crc32": "ff8e8cb5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_network_1.txt",
+    "offset": 10347581198,
+    "verified": true,
+    "expected_bytes": 12820931,
+    "bytes": 12820931,
+    "sha256": "f724584d4f754398f1b339ed6092f73ef60df2df572e240113e3d7c73da93a8c",
+    "expected_crc32": "a70418da",
+    "computed_crc32": "a70418da"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop_ubuntu18/atop_XSS/Ubuntu18_XSS_normal_process_1.txt",
+    "offset": 10360402337,
+    "verified": true,
+    "expected_bytes": 12960575,
+    "bytes": 12960575,
+    "sha256": "8021202e1e272fd69824a297f8a917961e5350c29a36070977938cb750100b58",
+    "expected_crc32": "79ae6c26",
+    "computed_crc32": "79ae6c26"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_disk_1.txt",
+    "offset": 10373363120,
+    "verified": true,
+    "expected_bytes": 6654960,
+    "bytes": 6654960,
+    "sha256": "28d5c74b026946fe4af66fa1763fe928802051bad1e5c13491223a16d4e1ce4a",
+    "expected_crc32": "5a4836c5",
+    "computed_crc32": "5a4836c5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_disk_11.txt",
+    "offset": 10380018289,
+    "verified": true,
+    "expected_bytes": 6793605,
+    "bytes": 6793605,
+    "sha256": "e50e5b28be27c2f693d39cd54c2f7f80b9deaa19e97eebb23d94795ceb9c6c5a",
+    "expected_crc32": "1aaa7411",
+    "computed_crc32": "1aaa7411"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_memory_1.txt",
+    "offset": 10386812104,
+    "verified": true,
+    "expected_bytes": 10543632,
+    "bytes": 10543632,
+    "sha256": "4e491125572bef9a245a45f789b13245c540c4138b4fcb1f1600e643b3cde507",
+    "expected_crc32": "6762d22e",
+    "computed_crc32": "6762d22e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_memory_11.txt",
+    "offset": 10397355947,
+    "verified": true,
+    "expected_bytes": 10682364,
+    "bytes": 10682364,
+    "sha256": "1d55e708dd588d08e2222679e3221d41b04857060faf5f0f3460e4fe427897b6",
+    "expected_crc32": "626d7cdb",
+    "computed_crc32": "626d7cdb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_network_1.txt",
+    "offset": 10408038522,
+    "verified": true,
+    "expected_bytes": 11134000,
+    "bytes": 11134000,
+    "sha256": "c63bb4c22bae27b60d5ccecd0907e2954cfeaece33de56f2785e565284c84b6c",
+    "expected_crc32": "a0a8cc4f",
+    "computed_crc32": "a0a8cc4f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_network_11.txt",
+    "offset": 10419172734,
+    "verified": true,
+    "expected_bytes": 11273175,
+    "bytes": 11273175,
+    "sha256": "1370cf7b568fadb7ef2c59bbdd3ffacac2341a06f24e466180089a760a95c2a8",
+    "expected_crc32": "c1a8aab7",
+    "computed_crc32": "c1a8aab7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_process_1.txt",
+    "offset": 10430446120,
+    "verified": true,
+    "expected_bytes": 10857522,
+    "bytes": 10857522,
+    "sha256": "11ea66fab4c688e705070ec29d1b3821fe24c4a6cbe3c650be0c82c552ddb6df",
+    "expected_crc32": "90fa1fd9",
+    "computed_crc32": "90fa1fd9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DDoS_normal_process_11.txt",
+    "offset": 10441303854,
+    "verified": true,
+    "expected_bytes": 10996721,
+    "bytes": 10996721,
+    "sha256": "9acd807b832aeedb9befe0f7cfe9d1c0b28b20a0ba6b7356bcee931ca620db39",
+    "expected_crc32": "2ed7c454",
+    "computed_crc32": "2ed7c454"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_disk_1.txt",
+    "offset": 10452300782,
+    "verified": true,
+    "expected_bytes": 4535376,
+    "bytes": 4535376,
+    "sha256": "e80043349d870f7dc28285dbd63ebd8850e1b3f220a1a2be6c46a9592a6105d3",
+    "expected_crc32": "3f755d06",
+    "computed_crc32": "3f755d06"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_disk_11.txt",
+    "offset": 10456836366,
+    "verified": true,
+    "expected_bytes": 4629863,
+    "bytes": 4629863,
+    "sha256": "7aee856c96c6a00bf872efb9d0e14c5c0c2b81303dced548f5b0c409f546181e",
+    "expected_crc32": "2b194d29",
+    "computed_crc32": "2b194d29"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_memory_1.txt",
+    "offset": 10461466438,
+    "verified": true,
+    "expected_bytes": 7176908,
+    "bytes": 7176908,
+    "sha256": "bff8c8e9c031c8690cf787c204a3d5ba6b11806fcc9d827ff949b0891f31c323",
+    "expected_crc32": "c8b925e7",
+    "computed_crc32": "c8b925e7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_memory_11.txt",
+    "offset": 10468643556,
+    "verified": true,
+    "expected_bytes": 7271341,
+    "bytes": 7271341,
+    "sha256": "e4b833a5a42f64a4d42722614014c25f04b0320873807d37b2e86c4ffe29f831",
+    "expected_crc32": "7997d375",
+    "computed_crc32": "7997d375"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_network_1.txt",
+    "offset": 10475915107,
+    "verified": true,
+    "expected_bytes": 7555680,
+    "bytes": 7555680,
+    "sha256": "168da7f172a74fc8b4e813cf2ffcfe707dd400ccb158f70b396b195c2fc7fc2a",
+    "expected_crc32": "2b745092",
+    "computed_crc32": "2b745092"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_network_11.txt",
+    "offset": 10483470998,
+    "verified": true,
+    "expected_bytes": 7650126,
+    "bytes": 7650126,
+    "sha256": "a7aeeb40f87a08a962963593401269051cf7bd39c888f1343572a807211b0c44",
+    "expected_crc32": "43c92477",
+    "computed_crc32": "43c92477"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_process_1.txt",
+    "offset": 10491121334,
+    "verified": true,
+    "expected_bytes": 7372716,
+    "bytes": 7372716,
+    "sha256": "f5904d6b9d4d41c8b4740ee3fc72ed8b7b8c73b2c00c49aae69dfa138c1b6513",
+    "expected_crc32": "0f113034",
+    "computed_crc32": "0f113034"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_DoS_normal_process_11.txt",
+    "offset": 10498494261,
+    "verified": true,
+    "expected_bytes": 7467238,
+    "bytes": 7467238,
+    "sha256": "c0d0277c02af64b5962c60cd9da791003b285c596d7731fe12e885b8b1f91e64",
+    "expected_crc32": "8f8aba54",
+    "computed_crc32": "8f8aba54"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_disk_1.txt",
+    "offset": 10505961712,
+    "verified": true,
+    "expected_bytes": 2323728,
+    "bytes": 2323728,
+    "sha256": "822868280a458227ee6ca70051f15ebf6ff8384f74bf8e102a15c72e7e69fe2f",
+    "expected_crc32": "9c5fe8c0",
+    "computed_crc32": "9c5fe8c0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_disk_11.txt",
+    "offset": 10508285654,
+    "verified": true,
+    "expected_bytes": 2372139,
+    "bytes": 2372139,
+    "sha256": "ccf318fa31f3467b4b385eb9ebc5f26fb4e76c97d1bfa4c119b127c1d53d0a42",
+    "expected_crc32": "fcd86e77",
+    "computed_crc32": "fcd86e77"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_memory_1.txt",
+    "offset": 10510658008,
+    "verified": true,
+    "expected_bytes": 3666088,
+    "bytes": 3666088,
+    "sha256": "d5b7e52290d5862898d72465478b4212009d17baaeee88e54e2077365f9a722a",
+    "expected_crc32": "467dd1b9",
+    "computed_crc32": "467dd1b9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_memory_11.txt",
+    "offset": 10514324312,
+    "verified": true,
+    "expected_bytes": 3714326,
+    "bytes": 3714326,
+    "sha256": "43c4f33362a4dcd89d9a726cc3928cb4c4de6c34aca35c5c116cb31638c10d42",
+    "expected_crc32": "fad24d06",
+    "computed_crc32": "fad24d06"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_network_1.txt",
+    "offset": 10518038854,
+    "verified": true,
+    "expected_bytes": 3870640,
+    "bytes": 3870640,
+    "sha256": "4b62da052e0cd47d674d78ad982391bd978d131df15c9c93ce84f38d117a0901",
+    "expected_crc32": "163cc458",
+    "computed_crc32": "163cc458"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_network_11.txt",
+    "offset": 10521909711,
+    "verified": true,
+    "expected_bytes": 3919023,
+    "bytes": 3919023,
+    "sha256": "967d18f08f93d4e6c2ab196de7ea78a6b6704649a6a4eaccaf9d4739f08574de",
+    "expected_crc32": "bada6e3e",
+    "computed_crc32": "bada6e3e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_process_1.txt",
+    "offset": 10525828950,
+    "verified": true,
+    "expected_bytes": 3769506,
+    "bytes": 3769506,
+    "sha256": "8909f38d73bcce14344e036d91faba88b5cf15fdf76d630fc841ba63ed19558d",
+    "expected_crc32": "d6772dfd",
+    "computed_crc32": "d6772dfd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_injection_normal_process_11.txt",
+    "offset": 10529598673,
+    "verified": true,
+    "expected_bytes": 3817833,
+    "bytes": 3817833,
+    "sha256": "c307ba0360c8f2cf25def8e7e8fb19c5b84510b045ff697e46da6e496f2d8b38",
+    "expected_crc32": "899a0321",
+    "computed_crc32": "899a0321"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_disk_1.txt",
+    "offset": 10533416714,
+    "verified": true,
+    "expected_bytes": 1268352,
+    "bytes": 1268352,
+    "sha256": "fa9bc1da511fe3de74d6ff01819582536f7b4d087eae89a68abcc40ab217a86c",
+    "expected_crc32": "5f23765e",
+    "computed_crc32": "5f23765e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_disk_11.txt",
+    "offset": 10534685275,
+    "verified": true,
+    "expected_bytes": 1294776,
+    "bytes": 1294776,
+    "sha256": "0c59a2ef38421b05c5785c37bfc6037ab01495746c421e495149cc4f754745ef",
+    "expected_crc32": "6dc3e112",
+    "computed_crc32": "6dc3e112"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_memory_1.txt",
+    "offset": 10535980261,
+    "verified": true,
+    "expected_bytes": 2009288,
+    "bytes": 2009288,
+    "sha256": "e5c5c6ceec89e0529cfcaf632a548715f68263980a668042d5ff558ce4ca438e",
+    "expected_crc32": "76d3c292",
+    "computed_crc32": "76d3c292"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_memory_11.txt",
+    "offset": 10537989760,
+    "verified": true,
+    "expected_bytes": 2035726,
+    "bytes": 2035726,
+    "sha256": "81e2e75263018a21eb1129c45a1bed2f2912059a704c42808f9e1c1237af241d",
+    "expected_crc32": "4494fa7c",
+    "computed_crc32": "4494fa7c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_network_1.txt",
+    "offset": 10540025697,
+    "verified": true,
+    "expected_bytes": 2120640,
+    "bytes": 2120640,
+    "sha256": "794bb5db7bb8dafa59457ccff9aa2ebb760c8ad0401f7c547a53604ff4fbee25",
+    "expected_crc32": "a2cb85e5",
+    "computed_crc32": "a2cb85e5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_network_11.txt",
+    "offset": 10542146549,
+    "verified": true,
+    "expected_bytes": 2147148,
+    "bytes": 2147148,
+    "sha256": "6b2a7f65673d0c0bd9aafc6066846fdd0b12f49dba753a2120e019010e56424e",
+    "expected_crc32": "cdbf333f",
+    "computed_crc32": "cdbf333f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_process_1.txt",
+    "offset": 10544293908,
+    "verified": true,
+    "expected_bytes": 2059746,
+    "bytes": 2059746,
+    "sha256": "6f88a2dc0144dc90bae71b578c6f445d49f3ca8d9b42d4f5722ef468d5f18ec1",
+    "expected_crc32": "79cdd6b7",
+    "computed_crc32": "79cdd6b7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_MITM_normal_process_11.txt",
+    "offset": 10546353866,
+    "verified": true,
+    "expected_bytes": 2086153,
+    "bytes": 2086153,
+    "sha256": "3b49231f4ee3c767450771077876e512fe27377d3ebac55a19d4e2c20040ad2c",
+    "expected_crc32": "2ea9a429",
+    "computed_crc32": "2ea9a429"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_disk_1.txt",
+    "offset": 10548440231,
+    "verified": true,
+    "expected_bytes": 9065808,
+    "bytes": 9065808,
+    "sha256": "7fa41b78e972ffda437c2b749850d01ecf19d8ebccbb0060448d9d99dacca23b",
+    "expected_crc32": "180d1bb9",
+    "computed_crc32": "180d1bb9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_disk_11.txt",
+    "offset": 10557506252,
+    "verified": true,
+    "expected_bytes": 9254679,
+    "bytes": 9254679,
+    "sha256": "4db2434d66365df0199b9ecb0886dd3b045b415d6fde5906be06e4d24f80e8dc",
+    "expected_crc32": "0ae6388a",
+    "computed_crc32": "0ae6388a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_memory_1.txt",
+    "offset": 10566761145,
+    "verified": true,
+    "expected_bytes": 14331776,
+    "bytes": 14331776,
+    "sha256": "c12c7ffeb7e2b1c42c90ea7e00f849432d8e8f741a8438e4ded3a314549ffcd8",
+    "expected_crc32": "90306f1a",
+    "computed_crc32": "90306f1a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_memory_11.txt",
+    "offset": 10581093136,
+    "verified": true,
+    "expected_bytes": 14520352,
+    "bytes": 14520352,
+    "sha256": "62baae612563fb4d0953524d76fbdc396a47b41d5f08d54d961f9d325210fdeb",
+    "expected_crc32": "c8940da8",
+    "computed_crc32": "c8940da8"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_network_1.txt",
+    "offset": 10595613703,
+    "verified": true,
+    "expected_bytes": 15104720,
+    "bytes": 15104720,
+    "sha256": "8b42a5593830e3fcce333ef2dd18778eb0534343f06e6d4db20adb1152d8fc1e",
+    "expected_crc32": "db96c843",
+    "computed_crc32": "db96c843"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_network_11.txt",
+    "offset": 10610718639,
+    "verified": true,
+    "expected_bytes": 15293529,
+    "bytes": 15293529,
+    "sha256": "c92bfe8eb0cceba44a5b2f370d63d3f56927406ac9d2f51e5c658e1394dd3c7c",
+    "expected_crc32": "01881903",
+    "computed_crc32": "01881903"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_process_1.txt",
+    "offset": 10626012383,
+    "verified": true,
+    "expected_bytes": 14711112,
+    "bytes": 14711112,
+    "sha256": "1e191768836880e0820ff745dca244505738c728c9bc3f541df3d4b5d6d61ad8",
+    "expected_crc32": "4d59c647",
+    "computed_crc32": "4d59c647"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_password_normal_process_11.txt",
+    "offset": 10640723711,
+    "verified": true,
+    "expected_bytes": 14899716,
+    "bytes": 14899716,
+    "sha256": "2eebdb42666af650c26637b416357332cf38d58880122b5c1e4f941cf8e31561",
+    "expected_crc32": "dbaa6e89",
+    "computed_crc32": "dbaa6e89"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_disk_1.txt",
+    "offset": 10655623639,
+    "verified": true,
+    "expected_bytes": 24311328,
+    "bytes": 24311328,
+    "sha256": "e40d1cabd88a1990a9be7254d6e9cedbca5dedea41143e0ba5bdba00d5c7c863",
+    "expected_crc32": "6ba1a2b3",
+    "computed_crc32": "6ba1a2b3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_disk_11.txt",
+    "offset": 10679935180,
+    "verified": true,
+    "expected_bytes": 24817814,
+    "bytes": 24817814,
+    "sha256": "bf5851ae5bf83d5f7daa5692b3b88711ffff055e405141d43dc329c0e115dbb9",
+    "expected_crc32": "05f312d5",
+    "computed_crc32": "05f312d5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_memory_1.txt",
+    "offset": 10704753208,
+    "verified": true,
+    "expected_bytes": 38521132,
+    "bytes": 38521132,
+    "sha256": "2efe1118b07d01b09dae00e066b7c56b2a540178af3c66ab8c16e15cf169fd4c",
+    "expected_crc32": "e9a0e906",
+    "computed_crc32": "e9a0e906"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_memory_11.txt",
+    "offset": 10743274555,
+    "verified": true,
+    "expected_bytes": 39027989,
+    "bytes": 39027989,
+    "sha256": "0878626f99159df3643e46a3f9f1e7417f3a67ea54357bfc7ed3cc6ff5e5d3f4",
+    "expected_crc32": "8b924e3d",
+    "computed_crc32": "8b924e3d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_network_1.txt",
+    "offset": 10782302759,
+    "verified": true,
+    "expected_bytes": 40525360,
+    "bytes": 40525360,
+    "sha256": "06722991cff078fd0d83e71fa0f4320fc248a9a95f4eea1daaccfc7e9e7cca51",
+    "expected_crc32": "21beb484",
+    "computed_crc32": "21beb484"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_network_11.txt",
+    "offset": 10822828335,
+    "verified": true,
+    "expected_bytes": 41031927,
+    "bytes": 41031927,
+    "sha256": "0aabbe66039c62d49ffed380714742c5bbb73b5b02cb42875a49a96728382833",
+    "expected_crc32": "fbb7c8dd",
+    "computed_crc32": "fbb7c8dd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_process_1.txt",
+    "offset": 10863860477,
+    "verified": true,
+    "expected_bytes": 39486174,
+    "bytes": 39486174,
+    "sha256": "68a8e6b5f9e534447344a4c74f175e3c6bdd36795725307c4f74b7b48ff22391",
+    "expected_crc32": "f84326da",
+    "computed_crc32": "f84326da"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_scanning_normal_process_11.txt",
+    "offset": 10903346867,
+    "verified": true,
+    "expected_bytes": 39992407,
+    "bytes": 39992407,
+    "sha256": "3446c7c1dd61313e6a26d9f9a59289685139791bc1862a3f172a79973f35ddd2",
+    "expected_crc32": "b0f4ee7c",
+    "computed_crc32": "b0f4ee7c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_disk_1.txt",
+    "offset": 10943339481,
+    "verified": true,
+    "expected_bytes": 5351280,
+    "bytes": 5351280,
+    "sha256": "fe778b987ff5f4b1164b6077a420015565dda98682618973c55ce747c5925b26",
+    "expected_crc32": "baa2e330",
+    "computed_crc32": "baa2e330"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_disk_11.txt",
+    "offset": 10948690969,
+    "verified": true,
+    "expected_bytes": 5462765,
+    "bytes": 5462765,
+    "sha256": "f91e8017e96d193c718c2c1adf688ac3ff7db13a71e5c6922db6a7da61f31267",
+    "expected_crc32": "3cc1c8ff",
+    "computed_crc32": "3cc1c8ff"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_memory_1.txt",
+    "offset": 10954153943,
+    "verified": true,
+    "expected_bytes": 8450592,
+    "bytes": 8450592,
+    "sha256": "b9ef9c556dbe8e328d1b2d4c44cb2e6249c1fc5550944cf3143844cd34f6ed97",
+    "expected_crc32": "466adb7c",
+    "computed_crc32": "466adb7c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_memory_11.txt",
+    "offset": 10962604745,
+    "verified": true,
+    "expected_bytes": 8561784,
+    "bytes": 8561784,
+    "sha256": "9b24bcc20283d67f8a32eed5f654e9c95104367e1117e5d85103d45247134ece",
+    "expected_crc32": "a7a3857a",
+    "computed_crc32": "a7a3857a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_network_1.txt",
+    "offset": 10971166739,
+    "verified": true,
+    "expected_bytes": 8930320,
+    "bytes": 8930320,
+    "sha256": "99882dc55232f21fe3a8b5feeb1d10f76661a31e325ff83c9b1551448ef8eab8",
+    "expected_crc32": "6f9aeaed",
+    "computed_crc32": "6f9aeaed"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_network_11.txt",
+    "offset": 10980097270,
+    "verified": true,
+    "expected_bytes": 9041949,
+    "bytes": 9041949,
+    "sha256": "0910e85e0e18dfee2e64f313009004bc3b77ead66d5389bd085d7db38f2ed83d",
+    "expected_crc32": "76cc873c",
+    "computed_crc32": "76cc873c"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_process_1.txt",
+    "offset": 10989139429,
+    "verified": true,
+    "expected_bytes": 8702226,
+    "bytes": 8702226,
+    "sha256": "96785423dfbc772cfc8386b6c1898655deed8c1b150130dcdb2723c7569d2660",
+    "expected_crc32": "a3c08902",
+    "computed_crc32": "a3c08902"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu14_XSS_normal_process_11.txt",
+    "offset": 10997841866,
+    "verified": true,
+    "expected_bytes": 8813793,
+    "bytes": 8813793,
+    "sha256": "7b4bc78bec0c30d2c1f75dd4aad5ac0d68b180916477493d2028c4ed337b1c4a",
+    "expected_crc32": "13b3155e",
+    "computed_crc32": "13b3155e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_disk_1.txt",
+    "offset": 11006655871,
+    "verified": true,
+    "expected_bytes": 9658656,
+    "bytes": 9658656,
+    "sha256": "8878a92e2174e49eb3093e77d86703b5293b1ac9f29a5814d3f6c4608afa9639",
+    "expected_crc32": "904b8c73",
+    "computed_crc32": "904b8c73"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_disk_11.txt",
+    "offset": 11016314740,
+    "verified": true,
+    "expected_bytes": 9831132,
+    "bytes": 9831132,
+    "sha256": "84af1a96fe38b70002832dd4ba5e520adc4c18698c37babb58863a94e6f9ed41",
+    "expected_crc32": "f3cc21de",
+    "computed_crc32": "f3cc21de"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_memory_1.txt",
+    "offset": 11026146086,
+    "verified": true,
+    "expected_bytes": 84308994,
+    "bytes": 84308994,
+    "sha256": "ad7bdb361dd88ec43fc18b625c673461079005cb88bc8d7ba73a8828040dcc48",
+    "expected_crc32": "76198c6b",
+    "computed_crc32": "76198c6b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_memory_11.txt",
+    "offset": 11110455295,
+    "verified": true,
+    "expected_bytes": 85403916,
+    "bytes": 85403916,
+    "sha256": "758904923d87e64718958c520ddb6e2456bcd6210b8381337aa9ee105042b010",
+    "expected_crc32": "975d4d75",
+    "computed_crc32": "975d4d75"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_network_1.txt",
+    "offset": 11195859426,
+    "verified": true,
+    "expected_bytes": 13447044,
+    "bytes": 13447044,
+    "sha256": "9489c76aee7123fb4ea5e808b258e4a64b318167840b9881991b0c175249c474",
+    "expected_crc32": "e720d60a",
+    "computed_crc32": "e720d60a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_network_11.txt",
+    "offset": 11209306686,
+    "verified": true,
+    "expected_bytes": 13619442,
+    "bytes": 13619442,
+    "sha256": "15c88a318649a2fd6624fb2ee5a277fb09bc6ce18dc2533f24f934595a6b3013",
+    "expected_crc32": "cda38b2a",
+    "computed_crc32": "cda38b2a"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_process_1.txt",
+    "offset": 11222926343,
+    "verified": true,
+    "expected_bytes": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_crc32": "00000000",
+    "computed_crc32": "00000000"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_backdoor_normal_process_11.txt",
+    "offset": 11222926559,
+    "verified": true,
+    "expected_bytes": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_crc32": "00000000",
+    "computed_crc32": "00000000"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_disk_1.txt",
+    "offset": 11222926767,
+    "verified": true,
+    "expected_bytes": 12260752,
+    "bytes": 12260752,
+    "sha256": "839dffe8729f74d6f394dd258dfdf27ba7dc0bade166f0a14c17025cebc56a63",
+    "expected_crc32": "7615ff1d",
+    "computed_crc32": "7615ff1d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_disk_11.txt",
+    "offset": 11235187728,
+    "verified": true,
+    "expected_bytes": 12479694,
+    "bytes": 12479694,
+    "sha256": "ad2146620e858e5c207db873196a394b6d45c0cd2b8c5d08e9f6859ece5c11d7",
+    "expected_crc32": "022464ee",
+    "computed_crc32": "022464ee"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_memory_1.txt",
+    "offset": 11247667632,
+    "verified": true,
+    "expected_bytes": 63457009,
+    "bytes": 63457009,
+    "sha256": "a57d8f08a5faf84674622ec119cac2a9049386de21657cd2310428a4bf45c284",
+    "expected_crc32": "2289f039",
+    "computed_crc32": "2289f039"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_memory_11.txt",
+    "offset": 11311124852,
+    "verified": true,
+    "expected_bytes": 64281126,
+    "bytes": 64281126,
+    "sha256": "9240176afb87f664f474e27ca97ccf75b24030d7c2317127b56ee716e05e5cf8",
+    "expected_crc32": "9dded900",
+    "computed_crc32": "9dded900"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_network_1.txt",
+    "offset": 11375406189,
+    "verified": true,
+    "expected_bytes": 17106180,
+    "bytes": 17106180,
+    "sha256": "7d04e721cfd459cb5af23a986586a49716de25f723d6ff6c90c25bc8a13291a2",
+    "expected_crc32": "7b82ae4e",
+    "computed_crc32": "7b82ae4e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_network_11.txt",
+    "offset": 11392512581,
+    "verified": true,
+    "expected_bytes": 17325490,
+    "bytes": 17325490,
+    "sha256": "3e9c02c50f46236dd21150802062bf3779d20a252e463837b5e882242d1592c2",
+    "expected_crc32": "e926f439",
+    "computed_crc32": "e926f439"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_process_1.txt",
+    "offset": 11409838282,
+    "verified": true,
+    "expected_bytes": 17352982,
+    "bytes": 17352982,
+    "sha256": "cd43f408cec2170cc53671436af93e91878fda5a56eddcf5dd4e9fcf2af92bc3",
+    "expected_crc32": "952e2e39",
+    "computed_crc32": "952e2e39"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DDoS_normal_process_11.txt",
+    "offset": 11427191476,
+    "verified": true,
+    "expected_bytes": 17572640,
+    "bytes": 17572640,
+    "sha256": "60d7ab858d01d24017f0e2c20fc2b92812fcef3c2bde724d40fa68913679df4e",
+    "expected_crc32": "2365ac77",
+    "computed_crc32": "2365ac77"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_disk_1.txt",
+    "offset": 11444764323,
+    "verified": true,
+    "expected_bytes": 4195184,
+    "bytes": 4195184,
+    "sha256": "675af98bea683449ede0a43493d47530f9bc7e6390c6c765b250de2e745129d0",
+    "expected_crc32": "b3aaf23e",
+    "computed_crc32": "b3aaf23e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_disk_11.txt",
+    "offset": 11448959715,
+    "verified": true,
+    "expected_bytes": 4270098,
+    "bytes": 4270098,
+    "sha256": "46962f7705b68fcc767bcc071889ecaf315aeb7edadaa0d2e625cae20c7a7754",
+    "expected_crc32": "1623b7e9",
+    "computed_crc32": "1623b7e9"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_memory_1.txt",
+    "offset": 11453230022,
+    "verified": true,
+    "expected_bytes": 34284866,
+    "bytes": 34284866,
+    "sha256": "bfe773eb8da24bac860a3604f200e4f9bab991a3be826dd4f65a80351bc84b1a",
+    "expected_crc32": "36a8a7b6",
+    "computed_crc32": "36a8a7b6"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_memory_11.txt",
+    "offset": 11487515098,
+    "verified": true,
+    "expected_bytes": 34730124,
+    "bytes": 34730124,
+    "sha256": "64965fe90f02f8fcd31a1cfa630a064c47911fdf71d4791240259ba2798019ec",
+    "expected_crc32": "468ebbcd",
+    "computed_crc32": "468ebbcd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_network_1.txt",
+    "offset": 11522245432,
+    "verified": true,
+    "expected_bytes": 5854446,
+    "bytes": 5854446,
+    "sha256": "93944c4870cb02d54ab21ae956ae1a57833e8184ebe2f38161a7033a8277ab42",
+    "expected_crc32": "c869a295",
+    "computed_crc32": "c869a295"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_network_11.txt",
+    "offset": 11528100089,
+    "verified": true,
+    "expected_bytes": 5929503,
+    "bytes": 5929503,
+    "sha256": "0ec5e0df437c10a216be92f67000246c2a6e16cbb39be55bf9756bce41d716a6",
+    "expected_crc32": "28f6584f",
+    "computed_crc32": "28f6584f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_process_1.txt",
+    "offset": 11534029802,
+    "verified": true,
+    "expected_bytes": 5921287,
+    "bytes": 5921287,
+    "sha256": "026af57b03029ca6e207b959f380d608f67576177035e53077438e1b5187068d",
+    "expected_crc32": "4a26a6bc",
+    "computed_crc32": "4a26a6bc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_DoS_normal_process_11.txt",
+    "offset": 11539951300,
+    "verified": true,
+    "expected_bytes": 5996240,
+    "bytes": 5996240,
+    "sha256": "d77c90b6aaf4892961e6d3f6062c0da062e89130ef0cf0dac7cb449459f85aa6",
+    "expected_crc32": "8c526b40",
+    "computed_crc32": "8c526b40"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_disk_1.txt",
+    "offset": 11545947753,
+    "verified": true,
+    "expected_bytes": 2146592,
+    "bytes": 2146592,
+    "sha256": "83ce952117fe3503f6b7196f1ae6fbecf4fdb0a79758cf0fdb43f699986abcc8",
+    "expected_crc32": "5e166d85",
+    "computed_crc32": "5e166d85"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_disk_11.txt",
+    "offset": 11548094559,
+    "verified": true,
+    "expected_bytes": 2184924,
+    "bytes": 2184924,
+    "sha256": "b79fffcc8b234df2867c837333f677c4c45a878bdfe18e104ae892f4d65b9f51",
+    "expected_crc32": "2b529ecb",
+    "computed_crc32": "2b529ecb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_memory_1.txt",
+    "offset": 11550279698,
+    "verified": true,
+    "expected_bytes": 14828121,
+    "bytes": 14828121,
+    "sha256": "1321e60d4d5ea681fce677b8ed0b1055f9fe4697eca57078d3bcbbf28124a52b",
+    "expected_crc32": "87bda9c5",
+    "computed_crc32": "87bda9c5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_memory_11.txt",
+    "offset": 11565108035,
+    "verified": true,
+    "expected_bytes": 15020694,
+    "bytes": 15020694,
+    "sha256": "8e2ed1681908a8002c18d3a6a8d316bb550c8ecdf32a040df7720f3f5b7a5197",
+    "expected_crc32": "2647b90d",
+    "computed_crc32": "2647b90d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_network_1.txt",
+    "offset": 11580128945,
+    "verified": true,
+    "expected_bytes": 2986620,
+    "bytes": 2986620,
+    "sha256": "a6ddb9bb03b1b576b8333e519c60b72af249b636830a391fcc2c1a2c97b0631a",
+    "expected_crc32": "58964952",
+    "computed_crc32": "58964952"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_network_11.txt",
+    "offset": 11583115782,
+    "verified": true,
+    "expected_bytes": 3024910,
+    "bytes": 3024910,
+    "sha256": "fabb8aa42cf4881356d62a3e7a937bb69e4eb391b703e67676dc6c9808f4f981",
+    "expected_crc32": "d989eb14",
+    "computed_crc32": "d989eb14"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_process_1.txt",
+    "offset": 11586140908,
+    "verified": true,
+    "expected_bytes": 3026727,
+    "bytes": 3026727,
+    "sha256": "9212dbfa5bb1c52f9986d0be947cd0f1d031009c153c9e1bef8f01ac6ec1a182",
+    "expected_crc32": "ec1e2868",
+    "computed_crc32": "ec1e2868"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_injection_normal_process_11.txt",
+    "offset": 11589167852,
+    "verified": true,
+    "expected_bytes": 3065040,
+    "bytes": 3065040,
+    "sha256": "c390eb631f8b3d73741ea14011df1ad559f716c4cd7a3f018b14020ca680e2a5",
+    "expected_crc32": "8969fcb1",
+    "computed_crc32": "8969fcb1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_disk_1.txt",
+    "offset": 11592233100,
+    "verified": true,
+    "expected_bytes": 1541288,
+    "bytes": 1541288,
+    "sha256": "b6f9f59871f11a4d69a12ea3d1f5a83f6c6c4776f84d2653ff5bb9e12948e534",
+    "expected_crc32": "c83d1cb2",
+    "computed_crc32": "c83d1cb2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_disk_11.txt",
+    "offset": 11593774597,
+    "verified": true,
+    "expected_bytes": 1568811,
+    "bytes": 1568811,
+    "sha256": "a0a43f2ad0b1a384774494ec2e444978205947834c775a5be610cc60befd80c0",
+    "expected_crc32": "bde9934e",
+    "computed_crc32": "bde9934e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_memory_1.txt",
+    "offset": 11595343618,
+    "verified": true,
+    "expected_bytes": 11636933,
+    "bytes": 11636933,
+    "sha256": "532d3db71e95deb3a99c53e5cfc07cb139808019b82f096af50753d378931307",
+    "expected_crc32": "dc20b278",
+    "computed_crc32": "dc20b278"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_memory_11.txt",
+    "offset": 11606980762,
+    "verified": true,
+    "expected_bytes": 11788062,
+    "bytes": 11788062,
+    "sha256": "6f9c968ff4b9061ac7e3af0c17b4cba854534befcd2ccb4870204fc018e62406",
+    "expected_crc32": "c7fc46fd",
+    "computed_crc32": "c7fc46fd"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_network_1.txt",
+    "offset": 11618769035,
+    "verified": true,
+    "expected_bytes": 2150694,
+    "bytes": 2150694,
+    "sha256": "f84014614771468db86d0b32f3ebdb62d0784998615af714f0c60f2317772f5e",
+    "expected_crc32": "82097a4d",
+    "computed_crc32": "82097a4d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_network_11.txt",
+    "offset": 11620919941,
+    "verified": true,
+    "expected_bytes": 2178267,
+    "bytes": 2178267,
+    "sha256": "aaac23a651e5e0ad865c5039be7ed2e3dd0928f7e43eff7f4e9f3b82f72da457",
+    "expected_crc32": "201eb23d",
+    "computed_crc32": "201eb23d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_process_1.txt",
+    "offset": 11623098419,
+    "verified": true,
+    "expected_bytes": 2177161,
+    "bytes": 2177161,
+    "sha256": "6f86d9779bafe516be015df52ed6ed7eb1b5fb62c8da7639c673040109f43d43",
+    "expected_crc32": "11c407b1",
+    "computed_crc32": "11c407b1"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_MITM_normal_process_11.txt",
+    "offset": 11625275792,
+    "verified": true,
+    "expected_bytes": 2204720,
+    "bytes": 2204720,
+    "sha256": "6bb5b6fdbf99a53333cdcf56712814a1f40c90f17172d9133354efb417bdd7e1",
+    "expected_crc32": "641c937e",
+    "computed_crc32": "641c937e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_disk_1.txt",
+    "offset": 11627480724,
+    "verified": true,
+    "expected_bytes": 14635544,
+    "bytes": 14635544,
+    "sha256": "3837d23aba192fe59a0fd860bc34b293f3853ce45af802fcd5f6bcef4618ccba",
+    "expected_crc32": "23828bb2",
+    "computed_crc32": "23828bb2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_disk_11.txt",
+    "offset": 11642116481,
+    "verified": true,
+    "expected_bytes": 14896893,
+    "bytes": 14896893,
+    "sha256": "544d21e57e72a4fc42c88f348dff6866b82a5d67053f1d61eec622b8b09f8f37",
+    "expected_crc32": "82f154b5",
+    "computed_crc32": "82f154b5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_memory_1.txt",
+    "offset": 11657013588,
+    "verified": true,
+    "expected_bytes": 81331096,
+    "bytes": 81331096,
+    "sha256": "2388dfbacd2c705710ccbb7367535fe6405f480e3bdacf13b11d5266f4347b13",
+    "expected_crc32": "57bafd95",
+    "computed_crc32": "57bafd95"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_memory_11.txt",
+    "offset": 11738344899,
+    "verified": true,
+    "expected_bytes": 82387344,
+    "bytes": 82387344,
+    "sha256": "20508207d9babc404d646367892566f3daba26fc29bb4c962a3e44c95c3f5e3c",
+    "expected_crc32": "1133d78e",
+    "computed_crc32": "1133d78e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_network_1.txt",
+    "offset": 11820732458,
+    "verified": true,
+    "expected_bytes": 20391306,
+    "bytes": 20391306,
+    "sha256": "87fdbce62863275f674b18a89364bf07c3ba25e1a69c37b156956e9c5213bcfe",
+    "expected_crc32": "8e116ca2",
+    "computed_crc32": "8e116ca2"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_network_11.txt",
+    "offset": 11841123980,
+    "verified": true,
+    "expected_bytes": 20652733,
+    "bytes": 20652733,
+    "sha256": "60e0d0db000bb23b99d31b9cfd28ef53a1456c1e647f4b96c076f533654ce265",
+    "expected_crc32": "4cb859e5",
+    "computed_crc32": "4cb859e5"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_process_1.txt",
+    "offset": 11861776928,
+    "verified": true,
+    "expected_bytes": 20651469,
+    "bytes": 20651469,
+    "sha256": "8c9437ea8b555a86a9fc44ca169507b9c7b920d1803dfee5823f40b46d2fa419",
+    "expected_crc32": "5e662dd0",
+    "computed_crc32": "5e662dd0"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_password_normal_process_11.txt",
+    "offset": 11882428613,
+    "verified": true,
+    "expected_bytes": 20912880,
+    "bytes": 20912880,
+    "sha256": "cd209e5a1d08751a6e9b229fc8596d37ddfca116a5d2904d4e10833a816faea4",
+    "expected_crc32": "e9d32c45",
+    "computed_crc32": "e9d32c45"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_disk_1.txt",
+    "offset": 11903341708,
+    "verified": true,
+    "expected_bytes": 650104,
+    "bytes": 650104,
+    "sha256": "d5d6e1cd8233d2de076f32ea2c8cf520d9727540560d2c0b615b3a44c78b9b90",
+    "expected_crc32": "610bdc05",
+    "computed_crc32": "610bdc05"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_disk_11.txt",
+    "offset": 11903992028,
+    "verified": true,
+    "expected_bytes": 661713,
+    "bytes": 661713,
+    "sha256": "4d84541d8c926157996f198b5648345d2a2ea6ecdb7f25541494f8edf22855d3",
+    "expected_crc32": "10926e43",
+    "computed_crc32": "10926e43"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_memory_1.txt",
+    "offset": 11904653958,
+    "verified": true,
+    "expected_bytes": 5072144,
+    "bytes": 5072144,
+    "sha256": "9395e47900da0a68d795a790563289e32f37d3af593950e8471c95ef4f824a72",
+    "expected_crc32": "902f3726",
+    "computed_crc32": "902f3726"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_memory_11.txt",
+    "offset": 11909726320,
+    "verified": true,
+    "expected_bytes": 5138016,
+    "bytes": 5138016,
+    "sha256": "890407454382f945990e8588a55b4d066f8a6e9600a68ddffdbc40973c3969bd",
+    "expected_crc32": "6da93f85",
+    "computed_crc32": "6da93f85"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_network_1.txt",
+    "offset": 11914864554,
+    "verified": true,
+    "expected_bytes": 907920,
+    "bytes": 907920,
+    "sha256": "2bd7bd02556af7865ff75b3c4e5c081734b3c334727b84e066ce2767001dd66c",
+    "expected_crc32": "b84ca4eb",
+    "computed_crc32": "b84ca4eb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_network_11.txt",
+    "offset": 11915772693,
+    "verified": true,
+    "expected_bytes": 919560,
+    "bytes": 919560,
+    "sha256": "249ec32b8734b4e8a789b906b9b24a12782add2d8a91b30fb541660b51094308",
+    "expected_crc32": "9a39f1cc",
+    "computed_crc32": "9a39f1cc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_process_1.txt",
+    "offset": 11916692471,
+    "verified": true,
+    "expected_bytes": 922562,
+    "bytes": 922562,
+    "sha256": "9741fca01c9010389efddc47383e49c892dc2c8471854ef20130e5d8578c99bd",
+    "expected_crc32": "a397c6e3",
+    "computed_crc32": "a397c6e3"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_runsomeware_normal_process_11.txt",
+    "offset": 11917615252,
+    "verified": true,
+    "expected_bytes": 934240,
+    "bytes": 934240,
+    "sha256": "255c67734f7fa17ebed4bda2e212c79ac4eb1caff6763f111703d170bf1ec644",
+    "expected_crc32": "346f8e0e",
+    "computed_crc32": "346f8e0e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_disk_1.txt",
+    "offset": 11918549704,
+    "verified": true,
+    "expected_bytes": 10744720,
+    "bytes": 10744720,
+    "sha256": "80ef0a15f6c3c3fdf42c407399899ff3f9f4c719c4814c54a3857923c04d13ff",
+    "expected_crc32": "f6b7c7bc",
+    "computed_crc32": "f6b7c7bc"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_disk_11.txt",
+    "offset": 11929294637,
+    "verified": true,
+    "expected_bytes": 10936590,
+    "bytes": 10936590,
+    "sha256": "283c08d70da0052a23c0e207c9495edfd0c4cd4540644fe0850a31b2bdc29651",
+    "expected_crc32": "53397c9d",
+    "computed_crc32": "53397c9d"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_memory_1.txt",
+    "offset": 11940231441,
+    "verified": true,
+    "expected_bytes": 69587749,
+    "bytes": 69587749,
+    "sha256": "94f4072e3e053368f2530d5373a426a8f3168eca7f40c9e596451b39e327bb7a",
+    "expected_crc32": "54a72985",
+    "computed_crc32": "54a72985"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_memory_11.txt",
+    "offset": 12009819405,
+    "verified": true,
+    "expected_bytes": 70491486,
+    "bytes": 70491486,
+    "sha256": "29a3b5dc95edc6023741a246ed16a80402a9807009530c6e690cbaa2377b999d",
+    "expected_crc32": "0af35660",
+    "computed_crc32": "0af35660"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_network_1.txt",
+    "offset": 12080311106,
+    "verified": true,
+    "expected_bytes": 14962038,
+    "bytes": 14962038,
+    "sha256": "9641fa6849fa5feb0f33e8dbcb8425c23e7fab9e8213bcd1734a54da7cf639e4",
+    "expected_crc32": "032e6653",
+    "computed_crc32": "032e6653"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_network_11.txt",
+    "offset": 12095273360,
+    "verified": true,
+    "expected_bytes": 15153859,
+    "bytes": 15153859,
+    "sha256": "d125f24e343b7194564c81160ed7d0dfd14723cd89e5db29d05de79349d0c690",
+    "expected_crc32": "3f26791f",
+    "computed_crc32": "3f26791f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_process_1.txt",
+    "offset": 12110427434,
+    "verified": true,
+    "expected_bytes": 15152911,
+    "bytes": 15152911,
+    "sha256": "494333758295916e1a8a521d5ce1fb96df03a3ffb677a5132c121b761dc16516",
+    "expected_crc32": "bbf33bdb",
+    "computed_crc32": "bbf33bdb"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_scanning_normal_process_11.txt",
+    "offset": 12125580561,
+    "verified": true,
+    "expected_bytes": 15344720,
+    "bytes": 15344720,
+    "sha256": "cbf4e502b8fe26661483bc0ec2d4131a050ca02afa33b424f012bac2acf4f68a",
+    "expected_crc32": "ced6570e",
+    "computed_crc32": "ced6570e"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_disk_1.txt",
+    "offset": 12140925488,
+    "verified": true,
+    "expected_bytes": 4786040,
+    "bytes": 4786040,
+    "sha256": "423dc01580d55a12e59edfd0ca11552b4e3e487ed25fcdbd7087509c59c004e4",
+    "expected_crc32": "8ad96a80",
+    "computed_crc32": "8ad96a80"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_disk_11.txt",
+    "offset": 12145711736,
+    "verified": true,
+    "expected_bytes": 4871505,
+    "bytes": 4871505,
+    "sha256": "35377e1878520faec0aceb1d885c3075ee3ce41ef4332aec6a5601510235238e",
+    "expected_crc32": "8488c22b",
+    "computed_crc32": "8488c22b"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_memory_1.txt",
+    "offset": 12150583450,
+    "verified": true,
+    "expected_bytes": 29097453,
+    "bytes": 29097453,
+    "sha256": "ca7ff8c6e4e27e215d77045ada2fd0de532b1fe2ddc425e92a92435391c2e9df",
+    "expected_crc32": "9040fbd7",
+    "computed_crc32": "9040fbd7"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_memory_11.txt",
+    "offset": 12179681113,
+    "verified": true,
+    "expected_bytes": 29475342,
+    "bytes": 29475342,
+    "sha256": "baf689415be3b5f926f5226eea741f7e129fab9dff8bc19c6734936161cbeafa",
+    "expected_crc32": "460d1f7f",
+    "computed_crc32": "460d1f7f"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_network_1.txt",
+    "offset": 12209156665,
+    "verified": true,
+    "expected_bytes": 6653322,
+    "bytes": 6653322,
+    "sha256": "b6ab5dc9d661b290b2b9a5a30e28e9280a04f51bf75fff7ed396049164f246ce",
+    "expected_crc32": "41dc3193",
+    "computed_crc32": "41dc3193"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_network_11.txt",
+    "offset": 12215810198,
+    "verified": true,
+    "expected_bytes": 6738621,
+    "bytes": 6738621,
+    "sha256": "729a07a3d4db7656a4ec84f72d018f4aba2eceb2ec96e6332c509326a1da63be",
+    "expected_crc32": "822c60da",
+    "computed_crc32": "822c60da"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_process_1.txt",
+    "offset": 12222549029,
+    "verified": true,
+    "expected_bytes": 6754579,
+    "bytes": 6754579,
+    "sha256": "da98c9fd6f55e1f25e940bdeebbe806a03eaffe48a944a322fbcf3b84d126cfc",
+    "expected_crc32": "29b9ab94",
+    "computed_crc32": "29b9ab94"
+  },
+  {
+    "member": "TON_IoT datasets/Raw_datasets/Linux_data/Original_Linux_dataset/normal_attack/atop-normal_attack_files/Ubuntu18_XSS_normal_process_11.txt",
+    "offset": 12229303819,
+    "verified": false,
+    "expected_bytes": 6840080,
+    "bytes": 5885952,
+    "sha256": "276296eb47a1d7b5e1610f542ff768d017a88bbc15953dc4f154315a4ff5b7cb",
+    "stop": "incomplete payload or missing ZIP64 descriptor"
+  }
+]

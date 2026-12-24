@@ -1,0 +1,21 @@
+{
+  "capture_id": "tuesday_workinghours",
+  "source_path": "D:\\final_year_sample\\Data_sets\\Tuesday-WorkingHours.pcap",
+  "bytes": 11048283608,
+  "magic_hex": "0a0d0d0a",
+  "pcap_sha256": "080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57",
+  "nfstream_version": "6.6.0",
+  "settings": {
+    "idle_timeout": 30,
+    "active_timeout": 120,
+    "accounting_mode": 1,
+    "statistical_analysis": true,
+    "n_dissections": 0,
+    "n_meters": 1
+  },
+  "n_flows": 344772,
+  "max_nflows": 0,
+  "features_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\extracted\\cic\\tuesday_workinghours_features.parquet",
+  "meta_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\extracted\\cic\\tuesday_workinghours_meta.parquet",
+  "elapsed_s": 108.03
+}

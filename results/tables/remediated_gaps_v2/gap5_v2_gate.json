@@ -1,0 +1,46 @@
+{
+  "gap": 5,
+  "status": "partially_filled",
+  "best_cell_sep_passes": 5,
+  "cells": [
+    {
+      "model_output": "probability",
+      "feature_perturbation": "interventional",
+      "status": "EVALUATED",
+      "max_rmse": 0.039688241816554,
+      "max_sanity_cos": 0.7966481168329,
+      "sep_passes": 5,
+      "n": 18
+    },
+    {
+      "model_output": "probability",
+      "feature_perturbation": "tree_path_dependent",
+      "status": "UNSUPPORTED_BY_TREESHAP",
+      "max_rmse": null,
+      "max_sanity_cos": null,
+      "sep_passes": 0,
+      "n": 0
+    },
+    {
+      "model_output": "raw",
+      "feature_perturbation": "interventional",
+      "status": "EVALUATED",
+      "max_rmse": 0.039688241816554,
+      "max_sanity_cos": 0.7966481168329,
+      "sep_passes": 5,
+      "n": 18
+    },
+    {
+      "model_output": "raw",
+      "feature_perturbation": "tree_path_dependent",
+      "status": "EVALUATED",
+      "max_rmse": 6.1e-14,
+      "max_sanity_cos": 0.790104474574494,
+      "sep_passes": 5,
+      "n": 18
+    }
+  ],
+  "sanity_control": "40 trees depth 10, 100 rows, absolute cosine",
+  "additivity_limit": 1e-10,
+  "max_rmse": 0.03968824181655437
+}

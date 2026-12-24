@@ -1,0 +1,11 @@
+file,bytes,central_directory,verified_members,truncated_member
+UNSW-NB15.zip,20615186474,False,744,17.pcap
+TON-IOT.zip,12235189771,False,393,Ubuntu18_XSS_normal_process_11.txt
+ToN-IoT-Processed-Network.zip,3372481236,True,23,
+GeneratedLabelledFlows.zip,283876488,True,9,
+CIC-IDS2017.zip,235102953,True,9,
+Friday-WorkingHours.pcap,8839309056,,1,
+Monday-WorkingHours.pcap,10822507416,,1,
+Thursday-WorkingHours.pcap,8302500180,,1,
+Tuesday-WorkingHours.pcap,11048283608,,1,
+Wednesday-workingHours.pcap,13420789612,,1,

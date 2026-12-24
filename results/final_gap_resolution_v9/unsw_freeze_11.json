@@ -1,0 +1,70 @@
+{
+  "seed": 11,
+  "cuts": {
+    "0.05": 0.009730183636562572,
+    "0.1": 0.009730183636562572
+  },
+  "policies": [
+    {
+      "target": 0.8,
+      "cap": 0.1,
+      "feasible": true,
+      "tau0": 0.9688506247306505,
+      "tau1": 0.3952595178778594
+    },
+    {
+      "target": 0.95,
+      "cap": 0.15,
+      "feasible": true,
+      "tau0": 0.9688506247306505,
+      "tau1": 0.3952595178778594
+    }
+  ],
+  "class_quantiles": [
+    0.0009459145709797121,
+    0.3420945784841597
+  ],
+  "source_losses": {
+    "U": 0.000792468689885252,
+    "D": 0.00217176036289123,
+    "V": 0.0014427246819089061,
+    "ranking": 0.0009525642633046176,
+    "ranking_conditional": 0.0022059380703307193,
+    "dro": 0.0010152152194707344,
+    "dro_conditional": 0.0009722320020808963
+  },
+  "chosen": "U",
+  "classifier": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 40,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 11,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "calibrator": [
+    [
+      [
+        8.55383971575977
+      ]
+    ],
+    [
+      -7.04872880360898
+    ]
+  ],
+  "split_sha256": "594fd441c4fde879dce8dc313cfd03c17afe1b46846486cc24ad5d58414faafc",
+  "script_sha256": "b16f0c0d4d7fc049d8a167d38bd8cdb40975c7546b588587b2160465b09ebb65"
+}

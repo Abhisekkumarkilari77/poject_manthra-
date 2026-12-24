@@ -1,0 +1,9 @@
+gap,area,status,evidence
+1,Cross-benchmark generalization,FAILED,0/36 CSV checks (H1 supported p_holm=0.03125); uniform E1-E6 blocked.
+2,Three-signal risk,FAILED,Pairwise CSV gain -23.25% (R8 -19.09% vs best single signal 0.5420).
+3,Selective prediction,FAILED,20/36 historical operating checks before recall CI; 1/18 & 3/18 oracle-infeasible.
+4,Measurement robustness,FILLED,evaluate_gap4=filled; mild-noise <=5% margins verified across 18/18 CSV runs.
+5,SHAP reliability,PARTIALLY FILLED,"3/4 criteria pass 18/18 (500 pairs, RMSE 5.18e-14, rand 0.3124); sep>=0.05 in 5/18."
+6,Explanation cost,FILLED,Warmed risk-triggered TreeSHAP saves 34.17% (incl. screening) across 18/18 CSV runs.
+7,Leakage safeguards,FILLED,18/18 source & target cohort SHA-256 hashes verified; 0 leakage violations (retrospective target scope).
+8,Semantic compatibility,PARTIALLY FILLED,"F6 CSV audit complete; 5 CIC PCAPs extracted, UNSW-NB15.zip truncated, ToN-IoT PCAP missing."

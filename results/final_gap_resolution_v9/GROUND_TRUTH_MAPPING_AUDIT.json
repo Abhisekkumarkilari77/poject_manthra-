@@ -1,0 +1,201 @@
+{
+  "monday_workinghours": {
+    "extracted": 404013,
+    "replayed": 403103,
+    "benign": 403103,
+    "attack": 0,
+    "absent": 910,
+    "conflicts": 0,
+    "conflict_review_only": 0,
+    "unique_one_to_one": 91984,
+    "offset_hours_rounded": {
+      "3.0": 46397,
+      "15.0": 45587
+    },
+    "duration_difference_over_1s": 0,
+    "by_protocol": {
+      "1": {
+        "false": 96,
+        "true": 0
+      },
+      "2": {
+        "false": 23,
+        "true": 0
+      },
+      "6": {
+        "false": 10,
+        "true": 170180
+      },
+      "17": {
+        "false": 710,
+        "true": 232923
+      },
+      "58": {
+        "false": 71,
+        "true": 0
+      }
+    },
+    "median_packets_kept": 4.0,
+    "median_packets_excluded": 13.0
+  },
+  "tuesday_workinghours": {
+    "extracted": 344772,
+    "replayed": 342149,
+    "benign": 336758,
+    "attack": 5391,
+    "absent": 1022,
+    "conflicts": 1601,
+    "conflict_review_only": 113,
+    "unique_one_to_one": 81048,
+    "offset_hours_rounded": {
+      "3.0": 41050,
+      "15.0": 39998
+    },
+    "duration_difference_over_1s": 0,
+    "by_protocol": {
+      "1": {
+        "false": 129,
+        "true": 0
+      },
+      "2": {
+        "false": 18,
+        "true": 0
+      },
+      "6": {
+        "false": 1631,
+        "true": 135065
+      },
+      "17": {
+        "false": 785,
+        "true": 207084
+      },
+      "58": {
+        "false": 60,
+        "true": 0
+      }
+    },
+    "median_packets_kept": 4.0,
+    "median_packets_excluded": 28.0
+  },
+  "wednesday_workinghours": {
+    "extracted": 530416,
+    "replayed": 459123,
+    "benign": 341985,
+    "attack": 117138,
+    "absent": 808,
+    "conflicts": 70485,
+    "conflict_review_only": 1419,
+    "unique_one_to_one": 87467,
+    "offset_hours_rounded": {
+      "15.0": 44950,
+      "3.0": 42517
+    },
+    "duration_difference_over_1s": 2,
+    "by_protocol": {
+      "1": {
+        "false": 34,
+        "true": 0
+      },
+      "2": {
+        "false": 13,
+        "true": 0
+      },
+      "6": {
+        "false": 70506,
+        "true": 249776
+      },
+      "17": {
+        "false": 717,
+        "true": 209347
+      },
+      "58": {
+        "false": 23,
+        "true": 0
+      }
+    },
+    "median_packets_kept": 6.0,
+    "median_packets_excluded": 14.0
+  },
+  "thursday_workinghours": {
+    "extracted": 376429,
+    "replayed": 373580,
+    "benign": 373361,
+    "attack": 219,
+    "absent": 950,
+    "conflicts": 1899,
+    "conflict_review_only": 102,
+    "unique_one_to_one": 144471,
+    "offset_hours_rounded": {
+      "15.0": 111025,
+      "3.0": 33446
+    },
+    "duration_difference_over_1s": 0,
+    "by_protocol": {
+      "1": {
+        "false": 128,
+        "true": 0
+      },
+      "2": {
+        "false": 32,
+        "true": 0
+      },
+      "6": {
+        "false": 1981,
+        "true": 184438
+      },
+      "17": {
+        "false": 648,
+        "true": 189142
+      },
+      "58": {
+        "false": 60,
+        "true": 0
+      }
+    },
+    "median_packets_kept": 4.0,
+    "median_packets_excluded": 6.0
+  },
+  "friday_workinghours": {
+    "extracted": 565386,
+    "replayed": 508336,
+    "benign": 310382,
+    "attack": 197954,
+    "absent": 1347,
+    "conflicts": 55703,
+    "conflict_review_only": 131,
+    "unique_one_to_one": 241405,
+    "offset_hours_rounded": {
+      "15.0": 200355,
+      "3.0": 41050
+    },
+    "duration_difference_over_1s": 1,
+    "by_protocol": {
+      "1": {
+        "false": 152,
+        "true": 0
+      },
+      "2": {
+        "false": 18,
+        "true": 0
+      },
+      "6": {
+        "false": 55875,
+        "true": 313702
+      },
+      "17": {
+        "false": 972,
+        "true": 194634
+      },
+      "58": {
+        "false": 31,
+        "true": 0
+      },
+      "132": {
+        "false": 2,
+        "true": 0
+      }
+    },
+    "median_packets_kept": 4.0,
+    "median_packets_excluded": 14.0
+  }
+}

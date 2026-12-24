@@ -1,0 +1,63 @@
+{
+  "gap": 6,
+  "area": "Explanation cost",
+  "status": "PARTIALLY FILLED",
+  "evidence": "Historical savings reproduced from tables. Full uniform timing and fidelity unavailable.",
+  "uniform_six_direction": "BLOCKED",
+  "results": {
+    "track_b_percent": 56.103689921330165,
+    "max_timing_discrepancy": 0.0,
+    "cic_reported_mean_percent": 73.35754965340351,
+    "fidelity": "unverified for new candidates",
+    "unsw_temporal_development_only": [
+      {
+        "seed": 11,
+        "n": 500,
+        "incorrect": 6,
+        "rmse": 0.0,
+        "randomization_cosine": 0.22083531,
+        "defined_cosines": 500,
+        "signed_separation": null,
+        "separation_status": "undefined",
+        "triggered": 472,
+        "full_seconds": 2.7144602,
+        "peak_python_bytes": 458048,
+        "selective_seconds": 2.6503448,
+        "max_difference": 0.0,
+        "saving_fraction": 0.0236199448
+      },
+      {
+        "seed": 22,
+        "n": 500,
+        "incorrect": 9,
+        "rmse": 0.0,
+        "randomization_cosine": 0.1571603571,
+        "defined_cosines": 500,
+        "signed_separation": null,
+        "separation_status": "undefined",
+        "triggered": 470,
+        "full_seconds": 3.2128907,
+        "peak_python_bytes": 458048,
+        "selective_seconds": 3.2117952,
+        "max_difference": 0.0,
+        "saving_fraction": 0.0003409702
+      },
+      {
+        "seed": 42,
+        "n": 500,
+        "incorrect": 12,
+        "rmse": 0.0,
+        "randomization_cosine": 0.187099582,
+        "defined_cosines": 500,
+        "signed_separation": null,
+        "separation_status": "undefined",
+        "triggered": 462,
+        "full_seconds": 3.6923474,
+        "peak_python_bytes": 457928,
+        "selective_seconds": 3.5462664,
+        "max_difference": 0.0,
+        "saving_fraction": 0.0395631787
+      }
+    ]
+  }
+}

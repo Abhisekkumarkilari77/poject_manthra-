@@ -1,0 +1,19 @@
+{
+  "gap": 2,
+  "status": "not_filled",
+  "improvement_fraction": -0.18478843459737887,
+  "paired_improvement_ci95_lower": -0.3739826259089718,
+  "direction_improvements": {
+    "E1": 0.015037541636701596,
+    "E2": -0.09560423242300013,
+    "E3": -0.33506234953813324,
+    "E4": -0.004777144714797043,
+    "E5": -0.607865919327928,
+    "E6": -0.08045850321711649
+  },
+  "control_aurc": 0.5566780272715912,
+  "fusion_aurc": 0.6165520539695873,
+  "risk_collapse": false,
+  "fallback_count": 2,
+  "elapsed_s": 115.85
+}

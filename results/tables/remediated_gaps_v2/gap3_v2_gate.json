@@ -1,0 +1,25 @@
+{
+  "gap": 3,
+  "total_checks": 36,
+  "status": "not_filled",
+  "scope": "Coverage and accepted-FPR limits only. The registered accepted-recall gain is not tested here.",
+  "limits_met_count": 28,
+  "limits_met_by_accepting_nearly_all": 28,
+  "oracle_infeasible_count": 4,
+  "source_not_certified_count": 1,
+  "target_limits_missed_count": 3,
+  "by_target": {
+    "0.8": {
+      "LIMITS_MET": 13,
+      "TARGET_LIMITS_MISSED": 3,
+      "ORACLE_INFEASIBLE": 1,
+      "SOURCE_NOT_CERTIFIED": 1
+    },
+    "0.95": {
+      "LIMITS_MET": 15,
+      "ORACLE_INFEASIBLE": 3
+    }
+  },
+  "mean_cp_vs_wilson_width_diff": 1.3806570311768166e-05,
+  "elapsed_s": 180.7
+}

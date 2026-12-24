@@ -1,0 +1,7 @@
+{
+  "gap": 4,
+  "status": "filled",
+  "max_balanced_loss": 0.021505376344086058,
+  "max_recall_loss": 0.04301075268817206,
+  "max_fpr_increase": 0.04545454545454547
+}

@@ -1,0 +1,9 @@
+gap,area,status,evidence
+1,Cross-benchmark generalization,FAILED,0/36 CSV checks; uniform E1-E6 blocked.
+2,Three-signal risk,FAILED,"Registered gate not met; V is constant or fires on 8 of 200,000 flows, depending on the target. See gap2_v2_gate.json."
+3,Selective prediction,FAILED,20/36 historical operating checks before recall CI; 4/36 oracle-infeasible.
+4,Measurement robustness,PARTIALLY FILLED,CSV baseline gate=filled under mild duration noise; final model untested; Track B E5 s42 recall loss 6.82 points.
+5,SHAP reliability,PARTIALLY FILLED,"3/4 criteria pass 18/18 (500 pairs, RMSE 5.18e-14, rand 0.3124); sep>=0.05 in 5/18."
+6,Explanation cost,PARTIALLY FILLED,"Mean saving 34.17% incl. screening, minimum 1.56%; below 10%: E6_s11, E6_s22, E6_s42; fidelity verified=False."
+7,Leakage safeguards,PARTIALLY FILLED,No recorded violation in 18 runs; 12 cohort hashes computed after the run; no untouched confirmation.
+8,Semantic compatibility,PARTIALLY FILLED,"F6 CSV audit complete; UNSW-NB15.zip truncated and ToN-IoT PCAP missing, so uniform validation is blocked."

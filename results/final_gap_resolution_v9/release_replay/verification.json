@@ -1,0 +1,39 @@
+{
+  "revision": "872aede9b29547fb1658fb742762cb4028a377b7",
+  "files": {
+    "QACS_IDS_Cross_Domain_V7.ipynb": {
+      "repository_sha256": "75e289c293c734f976aa6b3b2acd7a711e7c280fed10bd4aafd5c2f273a39ec6",
+      "windows_sha256": "7094b5220afef72e2ac128b97d048f9c3e792c7aa62ad10f052807f98e03132d",
+      "checked_against_manifest": false
+    },
+    "QACS_IDS_Cross_Domain_V7.html": {
+      "repository_sha256": "5cdbb5c4798ac3457d4779146c283fa253aa0c7b3b4d4d3e869d9261c7c1d707",
+      "windows_sha256": "0ac5b4b81460a079d3fb8be8fffdc0ddb32738a82c9586d4357964465dfd08d8",
+      "checked_against_manifest": false
+    },
+    "QACS_IDS_Cross_Domain_V8.ipynb": {
+      "repository_sha256": "c288315d87aee3728037c8cfebb0129c4427a3712b76e5b78d5a8afbd6bf90a4",
+      "windows_sha256": "99fb56433d047230258c587ab9a84a0f11d7ecb9d2a703e55a3c07e128a20949",
+      "checked_against_manifest": true
+    },
+    "QACS_IDS_Cross_Domain_V8.html": {
+      "repository_sha256": "9da4577e9ea96b1adb591c772ad62e604cf88fdb45fcb9d2238e6e015f846d83",
+      "windows_sha256": "9b479a10677a144d387321a021069b8ef3d09314e4da178edc519350cfcca3ed",
+      "checked_against_manifest": true
+    }
+  },
+  "release_tests": {
+    "7": {
+      "exit_code": 0,
+      "summary": [
+        "1 passed in 18.59s"
+      ]
+    },
+    "8": {
+      "exit_code": 0,
+      "summary": [
+        "1 passed in 10.59s"
+      ]
+    }
+  }
+}

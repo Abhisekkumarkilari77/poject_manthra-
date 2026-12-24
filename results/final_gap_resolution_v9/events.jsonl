@@ -1,0 +1,10 @@
+{"phase": "integrity", "start": 1797866585.1622982, "seconds": 432.5961604118347, "error": null}
+{"phase": "historical", "start": 1797867017.7922008, "seconds": 2.1806375980377197, "error": null}
+{"phase": "unsw_extract", "start": 1797867020.0031247, "seconds": 0.20786428451538086, "error": null}
+{"phase": "ton_extract", "start": 1797867020.2221181, "seconds": 0.0, "error": null}
+{"phase": "unsw_alignment", "start": 1797867020.2221181, "seconds": 42.38431191444397, "error": null}
+{"phase": "cic", "start": 1797867062.6084378, "seconds": 46.96880602836609, "error": null}
+{"phase": "development", "start": 1797867109.7207322, "seconds": 48.37831211090088, "error": null}
+{"phase": "regression", "start": 1797867158.0990443, "seconds": 15.819965362548828, "error": null}
+{"phase": "prediction_audit", "start": 1797867173.9190097, "seconds": 30.626747846603394, "error": null}
+{"phase": "pytest", "start": 1797867204.5457575, "seconds": 32.15776014328003, "error": "Traceback (most recent call last):\n  File \"D:\\final_year_sample\\scripts\\run_final_gap_resolution_v9.py\", line 104, in phase\n    fn()\n  File \"D:\\final_year_sample\\scripts\\run_final_gap_resolution_v9.py\", line 42, in test\n    raise RuntimeError(\"Tests failed. See pytest.log\")\nRuntimeError: Tests failed. See pytest.log\n"}

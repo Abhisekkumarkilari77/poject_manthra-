@@ -1,0 +1,7 @@
+{
+  "capture_id": "unsw_1",
+  "source_path": "D:\\final_year_sample\\Data_sets\\UNSW-NB15.zip::UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/1.pcap",
+  "status": "blocked_corrupted_archive",
+  "reason": "tar: Truncated input file (needed 2000001268 bytes, only 1980866560 available)\ntar: Error exit delayed from previous errors",
+  "n_flows": 0
+}

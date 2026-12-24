@@ -1,0 +1,48 @@
+{
+  "gap": 5,
+  "status": "partially_filled",
+  "best_cell_sep_passes": 5,
+  "cells": [
+    {
+      "model_output": "probability",
+      "feature_perturbation": "interventional",
+      "max_rmse": 0.03992248555046316,
+      "max_sanity_cos": 0.7926685731092418,
+      "mean_del_drop": 0.11022552398647156,
+      "mean_low_stab_frac": 0.2816666666666667,
+      "sep_passes": 5,
+      "mean_elapsed_s": 38.84924186110826
+    },
+    {
+      "model_output": "probability",
+      "feature_perturbation": "tree_path_dependent",
+      "max_rmse": NaN,
+      "max_sanity_cos": NaN,
+      "mean_del_drop": NaN,
+      "mean_low_stab_frac": NaN,
+      "sep_passes": 0,
+      "mean_elapsed_s": 0.0
+    },
+    {
+      "model_output": "raw",
+      "feature_perturbation": "interventional",
+      "max_rmse": 0.03992248555046233,
+      "max_sanity_cos": 0.7926685731092418,
+      "mean_del_drop": 0.11022552398647156,
+      "mean_low_stab_frac": 0.2727777777777778,
+      "sep_passes": 5,
+      "mean_elapsed_s": 38.32973028888551
+    },
+    {
+      "model_output": "raw",
+      "feature_perturbation": "tree_path_dependent",
+      "max_rmse": 6.183324989411906e-13,
+      "max_sanity_cos": 0.7849540918559157,
+      "mean_del_drop": 0.12101051288491188,
+      "mean_low_stab_frac": 0.2972222222222222,
+      "sep_passes": 5,
+      "mean_elapsed_s": 25.276475805549936
+    }
+  ],
+  "elapsed_s": 2336.83
+}

@@ -1,0 +1,25 @@
+{
+  "gap": 2,
+  "status": "not_filled",
+  "improvement_fraction": -0.15976948431056115,
+  "paired_improvement_ci95_lower": -0.32920475037115066,
+  "direction_improvements": {
+    "E1": -9.053409291810352e-05,
+    "E2": -0.0973247080509762,
+    "E3": -0.3128096696790709,
+    "E4": -0.005719222799390046,
+    "E5": -0.5216678634679797,
+    "E6": -0.02100490777303186
+  },
+  "control_aurc": 0.5506439859045467,
+  "fusion_aurc": 0.6050894926437226,
+  "risk_collapse": false,
+  "fallback_count": 1,
+  "target_collapse_runs": {
+    "U": 0,
+    "D": 0,
+    "V": 12
+  },
+  "three_signals_active": false,
+  "elapsed_s": 208.04
+}

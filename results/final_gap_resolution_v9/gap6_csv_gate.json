@@ -1,0 +1,14 @@
+{
+  "gap": 6,
+  "status": "partially_filled",
+  "mean_saving_pct": 34.16584324432633,
+  "min_saving_pct": 1.5607259215197566,
+  "runs_below_minimum": [
+    "E6_s11",
+    "E6_s22",
+    "E6_s42"
+  ],
+  "fidelity_verified": false,
+  "mean_trigger_rate": 0.6557777777777778,
+  "runs": 18
+}
