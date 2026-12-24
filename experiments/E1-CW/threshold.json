@@ -1,0 +1,21 @@
+{
+  "value": 0.45,
+  "selection": "maximum CIC validation Macro-F1 subject to validation FPR <= 0.05",
+  "max_validation_fpr": 0.05,
+  "selected_class_weight": "balanced_subsample",
+  "validation_metrics": {
+    "threshold": 0.45,
+    "accuracy": 0.920625,
+    "macro_f1": 0.8743354710047202,
+    "attack_precision": 0.8004593008420515,
+    "attack_recall": 0.7956880152187699,
+    "fpr": 0.04869998443095127,
+    "balanced_accuracy": 0.8734940153939093,
+    "tn": 30551,
+    "fp": 1564,
+    "fn": 1611,
+    "tp": 6274,
+    "class_weight": "balanced_subsample",
+    "threshold_distance": 0.04999999999999999
+  }
+}

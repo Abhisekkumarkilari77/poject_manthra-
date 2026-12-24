@@ -1,0 +1,63 @@
+# Frozen experiment scope — do not change seeds, features, or RF baseline after first run.
+# Seeds 11, 22, 42 are the three comparison seeds. Seeds 33/44/55 are reserved.
+seeds: [11, 22, 42]
+val_size: 0.2
+test_size_within: 0.2
+max_rows_per_dataset: 200000    # cap per dataset for tractable CPU execution; null for full files
+source_fpr_cap: 0.05            # threshold is selected on source validation only
+
+# ToN-IoT's raw archive is truncated. The separate processed-network ZIP is
+# CRC-verified member-by-member and has its own recorded SHA-256. Only that
+# network-only cohort is approved for the six directional experiments.
+verified_datasets: [cic, unsw, ton_processed_network]
+blocked_datasets: [ton_raw]
+blocked_reason: "Raw ToN-IoT archive is truncated; use only the verified processed-network ZIP."
+
+datasets: [cic, unsw, ton]
+
+# Supported experiments (verified archive/cohort contracts only):
+experiments:
+  E1: [cic, unsw]
+  E1-FE2: [cic, unsw]
+  E2: [cic, ton]
+  E3: [unsw, cic]
+  E4: [unsw, ton]
+  E5: [ton, cic]
+  E6: [ton, unsw]
+
+model:
+  name: random_forest
+  n_estimators: 200
+  max_depth: 20
+  min_samples_leaf: 2
+  class_weight: balanced
+
+calibration:
+  method: isotonic
+
+risk:
+  target_coverage: 0.8
+  simplex_step: 0.1
+  domain_score: knn      # knn | ae
+  knn_k: 5
+  max_ref: 50000
+  shift_validation: true # hold out a source-internal shift slice for D(x) calibration
+
+coverage_points: [0.5, 0.7, 0.8, 0.9, 0.95]
+
+robustness:
+  n_pairs: 200
+  noise_scale: 0.05
+  max_attempts_per_pair: 25
+
+attacks:
+  types: [transfer, score, label]
+  budgets: [25, 50, 100, 250]
+  n_flows: 200
+  controllable: [flow_duration_s, fwd_packets, bwd_packets, fwd_bytes, bwd_bytes]
+
+xai:
+  n_eval_flows: 2000
+  background: 200
+  top_k: 5
+  tau_e_budget: 0.2

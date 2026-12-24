@@ -1,0 +1,83 @@
+{
+  "reported_metrics": {
+    "experiment": "E1",
+    "source": "cic",
+    "target": "unsw",
+    "seed": 11,
+    "decision_threshold": 0.43,
+    "accuracy": 0.5327454695622601,
+    "precision": 0.8228264960481746,
+    "recall": 0.19291008559075268,
+    "f1": 0.3125446747676912,
+    "macro_f1": 0.4793239270217614,
+    "attack_recall": 0.19291008559075268,
+    "fpr": 0.050891891891891895,
+    "fnr": 0.8070899144092474,
+    "roc_auc": 0.6934714702459452,
+    "pr_auc": 0.73029245004161,
+    "coverage": 0.6834645095467133,
+    "selective_risk": 0.3828615094809049,
+    "fpr_accepted": 0.02518653779554828,
+    "fpr_all": 0.050891891891891895,
+    "attack_recall_accepted": 0.15358250367227028,
+    "n_accepted": 56271,
+    "n_inspect": 26061,
+    "mean_psi": 2.061901947066063,
+    "mean_ks": 0.421
+  },
+  "classification_report": {
+    "Normal": {
+      "precision": 0.48974952582840564,
+      "recall": 0.9491081081081081,
+      "f1-score": 0.6461031792758316,
+      "support": 37000.0
+    },
+    "Attack": {
+      "precision": 0.8228264960481746,
+      "recall": 0.19291008559075268,
+      "f1-score": 0.3125446747676912,
+      "support": 45332.0
+    },
+    "accuracy": 0.5327454695622601,
+    "macro avg": {
+      "precision": 0.6562880109382901,
+      "recall": 0.5710090968494304,
+      "f1-score": 0.4793239270217614,
+      "support": 82332.0
+    },
+    "weighted avg": {
+      "precision": 0.6731417088678383,
+      "recall": 0.5327454695622601,
+      "f1-score": 0.4624458634525427,
+      "support": 82332.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      35117,
+      1883
+    ],
+    [
+      36587,
+      8745
+    ]
+  ],
+  "target_rows": 82332,
+  "feature_names": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "harmonized_target_columns": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "protocol",
+    "total_packets",
+    "packet_rate",
+    "fwd_bwd_pkt_ratio"
+  ]
+}

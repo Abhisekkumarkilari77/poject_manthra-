@@ -1,0 +1,27 @@
+{
+  "source": "cic",
+  "artifact_tag": "E1_cic",
+  "seed": 22,
+  "features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "fwd_bytes",
+    "bwd_bytes",
+    "protocol",
+    "total_packets",
+    "total_bytes",
+    "packet_rate",
+    "byte_rate",
+    "fwd_bwd_pkt_ratio"
+  ],
+  "source_group_count": 2000,
+  "source_split_strategy": "duplicate_grouped",
+  "shift_validation_applied": false,
+  "source_fpr_cap": 0.05,
+  "threshold_objective": "macro_f1",
+  "decision_threshold": 0.5,
+  "source_member_counts": {},
+  "git_commit": "04634e9",
+  "cross_split_dups_train_val": 0
+}
