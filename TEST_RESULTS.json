@@ -2,7 +2,7 @@
  "date": "2026-12-24",
  "new_study": {
   "command": "python -m pytest -q tests/xids",
-  "passed": 34,
+  "passed": 44,
   "failed": 0
  },
  "main_suite": {
@@ -15,7 +15,7 @@
   "files": 15,
   "passed": 75,
   "failed": 7,
-  "note": "The same seven failures existed before this work",
+  "note": "The same seven failures existed before this work. Run again after the extension to eleven gaps with the same result",
   "failures": [
    "v3 gap5 test_h4_holm_and_ties",
    "v3 gap5 test_locked_inventory",
@@ -27,7 +27,7 @@
   ]
  },
  "dashboard": {
-  "pages_opened": 10,
+  "pages_opened": 11,
   "console_errors": 0,
   "checked_in_browser": [
    "example classification",

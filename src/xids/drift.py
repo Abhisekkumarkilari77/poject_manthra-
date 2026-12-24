@@ -1,4 +1,4 @@
-"""Drift statistics (RG04). Input change and changed input-label relation are measured separately."""
+"""Drift statistics (G10). Input change and changed input-label relation are measured separately."""
 from __future__ import annotations
 
 import numpy as np

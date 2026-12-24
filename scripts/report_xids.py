@@ -43,21 +43,21 @@ E03_best = Z.loc["E03"].attack_recall.max()
 flips = int(F.direction_flips.sum())
 
 OBJECTIVES = [
-    ("RG01", "Shared features", "complete", "partly supported",
+    ("G8", "Shared features", "complete", "partly supported",
      f"Units and definitions now match, but {flips} of {len(F)} features point toward attack in one dataset and toward normal in the other."),
-    ("RG02", "Cross-dataset generalization", "complete", "not supported",
+    ("G1", "Cross-dataset generalization", "complete", "not supported",
      f"CIC to UNSW fails: the best model catches {p1(E03_best)} of attacks. UNSW to CIC beats the selected tree baseline in {int((E04.ci95_low > 0).sum())} of 3 runs "
      f"but logistic regression in only {int((E04.gain_over_logistic_regression > 0).sum())} of 3 (mean difference {E04.gain_over_logistic_regression.mean():+.3f} macro-F1)."),
-    ("RG03", "Black-box robustness", "complete", "supported within one dataset, for flow records",
+    ("G9", "Black-box robustness", "complete", "supported within one dataset, for flow records",
      f"Under strong changes and 200 score queries, attacks still caught rise from {p1(strong('E01', 'net_base').recall_after)} to {p1(strong('E01', 'net_full').recall_after)} on CIC "
      f"and from {p1(strong('E02', 'net_base').recall_after)} to {p1(strong('E02', 'net_full').recall_after)} on UNSW. UNSW remains weak."),
-    ("RG04", "Concept drift", "complete", "supported on CIC only",
+    ("G10", "Concept drift", "complete", "supported on CIC only",
      f"Retraining with 10% of past labels lifts LightGBM macro-F1 on later CIC days from {f3(DR['cic', 'lightgbm', 'static'])} to {f3(DR['cic', 'lightgbm', 'retrain_always'])}. "
      f"On UNSW it stays at {f3(DR['unsw', 'lightgbm', 'static'])} and {f3(DR['unsw', 'lightgbm', 'retrain_always'])}, where little drift was found."),
-    ("RG05", "Explanation reliability", "complete", "partly supported",
+    ("G5", "Explanation reliability", "complete", "partly supported",
      f"Explanations pass additivity, deletion and random-label checks. Under strong valid changes LightGBM similarity falls to {f3(EX.loc[('E01', 'lightgbm', 'valid_change_strong')].cosine)} on CIC "
      f"and {f3(EX.loc[('E02', 'lightgbm', 'valid_change_strong')].cosine)} on UNSW. Wrong decisions get explanations about as strong as correct ones."),
-    ("RG06", "Joint optimization", "complete", "partly supported",
+    ("G11", "Joint optimization", "complete", "partly supported",
      f"The full loss improves robustness and explanation similarity ({f3(AB.loc[('E01', 'net_base')].explanation_cosine)} to {f3(AB.loc[('E01', 'net_full')].explanation_cosine)} on CIC, "
      f"{f3(AB.loc[('E02', 'net_base')].explanation_cosine)} to {f3(AB.loc[('E02', 'net_full')].explanation_cosine)} on UNSW) but costs clean macro-F1 "
      f"({100 * (AB.loc[('E01', 'net_full')].macro_f1 - AB.loc[('E01', 'net_base')].macro_f1):+.1f} and {100 * (AB.loc[('E02', 'net_full')].macro_f1 - AB.loc[('E02', 'net_base')].macro_f1):+.1f} points). "
@@ -168,7 +168,8 @@ def Z_seed(r, key):
 def main():
     pd.DataFrame(OBJECTIVES, columns=["id", "objective", "software", "evidence", "finding"]).to_csv(S / "objectives.csv", index=False)
     figures()
-    t = tables()
+    import gaps_xids  # it imports this module for the shared numbers
+    t = {**tables(), **gaps_xids.build()}
     for template, target in (("report", data.ROOT / "FINAL_SCIENTIFIC_REPORT.md"), ("paper", data.ROOT / "docs/PAPER_DRAFT_TWO_DATASETS.md")):
         path = data.ROOT / f"docs/templates/xids_{template}.md"
         if path.exists():

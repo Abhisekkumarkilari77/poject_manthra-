@@ -1,4 +1,4 @@
-"""Robustness and explanation stability of all six loss combinations (RG06).
+"""Robustness and explanation stability of all six loss combinations (G11).
 
 Added after the first transfer results were seen, because the main stage attacks only the first and last variant.
 It changes no model and selects nothing.

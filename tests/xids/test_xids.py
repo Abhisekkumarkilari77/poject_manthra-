@@ -164,7 +164,7 @@ FLOW = dict(duration_s=1.2, fwd_packets=6, bwd_packets=5, fwd_bytes=700, bwd_byt
 
 
 @pytest.mark.parametrize("path", ["/", "/api/datasets", "/api/features", "/api/models", "/api/evaluate/cross-dataset", "/api/robustness", "/api/drift",
-                                  "/api/explanations", "/api/experiments", "/api/reports", "/api/reports/transfer.csv", "/api/examples?dataset=unsw&n=4"])
+                                  "/api/explanations", "/api/experiments", "/api/reports", "/api/reports/transfer.csv", "/api/gaps", "/api/examples?dataset=unsw&n=4"])
 def test_api_reads(client, path):
     r = client.get(path)
     assert r.status_code == 200 and r.content

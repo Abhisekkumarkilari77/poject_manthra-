@@ -1,4 +1,4 @@
-"""Shared feature contract (RG01) and valid changes of a flow (RG03)."""
+"""Shared feature contract (G8) and valid changes of a flow (G9)."""
 from __future__ import annotations
 
 import numpy as np
@@ -54,4 +54,18 @@ def noise(p: np.ndarray, level: float, rng) -> np.ndarray:
     """Harmless measurement noise on duration only."""
     q = np.array(p, dtype=float)
     q[:, 0] *= 1 + rng.uniform(-level, level, len(q))
+    return q
+
+
+def sensor_error(p: np.ndarray, timing: float, loss: float, rng) -> np.ndarray:
+    """What a slightly faulty sensor records: a duration error and randomly lost packets with their bytes."""
+    q = np.array(p, dtype=float)
+    q[:, 0] *= 1 + rng.uniform(-timing, timing, len(q))
+    for packets, volume in ((1, 3), (2, 4)):
+        n = q[:, packets].astype(np.int64)
+        kept = n - rng.binomial(n, loss)
+        q[:, volume] = np.where(n > 0, np.maximum(np.round(q[:, volume] * kept / np.maximum(n, 1)), 46 * kept), 0)
+        q[:, packets] = kept
+    empty = q[:, 1] + q[:, 2] == 0  # a flow with no recorded packet does not exist, so one packet is kept
+    q[empty, 1:5] = p[empty, 1:5]
     return q

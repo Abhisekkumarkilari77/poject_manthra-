@@ -95,15 +95,15 @@ def main():
     nets = zero[zero.model.str.startswith("net_")].groupby(["experiment", "model"])[["macro_f1", "roc_auc", "attack_recall", "fpr"]].mean().reset_index()
     save("ablation", nets.merge(ab, how="left"))
 
-    long = [("RG02", zero.melt(["experiment", "seed", "model"], KEYS), "evaluation_<seed>.csv"),
-            ("RG02-target-aware", e[e.protocol != "source_only"].melt(["experiment", "seed", "model"], KEYS), "evaluation_<seed>.csv"),
-            ("RG03", adv.assign(model=adv.model + "|" + adv.strength + "|" + adv.attack + "|" + adv.queries.astype(str)).melt(
+    long = [("G1", zero.melt(["experiment", "seed", "model"], KEYS), "evaluation_<seed>.csv"),
+            ("G1-target-aware", e[e.protocol != "source_only"].melt(["experiment", "seed", "model"], KEYS), "evaluation_<seed>.csv"),
+            ("G9", adv.assign(model=adv.model + "|" + adv.strength + "|" + adv.attack + "|" + adv.queries.astype(str)).melt(
                 ["experiment", "seed", "model"], ["recall_before", "recall_after", "evasion_of_detected"]), "adversarial_<seed>.csv"),
-            ("RG04", per_seed.assign(experiment="drift_" + per_seed.dataset, model=per_seed.model + "|" + per_seed.strategy).melt(
+            ("G10", per_seed.assign(experiment="drift_" + per_seed.dataset, model=per_seed.model + "|" + per_seed.strategy).melt(
                 ["experiment", "seed", "model"], ["macro_f1", "attack_recall", "fpr"]), "drift_<dataset>.csv"),
-            ("RG05", ex.assign(model=ex.model + "|" + ex.condition).melt(["experiment", "seed", "model"], ["cosine", "spearman", "top3_overlap",
+            ("G5", ex.assign(model=ex.model + "|" + ex.condition).melt(["experiment", "seed", "model"], ["cosine", "spearman", "top3_overlap",
                 "additivity_error", "sampling_cosine", "random_label_cosine", "deletion_top3", "deletion_random3"]), "explanation_<seed>.csv"),
-            ("RG06", raw("ablation").melt(["experiment", "seed", "model"], ["recall_before", "recall_after", "explanation_cosine"]), "ablation_<seed>.csv")]
+            ("G11", raw("ablation").melt(["experiment", "seed", "model"], ["recall_before", "recall_after", "explanation_cosine"]), "ablation_<seed>.csv")]
     table = pd.concat([v.assign(objective=o, file=f) for o, v, f in long]).dropna(subset=["value"])
     table[["objective", "experiment", "seed", "model", "variable", "value", "file"]].to_csv(data.ROOT / "RESEARCH_RESULTS.csv", index=False)
     pd.set_option("display.width", 230, "display.max_rows", 300, "display.max_columns", 30)

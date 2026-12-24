@@ -2,7 +2,7 @@
 
 ## Current study: two datasets, 24 December 2026
 
-The active project uses CIC-IDS2017 and UNSW-NB15 only. It covers cross-dataset detection, robustness, drift and explanation reliability.
+The active project uses CIC-IDS2017 and UNSW-NB15 only. It covers eleven research gaps, listed with their results in [RESEARCH_GAPS.md](RESEARCH_GAPS.md).
 
 **Main result:** detection from CIC to UNSW fails for every model. Joint training improves robustness and explanation stability within a dataset. See the [scientific report](FINAL_SCIENTIFIC_REPORT.md), [protocol](EXPERIMENTAL_PROTOCOL.md), [architecture](ARCHITECTURE.md), [open problems](REMAINING_BLOCKERS.md) and [paper draft](docs/PAPER_DRAFT_TWO_DATASETS.md).
 

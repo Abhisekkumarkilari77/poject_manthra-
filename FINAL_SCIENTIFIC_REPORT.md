@@ -10,16 +10,21 @@
 - **Retraining repairs the drift on CIC.** UNSW shows little drift, and retraining gives almost no benefit there.
 - **The joint loss makes explanations more stable**, at a small cost in clean accuracy.
 
-| ID | Objective | Software | Evidence | Finding |
+| ID | Updated research gap | Proposed architectural solution | Status | Result |
 |---|---|---|---|---|
-| RG01 | Shared features | complete | partly supported | Units and definitions now match, but 8 of 13 features point toward attack in one dataset and toward normal in the other. |
-| RG02 | Cross-dataset generalization | complete | not supported | CIC to UNSW fails: the best model catches 15.5% of attacks. UNSW to CIC beats the selected tree baseline in 3 of 3 runs but logistic regression in only 2 of 3 (mean difference -0.009 macro-F1). |
-| RG03 | Black-box robustness | complete | supported within one dataset, for flow records | Under strong changes and 200 score queries, attacks still caught rise from 11.7% to 79.3% on CIC and from 13.9% to 26.1% on UNSW. UNSW remains weak. |
-| RG04 | Concept drift | complete | supported on CIC only | Retraining with 10% of past labels lifts LightGBM macro-F1 on later CIC days from 0.856 to 0.941. On UNSW it stays at 0.890 and 0.892, where little drift was found. |
-| RG05 | Explanation reliability | complete | partly supported | Explanations pass additivity, deletion and random-label checks. Under strong valid changes LightGBM similarity falls to 0.903 on CIC and 0.698 on UNSW. Wrong decisions get explanations about as strong as correct ones. |
-| RG06 | Joint optimization | complete | partly supported | The full loss improves robustness and explanation similarity (0.942 to 0.985 on CIC, 0.772 to 0.855 on UNSW) but costs clean macro-F1 (-0.7 and -1.9 points). The generalization term alone gave no clear gain. |
+| G1 | Cross-dataset generalization | Source-trained domain-generalizable detection | Not filled | Zero-shot: CIC to UNSW catches at most 15.5% of attacks. UNSW to CIC beats the chosen tree model in 3 of 3 runs, but logistic regression in only 2 of 3. With 100 labels, adapted model: mean macro-F1 0.783 vs zero-shot 0.541 (E03). With 100 labels, adapted model: mean macro-F1 0.836 vs zero-shot 0.674 (E04). Adaptation helps but does not meet the strict pass mark (80% recall and 5% FPR in all runs). |
+| G2 | Risk fusion reliability | Adaptive uncertainty, novelty and disagreement fusion | Not filled | The fused score is clearly better than the single signal chosen on source in 9 of 24 runs and clearly worse in 15. It helps from UNSW to CIC and hurts within a dataset. |
+| G3 | Selective prediction | Feasibility-aware abstention | Partly filled | Automatic use is refused in 12 of 12 cross-dataset runs, where no run met the limits. Within a dataset it is allowed in 10 of 12 runs, and 1 of those broke a limit (network, CIC → CIC, 10.5% missed). |
+| G4 | Measurement robustness | Physically consistent perturbation evaluation | Filled | With 5% time error and up to 5% lost packets, these models stay within both limits in all within-dataset runs: Network, full loss. The other 7 models each miss a limit at least once. |
+| G5 | SHAP reliability | Explanation fidelity, stability and sensitivity | Partly filled | Explanations pass additivity, deletion and random-label checks. After strong valid changes, LightGBM similarity is 0.903 on CIC and 0.698 on UNSW. Explanation strength does not reveal wrong decisions. |
+| G6 | Computational efficiency | Risk-triggered explanations and caching | Partly filled | Mean time saved is 42.9% for tree models and 24.5% for the network, including risk scoring. 3 of 24 runs save half the time and also explain 80% of wrong decisions. |
+| G7 | Data leakage prevention | Immutable partitions and provenance | Filled | No flow group is shared between partitions, all hashes match and 192 of 192 scores were recomputed from saved predictions. Near copies make up 70.1% of CIC and 91.5% of UNSW test flows; without them macro-F1 changes by +0.4 and -1.2 points. |
+| G8 | Feature compatibility | Two-dataset semantic harmonization | Partly filled | Units and definitions match, but 8 of 13 features point toward attack in one dataset and toward normal in the other. |
+| G9 | Black-box adversarial robustness | Controlled offline robustness evaluation | Partly filled | After strong changes the full network still catches 79.3% on CIC (11.7% without the extra losses) and 26.1% on UNSW (13.9% without). |
+| G10 | Concept drift resilience | Temporal monitoring and controlled adaptation | Partly filled | Retraining raises LightGBM macro-F1 on later CIC days from 0.856 to 0.941. UNSW shows little drift and almost no gain. |
+| G11 | Robust optimization | Generalization-oriented model optimization | Partly filled | The joint loss improves robustness and explanation stability but costs 0.7 (CIC) and 1.9 (UNSW) macro-F1 points. Its generalization term gives no clear gain. |
 
-"Complete" describes the software. "Evidence" describes what the experiments show. No pass mark was fixed in advance, so the evidence labels are a reading of the numbers made after seeing them.
+G2, G3, G4, G6 and G7 had pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). The other six had none, so their status is a reading of the numbers made after seeing them.
 
 ## Method
 
@@ -35,7 +40,7 @@
 
 The protocol is in [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) and [xids.yaml](configs/xids.yaml).
 
-## RG01: shared features
+## G8: shared features
 
 | Feature | KS distance | Attack AUC, CIC | Attack AUC, UNSW | Direction flips |
 |---|---|---|---|---|
@@ -65,7 +70,7 @@ Attack AUC above 0.5 means larger values point toward attack. Where the two data
 
 Removing byte features hurts most within a dataset. No removal makes transfer from CIC to UNSW work.
 
-## RG02: detection within and across datasets
+## G1: detection within and across datasets
 
 Each cell is macro-F1 / attack recall / false positive rate, averaged over seeds.
 
@@ -123,7 +128,7 @@ The interval covers sampling of test flows, not variation between training runs.
 | UNSW → CIC | 22 | Network, plain | 0.675 | 0.549 | 11.1% | 1.8% |
 | UNSW → CIC | 42 | Network, plain | 0.441 | 0.554 | 16.3% | 6.5% |
 
-## RG03: robustness to black-box changes
+## G9: robustness to black-box changes
 
 Attackers may only slow a flow, add forward packets or pad them. Mild means up to 1.5 times and strong up to 5 times. Cells show the share of 300 attacks still caught.
 
@@ -148,7 +153,7 @@ Attackers may only slow a flow, add forward packets or pad them. Mild means up t
 
 Defended LightGBM catches the most attacks on CIC after strong changes. The full network does best on UNSW. The search is random, so a stronger search could evade more. These are edited flow records, not live network attacks.
 
-## RG04: drift
+## G10: drift
 
 Macro-F1 on 12 later windows. Updates use 10% of labels, from past windows only.
 
@@ -163,7 +168,7 @@ On CIC the error jumps on Friday afternoon, when port scans and DDoS begin. PSI,
 
 This drift is mainly new attack types and a higher attack share. The data cannot separate that from a true change in the meaning of the same traffic. "Earlier days" uses a random split of those days, so it is slightly optimistic.
 
-## RG05: explanations
+## G5: explanations
 
 | Direction | Model | Cosine, noise | Cosine, strong change | Top-3 overlap, strong change | Cosine to random-label model | Score change, top 3 / random 3 removed |
 |---|---|---|---|---|---|---|
@@ -186,7 +191,7 @@ This drift is mainly new attack types and a higher attack share. The data cannot
 
 SHAP values add up to the model score exactly, and removing the top three features moves the score more than removing random ones. Small timing noise barely changes explanations. Strong valid changes do. Explanation strength is similar for right and wrong decisions, so a strong explanation is not evidence that a decision is right.
 
-## RG06: joint loss, one part at a time
+## G11: joint loss, one part at a time
 
 | Direction | Loss | Macro-F1 | ROC-AUC | Caught before | Caught after 50 queries | Explanation cosine |
 |---|---|---|---|---|---|---|
@@ -216,6 +221,87 @@ SHAP values add up to the model score exactly, and removing the top three featur
 | UNSW → CIC | Network + robustness | 0.649 | 0.754 | 56.4% | 13.7% | 0.920 |
 
 The robustness part drives the robustness gain, and the explanation part drives explanation similarity. The generalization part does not give a clear gain by itself. This table was added after the first results were seen. It changed no model and selected nothing.
+
+## G2: risk fusion
+
+The fused score combines uncertainty, novelty (distance to training flows) and disagreement between models. Its weights were learned on source attack families that the models had not seen. Values are the area under the risk-coverage curve, so lower is better.
+
+| Direction | Detector | Error | Uncertainty | Novelty | Disagreement | Equal weights | Fused | Fused clearly better |
+|---|---|---|---|---|---|---|---|---|
+| CIC → CIC | Tree baseline | 0.6% | 0.000 | 0.009 | 0.000 | 0.001 | 0.001 | 0 of 3 |
+| CIC → CIC | Network | 2.6% | 0.002 | 0.030 | 0.001 | 0.003 | 0.003 | 0 of 3 |
+| UNSW → UNSW | Tree baseline | 1.6% | 0.000 | 0.002 | 0.001 | 0.001 | 0.000 | 0 of 3 |
+| UNSW → UNSW | Network | 2.8% | 0.001 | 0.004 | 0.001 | 0.001 | 0.001 | 1 of 3 |
+| CIC → UNSW | Tree baseline | 4.2% | 0.041 | 0.054 | 0.015 | 0.028 | 0.026 | 1 of 3 |
+| CIC → UNSW | Network | 13.0% | 0.037 | 0.106 | 0.029 | 0.032 | 0.037 | 1 of 3 |
+| UNSW → CIC | Tree baseline | 43.6% | 0.255 | 0.258 | 0.211 | 0.214 | 0.223 | 3 of 3 |
+| UNSW → CIC | Network | 31.2% | 0.166 | 0.253 | 0.200 | 0.164 | 0.188 | 3 of 3 |
+
+Fusion misses its pass mark. Within a dataset, uncertainty or disagreement alone is already very good, and novelty adds noise. From UNSW to CIC fusion beats the signal chosen on source, but equal weights do better still. The learned weights are therefore not the reason for the gain.
+
+## G3: feasibility-aware abstention
+
+The policy allows automatic decisions only if source flows show that misses stay under 10% and false alarms under 5%, and if at most 10% of unlabelled target flows look unfamiliar.
+
+| Direction | Detector | Unfamiliar flows | Automatic use allowed | Coverage | Missed attacks | False alarms | Limits really met |
+|---|---|---|---|---|---|---|---|
+| CIC → CIC | Tree baseline | 4.9% | 3 of 3 | 100.0% | 2.7% | 0.2% | 3 of 3 |
+| CIC → CIC | Network | 4.9% | 3 of 3 | 99.5% | 9.0% | 1.2% | 2 of 3 |
+| UNSW → UNSW | Tree baseline | 5.0% | 2 of 3 | 66.7% | 6.8% | 1.4% | 2 of 3 |
+| UNSW → UNSW | Network | 4.9% | 2 of 3 | 66.1% | 6.0% | 2.3% | 2 of 3 |
+| CIC → UNSW | Tree baseline | 87.8% | 0 of 3 | 100.0% | 100.0% | 0.1% | 0 of 3 |
+| CIC → UNSW | Network | 88.0% | 0 of 3 | 92.9% | 84.9% | 8.9% | 0 of 3 |
+| UNSW → CIC | Tree baseline | 93.8% | 0 of 3 | 65.6% | 98.8% | 33.2% | 0 of 3 |
+| UNSW → CIC | Network | 94.8% | 0 of 3 | 56.7% | 59.6% | 30.8% | 0 of 3 |
+
+Coverage and error columns describe what would happen if the policy were ignored where it refuses. Runs without any usable source limit count as zero coverage. A refusal on UNSW → UNSW because the limits could not be shown on source flows is a cautious outcome, not an error. The value of this method is the refusal: it detects that a model does not fit the new network without using target labels. It does not make the model work there.
+
+## G4: sensor errors
+
+These are errors of the measuring device, not of an attacker. Each cell shows the largest share of changed decisions, and in brackets the number of within-dataset runs that met both limits.
+
+| Model | Time error 5% | 1% packets lost | 5% packets lost | Both |
+|---|---|---|---|---|
+| Logistic Regression | 0.3% (6 of 6) | 0.2% (6 of 6) | 0.8% (5 of 6) | 0.9% (5 of 6) |
+| Decision Tree | 0.3% (6 of 6) | 1.0% (3 of 6) | 4.3% (0 of 6) | 4.5% (0 of 6) |
+| Random Forest | 0.2% (6 of 6) | 0.7% (5 of 6) | 3.2% (1 of 6) | 3.3% (2 of 6) |
+| XGBoost | 0.4% (6 of 6) | 0.2% (6 of 6) | 1.1% (3 of 6) | 1.1% (3 of 6) |
+| LightGBM | 0.3% (6 of 6) | 0.2% (6 of 6) | 0.7% (3 of 6) | 1.0% (1 of 6) |
+| LightGBM, defended | 0.2% (6 of 6) | 0.2% (6 of 6) | 1.0% (1 of 6) | 1.1% (0 of 6) |
+| Network, plain | 0.1% (6 of 6) | 0.1% (6 of 6) | 0.7% (4 of 6) | 0.7% (5 of 6) |
+| Network, full loss | 0.1% (6 of 6) | 0.1% (6 of 6) | 0.5% (6 of 6) | 0.6% (6 of 6) |
+
+## G6: cost of explanations
+
+Alerts and the riskiest flows get an explanation. Identical flows share one. Time includes risk scoring.
+
+| Direction | Detector | Flows explained | Time saved | Lowest time saved | Wrong decisions explained | Passed |
+|---|---|---|---|---|---|---|
+| CIC → CIC | Tree baseline | 30.7% | 61.6% | 37.0% | 76.2% | 0 of 3 |
+| CIC → CIC | Network | 32.2% | 34.0% | 29.4% | 86.6% | 0 of 3 |
+| UNSW → UNSW | Tree baseline | 20.1% | 63.7% | 43.1% | 100.0% | 2 of 3 |
+| UNSW → UNSW | Network | 20.1% | 52.2% | 46.7% | 100.0% | 1 of 3 |
+| CIC → UNSW | Tree baseline | 36.9% | 51.5% | 38.6% | 70.8% | 0 of 3 |
+| CIC → UNSW | Network | 66.2% | 23.4% | 8.1% | 93.8% | 0 of 3 |
+| UNSW → CIC | Tree baseline | 95.7% | -5.3% | -21.1% | 100.0% | 0 of 3 |
+| UNSW → CIC | Network | 94.1% | -11.7% | -17.4% | 99.9% | 0 of 3 |
+
+Explanations of the selected flows are identical to those from explaining everything. Risk scoring needs five models and a neighbour search, so it uses up much of the saving for the fast network. Times were measured while other programs were running, and the last nine runs after a restart on a quieter computer, so small differences mean little. The share of explained flows does not depend on computer load.
+
+## G7: leakage and provenance
+
+Hashes of raw files, tables, partitions, models and results are in `results/xids/gaps/provenance.json`.
+
+| Dataset | Seed | Model | Near copies in test | Macro-F1, all | Macro-F1, without near copies |
+|---|---|---|---|---|---|
+| CIC | 11 | LightGBM | 69.9% | 0.989 | 0.994 |
+| CIC | 22 | LightGBM | 70.2% | 0.989 | 0.993 |
+| CIC | 42 | LightGBM | 70.1% | 0.989 | 0.994 |
+| UNSW | 11 | XGBoost | 91.5% | 0.900 | 0.888 |
+| UNSW | 22 | Random Forest | 91.4% | 0.911 | 0.895 |
+| UNSW | 42 | XGBoost | 91.5% | 0.912 | 0.904 |
+
+Near copies have the same packets, bytes and protocol as a training flow and differ only in duration. They are not exact duplicates, but they make a random split easier than real use.
 
 ## Cost
 
@@ -254,8 +340,13 @@ python scripts/run_xids_analysis.py adversarial --seed 11
 python scripts/run_xids_analysis.py explain --seed 11
 python scripts/run_xids_analysis.py drift --dataset cic
 python scripts/run_xids_ablation.py --seed 11
+python scripts/run_xids_gaps.py fit --source cic --seed 11
+python scripts/run_xids_gaps.py lock
+python scripts/run_xids_gaps.py evaluate --seed 11
+python scripts/run_xids_gaps.py cost
+python scripts/run_xids_gaps.py provenance
 python scripts/summarize_xids.py
 python scripts/report_xids.py
 ```
 
-Repeat `train` for both sources and all seeds before `lock`, and the later stages for all seeds and both datasets. An existing lock is never overwritten.
+Repeat `train` and `fit` for both sources and all seeds before the matching `lock`, and the later stages for all seeds and both datasets. An existing lock is never overwritten.

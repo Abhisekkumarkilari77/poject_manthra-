@@ -21,12 +21,15 @@ flowchart LR
 | Baselines, joint network, calibration, metrics | `src/xids/models.py` |
 | Drift measures and ADWIN | `src/xids/drift.py` |
 | SHAP values and similarity | `src/xids/explain.py` |
+| Risk signals, fusion and abstention | `src/xids/risk.py` |
 | API | `src/xids/api.py` |
 | Dashboard | `src/xids/dashboard.html` |
-| Study settings | `configs/xids.yaml` |
-| Experiment stages | `scripts/run_xids.py`, `scripts/run_xids_analysis.py`, `scripts/run_xids_ablation.py` |
-| Tables, figures, report | `scripts/summarize_xids.py`, `scripts/report_xids.py` |
-| Tests | `tests/xids/test_xids.py` |
+| Study settings | `configs/xids.yaml`, `configs/xids_gaps.yaml` |
+| Experiment stages | `scripts/run_xids.py`, `scripts/run_xids_analysis.py`, `scripts/run_xids_ablation.py`, `scripts/run_xids_gaps.py` |
+| Tables, figures, report | `scripts/summarize_xids.py`, `scripts/report_xids.py`, `scripts/gaps_xids.py` |
+| Tests | `tests/xids` |
+
+Each gap from G1 to G11 is listed with its result in [RESEARCH_GAPS.md](RESEARCH_GAPS.md).
 
 Reused from the existing project: `src/data/ip_bytes.py`, `src/utils/label_vault.py`, `src/utils/leakage.py` and `src/monitoring/population_drift.py`.
 
@@ -44,7 +47,7 @@ Open http://localhost:8017. It listens on this computer only and has no login, s
 | `POST /api/train`, `GET /api/train/{job}` | Retrain in a separate folder and follow progress |
 | `POST /api/predict`, `/api/predict/csv` | Classify flows |
 | `POST /api/explain` | SHAP values for one flow |
-| `GET /api/evaluate/cross-dataset`, `/api/robustness`, `/api/drift`, `/api/explanations`, `/api/experiments` | Study results |
+| `GET /api/evaluate/cross-dataset`, `/api/robustness`, `/api/drift`, `/api/explanations`, `/api/experiments`, `/api/gaps` | Study results |
 | `GET /api/reports`, `/api/reports/{name}` | Download tables |
 
 The API reads saved results for the study pages. It does not rerun experiments. Uploaded flows are processed in memory and not saved.

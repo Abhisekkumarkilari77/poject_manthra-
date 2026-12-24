@@ -1,4 +1,4 @@
-"""Shapley values for any detector, computed the same way for trees and networks (RG05)."""
+"""Shapley values for any detector, computed the same way for trees and networks (G5)."""
 from __future__ import annotations
 
 import numpy as np

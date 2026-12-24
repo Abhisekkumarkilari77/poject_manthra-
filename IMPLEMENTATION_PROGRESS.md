@@ -20,6 +20,19 @@ All 15 phases were run on 24 December 2026. A complete phase means the software 
 | 14. Testing | complete | TEST_RESULTS.json; tests/xids | `pytest` | Seven older archived tests still fail; no automated browser test |
 | 15. Documentation and paper | draft | FINAL_SCIENTIFIC_REPORT.md; docs/PAPER_DRAFT_TWO_DATASETS.md | `report_xids.py` | Venue, authors, template and some references are open |
 
+## Extension to eleven gaps
+
+The plan was later extended to G1 to G11. Results are in [RESEARCH_GAPS.md](RESEARCH_GAPS.md).
+
+| Added part | Files | Command |
+|---|---|---|
+| Risk fusion and abstention (G2, G3) | `src/xids/risk.py` | `run_xids_gaps.py fit`, `lock`, `evaluate` |
+| Sensor errors (G4) | `src/xids/features.py` | `run_xids_gaps.py evaluate` |
+| Explanation cost (G6) | `scripts/run_xids_gaps.py` | `run_xids_gaps.py cost` |
+| Provenance (G7) | `results/xids/gaps/provenance.json` | `run_xids_gaps.py provenance` |
+
+The cost test was interrupted after 15 of 24 runs. It continued from its log without repeating any run.
+
 ## Problems found and fixed
 
 - The first robustness test expected high accuracy on a label that the robustness loss is designed to blur. The test now checks the plain loss.
@@ -28,4 +41,4 @@ All 15 phases were run on 24 December 2026. A complete phase means the software 
 
 ## Changed existing files
 
-`README.md`, `requirements.txt` and `.gitignore`. XGBoost and LightGBM were installed. The cleaned flow tables are not tracked by Git and can be rebuilt with the `build` stage. Nothing was committed or pushed.
+`README.md`, `requirements.txt` and `.gitignore`. XGBoost and LightGBM were installed. The cleaned flow tables are not tracked by Git and can be rebuilt with the `build` stage. The first study was committed as `5c5199d`.

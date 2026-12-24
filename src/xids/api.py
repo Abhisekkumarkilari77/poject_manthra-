@@ -242,6 +242,13 @@ def experiments():
     return dict(protocol=data.config(), ablation=records(SUMMARY / "ablation.csv"), objectives=records(SUMMARY / "objectives.csv"))
 
 
+@app.get("/api/gaps")
+def gaps():
+    """Status of the eleven research gaps and the tables behind the five added ones."""
+    parts = ("fusion", "abstention", "measurement", "cost", "near_copies")
+    return dict(status=records(SUMMARY / "gaps.csv"), **{k: records(SUMMARY / f"gap_{k}.csv") for k in parts})
+
+
 @app.get("/api/reports")
 def reports():
     return sorted(p.name for p in SUMMARY.glob("*.csv"))
