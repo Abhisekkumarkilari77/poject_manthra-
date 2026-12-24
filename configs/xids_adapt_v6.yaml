@@ -1,0 +1,24 @@
+# G1 method v6, written on 24 December 2026 BEFORE this experiment was run.
+# Option B: base is configs/xids_adapt_v3.yaml (random forest, per-dataset scaling, target weight 5,
+# best-separation threshold on out-of-fold labelled flows), with ONE change:
+#   7. fixed feature set: only the 5 features whose attack-vs-normal direction does NOT flip between
+#      CIC and UNSW in results/xids/summary/feature_shift.csv (direction_flips == False), chosen once,
+#      not per draw:
+#      log_duration (0), log_packet_rate (7), log_byte_rate (8), fwd_packet_share (9), no_reply (11).
+# Judged at 100 labels with the same pass mark and the same test flows as v1-v5.
+judged_at: 100
+draws: 10
+test_flows: 40000
+trees: 100
+folds: 5
+source_rows: 5000
+target_weight: 5.0
+per_dataset_scaling: true
+target_stats_rows: 50000
+learner: random_forest
+threshold_rule: best_separation
+fixed_features: [0, 7, 8, 9, 11]
+pass: >
+  Same as configs/xids_adapt.yaml.
+status_rule: >
+  A pass makes G1 "Partly filled", not "Filled".

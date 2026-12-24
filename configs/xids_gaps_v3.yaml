@@ -1,0 +1,26 @@
+# G6 method v3, written on 24 December 2026 BEFORE this experiment was run.
+# Limits are copied UNCHANGED from configs/xids_gaps.yaml (cost section): time saved >= 0.5 and errors explained >= 0.8,
+# for each detector, in all 12 runs (2 directions x 3 seeds x 2 detectors). Risk scoring time is included.
+#
+# Step 1 result (scripts/diagnose_g6_trigger.py, results/xids/gaps/g6_trigger_diagnosis.csv): on UNSW -> CIC the
+# high-risk share is 79-99% of flows, against 20% on the source. Predicted attacks add less. So the risk score
+# moves on the new dataset; the predicted-attack part is not the main cause.
+#
+# Options, declared here:
+#   union (control): the locked rule, predicted attack OR high risk. Must reproduce results/xids/gaps/cost_fast.csv.
+#   and (primary):   explain only where the detector predicts attack AND the risk is above the source threshold.
+#   recalibrated trigger on target rate: REJECTED. Needs target flows to hit a 20% rate, so it is not source-only.
+#
+# Threshold: the source 80th-percentile risk value, as before. No target flow is used to set anything.
+# Timing: detectors run one at a time; repeats 5 (was 3), median. Shapley settings unchanged.
+flows: 2000
+repeats: 5
+trigger_quantile: 0.8
+rules: [union, and]
+primary_rule: and
+minimum_time_saved: 0.5
+minimum_errors_explained: 0.8
+pass: >
+  Same as configs/xids_gaps.yaml: both limits met in all 12 runs, separately for each detector.
+status_rule: >
+  All 12 runs pass the primary rule: G6 becomes "Filled". Within-dataset runs only: G6 stays "Partly filled".

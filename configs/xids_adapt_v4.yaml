@@ -1,0 +1,21 @@
+# G1 method v4, written on 24 December 2026 BEFORE this experiment was run.
+# Everything in configs/xids_adapt_v3.yaml, plus one pre-declared change:
+#   5. threshold rule: among thresholds whose out-of-fold false-alarm rate on the labelled normal flows is at
+#      most 5%, pick the one with the highest out-of-fold recall. If none qualifies, pick the highest threshold.
+#      Uses labelled target flows only. Test flows are never used. Replaces the best-separation rule of v2/v3.
+# Judged at 100 labels with the same pass mark and the same test flows as v1, v2 and v3.
+judged_at: 100
+draws: 10
+test_flows: 40000
+trees: 100
+folds: 5
+source_rows: 5000
+target_weight: 5.0
+per_dataset_scaling: true
+target_stats_rows: 50000
+threshold_rule: fpr_target
+max_oof_false_alarm_rate: 0.05
+pass: >
+  Same as configs/xids_adapt.yaml.
+status_rule: >
+  A pass makes G1 "Partly filled", not "Filled".

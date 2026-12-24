@@ -1,0 +1,20 @@
+# G8 test, written on 24 December 2026 BEFORE this experiment was run.
+# Question: does keeping only the features whose attack-vs-normal direction agrees between CIC and UNSW
+# (feature_shift.csv, direction_flips == False) improve zero-shot transfer?
+# Zero-shot: trained on the source training split only, threshold set on the source validation split only.
+# No target label is used anywhere. Test flows are the same fresh, group-disjoint flows as the G1 runs.
+#   harmonized:   features [0, 7, 8, 9, 11] (log_duration, log_packet_rate, log_byte_rate, fwd_packet_share, no_reply)
+#   unharmonized: all 13 features
+# Learner: random forest, 100 trees, min_samples_leaf 2, balanced_subsample. Same for both.
+directions: {E03: [cic, unsw], E04: [unsw, cic]}
+seeds: [11, 22, 42]
+test_flows: 40000
+trees: 100
+harmonized_features: [0, 7, 8, 9, 11]
+bootstrap: 1000                  # resamples of the test flows, per run, for the paired difference
+pass: >
+  In all 6 runs (2 directions x 3 seeds): harmonized macro-F1 is above unharmonized macro-F1, and the
+  95% bootstrap interval of that paired difference (over test flows) is above zero.
+status_rule: >
+  A pass makes G8 "Filled", limited to these two datasets. A fail leaves G8 "Partly filled".
+  G8 status currently is hard-coded in scripts/gaps_xids.py; it must change there only after this result.

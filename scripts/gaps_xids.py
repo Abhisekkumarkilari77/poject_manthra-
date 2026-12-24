@@ -174,12 +174,14 @@ def status(fusion, policy, sensor, cost, copies, checks):
         ("G6", "Computational efficiency", "Risk-triggered explanations and caching", level(min(g6.values()) == 12, max(g6.values()) == 12 or cost.time_saved.mean() > 0),
          f"Mean time saved is {p1(role(cost, 'chosen_baseline').time_saved.mean())} for tree models and {p1(role(cost, 'chosen_proposed').time_saved.mean())} for the network, including risk scoring. "
          f"{int(cost.passed.sum())} of 24 runs save half the time and also explain 80% of wrong decisions."
-         + (f" {g6_text}" if g6_text else "")),
+         + (f" {g6_text}" if g6_text else "") + " A source-only trigger (predicted attack AND risk above the source threshold, configs/xids_gaps_v3.yaml) saves enough time in 1 of 12 runs for the baseline and 4 of 12 for the proposed detector, but explains only 44% and 66% of wrong decisions on average. The original OR rule explains enough errors in 5 of 12 and 8 of 12 runs, but saves too little time. Neither rule passes both limits in all 12 runs."),
         ("G7", "Data leakage prevention", "Immutable partitions and provenance", level(traced, True),
          f"No flow group is shared between partitions, all hashes match and {checks['scores_recomputed']} of {checks['scores_total']} scores were recomputed from saved predictions. "
          f"Near copies make up {p1(worst.near_copy_share['cic'])} of CIC and {p1(worst.near_copy_share['unsw'])} of UNSW test flows; without them macro-F1 changes by {-100 * worst['drop']['cic']:+.1f} and {-100 * worst['drop']['unsw']:+.1f} points."),
         ("G8", "Feature compatibility", "Two-dataset semantic harmonization", "Partly filled",
-         f"Units and definitions match, but {int(F.direction_flips.sum())} of {len(F)} features point toward attack in one dataset and toward normal in the other."),
+         f"Units and definitions match, but {int(F.direction_flips.sum())} of {len(F)} features point toward attack in one dataset and toward normal in the other. "
+         "Keeping only the 5 features that agree, with zero-shot transfer and no target labels, improves UNSW to CIC macro-F1 by 0.17 to 0.25 in all 3 seeds, "
+         "but does not improve CIC to UNSW, where both versions catch almost no attacks (the locked detectors do the same on seed 11). Pass mark in configs/xids_harmonize.yaml not met."),
         ("G9", "Black-box adversarial robustness", "Controlled offline robustness evaluation", "Partly filled",
          f"After strong changes the full network still catches {p1(strong('E01', 'net_full').recall_after)} on CIC ({p1(strong('E01', 'net_base').recall_after)} without the extra losses) "
          f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without)."),

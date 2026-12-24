@@ -1,0 +1,25 @@
+# G1 method v2, written on 24 December 2026 BEFORE this experiment was run.
+# Same data as configs/xids_adapt.yaml: same labelled draws, same test flows, same pass mark (copied below).
+# Target-aware: uses labelled target flows. Never mixed with the zero-shot results.
+#
+# Changes from v1 (each pre-declared here; one setting each, no search over them):
+#   1. threshold: chosen from 5-fold out-of-fold predictions on the labelled target flows.
+#      v1 chose it on the same labelled flows it trained on. Test flows are never used.
+#   2. target weight: each labelled flow counts 5 times in training, instead of v1's repeated copies.
+#   3. features: keep only features whose attack-vs-normal direction agrees between the source sample and the
+#      labelled target flows, decided per draw. Falls back to all features if none agree.
+#
+# Only the judged size (100 labels) is run.
+judged_at: 100
+draws: 10                        # same draws as v1: default_rng([seed, 100, draw])
+test_flows: 40000                # same test split as v1
+trees: 100
+folds: 5                         # threshold folds on the labelled flows
+source_rows: 5000                # source flows sampled for training
+target_weight: 5.0
+pass: >
+  At 100 labelled flows, in all 6 runs (2 directions x 3 seeds), averaged over the draws:
+  macro-F1 is above both the zero-shot tree detector and the target-only model, with the 95% interval of each
+  paired difference above zero; at least 80% of attacks are caught; and at most 5% of normal flows raise an alarm.
+status_rule: >
+  Same as configs/xids_adapt.yaml: a pass makes G1 "Partly filled", not "Filled".

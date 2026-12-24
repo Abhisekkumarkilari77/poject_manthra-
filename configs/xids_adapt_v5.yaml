@@ -1,0 +1,20 @@
+# G1 method v5, written on 24 December 2026 BEFORE this experiment was run.
+# Base: configs/xids_adapt_v3.yaml (best recall and macro-F1 so far), with ONE change:
+#   6. learner: LightGBM (num_leaves 63, class_weight balanced) replaces the random forest in the adapted model.
+# Threshold rule: best separation on out-of-fold labelled flows, as in v3 (not the v4 false-alarm rule).
+# Judged at 100 labels with the same pass mark and the same test flows as v1-v4.
+judged_at: 100
+draws: 10
+test_flows: 40000
+trees: 100
+folds: 5
+source_rows: 5000
+target_weight: 5.0
+per_dataset_scaling: true
+target_stats_rows: 50000
+learner: lightgbm
+threshold_rule: best_separation
+pass: >
+  Same as configs/xids_adapt.yaml.
+status_rule: >
+  A pass makes G1 "Partly filled", not "Filled".
