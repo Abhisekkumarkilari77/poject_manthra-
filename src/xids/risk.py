@@ -48,6 +48,14 @@ class RiskModel:
     def risk(self, signals):
         return signals @ self.weights
 
+    def fast_risk(self, x):
+        """Uncertainty alone, as a percentile among ordinary source flows (G6). No neighbour lookup, no committee."""
+        p, t = self.detector.probability(x), self.detector.threshold
+        side = np.where(p >= t, max(1 - t, 1e-9), max(t, 1e-9))
+        v = 1 - np.abs(p - t) / side
+        o = self.ordinary[:, 0]
+        return np.searchsorted(o, v, side="right") / len(o) + np.log1p(np.maximum(v / max(o[-1], 1e-9) - 1, 0))
+
     def novel_share(self, signals, quantile):
         return float((signals[:, 1] > quantile).mean())
 

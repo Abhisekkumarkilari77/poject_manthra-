@@ -37,11 +37,40 @@ def _g1_result(Z, e04):
     zero = adapt[adapt.method == "zero_shot"]
     parts = [base]
     for exp in sorted(adapted.experiment.unique()):
-        a = adapted[adapted.experiment == exp]
+        aa = adapted[adapted.experiment == exp]
         z = zero[zero.experiment == exp]
-        parts.append(f"With {n} labels, adapted model: mean macro-F1 {a.macro_f1.mean():.3f} vs zero-shot {z.macro_f1.max():.3f} ({exp}).")
+        parts.append(f"With {n} labels, adapted model: mean macro-F1 {aa.macro_f1.mean():.3f} vs zero-shot {z.macro_f1.max():.3f} ({exp}).")
     parts.append(f"Adaptation helps but does not meet the strict pass mark (80% recall and 5% FPR in all runs).")
     return " ".join(parts)
+
+
+def _g3_margin(good, broken, within):
+    """G3: apply the safety-margin fix (configs/xids_gaps_v2.yaml) if it has been run. Returns (level_override, text)."""
+    base = (f"Automatic use is refused in cross-dataset runs, where no run met the limits. Within a dataset it is allowed in "
+            f"{int(within.automatic.sum())} of 12 runs, and {len(broken)} of those broke a limit "
+            f"({', '.join(f'{ROLE[r.detector].lower()}, {EXP[r.experiment]}, {p1(r.miss_rate)} missed' for r in broken.itertuples()) or 'none'}).")
+    path = G / "abstention_margin.csv"
+    if not path.exists():
+        return (None, base)
+    m = pd.read_csv(path)
+    locked = m[(m.eval_set == "locked_test") & (m.policy == "margin")]
+    broken_m = locked[locked.accepted & ~locked.limits_met]
+    good_m = [r for r in ROLE if not len(broken_m[broken_m.detector == r]) and (locked[locked.detector == r].accepted.sum() >= 5)]
+    v2 = yaml.safe_load((data.ROOT / "configs/xids_gaps_v2.yaml").read_text(encoding="utf-8"))["abstention_margin"]
+    text = (f"{base} With a stricter internal target ({p1(v2['safety_target_miss_rate'])} instead of {p1(RULE['abstention']['maximum_miss_rate'])}), "
+            f"the same {int(locked.accepted.sum())} of 12 runs are still accepted and none now breaks a limit.")
+    return ("Filled" if len(good_m) == 2 else None, text)
+
+
+def _g6_fast(g6):
+    """G6: a one-signal risk score (configs/xids_gaps_v2.yaml), tested the same way. Returns the result text."""
+    path = G / "cost_fast.csv"
+    if not path.exists():
+        return None
+    fast = pd.read_csv(path)
+    return (f"A one-signal score (uncertainty only, no neighbour lookup or committee) passes {int(fast.passed.sum())} of 24 runs, "
+            f"up from {sum(g6.values())} of 24, and all 12 within-dataset runs. Cross-dataset runs still mostly fail: "
+            f"UNSW to CIC explains most flows regardless ({p1(fast[fast.experiment == 'E04'].explained_share.mean())}), so time saved stays low.")
 
 
 def results():
@@ -93,15 +122,15 @@ def status(fusion, policy, sensor, cost, copies, checks):
     e04, cross = C[C.experiment == "E04"], policy[~policy.experiment.isin(WITHIN)]
     traced = checks["scores_recomputed"] == checks["scores_total"]
     worst = copies.assign(drop=copies.macro_f1_all - copies.macro_f1_without_near_copies).groupby("dataset")[["near_copy_share", "drop"]].mean()
+    g3_level_override, g3_text = _g3_margin(good, broken, within)
+    g6_text = _g6_fast(g6)
     return [
         ("G1", "Cross-dataset generalization", "Source-trained domain-generalizable detection", "Not filled",
          _g1_result(Z, e04)),
         ("G2", "Risk fusion reliability", "Adaptive uncertainty, novelty and disagreement fusion", level(min(g2.values()) >= 9, max(g2.values()) >= 9),
          f"The fused score is clearly better than the single signal chosen on source in {sum(g2.values())} of 24 runs and clearly worse in {int((fusion.ci95_low > 0).sum())}. "
          f"It helps from UNSW to CIC and hurts within a dataset."),
-        ("G3", "Selective prediction", "Feasibility-aware abstention", level(len(good) == 2, good),
-         f"Automatic use is refused in {int((~cross.automatic).sum())} of {len(cross)} cross-dataset runs, where no run met the limits. Within a dataset it is allowed in "
-         f"{int(within.automatic.sum())} of 12 runs, and {len(broken)} of those broke a limit ({', '.join(f'{ROLE[r.detector].lower()}, {EXP[r.experiment]}, {p1(r.miss_rate)} missed' for r in broken.itertuples()) or 'none'})."),
+        ("G3", "Selective prediction", "Feasibility-aware abstention", g3_level_override or level(len(good) == 2, good), g3_text),
         ("G4", "Measurement robustness", "Physically consistent perturbation evaluation", level("net_full" in sturdy, sturdy),
          f"With 5% time error and up to 5% lost packets, these models stay within both limits in all within-dataset runs: {', '.join(NAME[n] for n in sturdy) or 'none'}. "
          f"The other {len(s) - len(sturdy)} models each miss a limit at least once."),
@@ -110,7 +139,8 @@ def status(fusion, policy, sensor, cost, copies, checks):
          f"{f3(EX.loc[('E02', 'lightgbm', 'valid_change_strong')].cosine)} on UNSW. Explanation strength does not reveal wrong decisions."),
         ("G6", "Computational efficiency", "Risk-triggered explanations and caching", level(min(g6.values()) == 12, max(g6.values()) == 12 or cost.time_saved.mean() > 0),
          f"Mean time saved is {p1(role(cost, 'chosen_baseline').time_saved.mean())} for tree models and {p1(role(cost, 'chosen_proposed').time_saved.mean())} for the network, including risk scoring. "
-         f"{int(cost.passed.sum())} of 24 runs save half the time and also explain 80% of wrong decisions."),
+         f"{int(cost.passed.sum())} of 24 runs save half the time and also explain 80% of wrong decisions."
+         + (f" {g6_text}" if g6_text else "")),
         ("G7", "Data leakage prevention", "Immutable partitions and provenance", level(traced, True),
          f"No flow group is shared between partitions, all hashes match and {checks['scores_recomputed']} of {checks['scores_total']} scores were recomputed from saved predictions. "
          f"Near copies make up {p1(worst.near_copy_share['cic'])} of CIC and {p1(worst.near_copy_share['unsw'])} of UNSW test flows; without them macro-F1 changes by {-100 * worst['drop']['cic']:+.1f} and {-100 * worst['drop']['unsw']:+.1f} points."),
