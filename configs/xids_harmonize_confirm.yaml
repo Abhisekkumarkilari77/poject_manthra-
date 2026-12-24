@@ -1,0 +1,11 @@
+# G8 confirmation on NEW seeds 33, 55, 77, written 24 December 2026 BEFORE these runs.
+# Same test, pass mark and single feature as configs/xids_harmonize_v2.yaml (log_duration, index 0). Unchanged.
+directions: {E03: [cic, unsw], E04: [unsw, cic]}
+seeds: [33, 55, 77]
+test_flows: 40000
+trees: 100
+harmonized_features: [0]
+bootstrap: 1000
+pass: >
+  Same as configs/xids_harmonize_v2.yaml: in all 6 runs, harmonized macro-F1 is above unharmonized, and the 95% bootstrap
+  interval of the paired difference is above zero.

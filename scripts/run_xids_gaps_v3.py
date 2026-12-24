@@ -90,11 +90,12 @@ def _triggered(rule, x, pred, risk, risk95, explain):
 
 
 
-def g2_novelty():
+def g2_novelty(seeds=None, out_name="fusion_novelty.csv"):
     """G2 (declared in configs/xids_gaps_v4.yaml): fused risk vs novelty alone, same bootstrap as the locked G2 test."""
-
     from src.xids.risk import aurc
     cfg, rows = data.config(), []
+    if seeds is not None:
+        cfg = {**cfg, "seeds": seeds}
     for exp, (source, target) in cfg["experiments"].items():
         for seed in cfg["seeds"]:
             bundle, chosen = load(source, seed)
@@ -117,7 +118,7 @@ def g2_novelty():
     df = pd.DataFrame(rows)
     df["better"] = df.ci95_high < 0
     df["passed"] = df.better
-    df.to_csv(OUT / "fusion_novelty.csv", index=False)
+    df.to_csv(OUT / out_name, index=False)
     per = df.groupby("detector").better.sum()
     print(df.round(4).to_string(index=False))
     print("runs clearly better than novelty alone, per detector:", per.to_dict())
@@ -126,4 +127,8 @@ def g2_novelty():
 
 if __name__ == "__main__":
     stage = sys.argv[1] if len(sys.argv) > 1 else "cost"
-    {"cost": cost, "g2novelty": g2_novelty}[stage]()
+    if stage == "g2confirm":
+        confirm = yaml.safe_load((ROOT / "configs/xids_confirm.yaml").read_text(encoding="utf-8"))
+        g2_novelty(seeds=confirm["seeds"], out_name="fusion_novelty_confirm.csv")
+    else:
+        {"cost": cost, "g2novelty": g2_novelty}[stage]()

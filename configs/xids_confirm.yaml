@@ -1,0 +1,7 @@
+# Confirmation of G2 (novelty-only signal) and G8 (log_duration only) on NEW seeds, written 24 December 2026
+# BEFORE these runs. Same pass marks as configs/xids_gaps_v4.yaml and configs/xids_harmonize_v2.yaml (unchanged).
+# New seeds were never used by any locked result, so this tests whether the two passes hold on unseen partitions.
+# Models for these seeds are new files (results/xids/models/*_33 etc.). Locked files are not touched and lock.json is not rewritten.
+seeds: [33, 55, 77]
+g2_novelty: pass 9 of 12 runs per detector (fused clearly better than novelty alone), as in configs/xids_gaps_v4.yaml
+g8_harmonize: harmonized_features [0] (log_duration), pass in all 6 runs, as in configs/xids_harmonize_v2.yaml
