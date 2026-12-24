@@ -1,3 +1,0 @@
-﻿Path,Observation,Bytes,Header hex,Purpose,Scope,Action
-Data_sets/Unconfirmed 291540.crdownload,Present during initial scan only,604960197,504b030414000808,"Temporary browser transfer, no data role established",Partial metadata only,Keep outside evidence until complete
-Data_sets/Unconfirmed 64422.crdownload,Appeared after initial inventory,108770250,504b030414000808,"Temporary browser transfer, no data role established",Partial metadata only,"Check completed digest, archive listing and schema before use"

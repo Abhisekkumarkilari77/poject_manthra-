@@ -1,3 +1,0 @@
-class_weight,selected_threshold,validation_macro_f1,validation_attack_recall,validation_attack_precision,validation_fpr,validation_balanced_accuracy,validation_accuracy,validation_tn,validation_fp,validation_fn,validation_tp
-balanced,0.5,0.8688441946402374,0.7150285351934051,0.8696591084374518,0.026311692355597074,0.844358421418904,0.9227,31270,845,2247,5638
-balanced_subsample,0.45,0.8743354710047202,0.7956880152187699,0.8004593008420515,0.04869998443095127,0.8734940153939093,0.920625,30551,1564,1611,6274
