@@ -1,0 +1,375 @@
+{
+  "inputs": [
+    {
+      "path": "Data_sets/CIC-IDS2017.zip",
+      "bytes": 235102953,
+      "modified": 1795258909876595600,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/GeneratedLabelledFlows.md5",
+      "bytes": 61,
+      "modified": 1795258395583738100,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/GeneratedLabelledFlows.zip",
+      "bytes": 283876488,
+      "modified": 1795258715267960400,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Microsoft.Services.Store.winmd",
+      "bytes": 5120,
+      "modified": 1797302053392978200,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Monday-WorkingHours.pcap",
+      "bytes": 10822507416,
+      "modified": 1797861240033655200,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/NF-CSE-CIC-IDS2018-v3.zip",
+      "bytes": 780113687,
+      "modified": 1797795712268365400,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/NF-ToN-IoT-v3.zip",
+      "bytes": 417476635,
+      "modified": 1797795612736768800,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/NF-UNSW-NB15-v3.zip",
+      "bytes": 110825147,
+      "modified": 1797795496649376300,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Original_PCAP/CIC-IDS2017/Friday-WorkingHours.pcap",
+      "bytes": 8839309056,
+      "modified": 1797796151723865200,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/QACS-IDS_CSV_dataset_analysis.pdf",
+      "bytes": 15479079,
+      "modified": 1797695637705105000,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/TON-IOT.zip",
+      "bytes": 12235189771,
+      "modified": 1797216201290220800,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Thursday-WorkingHours.pcap",
+      "bytes": 8302500180,
+      "modified": 1797815288227745100,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/ToN-IoT-Processed-Network.zip",
+      "bytes": 3372481236,
+      "modified": 1797271663100967200,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Tuesday-WorkingHours.pcap",
+      "bytes": 11048283608,
+      "modified": 1797822363793915900,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/UNSW-NB15.zip",
+      "bytes": 20615186474,
+      "modified": 1795266361842226000,
+      "sha256": null
+    },
+    {
+      "path": "Data_sets/Wednesday-workingHours.pcap",
+      "bytes": 13420789612,
+      "modified": 1797821881235123000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap1.csv",
+      "bytes": 1024,
+      "modified": 1797864123378848700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap2.csv",
+      "bytes": 369,
+      "modified": 1797864123388194100,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap3.csv",
+      "bytes": 657,
+      "modified": 1797864123390715900,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap4.csv",
+      "bytes": 140,
+      "modified": 1797864123392225300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap5.csv",
+      "bytes": 211,
+      "modified": 1797864123393907700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_gap6.csv",
+      "bytes": 82,
+      "modified": 1797864123395148000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/cic_crossday_summary.json",
+      "bytes": 1125,
+      "modified": 1797864123404560900,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/friday_workinghours_features.parquet",
+      "bytes": 29299547,
+      "modified": 1797863217574262800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/friday_workinghours_manifest.json",
+      "bytes": 823,
+      "modified": 1797863217886488900,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/friday_workinghours_meta.parquet",
+      "bytes": 8002908,
+      "modified": 1797863217886044700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/monday_workinghours_features.parquet",
+      "bytes": 29096387,
+      "modified": 1797862587220252400,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/monday_workinghours_manifest.json",
+      "bytes": 796,
+      "modified": 1797862587511678100,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/monday_workinghours_meta.parquet",
+      "bytes": 7215039,
+      "modified": 1797862587467330900,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/thursday_workinghours_features.parquet",
+      "bytes": 23016555,
+      "modified": 1797863067569339800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/thursday_workinghours_manifest.json",
+      "bytes": 803,
+      "modified": 1797863067784905300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/thursday_workinghours_meta.parquet",
+      "bytes": 6301385,
+      "modified": 1797863067771272400,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/tuesday_workinghours_features.parquet",
+      "bytes": 25106249,
+      "modified": 1797862729856189000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/tuesday_workinghours_manifest.json",
+      "bytes": 800,
+      "modified": 1797862730075368400,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/tuesday_workinghours_meta.parquet",
+      "bytes": 6341732,
+      "modified": 1797862730072591300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/wednesday_workinghours_features.parquet",
+      "bytes": 35958541,
+      "modified": 1797862929481915300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/wednesday_workinghours_manifest.json",
+      "bytes": 808,
+      "modified": 1797862929744050000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/cic/wednesday_workinghours_meta.parquet",
+      "bytes": 8511748,
+      "modified": 1797862929734849100,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extracted/unsw/unsw_1_manifest.json",
+      "bytes": 352,
+      "modified": 1797863544731180800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extraction/friday_sample_50k.parquet",
+      "bytes": 3814683,
+      "modified": 1797797145344561700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/extraction/gate_a_inventory.json",
+      "bytes": 1912,
+      "modified": 1797861601234136700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/friday_workinghours_labeled.parquet",
+      "bytes": 25582350,
+      "modified": 1797863862564621300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/friday_workinghours_mapping.json",
+      "bytes": 384,
+      "modified": 1797863862628098400,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/monday_workinghours_labeled.parquet",
+      "bytes": 28973506,
+      "modified": 1797863838811708300,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/monday_workinghours_mapping.json",
+      "bytes": 373,
+      "modified": 1797863838845019100,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/thursday_workinghours_labeled.parquet",
+      "bytes": 22771053,
+      "modified": 1797863856351552600,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/thursday_workinghours_mapping.json",
+      "bytes": 383,
+      "modified": 1797863856385813800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/tuesday_workinghours_labeled.parquet",
+      "bytes": 24885392,
+      "modified": 1797863843144188700,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/tuesday_workinghours_mapping.json",
+      "bytes": 382,
+      "modified": 1797863843176830000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/wednesday_workinghours_labeled.parquet",
+      "bytes": 31884424,
+      "modified": 1797863849776516000,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/labeled/cic/wednesday_workinghours_mapping.json",
+      "bytes": 389,
+      "modified": 1797863849822787900,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/manifests/capture_manifest.json",
+      "bytes": 4627,
+      "modified": 1797863545056464500,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/mapping_audit.json",
+      "bytes": 2039,
+      "modified": 1797863862918763800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/protocol_s/manifest.json",
+      "bytes": 43,
+      "modified": 1797783335552166800,
+      "sha256": null
+    },
+    {
+      "path": "results/uniform_resolution/protocol_s/protocol_experts_groupdro_results.csv",
+      "bytes": 14190,
+      "modified": 1797783335551556300,
+      "sha256": null
+    },
+    {
+      "path": "scripts/v9_integrity.py",
+      "bytes": 4728,
+      "modified": 1797866568631855500,
+      "sha256": "91ed09859dbb58f7f55340b100762a4c98ed6fe42f6a6f254bb50a7d6ed9addd"
+    },
+    {
+      "path": "scripts/v9_mapping.py",
+      "bytes": 5971,
+      "modified": 1797866568971379300,
+      "sha256": "500211c6525705bdb41efcd451fa1f83bf4ae620da3a8d6dbbaf1c89febafcfd"
+    },
+    {
+      "path": "src/data/uniform_ground_truth.py",
+      "bytes": 4942,
+      "modified": 1797863809507085300,
+      "sha256": "91d04bfe5d70a074b3df4721203b9fcf7688a523c109508a3c685064984c19b1"
+    },
+    {
+      "path": "src/proposed/flows.py",
+      "bytes": 7152,
+      "modified": 1797793321492806300,
+      "sha256": "1b369d71ccdba0e73d8b084ef384de1effe5d4b5829c63bd2b5d94303dfa6256"
+    }
+  ],
+  "integrity": {
+    "DATASET_INTEGRITY_REPORT.json": "f2edf45cc27dde470e87ca93bb665f701d54150af81bb40fe248cd3358637752",
+    "cic_captures.json": "0ddf75c0780ec054fb4923091664256019cc67e25e1f161ba75889cfeae86389"
+  },
+  "cic": {
+    "GROUND_TRUTH_MAPPING_AUDIT.json": "782fddebe73a23422fa693101c31e1d04d45a4df490fc6d53eee33aeb1cedf99",
+    "friday_workinghours.parquet": "dc9a26c06f0150912b3563f379a29b94b620176ee353e15a3ca2e0d72f86cbd7",
+    "friday_workinghours_conflict_review.parquet": "0ef0b1ac51035bfe028f465da48452dd977fa98a4cf76d0b1d86cd38fb5fd1cc",
+    "monday_workinghours.parquet": "765866bcff998bdbcc307e736b90214f6cc4cc62337641a569ea8d556f11816f",
+    "monday_workinghours_conflict_review.parquet": "aee59c21e9f62d8bfa8ed4921ee2b8a6b86fe91277d5a948499bd9be4014cf4c",
+    "thursday_workinghours.parquet": "7dc67726653e9b5625a088ad2112b45ac0e71247bf478b5ddbc5ad81c166a041",
+    "thursday_workinghours_conflict_review.parquet": "90e3083c29906386e5a3821f1d382b7ab4e3958e4e5f36b8814263040fe0789e",
+    "tuesday_workinghours.parquet": "128a33a72fd6a396a90dcb6515a84cc3a342a6bea921703a3da31775fb2196d9",
+    "tuesday_workinghours_conflict_review.parquet": "70df8900c67ab859865fc7c536c09e90a1b236d907cc8bc8616b342303a09894",
+    "wednesday_workinghours.parquet": "8ffdb0a68ca0941b0ab6246d42fd2f509ef2d4b0ca095538f6991f00cf2942cd",
+    "wednesday_workinghours_conflict_review.parquet": "d8ddfa8dde4f234ae5df80fbbc171ba64f6ef9c38a291d8504d50c0b75d46853"
+  }
+}

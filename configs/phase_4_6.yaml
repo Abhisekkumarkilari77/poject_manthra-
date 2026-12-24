@@ -1,0 +1,22 @@
+# Gap 4 and Gap 6 on the 18 frozen CSV models. Fixed before any result of these runs was seen.
+# Conditions are at least as strict as configs/remaining_gaps.yaml; never loosen them after a run.
+seeds: [11, 22, 42]
+
+# Trigger repair: results/v3/gap1/run_v3_gap1.py passed `correct` and `hard` in swapped order.
+# Recalibrated on the SOURCE selection split only; frozen model files are not rewritten.
+trigger_recalibrated_runs: [E2, E4, E5, E6]
+
+gap4:
+  conditions: [small_noise, packet_noise, combined_noise]   # registered gate needs small_noise only
+  relative_sd: 0.05             # duration and packet counts
+  packet_step_probability: 0.10 # one packet lost or repeated, per direction
+  pairs_per_class: 1000         # sampled per class; losses are class-conditional
+  minimum_matched_pairs: 200
+  margin: 0.05                  # upper 95% bound of every loss
+  useful_clean_recall: 0.50     # reported, not part of the gate
+
+gap6:
+  flows: 500
+  repeats: 5                    # median time per method
+  minimum_saving: 0.10          # SHAP time and total time, every run
+  maximum_difference: 1.0e-10   # reused versus directly computed SHAP values

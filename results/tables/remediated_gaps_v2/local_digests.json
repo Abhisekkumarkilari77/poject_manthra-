@@ -1,0 +1,42 @@
+{
+  "CIC-IDS2017.zip": {
+    "bytes": 235102953,
+    "sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+    "mtime_ns": 1795258909876595600
+  },
+  "GeneratedLabelledFlows.zip": {
+    "bytes": 283876488,
+    "sha256": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+    "mtime_ns": 1795258715267960400
+  },
+  "NF-CSE-CIC-IDS2018-v3.zip": {
+    "bytes": 780113687,
+    "sha256": "7399bdef73d29875ab388a53e2ae7e592d1952c4ef07ae6de195ba133823d97f",
+    "mtime_ns": 1797795712268365400
+  },
+  "NF-ToN-IoT-v3.zip": {
+    "bytes": 417476635,
+    "sha256": "b3b6256e970a8986d87716edea4bfd436d68f04058bf5c26cf67e6d839c83698",
+    "mtime_ns": 1797795612736768800
+  },
+  "NF-UNSW-NB15-v3.zip": {
+    "bytes": 110825147,
+    "sha256": "6d51554df43e324ba8d68fc31a02a83d860ba0a3a93d63320a4a6fc314c9cdfd",
+    "mtime_ns": 1797795496649376300
+  },
+  "ToN-IoT-Processed-Network.zip": {
+    "bytes": 3372481236,
+    "sha256": "28407e1ab57fcfe39424629bc577acb55712ebdf1c91ebad4021e38c7d779a52",
+    "mtime_ns": 1797271663100967200
+  },
+  "TON-IOT.zip": {
+    "bytes": 12235189771,
+    "sha256": "0c30dff5d72fd3e8fb6f24fc74ca91724320acec66108ce58dd38a0eb7b08521",
+    "mtime_ns": 1797216201290220800
+  },
+  "UNSW-NB15.zip": {
+    "bytes": 20615186474,
+    "sha256": "70b273fc1f0d0ec2673c63d38d69b75213109f96795d5bb709136611c237e0b9",
+    "mtime_ns": 1795266361842226000
+  }
+}

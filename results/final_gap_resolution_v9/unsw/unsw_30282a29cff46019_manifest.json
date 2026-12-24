@@ -1,0 +1,33 @@
+{
+  "capture_id": "unsw_30282a29cff46019",
+  "source_path": "UNSW-NB15.zip::UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/10.pcap",
+  "bytes": 2000000053,
+  "magic_hex": "d4c3b2a1",
+  "pcap_sha256": "30282a29cff46019377282b8548c9a92bd6d8fbdc800717bc1ab87a12815e0a0",
+  "nfstream_version": "6.6.0",
+  "settings": {
+    "idle_timeout": 30,
+    "active_timeout": 120,
+    "accounting_mode": 1,
+    "statistical_analysis": true,
+    "n_dissections": 0,
+    "n_meters": 1
+  },
+  "n_flows": 38076,
+  "max_nflows": 0,
+  "features_parquet": "D:\\final_year_sample\\results\\final_gap_resolution_v9\\unsw\\unsw_30282a29cff46019_features.parquet",
+  "meta_parquet": "D:\\final_year_sample\\results\\final_gap_resolution_v9\\unsw\\unsw_30282a29cff46019_meta.parquet",
+  "elapsed_s": 56.29,
+  "member": {
+    "member": "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/10.pcap",
+    "offset": 4634314228,
+    "verified": true,
+    "bytes": 2000000053,
+    "sha256": "30282a29cff46019377282b8548c9a92bd6d8fbdc800717bc1ab87a12815e0a0"
+  },
+  "packets": 3448936,
+  "hashes": {
+    "unsw_30282a29cff46019_features.parquet": "6105e72b8936febd39141d097517988e91176f0939ba18505f7562941a99e0d6",
+    "unsw_30282a29cff46019_meta.parquet": "c832d32877a8842d1e22f4229ba52a0a2ff39689bd6a6a23d49f5b025edb743b"
+  }
+}

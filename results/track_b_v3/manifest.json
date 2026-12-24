@@ -1,0 +1,18 @@
+{
+  "datasets": {
+    "unsw": {
+      "path": "D:\\final_year_sample\\Data_sets\\NF-UNSW-NB15-v3.zip",
+      "bytes": 110825147
+    },
+    "ton": {
+      "path": "D:\\final_year_sample\\Data_sets\\NF-ToN-IoT-v3.zip",
+      "bytes": 417476635
+    },
+    "cic": {
+      "path": "D:\\final_year_sample\\Data_sets\\NF-CSE-CIC-IDS2018-v3.zip",
+      "bytes": 780113687
+    }
+  },
+  "features_count": 47,
+  "feature_mapping_hash": "d6769a1f69b785bbbfd6d7b72747ffa5b3f47a87be14540f3286fc8441261d39"
+}

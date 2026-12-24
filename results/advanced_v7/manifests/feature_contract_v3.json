@@ -1,0 +1,11 @@
+{
+  "F_COMMON_V3B": [
+    "log_duration_s",
+    "log1p_total_packets",
+    "log_total_bytes",
+    "fwd_pkt_fraction",
+    "fwd_byte_fraction",
+    "mean_packet_bytes"
+  ],
+  "F_COMMON_V3D": "F_COMMON_V3B + QuantileTransformer(output_distribution='normal')"
+}

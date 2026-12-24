@@ -1,0 +1,23 @@
+{
+  "gap": 2,
+  "status": "not_filled",
+  "improvement_fraction": -0.2405330032422417,
+  "paired_improvement_ci95_lower": -0.41536852647610273,
+  "direction_improvements": {
+    "E1": -0.000898483284610173,
+    "E2": -0.09658208342886067,
+    "E3": -0.5590804153350485,
+    "E4": -0.009153792158034926,
+    "E5": -0.4830064693787805,
+    "E6": -0.29447677586811555
+  },
+  "control_aurc": 0.5371646958406333,
+  "fusion_aurc": 0.6182404881104323,
+  "risk_collapse": false,
+  "v_signal": "size_consistency",
+  "v_working_runs": 18,
+  "three_signals_active": true,
+  "v_best_single_runs": 10,
+  "v_beats_random_on_target_runs": 11,
+  "labels_opened_after_lock": true
+}

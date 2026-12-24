@@ -1,0 +1,25 @@
+# Few-label adaptation to a new network (G1, G8). Written on 24 December 2026, before this experiment was run.
+# This is TARGET-AWARE: it uses labelled target flows. It is never mixed with the zero-shot results.
+# Disclosure: the method was chosen knowing that zero-shot transfer fails, and both datasets were used before.
+# The flows below were not used by any partition, policy set or drift window of this two-dataset study.
+directions: {E03: [cic, unsw], E04: [unsw, cic]}
+detector: random_forest          # same learner for the adapted and the target-only model, so only the source data differ
+trees: 100
+labelled_flows: [10, 50, 100, 500]   # per draw, half attacks and half normal; 500 is reported but not judged
+judged_at: 100
+random_sample_at: 100            # also labels taken as they come, with no balancing; reported, not judged
+draws: 10                        # independent label draws, averaged
+test_flows: 40000                # per seed, from groups that hold no labelled flow
+threshold: 0.5                   # on class-balanced weights; no test label is used
+method: source training flows plus the labelled target flows, a column that says which is which, equal total weight per dataset
+compared_with:
+  zero_shot: the locked tree and network detectors, unchanged
+  recalibrated: the locked tree detector with probability rescaled on the labelled flows
+  target_only: the same learner trained on the labelled flows alone
+pass: >
+  At 100 labelled flows, in all 6 runs (2 directions x 3 seeds), averaged over the draws:
+  macro-F1 is above both the zero-shot tree detector and the target-only model, with the 95% interval of each
+  difference above zero; at least 80% of attacks are caught; and at most 5% of normal flows raise an alarm.
+status_rule: >
+  If the pass mark is met, G1 becomes "Partly filled": it works with 100 labelled flows, and still not without labels.
+  Otherwise G1 stays "Not filled". G8 does not change, because this experiment does not change the features.

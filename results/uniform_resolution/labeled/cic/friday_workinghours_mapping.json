@@ -1,0 +1,11 @@
+{
+  "capture_id": "friday_workinghours",
+  "n_extracted": 565386,
+  "n_matched_unambiguous": 508336,
+  "n_excluded_unmatched_or_ambiguous": 57050,
+  "coverage_pct": 89.91,
+  "n_ambiguous_5tuple_keys": 20189,
+  "n_benign": 310382,
+  "n_attack": 197954,
+  "out_parquet": "D:\\final_year_sample\\results\\uniform_resolution\\labeled\\cic\\friday_workinghours_labeled.parquet"
+}

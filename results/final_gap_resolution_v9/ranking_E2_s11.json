@@ -1,0 +1,21 @@
+{
+  "weights": [
+    7.515319091954059,
+    0.7879013756215121,
+    -0.5154901565141077
+  ],
+  "source_choice": 0,
+  "outer_aurc": 0.008529742474286298,
+  "provenance": [
+    "01e5cb4d097de566a71d0573298bc306620430d2d0775be45a4ff7644f164eac",
+    "2812b8f3d9b3e62c51464f613408755c4e1a97fb724a1cf79bae1a3573322152",
+    "46941e65c08fce6856856cfe731b75b99deeb2eef59d70a6ed4c710e9c1993bc",
+    "b92acc377de6b2c33cdc147383de5fb4d219b6aa222c6814cf1ffb7e4dd6015f"
+  ],
+  "methods": [
+    "U",
+    "D",
+    "V",
+    "pairwise"
+  ]
+}

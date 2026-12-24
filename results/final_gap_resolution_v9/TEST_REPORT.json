@@ -1,0 +1,80 @@
+{
+  "exit_code": 1,
+  "suites": {
+    "current": {
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\abhis\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "tests"
+      ],
+      "summary": [
+        "257 passed, 11 skipped, 5 warnings in 35.12s"
+      ],
+      "failed": []
+    },
+    "archived": {
+      "exit_code": 1,
+      "command": [
+        "C:\\Users\\abhis\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "results",
+        "--import-mode=importlib",
+        "--ignore=results/v3/within_domain/optimized_v2/vendor",
+        "--ignore=results/v7/tests",
+        "--ignore=results/v8/tests"
+      ],
+      "summary": [
+        "5 failed, 75 passed, 3 warnings in 24.51s"
+      ],
+      "failed": [
+        "FAILED results/v3/gap5/tests/test_extension_v3.py::TestSixDirectionExtension::test_h4_holm_and_ties",
+        "FAILED results/v3/gap5/tests/test_extension_v3.py::TestSixDirectionExtension::test_locked_inventory",
+        "FAILED results/v3/gap5/tests/test_v3_gap5.py::MatchedPairTests::test_protected_file_digests",
+        "FAILED results/v4/boundaries/tests/test_boundaries.py::TestBoundariesArtifacts::test_protected_files_unchanged",
+        "FAILED results/v6/tests/test_v6_suite.py::TestV6Suite::test_integrity_and_docs"
+      ]
+    },
+    "v7": {
+      "exit_code": 1,
+      "command": [
+        "C:\\Users\\abhis\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "results/v7/tests"
+      ],
+      "summary": [
+        "1 failed in 9.79s"
+      ],
+      "failed": [
+        "FAILED results/v7/tests/test_release.py::test_release - FileNotFoundError: [E..."
+      ]
+    },
+    "v8": {
+      "exit_code": 1,
+      "command": [
+        "C:\\Users\\abhis\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "results/v8/tests"
+      ],
+      "summary": [
+        "1 failed in 8.74s"
+      ],
+      "failed": [
+        "FAILED results/v8/tests/test_release.py::test_release - FileNotFoundError: [E..."
+      ]
+    }
+  },
+  "log": "pytest.log"
+}

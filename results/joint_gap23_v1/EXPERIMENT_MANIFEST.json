@@ -1,0 +1,114 @@
+{
+  "runs": 18,
+  "elapsed_s": 775.09,
+  "run_meta": [
+    {
+      "experiment": "E1",
+      "seed": 11,
+      "best_single_source": "U",
+      "gate_fallback": true
+    },
+    {
+      "experiment": "E1",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E1",
+      "seed": 42,
+      "best_single_source": "U",
+      "gate_fallback": true
+    },
+    {
+      "experiment": "E2",
+      "seed": 11,
+      "best_single_source": "U",
+      "gate_fallback": true
+    },
+    {
+      "experiment": "E2",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E2",
+      "seed": 42,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E3",
+      "seed": 11,
+      "best_single_source": "V_star",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E3",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E3",
+      "seed": 42,
+      "best_single_source": "V_star",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E4",
+      "seed": 11,
+      "best_single_source": "V_star",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E4",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E4",
+      "seed": 42,
+      "best_single_source": "V_star",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E5",
+      "seed": 11,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E5",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E5",
+      "seed": 42,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E6",
+      "seed": 11,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E6",
+      "seed": 22,
+      "best_single_source": "U",
+      "gate_fallback": false
+    },
+    {
+      "experiment": "E6",
+      "seed": 42,
+      "best_single_source": "U",
+      "gate_fallback": false
+    }
+  ]
+}

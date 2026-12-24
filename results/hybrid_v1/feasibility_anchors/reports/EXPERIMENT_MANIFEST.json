@@ -1,0 +1,248 @@
+{
+  "contract": "F_HYBRID_SCALE_FREE_V1",
+  "inputs": {
+    "cic": {
+      "matrix": [
+        "results/v3/gap1/cache/cic.parquet",
+        "6630339a22d2fe12fa310c000e846d3f20b4155bd88e0220db2ee92707637e9b"
+      ],
+      "labels": [
+        "results/v3/gap1/cache/cic_y.npy",
+        "2e3ac7bb085ef31417afe5222276fb31c107909cbd3dc6187fb11225be431660"
+      ],
+      "alignment": [
+        "results/foundation/alignment/867e7e74eb4d929895d4ea368a5116ba281e765573fc5bb0e76c0040bd4546fb_protocol.parquet",
+        "35883a7e2190efd67b163738c9c0925cfeb97c6643039eb60e23d04e7b34409d"
+      ],
+      "reference": [
+        "results/v5/cache/matrices/867e7e74eb4d929895d4ea368a5116ba281e765573fc5bb0e76c0040bd4546fb_11.npy",
+        "9df529336d70119186897a2254eae42361c7baa586d0aa96045b157364cc158b"
+      ]
+    },
+    "unsw_src": {
+      "matrix": [
+        "results/v3/gap1/cache/unsw_src.parquet",
+        "06e94d26ade3d646f7b3131c41f99edab94835c5e84d74c305d4eafd06f7828f"
+      ],
+      "labels": [
+        "results/v3/gap1/cache/unsw_src_y.npy",
+        "37429e0b210665a10ad7a664ecafebfcd33ea67d9af3d07b9cf7b3699b8da1c3"
+      ],
+      "alignment": [
+        "results/foundation/alignment/unsw_src_protocol.parquet",
+        "caab11e5698794d148ac955ce91ded7fda78a6b912391c086bf45c4f81b73d31"
+      ],
+      "reference": [
+        "results/v5/cache/matrices/528bc688323d9246d37325b87cf62c7709f2b35f57e589fb533cb27ee88b1681_11.npy",
+        "43a361f1ee8a806bcef740505881de47e58c5b3f58183d4801546e0f2dabb21b"
+      ]
+    },
+    "unsw_tgt": {
+      "matrix": [
+        "results/v3/gap1/cache/unsw_tgt.parquet",
+        "f954f0c6f70cfc461e951c23f826fe41b157e8919ba28d08cc4256b8a78b4790"
+      ],
+      "labels": [
+        "results/v3/gap1/cache/unsw_tgt_y.npy",
+        "6a9ddf07f86c62b52428b7c87c62d09afcfe935b426b877ba67407213c610885"
+      ],
+      "alignment": [
+        "results/foundation/alignment/unsw_tgt_protocol.parquet",
+        "47d57cda94ff90a3760276b13dbba5a6f7a7cf1280b2fe6930fc9d188c6e615f"
+      ],
+      "reference": [
+        "results/v5/cache/matrices/904be169d25c4bd40000768bbfbed3efa309e7a3bfbeb7b83aeab8c9c520b929_11.npy",
+        "2233303625c4e0ef38bcd319582779f212c3bb6c5f3ff480891a214cb573a579"
+      ]
+    },
+    "ton": {
+      "matrix": [
+        "results/v3/gap1/cache/ton.parquet",
+        "47a9b9504ad1ce11fc704d788b1e3c51c48caef809c3c75b77b432b13488d298"
+      ],
+      "labels": [
+        "results/v3/gap1/cache/ton_y.npy",
+        "cd7e29e9b798b48cee3f15b7a4e1e94a5f3b37257ef5f28a853aca6394925ee2"
+      ],
+      "alignment": [
+        "results/foundation/alignment/ton_protocol.parquet",
+        "b88f73ede9faf7fcc1dce696a45d050a63a65759c30c4666127639bba3b4edf5"
+      ],
+      "reference": [
+        "results/v5/cache/matrices/b78e6ff75c01982881c7f5fc976db695fce86ad99bc4eba77deca6d2776c7b84_11.npy",
+        "428b09823886be3305ba78cb7e63642c3a3d45d48915e074483129bbf09f5fc7"
+      ]
+    }
+  },
+  "code": {
+    "src/hybrid/training.py": "a9b87872cff93d3b41b90098b60350aff11f7010587c559a80c113a2f8c143ac",
+    "src/hybrid/adaptation.py": "2f56a3ab484dbc3f1a3f2144c261fe5a9398a02a9830867eb25ad153be775bea",
+    "src/hybrid/experiment.py": "0d9e95116120b6f4b6decf11070d0894289beaf3481edc01d03c05d56f300473",
+    "src/hybrid/models.py": "ee36c45656341ab4db772c12d5912ada5b0ad6568c7adc4799b912cbb06841a3",
+    "src/hybrid/data.py": "4c48598193cb54f18ff9e003e6f1eeb969f368a212c84da68fda8144f780c1ab",
+    "src/features/scale_free_features.py": "5ad5d735589f04fe93d9a502f45f752558ec47acd96b1c24bca36d674b068e0e",
+    "configs/hybrid/cohorts.json": "ea2dac35d8d5dffa81fcc18d6d15429225f380c2bbb648925678c6e0c95df573",
+    "configs/remaining_gaps.yaml": "b82f6460448bbaa4bc4d334610555de9deb95f13af1881dfee41abca540845e2",
+    "scripts/run_hybrid_pipeline.py": "121eaabb5792159bde2a09592442324493e2b8337d7deb6604b4ca9607b0566e"
+  },
+  "seeds": [
+    11,
+    22,
+    42
+  ],
+  "protocols": [
+    "S"
+  ],
+  "row_limit_per_partition": 6000,
+  "extended": true,
+  "feasibility": true,
+  "audit": false,
+  "exploratory": true,
+  "bundles": [
+    {
+      "source": "cic",
+      "seed": 11,
+      "bundle": "cic_11_S",
+      "model": "LR",
+      "anchor": "B07",
+      "seconds": 1.0042220000032103,
+      "size": 100881,
+      "model_hash": "c282708ea42437404ddabdea799ae5e1d096707d1d8388fc2d9174fbbf982be4",
+      "partition_hash": "6c3042b1c131f9cabf8fb2cd69357b84aaa35a3958c512e2f8809fe85eaf6ee5",
+      "target": null,
+      "experiments": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "source": "unsw_src",
+      "seed": 11,
+      "bundle": "unsw_src_11_S",
+      "model": "HGB",
+      "anchor": "B06",
+      "seconds": 2.9156164999985776,
+      "size": 78911,
+      "model_hash": "21f8c9531bee22a93542be9600d81e380445b543f802689e72570f052e074a2b",
+      "partition_hash": "5c976160ba3071737d57cdf6c0e3ff9786eda1f2fc44bf901ce083bad993c8b8",
+      "target": null,
+      "experiments": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "source": "ton",
+      "seed": 11,
+      "bundle": "ton_11_S",
+      "model": "HGB",
+      "anchor": "B03",
+      "seconds": 1.4330841999981203,
+      "size": 61343,
+      "model_hash": "c96a1f997d797b0bd651989cfad85df6b5ff6175532de59917b3b43457af880e",
+      "partition_hash": "efb6dcc96a0c0908016a4e0640ec78fae861ec9b5493d9f7a6bec4162c74bb16",
+      "target": null,
+      "experiments": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "source": "cic",
+      "seed": 22,
+      "bundle": "cic_22_S",
+      "model": "LR",
+      "anchor": "B07",
+      "seconds": 1.3618098000006285,
+      "size": 96743,
+      "model_hash": "94ef0a1f0553ca4df7e26ea5944e5fdee61b3959cf93a118c8080197bf34558a",
+      "partition_hash": "a3514dd84d4d21ea07426dcf773cb6f27d17fe9744225259b889cb1a5b102d93",
+      "target": null,
+      "experiments": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "source": "unsw_src",
+      "seed": 22,
+      "bundle": "unsw_src_22_S",
+      "model": "HGB",
+      "anchor": "B06",
+      "seconds": 2.6749429999981658,
+      "size": 88922,
+      "model_hash": "d2638d2d43fb61944df79e49a40520b12870225a7d5a6982bc7aa6a9a17e98de",
+      "partition_hash": "e61a09789ce0703a841d7b878fcd39f8805ba98579237a459e8edabeea4203b7",
+      "target": null,
+      "experiments": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "source": "ton",
+      "seed": 22,
+      "bundle": "ton_22_S",
+      "model": "HGB",
+      "anchor": "B01",
+      "seconds": 2.6078699999998207,
+      "size": 102580,
+      "model_hash": "09fc301951f686958d602c18ffc310f599edac0516f2db852fef18ac4efe0c6c",
+      "partition_hash": "fa17fdc24b96cf6d057914bada4fe627e07c092b5ecc8f2df967858a082ec4d4",
+      "target": null,
+      "experiments": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "source": "cic",
+      "seed": 42,
+      "bundle": "cic_42_S",
+      "model": "LR",
+      "anchor": "B06",
+      "seconds": 1.020159200001217,
+      "size": 20317,
+      "model_hash": "d9f30159d0ace8c1fd4b4db33d47841a9b52e5cab2a169c634383677325646ed",
+      "partition_hash": "e43823fe7dcf89db8d01a9d311a77061716269570596b4fe438b50bbc11a143e",
+      "target": null,
+      "experiments": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "source": "unsw_src",
+      "seed": 42,
+      "bundle": "unsw_src_42_S",
+      "model": "HGB",
+      "anchor": "B06",
+      "seconds": 2.1156300000002375,
+      "size": 85666,
+      "model_hash": "fe7134b06aad4269049d61e79f441e5c4b24c762fcce09236db8117d2aa5625b",
+      "partition_hash": "ca96be13d44f9df52175e503db9804093e51cb5b77c4ff3dc09f7b1bbb296856",
+      "target": null,
+      "experiments": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "source": "ton",
+      "seed": 42,
+      "bundle": "ton_42_S",
+      "model": "HGB",
+      "anchor": "B06",
+      "seconds": 1.4174363999991328,
+      "size": 45531,
+      "model_hash": "27acaa8aacd7a644c607f3865ef93c5d79759610b6f669115b4ddb938303fa08",
+      "partition_hash": "f82e1b299ebb701cbde7d6022b176451a3cfeef382e3abbd3e95c387b34b3bac",
+      "target": null,
+      "experiments": [
+        "E5",
+        "E6"
+      ]
+    }
+  ],
+  "complete": true
+}

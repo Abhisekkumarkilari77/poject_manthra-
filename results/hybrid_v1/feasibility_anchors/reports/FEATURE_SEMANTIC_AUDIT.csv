@@ -1,0 +1,4 @@
+role,rows,excluded_negative_duration,zero_total,missing_protocol,other_protocol,grouping,groups,ratio_columns,ratio_rank,scaling,reversal,session_verified,byte_verified
+cic,199992,8,0,0,122,capture day,5,7,4,True,True,False,False
+unsw_src,175341,0,0,0,32097,duplicate primitive and protocol signature,77369,7,4,True,True,False,False
+ton,200000,0,1035,0,0,network file,23,7,4,True,True,False,False

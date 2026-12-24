@@ -1,0 +1,9 @@
+gap,old_status,new_status,delta_evidence
+1,FAILED,BLOCKED_EXTERNAL_DATA,"Tier1 BA=0.527, Tier2 BA=0.510, Tier3 BA=0.788 (CSV_HARMONIZED_SCOPE); uniform PCAP blocked."
+2,FAILED,FALLBACK_TO_BEST_SINGLE,OOF Platt/Isotonic + simplex improved mean gain from -23.25% to -18.48% (fallback=2/18).
+3,FAILED,NOT_FILLED_DIAGNOSED,Separated 4 ORACLE_INFEASIBLE from 32 FINITE_SAMPLE_FAIL (Clopper-Pearson/Wilson/NP/LTT).
+4,FILLED,FILLED,"Regression guard passed (baseline hash unchanged, <=0.05 margins)."
+5,PARTIALLY FILLED,PARTIALLY_FILLED,2x2 SHAP ablation (raw/prob x path/interventional); best cell sep>=0.05 in 5/18 runs.
+6,FILLED,FILLED,Regression guard passed (34.17% baseline savings hash unchanged).
+7,FILLED,FILLED,"Regression guard passed (18/18 cohort hashes unchanged, 0 violations)."
+8,PARTIALLY FILLED,BLOCKED_EXTERNAL_DATA,43-feature NetFlow v9 parity matrix built; UNSW-NB15.zip & TON-IOT.zip truncated/missing.

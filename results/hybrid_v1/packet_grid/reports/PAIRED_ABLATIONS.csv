@@ -1,0 +1,513 @@
+ablation,scope,component,source,seed,metric,with_component,without_component,difference,experiment,protocol,cap,target_coverage
+AB01,source grouped Extra Trees,packet ratios vs F6,cic,11,log_loss,1.10994465367202,0.7023615927312358,0.40758306094078434,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,cic,22,log_loss,6.7676961310183055,0.8915285012541826,5.876167629764123,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,cic,42,log_loss,1.118163695805651,0.7635893607984859,0.35457433500716495,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,ton,11,log_loss,0.5386293421741513,0.4276690905078448,0.11096025166630646,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,ton,22,log_loss,0.49480515747024634,0.40570709002739225,0.08909806744285409,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,ton,42,log_loss,0.6178315466240906,0.4651400295975873,0.15269151702650324,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,unsw_src,11,log_loss,0.40880386522320805,0.388960420197168,0.019843445026040074,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,unsw_src,22,log_loss,0.413509896052183,0.3525384969550835,0.06097139909709953,,,,
+AB01,source grouped Extra Trees,packet ratios vs F6,unsw_src,42,log_loss,0.3440085349546495,0.35682653213104537,-0.012817997176395868,,,,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.35502499269465926,0.3091937011104117,0.045831291584247535,E1,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.3596866570760655,0.3091937011104117,0.050492955965653785,E1,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.3695284964484805,0.31321620436971764,0.05631229207876287,E1,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.3695284964484805,0.31321620436971764,0.05631229207876287,E1,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.37402618790475745,0.30933236104611456,0.06469382685864289,E1,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.37402618790475745,0.30933236104611456,0.06469382685864289,E1,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.36365198487752615,0.30717623664333316,0.05647574823419299,E1,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.36365198487752615,0.30717623664333316,0.05647574823419299,E1,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.7645842593806933,0.3750480324358101,0.3895362269448832,E1,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.3831881923014532,0.3750480324358101,0.008140159865643093,E1,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.663674525116047,0.30519163156722723,0.35848289354881974,E1,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.43940481510014234,0.30519163156722723,0.13421318353291511,E1,combined,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.539240090237259,0.5433747438661036,-0.004134653628844576,E2,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.5295722563931375,0.5433747438661036,-0.013802487472966085,E2,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.5516685769431551,0.5575092732012031,-0.0058406962580480615,E2,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.5355656563952683,0.5575092732012031,-0.021943616805934818,E2,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5592997620682265,0.6015821469741411,-0.04228238490591463,E2,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5592997620682265,0.6015821469741411,-0.04228238490591463,E2,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.4677724589795599,0.5792319251373268,-0.11145946615776692,E2,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.4677724589795599,0.5792319251373268,-0.11145946615776692,E2,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.36186596131326,0.6626960938601602,-0.30083013254690016,E2,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.6437481371390864,0.6626960938601602,-0.018947956721073744,E2,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.5529485785127538,0.6132347695808213,-0.06028619106806754,E2,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.5529485785127538,0.6132347695808213,-0.06028619106806754,E2,combined,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.702327209585848,0.6461964022214742,0.056130807364373814,E3,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.7130021500588177,0.6461964022214742,0.0668057478373435,E3,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.4367617652034059,0.35028944083431024,0.08647232436909569,E3,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.3789173220441421,0.35028944083431024,0.02862788120983184,E3,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6893254580926141,0.6917784729068241,-0.0024530148142100083,E3,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6893254580926141,0.6917784729068241,-0.0024530148142100083,E3,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5741697059945337,0.6835499024531122,-0.10938019645857855,E3,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5741697059945337,0.6835499024531122,-0.10938019645857855,E3,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.6800704842877385,0.7039628573810119,-0.02389237309327341,E3,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.7079536328526578,0.7039628573810119,0.0039907754716458355,E3,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.35755556666944516,0.40481429246200434,-0.047258725792559186,E3,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.3988574699230363,0.40481429246200434,-0.005956822538968065,E3,combined,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.405671923108338,0.3884767712746501,0.017195151833687916,E4,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.38821564343320636,0.3884767712746501,-0.00026112784144372014,E4,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.5419276095471801,0.26319910792603457,0.27872850162114554,E4,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.2135135711013491,0.26319910792603457,-0.04968553682468546,E4,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5200425980355335,0.49788351617040205,0.02215908186513149,E4,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.5200425980355335,0.49788351617040205,0.02215908186513149,E4,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.4370789050271127,0.3981852752764196,0.038893629750693104,E4,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.4370789050271127,0.3981852752764196,0.038893629750693104,E4,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.29442242592473333,0.5011000106770148,-0.20667758475228148,E4,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.47066730914194255,0.5011000106770148,-0.03043270153507227,E4,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.26684545138845056,0.3531006457347251,-0.08625519434627454,E4,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.32620890445911926,0.3531006457347251,-0.02689174127560584,E4,combined,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.7675824715086583,0.7361019869321945,0.031480484576463796,E5,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.7675824715086583,0.7361019869321945,0.031480484576463796,E5,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.717697622221316,0.7117271273480753,0.005970494873240639,E5,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.7204856672306819,0.7117271273480753,0.008758539882606553,E5,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6559557706204129,0.6544906541429706,0.0014651164774422964,E5,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6409757369633854,0.6544906541429706,-0.013514917179585195,E5,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6775570749825439,0.6779632502306151,-0.0004061752480711833,E5,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.6705775190067155,0.6779632502306151,-0.0073857312238996276,E5,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.6746492400877998,0.7080281181406463,-0.03337887805284645,E5,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.6768749965269095,0.7080281181406463,-0.031153121613736734,E5,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.5759776833097162,0.6771031869078381,-0.10112550359812189,E5,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.5759776833097162,0.6771031869078381,-0.10112550359812189,E5,combined,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.2375665347959,0.26938458123538933,-0.03181804643948932,E6,S,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.2375665347959,0.26938458123538933,-0.03181804643948932,E6,S,0.1,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.22578800744020855,0.2681768398219745,-0.04238883238176594,E6,combined,0.05,
+AB02,target selected fusion,benign anchor,,11,roc_auc,0.22578800744020855,0.2681768398219745,-0.04238883238176594,E6,combined,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.30656643435520636,0.3068196519188026,-0.000253217563596253,E6,S,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.30282752984799777,0.3068196519188026,-0.003992122070804849,E6,S,0.1,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.29436966555092053,0.3004839846808588,-0.0061143191299382615,E6,combined,0.05,
+AB02,target selected fusion,benign anchor,,22,roc_auc,0.28488238446710545,0.3004839846808588,-0.015601600213753342,E6,combined,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.30644082984347976,0.282981430464748,0.02345939937873176,E6,S,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.2796832797625926,0.282981430464748,-0.003298150702155389,E6,S,0.1,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.27375107384839287,0.2745894404669086,-0.0008383666185157179,E6,combined,0.05,
+AB02,target selected fusion,benign anchor,,42,roc_auc,0.27375107384839287,0.2745894404669086,-0.0008383666185157179,E6,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.35502499269465926,0.7889500398983996,-0.43392504720374037,E1,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.3596866570760655,0.7889500398983996,-0.4292633828223341,E1,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.3695284964484805,0.7031002180363245,-0.333571721587844,E1,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.3695284964484805,0.7031002180363245,-0.333571721587844,E1,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.37402618790475745,0.6755380042423641,-0.30151181633760665,E1,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.37402618790475745,0.6755380042423641,-0.30151181633760665,E1,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.36365198487752615,0.6050368311905527,-0.2413848463130266,E1,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.36365198487752615,0.6050368311905527,-0.2413848463130266,E1,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.7645842593806933,0.7880752836798512,-0.023491024299157948,E1,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.3831881923014532,0.7880752836798512,-0.40488709137839807,E1,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.663674525116047,0.7077756297639386,-0.04410110464789163,E1,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.43940481510014234,0.7077756297639386,-0.26837081466379625,E1,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.539240090237259,0.19215557759303387,0.3470845126442252,E2,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.5295722563931375,0.19215557759303387,0.3374166788001037,E2,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.5516685769431551,0.20201162767986197,0.3496569492632931,E2,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.5355656563952683,0.20201162767986197,0.33355402871540635,E2,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5592997620682265,0.4757387730918594,0.0835609889763671,E2,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5592997620682265,0.4757387730918594,0.0835609889763671,E2,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.4677724589795599,0.4563178732711731,0.011454585708386755,E2,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.4677724589795599,0.4563178732711731,0.011454585708386755,E2,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.36186596131326,0.37651155182385454,-0.014645590510594553,E2,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.6437481371390864,0.37651155182385454,0.26723658531523187,E2,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.5529485785127538,0.3514081570252938,0.20154042148746,E2,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.5529485785127538,0.3514081570252938,0.20154042148746,E2,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.702327209585848,0.5772364286355522,0.1250907809502958,E3,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.7130021500588177,0.5772364286355522,0.13576572142326548,E3,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.4367617652034059,0.45388672708083355,-0.017124961877427625,E3,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.3789173220441421,0.45388672708083355,-0.07496940503669147,E3,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6893254580926141,0.575052197638159,0.11427326045445518,E3,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6893254580926141,0.575052197638159,0.11427326045445518,E3,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5741697059945337,0.5993385821398411,-0.025168876145307495,E3,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5741697059945337,0.5993385821398411,-0.025168876145307495,E3,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.6800704842877385,0.5645761884915673,0.11549429579617121,E3,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.7079536328526578,0.5645761884915673,0.14337744436109046,E3,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.35755556666944516,0.37452103025756445,-0.01696546358811929,E3,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.3988574699230363,0.37452103025756445,0.024336439665471832,E3,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.405671923108338,0.18968657112620788,0.21598535198213012,E4,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.38821564343320636,0.18968657112620788,0.19852907230699848,E4,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.5419276095471801,0.24728706705825113,0.294640542488929,E4,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.2135135711013491,0.24728706705825113,-0.03377349595690202,E4,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5200425980355335,0.15247556519484506,0.3675670328406885,E4,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.5200425980355335,0.15247556519484506,0.3675670328406885,E4,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.4370789050271127,0.13072507297324212,0.30635383205387057,E4,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.4370789050271127,0.13072507297324212,0.30635383205387057,E4,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.29442242592473333,0.250172832838817,0.044249593085916306,E4,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.47066730914194255,0.250172832838817,0.22049447630312552,E4,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.26684545138845056,0.2535052810569004,0.01334017033155016,E4,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.32620890445911926,0.2535052810569004,0.07270362340221886,E4,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.7675824715086583,0.6812293213631686,0.08635315014548972,E5,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.7675824715086583,0.6812293213631686,0.08635315014548972,E5,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.717697622221316,0.6875495477155062,0.030148074505809697,E5,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.7204856672306819,0.6875495477155062,0.03293611951517561,E5,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6559557706204129,0.525147356119864,0.13080841450054892,E5,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6409757369633854,0.525147356119864,0.11582838084352143,E5,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6775570749825439,0.516056424873055,0.16150065010948889,E5,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.6705775190067155,0.516056424873055,0.15452109413366044,E5,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.6746492400877998,0.6548251285043483,0.019824111583451542,E5,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.6768749965269095,0.6548251285043483,0.02204986802256126,E5,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.5759776833097162,0.6517862132199715,-0.07580852991025533,E5,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.5759776833097162,0.6517862132199715,-0.07580852991025533,E5,combined,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.2375665347959,0.45875595666247077,-0.22118942186657076,E6,S,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.2375665347959,0.45875595666247077,-0.22118942186657076,E6,S,0.1,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.22578800744020855,0.4574573340001798,-0.23166932655997124,E6,combined,0.05,
+AB03,target selected fusion,supervised branch,,11,roc_auc,0.22578800744020855,0.4574573340001798,-0.23166932655997124,E6,combined,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.30656643435520636,0.49049439258875527,-0.1839279582335489,E6,S,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.30282752984799777,0.49049439258875527,-0.1876668627407575,E6,S,0.1,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.29436966555092053,0.46742438290333294,-0.1730547173524124,E6,combined,0.05,
+AB03,target selected fusion,supervised branch,,22,roc_auc,0.28488238446710545,0.46742438290333294,-0.18254199843622748,E6,combined,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.30644082984347976,0.4267428483903264,-0.12030201854684663,E6,S,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.2796832797625926,0.4267428483903264,-0.14705956862773378,E6,S,0.1,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.27375107384839287,0.4297866634648291,-0.1560355896164362,E6,combined,0.05,
+AB03,target selected fusion,supervised branch,,42,roc_auc,0.27375107384839287,0.4297866634648291,-0.1560355896164362,E6,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.43313118144218665,0.7740736125472037,-0.3409424311050171,E1,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.43313118144218665,0.7740736125472037,-0.3409424311050171,E1,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.3341082707696457,0.7056444855916202,-0.37153621482197446,E1,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.3341082707696457,0.7056444855916202,-0.37153621482197446,E1,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3711192819772723,0.5580076512277973,-0.186888369250525,E1,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3711192819772723,0.5580076512277973,-0.186888369250525,E1,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3514830948945577,0.4825533501917006,-0.1310702552971429,E1,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3514830948945577,0.4825533501917006,-0.1310702552971429,E1,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.5628902048184075,0.6748424788046914,-0.11195227398628393,E1,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.5628902048184075,0.6748424788046914,-0.11195227398628393,E1,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.509113015912485,0.5843064700884627,-0.07519345417597767,E1,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.509113015912485,0.5843064700884627,-0.07519345417597767,E1,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.5533372204722452,0.1874970036329286,0.3658402168393166,E2,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.5533372204722452,0.1874970036329286,0.3658402168393166,E2,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.5480085700537304,0.2123672942317049,0.3356412758220255,E2,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.5480085700537304,0.2123672942317049,0.3356412758220255,E2,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6088963093936548,0.5585223104284154,0.05037399896523942,E2,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6088963093936548,0.5585223104284154,0.05037399896523942,E2,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.63848104103274,0.5178011431301623,0.1206798979025776,E2,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.63848104103274,0.5178011431301623,0.1206798979025776,E2,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.4528625846806022,0.4583590006057441,-0.005496415925141884,E2,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.4528625846806022,0.4583590006057441,-0.005496415925141884,E2,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.39045682431346684,0.39859467805377063,-0.008137853740303791,E2,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.39045682431346684,0.39859467805377063,-0.008137853740303791,E2,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7199234804191459,0.7059121268309883,0.014011353588157638,E3,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7199234804191459,0.7059121268309883,0.014011353588157638,E3,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.3789173220441421,0.32309168906989605,0.05582563297424603,E3,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.3789173220441421,0.32309168906989605,0.05582563297424603,E3,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6994816915276172,0.6754859614126203,0.023995730114996894,E3,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6994816915276172,0.6754859614126203,0.023995730114996894,E3,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6903410668132206,0.6737108639571255,0.016630202856095067,E3,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6903410668132206,0.6737108639571255,0.016630202856095067,E3,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.7217422355588897,0.7119428523797616,0.009799383179128096,E3,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.7217422355588897,0.7119428523797616,0.009799383179128096,E3,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.3944119363174126,0.40194395265483035,-0.007532016337417735,E3,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.3944119363174126,0.40194395265483035,-0.007532016337417735,E3,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2704325599894883,0.23030732072402882,0.04012523926545947,E4,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2704325599894883,0.23030732072402882,0.04012523926545947,E4,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2065327016843578,0.19686708737140035,0.009665614312957455,E4,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2065327016843578,0.19686708737140035,0.009665614312957455,E4,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.41186875300834974,0.34771616674509154,0.0641525862632582,E4,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.41186875300834974,0.34771616674509154,0.0641525862632582,E4,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3099540514241506,0.29211712710176685,0.017836924322383763,E4,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.3099540514241506,0.29211712710176685,0.017836924322383763,E4,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.4682251827342188,0.4612508882356201,0.00697429449859871,E4,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.4682251827342188,0.4612508882356201,0.00697429449859871,E4,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.32953279394795143,0.27999679475589545,0.04953599919205598,E4,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.32953279394795143,0.27999679475589545,0.04953599919205598,E4,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7206420918783842,0.7079982668668447,0.012643825011539489,E5,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7206420918783842,0.7079982668668447,0.012643825011539489,E5,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7104589461564307,0.7076345034902213,0.0028244426662094035,E5,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.7104589461564307,0.7076345034902213,0.0028244426662094035,E5,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.62469860387921,0.6251853025293952,-0.0004866986501852466,E5,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.62469860387921,0.6251853025293952,-0.0004866986501852466,E5,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6705775190067155,0.6696866435706181,0.0008908754360973381,E5,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.6705775190067155,0.6696866435706181,0.0008908754360973381,E5,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.6746492400877998,0.6721817120946904,0.002467527993109453,E5,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.6746492400877998,0.6721817120946904,0.002467527993109453,E5,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.5759776833097162,0.6015180684059904,-0.02554038509627421,E5,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.5759776833097162,0.6015180684059904,-0.02554038509627421,E5,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.270845930363244,0.30054590563747524,-0.02969997527423124,E6,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.270845930363244,0.30054590563747524,-0.02969997527423124,E6,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2689904440523287,0.2909052581595037,-0.021914814107174996,E6,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,11,roc_auc,0.2689904440523287,0.2909052581595037,-0.021914814107174996,E6,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.30710301476150914,0.2970635244458747,0.010039490315634447,E6,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.30710301476150914,0.2970635244458747,0.010039490315634447,E6,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.35452173346701077,0.2932883009953838,0.06123343247162699,E6,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,22,roc_auc,0.35452173346701077,0.2932883009953838,0.06123343247162699,E6,combined,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.30644082984347976,0.2895162358750258,0.01692459396845397,E6,S,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.30644082984347976,0.2895162358750258,0.01692459396845397,E6,S,0.1,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.29328516917341946,0.2787423131051415,0.014542856068277932,E6,combined,0.05,
+AB04,target gated vs equal weight,adaptive gate,,42,roc_auc,0.29328516917341946,0.2787423131051415,0.014542856068277932,E6,combined,0.1,
+AB05,source pseudo-domains,preserve,cic,11,balanced_accuracy,0.6188720575232121,0.6183056282745261,0.0005664292486859956,,,,
+AB05,source pseudo-domains,preserve,unsw_src,11,balanced_accuracy,0.730034125490484,0.7667481325807438,-0.03671400709025985,,,,
+AB05,source pseudo-domains,preserve,ton,11,balanced_accuracy,0.7242942955415611,0.74393813330731,-0.01964383776574885,,,,
+AB05,source pseudo-domains,preserve,cic,22,balanced_accuracy,0.6136025931527074,0.6567767646015168,-0.04317417144880942,,,,
+AB05,source pseudo-domains,preserve,unsw_src,22,balanced_accuracy,0.742308938010288,0.6690377589187163,0.07327117909157166,,,,
+AB05,source pseudo-domains,preserve,ton,22,balanced_accuracy,0.6552725531401419,0.6948305562397191,-0.039558003099577244,,,,
+AB05,source pseudo-domains,preserve,cic,42,balanced_accuracy,0.6390844260125027,0.6802747410342495,-0.04119031502174675,,,,
+AB05,source pseudo-domains,preserve,unsw_src,42,balanced_accuracy,0.7846372805964092,0.7010026047497991,0.08363467584661011,,,,
+AB05,source pseudo-domains,preserve,ton,42,balanced_accuracy,0.7141215344126977,0.7681381419188108,-0.054016607506113146,,,,
+AB06,source pseudo-domains,strength,cic,11,balanced_accuracy,0.6188720575232121,0.6027490527072655,0.01612300481594653,,,,
+AB06,source pseudo-domains,strength,unsw_src,11,balanced_accuracy,0.730034125490484,0.7409756237792194,-0.010941498288735474,,,,
+AB06,source pseudo-domains,strength,ton,11,balanced_accuracy,0.7242942955415611,0.7266201032488402,-0.0023258077072790817,,,,
+AB06,source pseudo-domains,strength,cic,22,balanced_accuracy,0.6136025931527074,0.6297091519793185,-0.01610655882661116,,,,
+AB06,source pseudo-domains,strength,unsw_src,22,balanced_accuracy,0.742308938010288,0.7266008870242361,0.01570805098605188,,,,
+AB06,source pseudo-domains,strength,ton,22,balanced_accuracy,0.6552725531401419,0.6558898962147427,-0.0006173430746008179,,,,
+AB06,source pseudo-domains,strength,cic,42,balanced_accuracy,0.6390844260125027,0.6317733794595373,0.007311046552965439,,,,
+AB06,source pseudo-domains,strength,unsw_src,42,balanced_accuracy,0.7846372805964092,0.7819180225324848,0.002719258063924479,,,,
+AB06,source pseudo-domains,strength,ton,42,balanced_accuracy,0.7141215344126977,0.7131894232633872,0.0009321111493104661,,,,
+AB07,source pseudo-domains,gamma,cic,11,balanced_accuracy,0.6188720575232121,0.6188720575232121,0.0,,,,
+AB07,source pseudo-domains,gamma,unsw_src,11,balanced_accuracy,0.730034125490484,0.7312839621650435,-0.001249836674559579,,,,
+AB07,source pseudo-domains,gamma,ton,11,balanced_accuracy,0.7242942955415611,0.7242942955415611,0.0,,,,
+AB07,source pseudo-domains,gamma,cic,22,balanced_accuracy,0.6136025931527074,0.6115887417687431,0.0020138513839642602,,,,
+AB07,source pseudo-domains,gamma,unsw_src,22,balanced_accuracy,0.742308938010288,0.742321539287623,-1.2601277335044792e-05,,,,
+AB07,source pseudo-domains,gamma,ton,22,balanced_accuracy,0.6552725531401419,0.6618595044178407,-0.006586951277698816,,,,
+AB07,source pseudo-domains,gamma,cic,42,balanced_accuracy,0.6390844260125027,0.6386494542856649,0.0004349717268378184,,,,
+AB07,source pseudo-domains,gamma,unsw_src,42,balanced_accuracy,0.7846372805964092,0.7846372805964092,0.0,,,,
+AB07,source pseudo-domains,gamma,ton,42,balanced_accuracy,0.7141215344126977,0.7132160660627477,0.0009054683499499783,,,,
+AB08,source pseudo-domains,protect,cic,11,balanced_accuracy,0.6188720575232121,0.6185573281904383,0.0003147293327737666,,,,
+AB08,source pseudo-domains,protect,unsw_src,11,balanced_accuracy,0.730034125490484,0.7193792002602816,0.010654925230202394,,,,
+AB08,source pseudo-domains,protect,ton,11,balanced_accuracy,0.7242942955415611,0.7242942955415611,0.0,,,,
+AB08,source pseudo-domains,protect,cic,22,balanced_accuracy,0.6136025931527074,0.6113715393360759,0.0022310538166314675,,,,
+AB08,source pseudo-domains,protect,unsw_src,22,balanced_accuracy,0.742308938010288,0.7424881896019689,-0.00017925159168097338,,,,
+AB08,source pseudo-domains,protect,ton,22,balanced_accuracy,0.6552725531401419,0.6618595044178407,-0.006586951277698816,,,,
+AB08,source pseudo-domains,protect,cic,42,balanced_accuracy,0.6390844260125027,0.6388700195135912,0.000214406498911468,,,,
+AB08,source pseudo-domains,protect,unsw_src,42,balanced_accuracy,0.7846372805964092,0.7845170304761591,0.00012025012025018711,,,,
+AB08,source pseudo-domains,protect,ton,42,balanced_accuracy,0.7141215344126977,0.7137480516862738,0.00037348272642390157,,,,
+AB09,source pseudo-domains,conditional,cic,11,balanced_accuracy,0.6188720575232121,0.6362149942604997,-0.017342936737287595,,,,
+AB09,source pseudo-domains,conditional,unsw_src,11,balanced_accuracy,0.730034125490484,0.7399135751715246,-0.009879449681040597,,,,
+AB09,source pseudo-domains,conditional,ton,11,balanced_accuracy,0.7242942955415611,0.7291023066828836,-0.004808011141322455,,,,
+AB09,source pseudo-domains,conditional,cic,22,balanced_accuracy,0.6136025931527074,0.6073379681016629,0.006264625051044526,,,,
+AB09,source pseudo-domains,conditional,unsw_src,22,balanced_accuracy,0.742308938010288,0.7257343208882104,0.01657461712207753,,,,
+AB09,source pseudo-domains,conditional,ton,22,balanced_accuracy,0.6552725531401419,0.6486408873329844,0.006631665807157461,,,,
+AB09,source pseudo-domains,conditional,cic,42,balanced_accuracy,0.6390844260125027,0.6359020898207735,0.0031823361917292514,,,,
+AB09,source pseudo-domains,conditional,unsw_src,42,balanced_accuracy,0.7846372805964092,0.7814319784837355,0.00320530211267378,,,,
+AB09,source pseudo-domains,conditional,ton,42,balanced_accuracy,0.7141215344126977,0.7142078454777762,-8.631106507850372e-05,,,,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.5335509728810987,0.5335509728810987,0.0,E1,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.5335509728810987,0.5335509728810987,0.0,E1,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.5737073883730838,0.5114706979621514,0.06223669041093238,E1,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.5737073883730838,0.5114706979621514,0.06223669041093238,E1,combined,0.1,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.8847071405460822,0.8847071405460822,0.0,E2,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.8847071405460822,0.8847071405460822,0.0,E2,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.6050870119393081,0.6050870119393081,0.0,E2,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,11,brier,0.05858746102159737,0.20939639371490784,-0.15080893269331047,E2,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.4681000420591764,0.4890319483614494,-0.02093190630227304,E3,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.4681000420591764,0.4890319483614494,-0.02093190630227304,E3,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.24710884467762598,0.24710884467762598,0.0,E3,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.48715514014619477,0.4894664747942758,-0.0023113346480810315,E3,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.635854459174054,0.44509243241613866,0.19076202675791537,E4,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.635854459174054,0.44509243241613866,0.19076202675791537,E4,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.24956941582609465,0.24956941582609465,0.0,E4,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,11,brier,0.5558785767499604,0.2642743932459915,0.29160418350396894,E4,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.2900330033044924,0.624424446595528,-0.3343914432910356,E5,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.2900330033044924,0.624424446595528,-0.3343914432910356,E5,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.1679640485929301,0.6339634942933072,-0.4659994457003771,E5,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.2331030040187341,0.6407331830967803,-0.4076301790780462,E5,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.5557459181157874,0.42596689388024517,0.12977902423554227,E6,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.5557459181157874,0.42596689388024517,0.12977902423554227,E6,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.5555244234064465,0.5555244234064465,0.0,E6,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,11,brier,0.5555244234064465,0.5555244234064465,0.0,E6,combined,0.1,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.47619382027281737,0.46532861340572035,0.010865206867097021,E1,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.47619382027281737,0.46532861340572035,0.010865206867097021,E1,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.38405480703661854,0.38405480703661854,0.0,E1,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.38405480703661854,0.38405480703661854,0.0,E1,combined,0.1,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.10351476751131239,0.2755371454994344,-0.17202237798812203,E2,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.10351476751131239,0.2755371454994344,-0.17202237798812203,E2,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.07766873526043705,0.49649525626057434,-0.4188265210001373,E2,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,22,brier,0.07766873526043705,0.49649525626057434,-0.4188265210001373,E2,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.1616626364998693,0.22854606162612254,-0.06688342512625323,E3,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.1616626364998693,0.22854606162612254,-0.06688342512625323,E3,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.22622532695498626,0.22622532695498626,0.0,E3,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.22622532695498626,0.22622532695498626,0.0,E3,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.4505797619783551,0.344331386947904,0.10624837503045109,E4,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.4505797619783551,0.344331386947904,0.10624837503045109,E4,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.42215815116015193,0.327227450050787,0.09493070110936491,E4,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,22,brier,0.42215815116015193,0.327227450050787,0.09493070110936491,E4,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.4560510201078293,0.7213946641527939,-0.2653436440449646,E5,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.4560510201078293,0.7213946641527939,-0.2653436440449646,E5,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.7449197217624804,0.7449197217624804,0.0,E5,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.6661701264025262,0.7389896185494024,-0.07281949214687622,E5,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.5343937663414984,0.5570926943263437,-0.022698927984845296,E6,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.5570926943263437,0.5570926943263437,0.0,E6,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.5214440693759791,0.5586435169889103,-0.03719944761293126,E6,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,22,brier,0.5860631177077663,0.5860631177077663,0.0,E6,combined,0.1,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.49964985484667035,0.49964985484667035,0.0,E1,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.49964985484667035,0.49964985484667035,0.0,E1,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.4455198412298999,0.4455198412298999,0.0,E1,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.3533855660990242,0.3533855660990242,0.0,E1,combined,0.1,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.869152869725612,0.869152869725612,0.0,E2,U,0.05,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.869152869725612,0.869152869725612,0.0,E2,U,0.1,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.5551324327347664,0.5551324327347664,0.0,E2,combined,0.05,
+AB10,target with fallback,EM prior adjustment,cic,42,brier,0.5551324327347664,0.5551324327347664,0.0,E2,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.19718743635550035,0.3304477865629109,-0.13326035020741056,E3,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.19718743635550035,0.3304477865629109,-0.13326035020741056,E3,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.30836925731197146,0.30836925731197146,0.0,E3,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.334249790638963,0.4334135601987553,-0.09916376955979234,E3,combined,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.8681711486267,0.6628964337447637,0.20527471488193627,E4,U,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.8681711486267,0.6628964337447637,0.20527471488193627,E4,U,0.1,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.4161976153283284,0.4161976153283284,0.0,E4,combined,0.05,
+AB10,target with fallback,EM prior adjustment,unsw_src,42,brier,0.7136176983497368,0.7136176983497368,0.0,E4,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.19835050189050696,0.5939951878399531,-0.39564468594944613,E5,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.19835050189050696,0.5939951878399531,-0.39564468594944613,E5,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.6496497133395059,0.6496497133395059,0.0,E5,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.6496497133395059,0.6496497133395059,0.0,E5,combined,0.1,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.51543602053112,0.6626274277210247,-0.14719140718990464,E6,U,0.05,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.51543602053112,0.6626274277210247,-0.14719140718990464,E6,U,0.1,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.5137960498983489,0.5137960498983489,0.0,E6,combined,0.05,
+AB10,target with fallback,EM prior adjustment,ton,42,brier,0.5137960498983489,0.5137960498983489,0.0,E6,combined,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.553823851489979,0.3289441074480287,0.22487974404195032,E1,S,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.6552676110995082,0.36672015905984295,0.2885474520396652,E1,combined,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.8834826808134385,0.9645264424040644,-0.08104376159062587,E2,S,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.7953138145285514,0.9711976750164734,-0.17588386048792193,E2,combined,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.2566404557787225,0.3583452282814654,-0.1017047725027429,E3,S,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.6423383041033702,0.389562380827364,0.25277592327600623,E3,U,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.6498626912330129,0.426378047308234,0.2234846439247789,E3,combined,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.23590626975339463,0.37585554404387805,-0.13994927429048343,E3,S,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.37816515672924833,0.5490007369375126,-0.17083558020826428,E3,U,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.3708563008043996,0.5507084048123505,-0.17985210400795093,E3,combined,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.814438169587744,0.6547326705075435,0.15970549908020049,E4,S,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.6861763864790253,0.8687898752806068,-0.18261348880158146,E4,U,0.1,
+AB11,target,three-signal fusion vs distance,,11,aurc,0.6364261479118648,0.7897250828054558,-0.15329893489359103,E4,combined,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.7205857453158226,0.4917961242955145,0.22878962102030814,E4,S,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.8274915422631757,0.9319179862601107,-0.10442644399693501,E4,U,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.8712426051342297,0.9287784891164657,-0.05753588398223597,E4,combined,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.5969864295307271,0.4422060050097792,0.15478042452094792,E5,S,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.5787964988474511,0.37257315936374547,0.20622333948370564,E5,U,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.6220888120950875,0.44569034941489355,0.17639846268019393,E5,combined,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.520031202041131,0.5106381240493091,0.009393077991821874,E5,S,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.5038887745440201,0.4773481893021114,0.02654058524190872,E5,S,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.5413573334394238,0.4407584401930328,0.10059889324639104,E5,U,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.5413573334394238,0.4407584401930328,0.10059889324639104,E5,U,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.5244281682472285,0.43285591960439934,0.09157224864282915,E5,combined,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.5244281682472285,0.43285591960439934,0.09157224864282915,E5,combined,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.590051662390797,0.52273058014079,0.06732108225000699,E6,S,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.5776194984451363,0.5616914815159821,0.015928016929154132,E6,U,0.1,
+AB11,target,three-signal fusion vs distance,,22,aurc,0.5841827930962783,0.5476648959711092,0.03651789712516906,E6,combined,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.6413024839849842,0.6058391468800696,0.03546333710491467,E6,S,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.6273505859999551,0.5642563675902937,0.06309421840966134,E6,S,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.6777512566531394,0.5803603483792231,0.09739090827391628,E6,U,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.6777512566531394,0.5803603483792231,0.09739090827391628,E6,U,0.1,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.4666365664778056,0.4284397740931067,0.03819679238469892,E6,combined,0.05,
+AB11,target,three-signal fusion vs distance,,42,aurc,0.4666365664778056,0.4284397740931067,0.03819679238469892,E6,combined,0.1,
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.13494475138121548,0.10626495540569937,0.028679795975516106,E3,S,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.10807522123893805,0.10626495540569937,0.0018102658332386778,E3,S,0.1,0.95
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.6533864541832669,0.422680412371134,0.2307060418121329,E4,S,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.422680412371134,0.422680412371134,0.0,E4,S,0.1,0.95
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.5031277926720286,0.3061779421361758,0.1969498505358528,E3,U,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.30647795318454,0.3061779421361758,0.00030001104836424597,E3,U,0.1,0.95
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.598054818744474,0.36784859691102895,0.23020622183344502,E3,combined,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.37213908450704225,0.36784859691102895,0.004290487596013304,E3,combined,0.1,0.95
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.7477876106194691,0.43556701030927836,0.3122206003101907,E4,U,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.43556701030927836,0.43556701030927836,0.0,E4,U,0.1,0.95
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.8217054263565892,0.8195876288659794,0.0021177974906098074,E4,combined,0.1,0.8
+AB12,target,inspection,unsw_src,11,accepted_fpr,0.8195876288659794,0.8195876288659794,0.0,E4,combined,0.1,0.95
+AB12,target,inspection,cic,22,accepted_fpr,0.06682710107367641,0.12452569851672991,-0.0576985974430535,E1,S,0.1,0.8
+AB12,target,inspection,cic,22,accepted_fpr,0.06682710107367641,0.12452569851672991,-0.0576985974430535,E1,S,0.1,0.95
+AB12,target,inspection,cic,22,accepted_fpr,0.1885369532428356,0.19374068554396423,-0.0052037323011286385,E2,S,0.1,0.8
+AB12,target,inspection,cic,22,accepted_fpr,0.1885369532428356,0.19374068554396423,-0.0052037323011286385,E2,S,0.1,0.95
+AB12,target,inspection,cic,22,accepted_fpr,0.14826334888543286,0.14987926871334942,-0.001615919827916562,E1,combined,0.1,0.8
+AB12,target,inspection,cic,22,accepted_fpr,0.14826334888543286,0.14987926871334942,-0.001615919827916562,E1,combined,0.1,0.95
+AB12,target,inspection,cic,22,accepted_fpr,0.2563338301043219,0.2563338301043219,0.0,E2,combined,0.1,0.8
+AB12,target,inspection,cic,22,accepted_fpr,0.2563338301043219,0.2563338301043219,0.0,E2,combined,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.30642720209867824,0.3072974333165576,-0.0008702312178793803,E5,S,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.30642720209867824,0.3072974333165576,-0.0008702312178793803,E5,S,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.5149061464850938,0.5422559503276992,-0.027349803842605436,E6,S,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.5149061464850938,0.5422559503276992,-0.027349803842605436,E6,S,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.4666327913279133,0.2795168595873176,0.1871159317405957,E5,U,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.27814235234729934,0.2795168595873176,-0.0013745072400182523,E5,U,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.5396501952793343,0.3225968797181681,0.21705331556116625,E5,combined,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.321010101010101,0.3225968797181681,-0.0015867787080670603,E5,combined,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.6027729636048527,0.6002069679199724,0.002565995684880251,E6,U,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.6027729636048527,0.6002069679199724,0.002565995684880251,E6,U,0.1,0.95
+AB12,target,inspection,ton,22,accepted_fpr,0.5833622183708839,0.5808899620558814,0.0024722563150024746,E6,combined,0.1,0.8
+AB12,target,inspection,ton,22,accepted_fpr,0.5833622183708839,0.5808899620558814,0.0024722563150024746,E6,combined,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.181358648748613,0.15266149870801032,0.028697150040602665,E3,S,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.15232473853163508,0.15266149870801032,-0.00033676017637523925,E3,S,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.43669250645994834,0.4392059553349876,-0.002513448875039237,E4,S,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.4289340101522843,0.4392059553349876,-0.010271945182703301,E4,S,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.5071263885977783,0.5006718346253229,0.0064545539724553125,E3,U,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.5071263885977783,0.5006718346253229,0.0064545539724553125,E3,U,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.5073901808785529,0.5073901808785529,0.0,E3,combined,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.5073901808785529,0.5073901808785529,0.0,E3,combined,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.44168734491315137,0.44168734491315137,0.0,E4,U,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.44168734491315137,0.44168734491315137,0.0,E4,U,0.1,0.95
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.43037974683544306,0.4218362282878412,0.00854351854760188,E4,combined,0.1,0.8
+AB12,target,inspection,unsw_src,42,accepted_fpr,0.43037974683544306,0.4218362282878412,0.00854351854760188,E4,combined,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.3803560339474229,0.3799483204134367,0.00040771353398622034,E5,S,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.3803560339474229,0.3799483204134367,0.00040771353398622034,E5,S,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.3637116818558409,0.36361757105943154,9.411079640936348e-05,E5,S,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.3637116818558409,0.36361757105943154,9.411079640936348e-05,E5,S,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.6420702920090925,0.6420702920090925,0.0,E6,S,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.6420702920090925,0.6420702920090925,0.0,E6,S,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.5805322128851541,0.5810456373491869,-0.0005134244640327967,E6,S,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.5805322128851541,0.5810456373491869,-0.0005134244640327967,E6,S,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.674567433041005,0.29416020671834625,0.3804072263226587,E5,U,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.674567433041005,0.29416020671834625,0.3804072263226587,E5,U,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.674567433041005,0.29416020671834625,0.3804072263226587,E5,U,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.674567433041005,0.29416020671834625,0.3804072263226587,E5,U,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.6394880303389429,0.2788630490956072,0.36062498124333564,E5,combined,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.6394880303389429,0.2788630490956072,0.36062498124333564,E5,combined,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.6394880303389429,0.2788630490956072,0.36062498124333564,E5,combined,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.6394880303389429,0.2788630490956072,0.36062498124333564,E5,combined,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.6132224861441014,0.541703094946669,0.07151939119743234,E6,U,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.6132224861441014,0.541703094946669,0.07151939119743234,E6,U,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.6132224861441014,0.541703094946669,0.07151939119743234,E6,U,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.6132224861441014,0.541703094946669,0.07151939119743234,E6,U,0.1,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.3251655629139073,0.2594859241126071,0.06567963880130018,E6,combined,0.05,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.3251655629139073,0.2594859241126071,0.06567963880130018,E6,combined,0.05,0.95
+AB12,target,inspection,ton,42,accepted_fpr,0.3251655629139073,0.2594859241126071,0.06567963880130018,E6,combined,0.1,0.8
+AB12,target,inspection,ton,42,accepted_fpr,0.3251655629139073,0.2594859241126071,0.06567963880130018,E6,combined,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.15823235923022094,0.15823235923022094,0.0,E3,S,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.15823235923022094,0.15823235923022094,0.0,E3,S,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.1638821908370651,0.1638821908370651,0.0,E4,S,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.1638821908370651,0.1638821908370651,0.0,E4,S,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.22024233784746972,0.22024233784746972,0.0,E3,U,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.22024233784746972,0.22024233784746972,0.0,E3,U,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.33499643620812547,0.33499643620812547,0.0,E3,combined,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.33499643620812547,0.33499643620812547,0.0,E3,combined,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.10730279021701689,0.10730279021701689,0.0,E4,U,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.10730279021701689,0.10730279021701689,0.0,E4,U,0.1,0.95
+AB12,target,inspection,unsw_src,11,automatic_recall,0.202376851532897,0.202376851532897,0.0,E4,combined,0.1,0.8
+AB12,target,inspection,unsw_src,11,automatic_recall,0.202376851532897,0.202376851532897,0.0,E4,combined,0.1,0.95
+AB12,target,inspection,cic,22,automatic_recall,0.049016446307642694,0.07497581425346662,-0.02595936794582393,E1,S,0.1,0.8
+AB12,target,inspection,cic,22,automatic_recall,0.049016446307642694,0.07497581425346662,-0.02595936794582393,E1,S,0.1,0.95
+AB12,target,inspection,cic,22,automatic_recall,0.088622120222438,0.09727248653897078,-0.008650366316532779,E2,S,0.1,0.8
+AB12,target,inspection,cic,22,automatic_recall,0.088622120222438,0.09727248653897078,-0.008650366316532779,E2,S,0.1,0.95
+AB12,target,inspection,cic,22,automatic_recall,0.08561754272815221,0.08932602386326992,-0.0037084811351177083,E1,combined,0.1,0.8
+AB12,target,inspection,cic,22,automatic_recall,0.08561754272815221,0.08932602386326992,-0.0037084811351177083,E1,combined,0.1,0.95
+AB12,target,inspection,cic,22,automatic_recall,0.08632712507723542,0.09012269397122429,-0.003795568893988868,E2,combined,0.1,0.8
+AB12,target,inspection,cic,22,automatic_recall,0.08632712507723542,0.09012269397122429,-0.003795568893988868,E2,combined,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.4585956416464891,0.45907990314769975,-0.0004842615012106699,E5,S,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.4585956416464891,0.45907990314769975,-0.0004842615012106699,E5,S,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.3158658497258949,0.3163495646565624,-0.0004837149306675115,E6,S,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.3158658497258949,0.3163495646565624,-0.0004837149306675115,E6,S,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.4430992736077482,0.4547215496368039,-0.01162227602905569,E5,U,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.4430992736077482,0.4547215496368039,-0.01162227602905569,E5,U,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.5075060532687651,0.5191283292978208,-0.011622276029055745,E5,combined,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.5075060532687651,0.5191283292978208,-0.011622276029055745,E5,combined,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.34682360528861655,0.34779103514995163,-0.0009674298613350785,E6,U,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.34682360528861655,0.34779103514995163,-0.0009674298613350785,E6,U,0.1,0.95
+AB12,target,inspection,ton,22,automatic_recall,0.3300548210254757,0.3310222508868107,-0.000967429861335023,E6,combined,0.1,0.8
+AB12,target,inspection,ton,22,automatic_recall,0.3300548210254757,0.3310222508868107,-0.000967429861335023,E6,combined,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.19698924731182796,0.19698924731182796,0.0,E3,S,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.19698924731182796,0.19698924731182796,0.0,E3,S,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.2852461843580236,0.2855911011468483,-0.00034491678882470067,E4,S,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.2852461843580236,0.2855911011468483,-0.00034491678882470067,E4,S,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.15440860215053764,0.15440860215053764,0.0,E3,U,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.15440860215053764,0.15440860215053764,0.0,E3,U,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.17204301075268819,0.17204301075268819,0.0,E3,combined,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.17204301075268819,0.17204301075268819,0.0,E3,combined,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.19168750538932483,0.19168750538932483,0.0,E4,U,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.19168750538932483,0.19168750538932483,0.0,E4,U,0.1,0.95
+AB12,target,inspection,unsw_src,42,automatic_recall,0.1980684659825817,0.1980684659825817,0.0,E4,combined,0.1,0.8
+AB12,target,inspection,unsw_src,42,automatic_recall,0.1980684659825817,0.1980684659825817,0.0,E4,combined,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.7724731182795699,0.7729032258064517,-0.00043010752688177334,E5,S,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.7724731182795699,0.7729032258064517,-0.00043010752688177334,E5,S,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.7720430107526882,0.7720430107526882,0.0,E5,S,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.7720430107526882,0.7720430107526882,0.0,E5,S,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.3392771851615985,0.3415061295971979,-0.0022289444355994004,E6,S,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.3392771851615985,0.3415061295971979,-0.0022289444355994004,E6,S,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.3352969272408852,0.33816271294379874,-0.0028657857029135148,E6,S,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.3352969272408852,0.33816271294379874,-0.0028657857029135148,E6,S,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.6744086021505377,0.6744086021505377,0.0,E5,U,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.6744086021505377,0.6744086021505377,0.0,E5,U,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.6744086021505377,0.6744086021505377,0.0,E5,U,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.6744086021505377,0.6744086021505377,0.0,E5,U,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.6498924731182796,0.6498924731182796,0.0,E5,combined,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.6498924731182796,0.6498924731182796,0.0,E5,combined,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.6498924731182796,0.6498924731182796,0.0,E5,combined,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.6498924731182796,0.6498924731182796,0.0,E5,combined,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.3050469670434644,0.3050469670434644,0.0,E6,U,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.3050469670434644,0.3050469670434644,0.0,E6,U,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.3050469670434644,0.3050469670434644,0.0,E6,U,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.3050469670434644,0.3050469670434644,0.0,E6,U,0.1,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.159369527145359,0.16223531284827256,-0.0028657857029135425,E6,combined,0.05,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.159369527145359,0.16223531284827256,-0.0028657857029135425,E6,combined,0.05,0.95
+AB12,target,inspection,ton,42,automatic_recall,0.159369527145359,0.16223531284827256,-0.0028657857029135425,E6,combined,0.1,0.8
+AB12,target,inspection,ton,42,automatic_recall,0.159369527145359,0.16223531284827256,-0.0028657857029135425,E6,combined,0.1,0.95

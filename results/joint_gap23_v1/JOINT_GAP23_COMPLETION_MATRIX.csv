@@ -1,0 +1,5 @@
+gap,status,primary_metric,ci95_lower
+Gap 2 (J12_JCRS_3Sig),not_filled,AURC=0.6248,-0.5992
+Gap 2 (J17_JCRS_Full),not_filled,AURC=0.6357,-0.7454
+Gap 3 (J15_Conformal_Pareto),not_filled,"[False, False]","[-0.021710961040919723, -0.021710961040919723]"
+Gap 3 (J16_Specialist_Verifier),not_filled,"[False, False]","[0.042503883358228634, 0.042503883358228634]"

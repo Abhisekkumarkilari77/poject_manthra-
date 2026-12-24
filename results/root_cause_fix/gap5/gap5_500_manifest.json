@@ -1,0 +1,13 @@
+{
+  "total_pairs": 9000,
+  "files": {
+    "gap5_500_pair_counts.csv": {
+      "sha256": "92da2b46a2dbb94f070bd4d1463cc120f90fa228de2882c063cd61817c86ad9a",
+      "bytes": 517
+    },
+    "gap5_500_reliability.csv": {
+      "sha256": "0419a89977c4ffd4fd65ab4e3e3ca574728e5e956818cde7f25d3959b20b4c46",
+      "bytes": 3789
+    }
+  }
+}

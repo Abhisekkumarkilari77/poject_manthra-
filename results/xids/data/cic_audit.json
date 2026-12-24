@@ -1,0 +1,29 @@
+{
+ "blank_rows": 288602,
+ "dataset": "cic",
+ "rows": 2830743,
+ "attacks": 557646,
+ "other_protocol_rows": 1696,
+ "other_protocol_attacks": 6,
+ "invalid_or_missing_rows": 121,
+ "duplicate_rows": 1044865,
+ "signatures": 1784061,
+ "rows_with_conflicting_labels": 350256,
+ "kept_rows": 2114796,
+ "kept_attacks": 342916,
+ "first": "2017-07-03 08:56:37",
+ "last": "2017-07-07 17:02:00",
+ "families": {
+  "Normal": 1771880,
+  "DoS": 197446,
+  "DDoS": 128004,
+  "BruteForce": 8989,
+  "PortScan": 5161,
+  "WebAttack": 2027,
+  "Bot": 1242,
+  "Infiltration": 36,
+  "Heartbleed": 11
+ },
+ "udp_attack_share": 1.086232760128306e-06,
+ "tcp_attack_share": 0.28715448134833604
+}

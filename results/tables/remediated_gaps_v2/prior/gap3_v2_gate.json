@@ -1,0 +1,19 @@
+{
+  "gap": 3,
+  "total_checks": 36,
+  "pass_count": 0,
+  "oracle_infeasible_count": 4,
+  "finite_sample_fail_count": 32,
+  "by_target": {
+    "0.8": {
+      "FINITE_SAMPLE_FAIL": 17,
+      "ORACLE_INFEASIBLE": 1
+    },
+    "0.95": {
+      "FINITE_SAMPLE_FAIL": 15,
+      "ORACLE_INFEASIBLE": 3
+    }
+  },
+  "mean_cp_vs_wilson_width_diff": 9.177687666778308e-06,
+  "elapsed_s": 100.87
+}

@@ -1,0 +1,29 @@
+{
+ "dataset": "unsw",
+ "rows": 2540047,
+ "attacks": 321283,
+ "other_protocol_rows": 54538,
+ "other_protocol_attacks": 39349,
+ "invalid_or_missing_rows": 0,
+ "duplicate_rows": 1224831,
+ "signatures": 1260678,
+ "rows_with_conflicting_labels": 142708,
+ "kept_rows": 1653775,
+ "kept_attacks": 65750,
+ "first": "2015-01-22 11:50:14",
+ "last": "2015-02-18 12:21:08",
+ "families": {
+  "Normal": 1588025,
+  "Exploits": 28298,
+  "Fuzzers": 18671,
+  "Reconnaissance": 7563,
+  "Generic": 4745,
+  "DoS": 3830,
+  "Shellcode": 1496,
+  "Analysis": 622,
+  "Backdoor": 357,
+  "Worms": 168
+ },
+ "udp_attack_share": 0.044403493121742806,
+ "tcp_attack_share": 0.039223855201252815
+}

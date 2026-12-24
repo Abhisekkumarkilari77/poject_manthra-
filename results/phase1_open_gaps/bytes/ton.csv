@@ -1,0 +1,9 @@
+dataset,unit,protocol,direction,column,joined_flows,flows,converted,exact_share,bounded_share,median_ratio,verdict
+ton,nprobe_cross_check,tcp,fwd,converted,604207,600545,600545,1.0,1.0,1.0,EXACT
+ton,nprobe_cross_check,tcp,fwd,raw_column,604207,600545,600545,0.0,0.0,0.0,NOT_VERIFIED
+ton,nprobe_cross_check,udp,fwd,converted,604207,1400,1400,1.0,1.0,1.0,EXACT
+ton,nprobe_cross_check,udp,fwd,raw_column,604207,1400,1400,0.0,0.0,0.5254237288135594,NOT_VERIFIED
+ton,nprobe_cross_check,tcp,bwd,converted,604207,111216,111216,1.0,1.0,1.0,EXACT
+ton,nprobe_cross_check,tcp,bwd,raw_column,604207,111216,111216,0.0,0.0,0.0,NOT_VERIFIED
+ton,nprobe_cross_check,udp,bwd,converted,604207,1680,1680,1.0,1.0,1.0,EXACT
+ton,nprobe_cross_check,udp,bwd,raw_column,604207,1680,1680,0.0,0.0,0.7741788617886178,NOT_VERIFIED

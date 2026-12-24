@@ -1,0 +1,9 @@
+gap,old_status,new_status,delta_evidence
+1,FAILED,FAILED,"0/36 registered CSV checks. Track B BA: zero-shot 0.527, target-recalibrated 0.510, target-refit 0.788. Uniform PCAP blocked."
+2,FAILED,FAILED,"Mean gain -15.98%, 95% lower bound -32.92%; V constant in 12/18 targets."
+3,FAILED,FAILED,"Coverage and FPR limits met in 28/36, of which 28 accept nearly all flows; 4 oracle-infeasible."
+4,FILLED,PARTIALLY FILLED,CSV baseline gate=filled under mild duration noise; final model untested; Track B E5 s42 recall loss 6.82 points.
+5,PARTIALLY FILLED,PARTIALLY FILLED,Correctness separation >=0.05 in 5/18 runs for the best SHAP variant.
+6,FILLED,PARTIALLY FILLED,"Mean saving 34.17% incl. screening, minimum 1.56%; below 10%: E6_s11, E6_s22, E6_s42; fidelity verified=False."
+7,FILLED,PARTIALLY FILLED,No recorded violation in 18 runs; 12 cohort hashes computed after the run; no untouched confirmation.
+8,PARTIALLY FILLED,PARTIALLY FILLED,"F6 CSV audit complete; UNSW-NB15.zip truncated and ToN-IoT PCAP missing, so uniform validation is blocked."

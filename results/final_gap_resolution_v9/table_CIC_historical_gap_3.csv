@@ -1,0 +1,7 @@
+seed,heldout_day,target_coverage,fpr_cap,oracle_feasible,coverage,inspection_rate,auto_recall,accepted_recall,accepted_fpr,scope
+11,thursday_workinghours,0.8,0.1,True,1.0,0.0,0.0502283105022831,0.0502283105022831,0.1786,CIC historical gap 3
+11,thursday_workinghours,0.95,0.15,True,1.0,0.0,0.0502283105022831,0.0502283105022831,0.1786,CIC historical gap 3
+22,friday_workinghours,0.8,0.1,True,0.8756666666666667,0.1243333333333333,0.0,0.0,0.0,CIC historical gap 3
+22,friday_workinghours,0.95,0.15,True,0.8775,0.12250000000000005,0.0,0.0,0.0,CIC historical gap 3
+42,tuesday_workinghours,0.8,0.1,True,0.9945564219508607,0.005443578049139308,0.0,0.0,0.0,CIC historical gap 3
+42,tuesday_workinghours,0.95,0.15,True,0.999166298857339,0.0008337011426610141,0.0,0.0,0.0,CIC historical gap 3

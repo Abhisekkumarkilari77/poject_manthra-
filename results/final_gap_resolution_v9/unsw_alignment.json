@@ -1,0 +1,98 @@
+{
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/11.pcap": {
+    "flows": 39012,
+    "unique_matches": 15783,
+    "candidate_labels": 15783,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 587,
+    "benign": 15196,
+    "excluded": 23229,
+    "start": 1424236369,
+    "end": 1424238077
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/12.pcap": {
+    "flows": 38434,
+    "unique_matches": 14931,
+    "candidate_labels": 14931,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 613,
+    "benign": 14318,
+    "excluded": 23503,
+    "start": 1424238077,
+    "end": 1424239667
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/10.pcap": {
+    "flows": 38076,
+    "unique_matches": 15533,
+    "candidate_labels": 15533,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 680,
+    "benign": 14853,
+    "excluded": 22543,
+    "start": 1424234774,
+    "end": 1424236369
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/13.pcap": {
+    "flows": 41206,
+    "unique_matches": 17465,
+    "candidate_labels": 17465,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 725,
+    "benign": 16740,
+    "excluded": 23741,
+    "start": 1424239667,
+    "end": 1424241354
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/16.pcap": {
+    "flows": 41969,
+    "unique_matches": 16362,
+    "candidate_labels": 16362,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 691,
+    "benign": 15671,
+    "excluded": 25607,
+    "start": 1424244396,
+    "end": 1424246006
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/15.pcap": {
+    "flows": 36522,
+    "unique_matches": 14669,
+    "candidate_labels": 14669,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 512,
+    "benign": 14157,
+    "excluded": 21853,
+    "start": 1424242847,
+    "end": 1424244396
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/1.pcap": {
+    "flows": 43492,
+    "unique_matches": 6615,
+    "candidate_labels": 6615,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 255,
+    "benign": 6360,
+    "excluded": 36877,
+    "start": 1424219007,
+    "end": 1424221589
+  },
+  "UNSW-NB15 dataset/pcap files/pcaps 17-2-2015/14.pcap": {
+    "flows": 36533,
+    "unique_matches": 14600,
+    "candidate_labels": 14600,
+    "attack_without_exact_event": 0,
+    "benign_with_exact_event": 0,
+    "attack": 642,
+    "benign": 13958,
+    "excluded": 21933,
+    "start": 1424241354,
+    "end": 1424242847
+  }
+}

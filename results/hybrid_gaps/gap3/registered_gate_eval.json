@@ -1,0 +1,26 @@
+{
+  "P_I2_Pareto": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      0.0,
+      0.0
+    ]
+  },
+  "P_Strict_Hybrid_3B_3A": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      0.011777678731983689,
+      0.011777678731983689
+    ]
+  }
+}

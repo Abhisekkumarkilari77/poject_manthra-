@@ -1,0 +1,11 @@
+{
+  "gap": 6,
+  "status": "filled",
+  "fidelity_verified": true,
+  "passing_runs": 18,
+  "minimum_shap_saving": 0.15853919628694735,
+  "minimum_total_saving": 0.15818931827752558,
+  "mean_total_saving": 0.607676940192705,
+  "runs_where_trigger_itself_saves_10pct": 16,
+  "runs_where_reuse_alone_saves_10pct": 17
+}

@@ -1,0 +1,19 @@
+{
+ "experiment": "E6",
+ "seed": 22,
+ "rows": {
+  "source_train": 133551,
+  "source_selection": 16525,
+  "source_calibration": 16642,
+  "target": 82332
+ },
+ "row_order_sha256": "bf1f30f67c81497bf61517bd0a50f85b1b2eae36af08788c069b104d49476d54",
+ "selected": "static_brier",
+ "best_single_on_source": "U",
+ "weights_brier": [
+  1.0,
+  1.8214596497756474e-17,
+  7.941649747817067e-17
+ ],
+ "v_error_auroc_source": 0.5772632889895517
+}

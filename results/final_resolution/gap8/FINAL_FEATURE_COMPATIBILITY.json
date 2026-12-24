@@ -1,0 +1,18 @@
+{
+  "archives_present": {
+    "cic": true,
+    "unsw": true,
+    "ton": true
+  },
+  "all_3_datasets_present": true,
+  "f6_features": [
+    "flow_duration_s",
+    "fwd_packets",
+    "bwd_packets",
+    "fwd_bytes",
+    "bwd_bytes",
+    "protocol"
+  ],
+  "n_features": 6,
+  "status": "passed"
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "cic_passes": 2,
+    "checks": 6,
+    "uniform_E1_E6": "blocked",
+    "csv_pass": 0,
+    "csv_checks": 36
+  },
+  {
+    "csv": {
+      "gap": 2,
+      "status": "not_filled",
+      "improvement_fraction": -0.14121528055950586,
+      "paired_improvement_ci95_lower": -0.2685904886042076,
+      "direction_improvements": {
+        "E1": -0.018894625663321136,
+        "E2": -0.0943422647061568,
+        "E3": -0.3362201492591827,
+        "E4": -0.000815262595799449,
+        "E5": -0.3919805682636653,
+        "E6": -0.0050388128689099415
+      },
+      "control_aurc": 0.5508373028443843,
+      "fusion_aurc": 0.5998394126232196,
+      "risk_collapse": false,
+      "sign_flip_tests_zero_and_ten_percent": [
+        1.0,
+        1.0
+      ],
+      "holm": [
+        1,
+        1
+      ]
+    },
+    "cic_gain": 0.02783237117966819,
+    "cic_against_each_day_best": [
+      -0.1536102663512311,
+      -0.09528307683126647,
+      -0.019547885549153987
+    ]
+  },
+  {
+    "csv": {
+      "gap": 3,
+      "status": "not_filled",
+      "coverage_gates_passed": [
+        false,
+        false
+      ],
+      "accepted_recall_gain_ci95_lower": [
+        -0.2837446834683506,
+        -0.11899808467673129
+      ]
+    },
+    "infeasible": 4,
+    "checks": 36,
+    "cic_zero_auto_recall_rows": 4
+  },
+  {
+    "csv": {
+      "gap": 4,
+      "status": "filled",
+      "max_balanced_loss": 0.021505376344086058,
+      "max_recall_loss": 0.04301075268817206,
+      "max_fpr_increase": 0.04545454545454547
+    },
+    "track_b_separate": [
+      {
+        "experiment": "E5",
+        "seed": 42,
+        "bal_acc_clean": 0.6926666666666668,
+        "bal_acc_noisy": 0.6540416666666666,
+        "bal_acc_loss": 0.03862500000000013,
+        "recall_loss": 0.06816666666666671,
+        "fpr_increase": 0.009083333333333332
+      }
+    ]
+  },
+  {
+    "csv": {
+      "gap": 5,
+      "status": "not_filled",
+      "condition_counts": {
+        "clean_source": 500,
+        "cross_benchmark": 500,
+        "small_noise": 500,
+        "valid_adversarial": 200
+      },
+      "condition_ok": false,
+      "additivity_ok": false,
+      "randomisation_ok": false,
+      "correct_incorrect_reported": false
+    },
+    "original_signed_pass": 5,
+    "original_runs": 18,
+    "separate_500_cohort": {
+      "pairs": 9000,
+      "passed": 9,
+      "missing_separation": 5,
+      "max_rmse": 5.1764455907905725e-14,
+      "max_randomisation": 0.31241375204815075
+    }
+  },
+  {
+    "track_b_percent": 56.103689921330165,
+    "max_timing_discrepancy": 0.0,
+    "cic_reported_mean_percent": 73.35754965340351,
+    "fidelity": "unverified for new candidates"
+  },
+  {
+    "csv_failed_flags": 0,
+    "distinct_historical_target_hashes": 2,
+    "untouched_confirmatory": false
+  }
+]

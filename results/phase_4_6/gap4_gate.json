@@ -1,0 +1,17 @@
+{
+  "gap": 4,
+  "status": "not_filled",
+  "checks": 54,
+  "passing_checks": 43,
+  "passing_by_condition": {
+    "small_noise": 18,
+    "packet_noise": 9,
+    "combined_noise": 16
+  },
+  "maximum_upper_bound": {
+    "balanced_loss": 0.08896806066129202,
+    "recall_loss": 0.0962479608482871,
+    "fpr_gain": 0.13010204081632654
+  },
+  "runs_with_useful_clean_recall": 1
+}

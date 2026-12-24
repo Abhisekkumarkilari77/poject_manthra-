@@ -1,0 +1,49 @@
+{
+  "historical": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.2610157571349646,
+    "paired_improvement_ci95_lower": -0.48106514419768737,
+    "direction_improvements": {
+      "E1": -0.02765155481505337,
+      "E2": -0.0664413760241829,
+      "E3": -0.6973706779743133,
+      "E4": -0.0080036575481068,
+      "E5": -0.5883871253658467,
+      "E6": -0.1782401510822843
+    },
+    "control_aurc": 0.5419569142003543,
+    "fusion_aurc": 0.6117057531895843,
+    "risk_collapse": false
+  },
+  "ranking": {
+    "gap": 2,
+    "status": "not_filled",
+    "improvement_fraction": -0.23245052169891542,
+    "paired_improvement_ci95_lower": -0.45014037963545583,
+    "direction_improvements": {
+      "E1": 0.0016171042713338062,
+      "E2": -0.08072483651529068,
+      "E3": -0.6566035488079861,
+      "E4": -0.008685054268063588,
+      "E5": -0.6385507799391459,
+      "E6": -0.011756014934339717
+    },
+    "control_aurc": 0.5419569142003543,
+    "fusion_aurc": 0.5981347240612864,
+    "risk_collapse": false
+  },
+  "selective": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      -0.014306542920892515,
+      -0.014306542920892515
+    ]
+  },
+  "actual_joint_pass": 20
+}

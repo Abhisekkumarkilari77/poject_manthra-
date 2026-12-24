@@ -1,0 +1,22 @@
+# Gap 1 retry with matched byte units. ZERO-SHOT: no target label or target statistic is used in fitting.
+# Written on 24 December 2026, before any model below was trained. One design, one run.
+#
+# Disclosure: these targets were scored in earlier attempts, so this is retrospective, not blind.
+# Known beforehand: the same pipeline without bytes passed 0/36, and a one-seed V11 screening
+# (mixed byte units) had target AUC 0.80 on E1, 0.83 on E6 and 0.40-0.50 on E2, E4 and E5.
+name: matched_ip_bytes
+control: results/proposed_gaps/gap1_csv   # same rows, splits, classifiers and choice rule, no bytes
+seeds: [11, 22, 42]
+features:
+  # Confirmed byte error for TCP is 0-6 bytes per packet (Ethernet padding), so means are floored here.
+  minimum_packet_size: 46
+  added: [log_fwd_mean_size, log_bwd_mean_size, log_total_bytes, fwd_byte_share]
+  unknown_bytes: missing                  # never filled with a guess
+models: [HGB, ET, ProtocolExperts, GroupDRO]
+selection: highest source-validation recall at the source FPR cap, then lower FPR, then AUC
+source_fpr_caps: [0.05, 0.10]
+gate:                                     # registered rule, unchanged
+  balanced_accuracy: 0.65
+  attack_recall: 0.65
+  fpr: 0.20
+  required_passes: 36

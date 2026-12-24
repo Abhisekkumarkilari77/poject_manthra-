@@ -1,0 +1,44 @@
+{
+  "scope": "CIC-IDS2017 5-day capture-disjoint uniform validation (E1-E6 cross-dataset PCAPs blocked: UNSW-NB15.zip truncated, ToN-IoT PCAPs missing)",
+  "elapsed_s": 290.69,
+  "gap1": {
+    "passes": 2,
+    "total": 6,
+    "mean_bal_acc": 0.650694164847721,
+    "mean_recall": 0.4100105519176642,
+    "mean_fpr": 0.10862222222222222
+  },
+  "gap2": {
+    "aurc_u": 0.32642361895017385,
+    "aurc_d": 0.08618568274871109,
+    "aurc_vpca": 0.0943951970024335,
+    "aurc_fusion": 0.08378693083607584
+  },
+  "gap3": {
+    "coverage": {
+      "0.8": 0.9567410295391757,
+      "0.95": 0.9588887662857797
+    },
+    "accepted_fpr": {
+      "0.8": 0.059533333333333334,
+      "0.95": 0.059533333333333334
+    },
+    "auto_recall": {
+      "0.8": 0.0167427701674277,
+      "0.95": 0.0167427701674277
+    }
+  },
+  "gap4": {
+    "bal_acc_loss": 0.0,
+    "recall_loss": 0.0,
+    "fpr_inc": 6.666666666665932e-05
+  },
+  "gap5": {
+    "max_rmse": 2.544353660944558e-16,
+    "min_sep": -0.04036994738577179,
+    "sep_passes_005": 0
+  },
+  "gap6": {
+    "mean_saving_pct": 73.35754965340351
+  }
+}

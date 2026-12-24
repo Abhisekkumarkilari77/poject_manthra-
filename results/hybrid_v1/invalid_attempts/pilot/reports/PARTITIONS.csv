@@ -1,0 +1,5 @@
+role,seed,source,part,rows,groups
+cic,11,True,0,12000,2
+cic,11,True,1,12000,1
+cic,11,True,2,12000,1
+cic,11,True,3,12000,1

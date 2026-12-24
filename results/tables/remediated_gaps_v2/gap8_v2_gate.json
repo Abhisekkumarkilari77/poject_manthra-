@@ -1,0 +1,15 @@
+{
+  "gap": 8,
+  "status": "BLOCKED_EXTERNAL_DATA",
+  "native_csv_schema_parity_counts": {
+    "MISSING_EXPORTER_GAP": 24,
+    "DERIVED_APPROX": 13,
+    "EXACT_MATCH": 4,
+    "CONVERTIBLE": 2
+  },
+  "track_b_netflow_v3_intact": true,
+  "blocking_reasons": [
+    "UNSW-NB15.zip truncated",
+    "TON-IOT.zip truncated / ToN-IoT PCAP missing"
+  ]
+}

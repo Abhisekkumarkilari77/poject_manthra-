@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "model_hash": "a9a630ebec17ab55fd3b94873e6003104112a1cef4a1c69baa007b0dab5a10b7",
+    "feature_mapping_hash": "c6645ae239958e500e0bfdfc0c07373ed91886f07fbebbaf9f880876b18db5cd",
+    "run_id": "5b57a5bf-aa79-4452-a3da-1d88d7125313",
+    "data_mode": "real",
+    "source_cohort_sha256": "b56aef68d68bc6a11343a6ee6f522035797142ee95ab9cfa99552b743f49ed67",
+    "target_cohort_sha256": "904be169d25c4bd40000768bbfbed3efa309e7a3bfbeb7b83aeab8c9c520b929",
+    "experiment": "E1",
+    "seed": 11,
+    "leakage_audit_sha256": "22559f3b11cc8bcc7e4927eb1eeadf046b51fd33b29288b6cfd7b80842972f1b",
+    "leakage_passed": true,
+    "source_groups_disjoint": true
+  },
+  "signature": [
+    "01e5cb4d097de566a71d0573298bc306620430d2d0775be45a4ff7644f164eac",
+    "98d7fb0c9194f557248dc2d4da4ed820858cd29ae70e51dfd836167019ee50c8",
+    "a9a630ebec17ab55fd3b94873e6003104112a1cef4a1c69baa007b0dab5a10b7",
+    "22559f3b11cc8bcc7e4927eb1eeadf046b51fd33b29288b6cfd7b80842972f1b"
+  ],
+  "digest": "8d2e09638f29ba4ebe4216dd18426685853debf57af7d74b71fd501293c090f7",
+  "shap": {
+    "additivity_mean_error": -4.3771729676175126e-14,
+    "additivity_max_error": 1.0830225605218402e-13,
+    "additivity_rmse": 5.1276235870409666e-14,
+    "mean_separation": 0.14250957729617136,
+    "n_correct": 289,
+    "n_incorrect": 211,
+    "unique_rows": 500,
+    "balanced_separation": 0.18307393190370347
+  }
+}

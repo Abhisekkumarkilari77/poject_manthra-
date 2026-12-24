@@ -1,0 +1,62 @@
+{
+  "disk_free_gb": 20.55,
+  "disk_total_gb": 117.19,
+  "archives": {
+    "CIC-IDS2017.zip": {
+      "exists": true,
+      "bytes": 235102953,
+      "zip_eocd_ok": true,
+      "members": 9,
+      "status": "INTACT"
+    },
+    "GeneratedLabelledFlows.zip": {
+      "exists": true,
+      "bytes": 283876488,
+      "zip_eocd_ok": true,
+      "members": 9,
+      "status": "INTACT"
+    },
+    "UNSW-NB15.zip": {
+      "exists": true,
+      "bytes": 20615186474,
+      "zip_eocd_ok": false,
+      "error": "File is not a zip file",
+      "status": "TRUNCATED_OR_CORRUPT"
+    },
+    "TON-IOT.zip": {
+      "exists": true,
+      "bytes": 12235189771,
+      "zip_eocd_ok": false,
+      "error": "File is not a zip file",
+      "status": "TRUNCATED_OR_CORRUPT"
+    },
+    "ToN-IoT-Processed-Network.zip": {
+      "exists": true,
+      "bytes": 3372481236,
+      "zip_eocd_ok": true,
+      "members": 23,
+      "status": "INTACT"
+    },
+    "NF-UNSW-NB15-v3.zip": {
+      "exists": true,
+      "bytes": 110825147,
+      "zip_eocd_ok": true,
+      "members": 7,
+      "status": "INTACT"
+    },
+    "NF-ToN-IoT-v3.zip": {
+      "exists": true,
+      "bytes": 417476635,
+      "zip_eocd_ok": true,
+      "members": 7,
+      "status": "INTACT"
+    },
+    "NF-CSE-CIC-IDS2018-v3.zip": {
+      "exists": true,
+      "bytes": 780113687,
+      "zip_eocd_ok": true,
+      "members": 7,
+      "status": "INTACT"
+    }
+  }
+}

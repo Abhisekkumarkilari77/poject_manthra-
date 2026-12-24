@@ -1,0 +1,11 @@
+{
+  "parameters": {
+    "n_estimators": 200,
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  },
+  "calibration": "isotonic",
+  "code": "9fc7e41dc87dbe1eef43596ad66320d5f2a8e48dc923f3d203bbc5793b174d74",
+  "configuration": "2818c15a07b00fb20b1c734ba42557934e98285413f27458878a70de29616e15"
+}

@@ -1,0 +1,11 @@
+{
+  "gap": 1,
+  "protocol": "zero-shot, source only",
+  "passes": 0,
+  "required": 36,
+  "control_passes": 0,
+  "status": "not_filled",
+  "checks_with_a_passing_threshold": 0,
+  "labels_opened_after_lock": true,
+  "blind": false
+}

@@ -1,0 +1,16 @@
+phase,name,status,evidence,limitation
+1,Repository assessment,complete,PROJECT_REFACTORING_PLAN.md,Restore point covers tracked files only
+2,Two-dataset integration,complete,src/xids/data.py; results/xids/data,CIC label errors remain
+3,Common features,complete,COMMON_FEATURE_CONTRACT.json; src/xids/features.py,Extraction from packets blocked: captures missing
+4,Baselines,complete,src/xids/models.py; results/xids/models,Two settings tried per algorithm
+5,Cross-dataset evaluation,complete,results/xids/evaluation_*.csv,CIC to UNSW fails
+6,Generalization model,"complete, goal not reached",results/xids/gains_*.csv,No consistent gain over logistic regression
+7,Black-box robustness,complete,results/xids/adversarial_*.csv,"Flow records only, random search"
+8,Concept drift,complete,results/xids/drift_*.csv,UNSW shows little drift
+9,Explanations,complete,results/xids/explanation_*.csv,200 flows per run
+10,Joint optimization,"complete, partly effective",results/xids/ablation_*.csv,Costs clean macro-F1
+11,Backend and API,complete,src/xids/api.py,No login; local use only
+12,Dashboard,complete,src/xids/dashboard.html,
+13,Full evaluation,complete,RESEARCH_RESULTS.csv; results/xids/summary,Three seeds
+14,Testing,complete,TEST_RESULTS.json; tests/xids,Seven older archived tests still fail; no automated browser test
+15,Documentation and paper,draft,FINAL_SCIENTIFIC_REPORT.md; docs/PAPER_DRAFT_TWO_DATASETS.md,"Venue, authors, template and some references are open"

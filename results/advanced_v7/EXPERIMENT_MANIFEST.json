@@ -1,0 +1,9 @@
+{
+  "protocol_S_runs": 36,
+  "protocol_U_runs": 36,
+  "protocol_S_passes": 0,
+  "protocol_U_passes": 0,
+  "feature_contract": "F_COMMON_V3C (14 numerical + 4 protocol one-hot)",
+  "seeds": [11, 22, 42],
+  "fpr_caps": [0.05, 0.10]
+}

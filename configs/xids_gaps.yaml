@@ -1,0 +1,35 @@
+# Gaps G2, G3, G4, G6 and G7 on the two-dataset study. Methods and pass marks written on 24 December 2026,
+# before any of these experiments was run. The detectors are the locked ones of configs/xids.yaml.
+# Disclosure: transfer results of those detectors on the same test flows were already known.
+detectors: [chosen_proposed, chosen_baseline]
+risk:                            # G2
+  signals: [uncertainty, novelty, disagreement]
+  neighbours: 5
+  reference_rows: 5000
+  fusion: non-negative logistic weights learned on source attack families that the fold models never saw
+  bootstrap: 200
+  pass: fused AURC lower than the single signal chosen on source, with the 95% interval below zero, in at least 9 of 12 runs of each detector
+abstention:                      # G3
+  policy_rows: 20000             # fresh source flows, not used for training, calibration or thresholds
+  maximum_miss_rate: 0.10        # among accepted attacks
+  maximum_false_alarm_rate: 0.05 # among accepted normal flows
+  minimum_coverage: 0.5
+  confidence: 0.95               # one-sided Clopper-Pearson bound on source flows
+  novelty_quantile: 0.95
+  maximum_novel_share: 0.10      # twice the share expected without shift; judged on unlabelled target flows
+  pass: no accepted run breaks a limit, and at least 5 of 6 within-dataset runs of each detector are accepted
+measurement:                     # G4: errors of the sensor, not of an attacker
+  timing_error: 0.05
+  packet_loss: [0.01, 0.05]
+  maximum_changed_decisions: 0.02
+  maximum_macro_f1_drop: 0.01
+  pass: both limits met in all 6 within-dataset runs, separately for each model and condition
+cost:                            # G6
+  flows: 2000
+  repeats: 3
+  trigger_quantile: 0.8          # explain alerts and flows above this source risk quantile
+  minimum_time_saved: 0.5
+  minimum_errors_explained: 0.8
+  pass: both limits met in all 12 runs, separately for each detector; risk scoring time is included
+provenance:                      # G7
+  pass: no shared flow group, all hashes match, and all saved scores can be recomputed from saved predictions

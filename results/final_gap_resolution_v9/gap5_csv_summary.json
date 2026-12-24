@@ -1,0 +1,9 @@
+{
+  "gap": 5,
+  "status": "partially_filled",
+  "runs": 18,
+  "min_pairs": 500,
+  "max_additivity_rmse": 5.1764455907905725e-14,
+  "max_randomisation_cosine": 0.31241375204815075,
+  "cal_signed_sep_passes_005": 5
+}

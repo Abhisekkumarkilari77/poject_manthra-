@@ -1,0 +1,38 @@
+{
+  "J14_Exact_Pareto": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      -2.407141223525724e-06,
+      -2.407141223525724e-06
+    ]
+  },
+  "J15_Conformal_Pareto": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      -0.021710961040919723,
+      -0.021710961040919723
+    ]
+  },
+  "J16_Specialist_Verifier": {
+    "gap": 3,
+    "status": "not_filled",
+    "coverage_gates_passed": [
+      false,
+      false
+    ],
+    "accepted_recall_gain_ci95_lower": [
+      0.042503883358228634,
+      0.042503883358228634
+    ]
+  }
+}

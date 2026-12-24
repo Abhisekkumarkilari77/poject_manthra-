@@ -1,0 +1,11 @@
+# G3 safety margin and G6 faster risk scoring. Written 2026-12-24, before either experiment ran.
+# Pass marks are unchanged, from configs/xids_gaps.yaml (locked). These are method changes only.
+abstention_margin:                  # G3: aim lower internally so the real 10% limit holds with more room to spare
+  safety_target_miss_rate: 0.07     # fit_policy's internal target, in place of the official 0.10 limit
+  test_flows: 40000                 # fresh within-dataset flows, never used by any seed's train/validation/test/policy
+  pass: every accepted run still meets the official 10% miss and 5% false-alarm limits, and at least 5 of 6
+        within-dataset runs of each detector are accepted
+fast_risk:                          # G6: a one-signal risk score (uncertainty only) to decide what to explain
+  method: percentile of the detector's own margin against ordinary source flows; drops the nearest-neighbour
+          novelty lookup and the baseline-committee disagreement signal used by the full fused score
+  pass: both G6 limits (configs/xids_gaps.yaml) met in more of the 24 runs than the original fused-risk trigger

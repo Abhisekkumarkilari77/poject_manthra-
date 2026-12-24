@@ -1,0 +1,26 @@
+{
+  "gap": 1,
+  "uniform_pcap_status": "BLOCKED_EXTERNAL_DATA",
+  "csv_harmonized_scope_tiers": {
+    "Tier1_ZeroShot": {
+      "balanced_accuracy": 0.5268,
+      "attack_recall": 0.4371,
+      "fpr": 0.3836,
+      "gate_pass": 0.0
+    },
+    "Tier2_RecalibrationOnly": {
+      "balanced_accuracy": 0.5098,
+      "attack_recall": 0.0811,
+      "fpr": 0.0615,
+      "gate_pass": 0.0
+    },
+    "Tier3_FullTargetRefit": {
+      "balanced_accuracy": 0.7878,
+      "attack_recall": 0.729,
+      "fpr": 0.1534,
+      "gate_pass": 0.6667
+    }
+  },
+  "historical_p_holm": 0.03125,
+  "elapsed_s": 135.65
+}

@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "run_id": "E4_s22",
+    "data_mode": "real",
+    "model_hash": "e2d30c38d3010c499d32590e8adc19a8395c0f1990b0edc2453b2ed73ccc7608",
+    "feature_mapping_hash": "0d18cae2509dbf311a19574c4e777be91c9ca619c0bfabbe3d46cc61ca5ccb63",
+    "experiment": "E4",
+    "seed": 22,
+    "leakage_audit_sha256": "72437001ffef0f3dd0fabe710b49eb75a08c5ffc8c14941f256e55daacf69feb",
+    "leakage_passed": true,
+    "source_groups_disjoint": true
+  },
+  "signature": [
+    "01e5cb4d097de566a71d0573298bc306620430d2d0775be45a4ff7644f164eac",
+    "5ee1dbd317dd047d68723dec057bfddeb3d8f707bcd7e377e3ab1768581df3d2",
+    "e2d30c38d3010c499d32590e8adc19a8395c0f1990b0edc2453b2ed73ccc7608",
+    "72437001ffef0f3dd0fabe710b49eb75a08c5ffc8c14941f256e55daacf69feb"
+  ],
+  "digest": "43b30cbd1957b2e372f62d6c05140f945d227507344c14f21a226893dbbe3d4e",
+  "shap": {
+    "additivity_mean_error": 4.8802354992989566e-14,
+    "additivity_max_error": 9.39803790345195e-14,
+    "additivity_rmse": 5.5687256205663847e-14,
+    "mean_separation": -0.1279810974329973,
+    "n_correct": 247,
+    "n_incorrect": 253,
+    "unique_rows": 500,
+    "balanced_separation": -0.17922619996403272
+  }
+}

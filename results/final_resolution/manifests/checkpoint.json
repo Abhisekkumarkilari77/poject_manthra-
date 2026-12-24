@@ -1,0 +1,50 @@
+{
+  "gap8": {
+    "gap": 8,
+    "name": "Feature semantic compatibility",
+    "status": "passed",
+    "metric": "datasets=3/3, F6=6 features"
+  },
+  "gap1": {
+    "gap": 1,
+    "name": "Cross-benchmark generalisation",
+    "status": "not_supported",
+    "metric": "gate_passes=0/36"
+  },
+  "gap2": {
+    "gap": 2,
+    "name": "Three-signal risk fusion",
+    "status": "not_supported",
+    "metric": "A12_aurc=0.5945, D_only=0.5833, gain=-1.92%, collapsed=0"
+  },
+  "gap3": {
+    "gap": 3,
+    "name": "Selective prediction",
+    "status": "not_supported",
+    "metric": "P6_95_mean_fpr=0.0941, max_auto_recall_loss=0.0434"
+  },
+  "gap4": {
+    "gap": 4,
+    "name": "Robustness (mild noise)",
+    "status": "passed",
+    "metric": "bal_ci=0.0215, rec_ci=0.0430, fpr_ci=0.0455"
+  },
+  "gap5": {
+    "gap": 5,
+    "name": "SHAP explanation stability",
+    "status": "not_supported",
+    "metric": "path_dep_max_rmse=6.83e-14, min_pairs=200/500"
+  },
+  "gap6": {
+    "gap": 6,
+    "name": "Risk-triggered XAI cost",
+    "status": "passed",
+    "metric": "shap_saving=82.18%, fid_diff=0.0000, p_holm=1.144e-05"
+  },
+  "gap7": {
+    "gap": 7,
+    "name": "Data leakage prevention",
+    "status": "passed",
+    "metric": "audits=27/27, violations=0"
+  }
+}

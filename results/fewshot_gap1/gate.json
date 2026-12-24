@@ -1,0 +1,7 @@
+{
+  "study": "few_shot_target_adaptation",
+  "uses_target_labels": true,
+  "changes_zero_shot_gap1": false,
+  "zero_shot_gap1_status": "FAILED (0/36)",
+  "all_36_pass": []
+}

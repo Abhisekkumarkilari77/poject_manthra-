@@ -1,0 +1,212 @@
+[
+  {
+    "experiment": "E1",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E1",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E1",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E2",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E2",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E2",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 11,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 22,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 42,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E3",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 11,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 22,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 42,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E4",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 11,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 22,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 42,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E5",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 11,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 11,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 22,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 22,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 42,
+    "target_coverage": 0.8,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  },
+  {
+    "experiment": "E6",
+    "seed": 42,
+    "target_coverage": 0.95,
+    "policy": "Strict_Hybrid_3B_3A",
+    "reason": "zero_recall_loss_and_coverage_infeasible"
+  }
+]

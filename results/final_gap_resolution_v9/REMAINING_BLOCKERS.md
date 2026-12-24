@@ -1,0 +1,7 @@
+## Remaining blockers
+
+The [UNSW-NB15 source page](https://research.unsw.edu.au/projects/unsw-nb15-dataset) identifies the PCAP collection and event files. The local archive ends inside 17.pcap, 19,134,708 payload bytes short. The eight verified captures can be retained. Individual original missing captures with verified provenance would suffice. A full replacement is optional. The roughly 100 GB collection exceeds available space.
+
+The [ToN-IoT source page](https://research.unsw.edu.au/projects/toniot-datasets) describes raw network PCAPs and SecurityEvents_GroundTruth_datasets. The local TON-IOT.zip ends inside a Linux process log. Its verified prefix includes no PCAP. The processed network ZIP passes CRC checks and contains CSV files. Both university URLs redirected to a page returning HTTP 503 during local retrieval. No verified alternative supplied individual captures within the authorized download limits. No large files were downloaded.
+
+A complete three-family extraction, verified time alignment, independent cohorts and full E1–E6 regressions remain outstanding. This execution covers a subset of the proposed architectures. It does not implement the full requested JCRS-V2 suite, all adaptation methods, complete specialist verification, or deployment caching. The inventory records files and selected hashes. It is not a manual review or independent reconstruction of every historical checkpoint and notebook.
