@@ -86,7 +86,7 @@ exactly, with zero real content difference (`git diff` showed nothing).
 
 ### Tests
 - **355 tests collected** repo-wide — zero import/collection errors.
-- `tests/xids/` (the active system, gaps, adaptation, G3/G6 fixes): **51 / 51 passed**.
+- `tests/xids/` (the active system, gaps, adaptation, G3/G6 fixes): **53 / 53 passed**.
 - Rest of the repo: **292 passed, 12 skipped, 0 failed**.
 - API endpoint tests specifically: **15 / 15 passed**.
 
@@ -118,17 +118,17 @@ server restart).
 
 | Gap | Status | Summary |
 |---|---|---|
-| G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks across datasets. With 100 labels, adaptation helps (macro-F1 0.783–0.836) but doesn't meet the strict pass mark. |
-| G2 | Not filled | Risk fusion reliability. Fused score clearly better in 9/24 runs, clearly worse in 15/24. |
+| G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks across datasets. Five few-label variants (v2 to v6) all fail the locked pass mark; the target-only model beats the adapted one on UNSW to CIC. |
+| G2 | **Filled** | Risk fusion reliability, limited to CIC and UNSW. Fused score is clearly better than novelty alone in 12/12 runs (tree) and 11/12 (network), against a 9/12 pass mark. Novelty was the second single-signal test after uncertainty alone failed, so this partly reflects choosing among signals. The locked fused-vs-best-source-signal test still fails. |
 | G3 | **Filled** | Selective prediction. With a stricter internal target (7% instead of 10%), all accepted within-dataset runs now stay within limits. |
 | G4 | Filled | Measurement robustness. All within-dataset models stay within limits under timing/packet-loss error. |
-| G5 | Partly filled | SHAP reliability. Passes additivity/deletion/random-label checks; explanation strength doesn't reveal wrong decisions. |
-| G6 | Partly filled | Computational efficiency. A one-signal risk score now passes 15/24 runs (up from 3/24), all 12 within-dataset runs pass; cross-dataset still mostly fails. |
+| G5 | Partly filled | SHAP reliability. Explanation similarity after strong changes is 0.70 for the baseline on UNSW (limit 0.80). The wrong-decision flag limit cannot be checked: per-decision flags are not saved. |
+| G6 | Partly filled | Computational efficiency. Locked limits need all 12 runs per detector. Within-dataset runs pass. Cross-dataset fails under three trigger rules: OR (5 and 8 of 12 runs), source-only AND (1 and 4), and 95th-percentile OR (5 and 6). |
 | G7 | Filled | Data leakage prevention. No shared flow groups, all hashes match, 192/192 scores recomputed. |
-| G8 | Partly filled | Feature compatibility. Units/definitions match, but 8 of 13 features point opposite directions across datasets. |
-| G9 | Partly filled | Black-box adversarial robustness. Full network keeps 79.3% catch rate on CIC, 26.1% on UNSW after strong attacks. |
-| G10 | Partly filled | Concept drift resilience. Retraining raises CIC macro-F1 from 0.856 to 0.941 on later days; UNSW shows little drift. |
-| G11 | Partly filled | Robust optimization. Joint loss improves robustness/stability but costs 0.7–1.9 macro-F1 points. |
+| G8 | **Filled** | Feature compatibility, limited to CIC and UNSW. With one feature (log_duration), zero-shot macro-F1 is higher than with all features in all 6 runs. This is the second feature set tried after a five-feature set failed on CIC to UNSW. |
+| G9 | Partly filled | Black-box adversarial robustness. Network keeps 82% of attacks on CIC after the strongest attack, but 41% on UNSW (limit 70% on both). |
+| G10 | **Filled** (post-hoc pass mark) | Concept drift resilience. Retraining raises CIC macro-F1 from 0.856 to 0.941 on later days; UNSW shows little drift. The pass mark was written after these results and is labelled as post-hoc. |
+| G11 | Partly filled | Robust optimization. Joint loss gains 2.1 (CIC to UNSW) and 3.6 (UNSW to CIC) macro-F1 points cross-dataset, but loses 1.9 points within UNSW (limit 1.0). Judged from existing outputs; not retrained. |
 
 ---
 
