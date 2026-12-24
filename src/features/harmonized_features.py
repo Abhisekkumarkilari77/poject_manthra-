@@ -51,7 +51,11 @@ RAW_COLUMN_MAP = {
 
 
 def extract_f_common_v2(df: pd.DataFrame, dataset: str) -> pd.DataFrame:
-    """Transform a raw dataset chunk into harmonized F_COMMON_V2 features."""
+    """Transform a raw dataset chunk into harmonized F_COMMON_V2 features.
+
+    WARNING: the byte columns are not in one unit (CIC and ToN-IoT count payload, UNSW counts IP bytes).
+    Kept unchanged to reproduce older results. New work should use src/data/ip_bytes.py.
+    """
     ds = dataset.lower()
     if ds not in RAW_COLUMN_MAP:
         raise ValueError(f"Unsupported dataset: {dataset}")

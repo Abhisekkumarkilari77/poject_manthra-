@@ -15,9 +15,9 @@ OUT = ROOT / "results" / "tables" / "remediated_gaps_v2"
 NETFLOW_V9_43 = [
     ("PROTOCOL", "EXACT_MATCH", "Protocol", "proto", "proto", "IP protocol number"),
     ("L7_PROTO", "MISSING_EXPORTER_GAP", "MISSING", "service", "service", "Application protocol"),
-    ("IN_BYTES", "EXACT_MATCH", "Total Length of Fwd Packets", "sbytes", "src_bytes", "Forward bytes"),
+    ("IN_BYTES", "CONVERTIBLE", "Total Length of Fwd Packets (payload)", "sbytes (IP bytes)", "src_ip_bytes", "Forward IP bytes; convert with src/data/ip_bytes.py"),
     ("IN_PKTS", "EXACT_MATCH", "Total Fwd Packets", "Spkts", "src_pkts", "Forward packets"),
-    ("OUT_BYTES", "EXACT_MATCH", "Total Length of Bwd Packets", "dbytes", "dst_bytes", "Backward bytes"),
+    ("OUT_BYTES", "CONVERTIBLE", "Total Length of Bwd Packets (payload)", "dbytes (IP bytes)", "dst_ip_bytes", "Backward IP bytes; convert with src/data/ip_bytes.py"),
     ("OUT_PKTS", "EXACT_MATCH", "Total Backward Packets", "Dpkts", "dst_pkts", "Backward packets"),
     ("TCP_FLAGS", "DERIVED_APPROX", "SYN/ACK/FIN/RST/PSH/URG sums", "MISSING", "MISSING", "Cumulative TCP flags"),
     ("CLIENT_TCP_FLAGS", "MISSING_EXPORTER_GAP", "MISSING", "MISSING", "MISSING", "Client TCP flags"),

@@ -130,6 +130,62 @@ def confidence_weighted_blend(probs: np.ndarray, w: np.ndarray, gamma: float) ->
     return np.clip(np.sum(probs * dyn_w, axis=1), 1e-7, 1.0 - 1e-7)
 
 
+def fuse_signals(sig_va: np.ndarray, err_va: np.ndarray, sig_te: np.ndarray, seed: int) -> dict:
+    """Fit calibration, weights and the fallback rule on source validation; score target signals."""
+    # OOF Calibration + Simplex Optimization
+    oof_va, cal_types, cals = fit_oof_calibrators(sig_va, err_va, seed=seed)
+    cal_te = apply_calibrators(sig_te, cals)
+
+    w_nll = solve_simplex_weights(oof_va, err_va, objective="nll")
+    w_brier = solve_simplex_weights(oof_va, err_va, objective="brier")
+
+    # Confidence-aware gamma selection strictly on OOF validation NLL
+    best_gamma, best_nll = 0.0, float("inf")
+    for g in (0.0, 0.5, 1.0, 2.0, 3.0):
+        p_g = confidence_weighted_blend(oof_va, w_nll, g)
+        val = float(log_loss(err_va, p_g, labels=[0, 1])) if len(np.unique(err_va)) >= 2 else 0.0
+        if val < best_nll:
+            best_nll, best_gamma = val, float(g)
+
+    # Regularized OOF stacking
+    if len(np.unique(err_va)) >= 2:
+        stacker = LogisticRegression(C=0.5, max_iter=200).fit(oof_va, err_va)
+        p_stack_va = stacker.predict_proba(oof_va)[:, 1]
+        p_stack_te = stacker.predict_proba(cal_te)[:, 1]
+    else:
+        p_stack_va = oof_va @ w_nll
+        p_stack_te = cal_te @ w_nll
+
+    # Best single signal on OOF validation AURC (dominance reference)
+    single_aurc_va = [compute_aurc(err_va, sig_va[:, j]) for j in range(3)]
+    best_single_idx = int(np.argmin(single_aurc_va))
+
+    cand_va = {
+        "static_nll": oof_va @ w_nll,
+        "static_brier": oof_va @ w_brier,
+        "conf_dynamic": confidence_weighted_blend(oof_va, w_nll, best_gamma),
+        "oof_stacking": p_stack_va,
+    }
+    cand_te = {
+        "static_nll": cal_te @ w_nll,
+        "static_brier": cal_te @ w_brier,
+        "conf_dynamic": confidence_weighted_blend(cal_te, w_nll, best_gamma),
+        "oof_stacking": p_stack_te,
+    }
+
+    # Dominance gate on source validation: fall back to best single signal if no combinator beats it
+    best_comb_name = min(cand_va, key=lambda k: compute_aurc(err_va, cand_va[k]))
+    best_comb_va_aurc = compute_aurc(err_va, cand_va[best_comb_name])
+    fallback = best_comb_va_aurc > single_aurc_va[best_single_idx]
+    final_te = sig_te[:, best_single_idx] if fallback else cand_te[best_comb_name]
+
+    return dict(
+        cal_types=cal_types, w_nll=w_nll, w_brier=w_brier, best_gamma=best_gamma,
+        best_single_idx=best_single_idx, cand_te=cand_te, best_comb_name=best_comb_name,
+        fallback=fallback, final_te=final_te,
+    )
+
+
 def main() -> None:
     t0 = time.perf_counter()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -168,52 +224,11 @@ def main() -> None:
                     }
                 )
 
-        # OOF Calibration + Simplex Optimization
-        oof_va, cal_types, cals = fit_oof_calibrators(sig_va, err_va, seed=seed)
-        cal_te = apply_calibrators(sig_te, cals)
-
-        w_nll = solve_simplex_weights(oof_va, err_va, objective="nll")
-        w_brier = solve_simplex_weights(oof_va, err_va, objective="brier")
-
-        # Confidence-aware gamma selection strictly on OOF validation NLL
-        best_gamma, best_nll = 0.0, float("inf")
-        for g in (0.0, 0.5, 1.0, 2.0, 3.0):
-            p_g = confidence_weighted_blend(oof_va, w_nll, g)
-            val = float(log_loss(err_va, p_g, labels=[0, 1])) if len(np.unique(err_va)) >= 2 else 0.0
-            if val < best_nll:
-                best_nll, best_gamma = val, float(g)
-
-        # Regularized OOF stacking
-        if len(np.unique(err_va)) >= 2:
-            stacker = LogisticRegression(C=0.5, max_iter=200).fit(oof_va, err_va)
-            p_stack_va = stacker.predict_proba(oof_va)[:, 1]
-            p_stack_te = stacker.predict_proba(cal_te)[:, 1]
-        else:
-            p_stack_va = oof_va @ w_nll
-            p_stack_te = cal_te @ w_nll
-
-        # Best single signal on OOF validation AURC (dominance reference)
-        single_aurc_va = [compute_aurc(err_va, sig_va[:, j]) for j in range(3)]
-        best_single_idx = int(np.argmin(single_aurc_va))
-
-        cand_va = {
-            "static_nll": oof_va @ w_nll,
-            "static_brier": oof_va @ w_brier,
-            "conf_dynamic": confidence_weighted_blend(oof_va, w_nll, best_gamma),
-            "oof_stacking": p_stack_va,
-        }
-        cand_te = {
-            "static_nll": cal_te @ w_nll,
-            "static_brier": cal_te @ w_brier,
-            "conf_dynamic": confidence_weighted_blend(cal_te, w_nll, best_gamma),
-            "oof_stacking": p_stack_te,
-        }
-
-        # Dominance gate on source validation: fall back to best single signal if no combinator beats it
-        best_comb_name = min(cand_va, key=lambda k: compute_aurc(err_va, cand_va[k]))
-        best_comb_va_aurc = compute_aurc(err_va, cand_va[best_comb_name])
-        fallback = best_comb_va_aurc > single_aurc_va[best_single_idx]
-        final_te = sig_te[:, best_single_idx] if fallback else cand_te[best_comb_name]
+        fused = fuse_signals(sig_va, err_va, sig_te, seed)
+        cal_types, w_nll, w_brier = fused["cal_types"], fused["w_nll"], fused["w_brier"]
+        best_gamma, best_single_idx = fused["best_gamma"], fused["best_single_idx"]
+        cand_te, best_comb_name = fused["cand_te"], fused["best_comb_name"]
+        fallback, final_te = fused["fallback"], fused["final_te"]
 
         weight_rows.append(
             {

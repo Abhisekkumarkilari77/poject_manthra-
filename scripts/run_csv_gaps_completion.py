@@ -80,14 +80,14 @@ def build_matrix(g4: dict, g5: dict, g6: dict, g7: dict) -> pd.DataFrame:
     s4 = {"filled": "PARTIALLY FILLED", "not_filled": "FAILED"}.get(g4.get("status"), "UNVERIFIED")
     below = ", ".join(g6["runs_below_minimum"]) or "none"
     rows = [
-        (1, "Cross-benchmark generalization", "FAILED", "0/36 CSV checks; uniform E1-E6 blocked."),
-        (2, "Three-signal risk", "FAILED", "Registered gate not met; V is constant or fires on 8 of 200,000 flows, depending on the target. See gap2_v2_gate.json."),
+        (1, "Cross-benchmark generalization", "FAILED", "0/36 CSV checks; again 0/36 with matched byte units (gap1_bytes/REPORT.md); uniform E1-E6 blocked."),
+        (2, "Three-signal risk", "FAILED", "Registered gate not met. Old V almost constant (-16.0%); a working V is active in 18/18 runs but fusion still loses (-24.1%). See phase1_open_gaps/REPORT.md."),
         (3, "Selective prediction", "FAILED", "20/36 historical operating checks before recall CI; 4/36 oracle-infeasible."),
         (4, "Measurement robustness", s4, f"CSV baseline gate={g4.get('status')} under mild duration noise; final model untested; Track B E5 s42 recall loss 6.82 points."),
         (5, "SHAP reliability", label[g5["status"]], f"3/4 criteria pass 18/18 (500 pairs, RMSE {g5['max_additivity_rmse']:.2e}, rand {g5['max_randomisation_cosine']:.4f}); sep>=0.05 in {g5['cal_signed_sep_passes_005']}/18."),
         (6, "Explanation cost", label[g6["status"]], f"Mean saving {g6['mean_saving_pct']:.2f}% incl. screening, minimum {g6['min_saving_pct']:.2f}%; below 10%: {below}; fidelity verified={g6['fidelity_verified']}."),
-        (7, "Leakage safeguards", label[g7["status"]], f"No recorded violation in {len(g7['records'])} runs; {len(g7['hashes_computed_after_run'])} cohort hashes computed after the run; no untouched confirmation."),
-        (8, "Semantic compatibility", "PARTIALLY FILLED", "F6 CSV audit complete; UNSW-NB15.zip truncated and ToN-IoT PCAP missing, so uniform validation is blocked."),
+        (7, "Leakage safeguards", label[g7["status"]], f"No recorded violation in {len(g7['records'])} runs; {len(g7['hashes_computed_after_run'])} cohort hashes computed after the run; label sealing added for new runs; no untouched confirmation."),
+        (8, "Semantic compatibility", "PARTIALLY FILLED", "F6 CSV audit complete; byte units reconciled for TCP and UDP; UNSW-NB15.zip truncated and ToN-IoT PCAP missing, so uniform validation is blocked."),
     ]
     return apply_phase_46(pd.DataFrame(rows, columns=["gap", "area", "status", "evidence"]))
 

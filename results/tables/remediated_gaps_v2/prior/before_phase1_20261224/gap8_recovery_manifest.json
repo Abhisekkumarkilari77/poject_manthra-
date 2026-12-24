@@ -1,0 +1,15 @@
+{
+  "unsw_nb15_raw_pcaps": {
+    "official_source": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "approx_size_gb": 100,
+    "local_status": "TRUNCATED_OR_CORRUPT",
+    "fallback_harmonized": "Data_sets/NF-UNSW-NB15-v3.zip (INTACT)"
+  },
+  "ton_iot_raw_pcaps": {
+    "official_source": "https://research.unsw.edu.au/projects/toniot-datasets (UNSW portal offline until 4 Jan 2027)",
+    "approx_size_gb": 70,
+    "local_status": "TRUNCATED_OR_CORRUPT",
+    "fallback_harmonized": "Data_sets/NF-ToN-IoT-v3.zip (INTACT)"
+  },
+  "recommended_headroom_gb": "350-450 GB for full raw PCAP extraction"
+}

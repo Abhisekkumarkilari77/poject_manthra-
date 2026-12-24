@@ -9,7 +9,7 @@
 | Gap | Topic | Real status | Main reason it is not filled | Can you fix it with the data you have? |
 |---|---|---|---|---|
 | 1 | Cross-dataset detection | **Failed**, 0/36 | The meaning of the features flips between datasets | No. Target labels help (up to 26/36), but not all checks pass |
-| 2 | Three-signal risk fusion | **Failed**, −16.0% (needs +10%) | The V signal is almost always zero, and U is misleading after transfer | Partly. V can be rebuilt; the +10% is not guaranteed |
+| 2 | Three-signal risk fusion | **Failed**, −24.1% (needs +10%) | V now works, but fusion trusts U, which is misleading after transfer | Unlikely before Gap 1 improves |
 | 3 | Selective prediction | **Failed** | Weak classifier and a very strict rule | Only after Gap 1 |
 | 4 | Robustness to noise | **Partial** | Passes duration noise, fails some packet-count noise | Not until the classifier is better |
 | 5 | SHAP reliability | **Partial**, 5/18 runs | Wrong predictions are explained as strongly as right ones | Only after Gap 1, not guaranteed |
@@ -38,6 +38,22 @@ The previous files are kept in `results/tables/remediated_gaps_v2/prior/before_s
 
 The [Gap 4 and 6 report](results/phase_4_6/REPORT.md) has the details. While building it, a serious bug appeared: `results/v3/gap1/run_v3_gap1.py` passed two inputs in swapped order, so the explanation trigger was almost off in 12 of your 18 models. Predictions are not affected. Older results that used those models' risk score or trigger may be.
 
+### Phase 1: bytes, V and sealed labels
+
+The [Phase 1 report](results/phase1_open_gaps/REPORT.md) has the details. No gap status changed.
+
+- **Gap 8:** raw byte columns use different units. A conversion to IP bytes is now confirmed for TCP and UDP.
+- **Gap 2:** V now works in all 18 runs, but fusion still loses to the best single signal (−24.1%).
+- **Gap 7:** target labels can be sealed until all outputs are locked, and a planted leaked row is caught.
+
+### Gap 1 retry with matched bytes
+
+The [Gap 1 retry report](results/gap1_bytes/REPORT.md) has the details. **Still 0/36.** Bytes improved the models on their own source data but lowered target AUC in all six directions.
+
+### Raw files deleted
+
+On 24 December 2026, nine raw files (66.0 GB) not needed by the updated system were deleted: `TON-IOT.zip`, the five CIC captures and the three NF v3 archives. The [list](results/audit/deleted_datasets_20261224.json) gives sizes, and fingerprints for all but `TON-IOT.zip`. Saved results are unchanged. Extracting the CIC captures again, the Track B runs and the ToN byte check would need new downloads.
+
 ## 2. How this was checked
 
 - **Read in full:** the core system, U/D/V signals, gate code, leakage code, the Gap 1, 2, 3 and 5 remediation scripts, configs and final reports.
@@ -45,7 +61,7 @@ The [Gap 4 and 6 report](results/phase_4_6/REPORT.md) has the details. While bui
 - **Checked by inventory and summary only:** result folders, saved models and notebooks. I did not review thousands of generated files line by line.
 - **New checks** are marked **[new]**. They read existing data and changed no project file. They use target labels to diagnose problems, so they are not new gate results.
 
-**Tests (after all changes):** 279 passed and 12 were skipped in `tests/`. In the archived suites 75 passed and **7 failed**, the same seven already recorded in your test report. Passing tests show that the code runs correctly. They do not show that a research gap is closed.
+**Tests (after all changes):** 292 passed and 12 were skipped in `tests/`. In the archived suites 75 passed and **7 failed**, the same seven already recorded in your test report. Passing tests show that the code runs correctly. They do not show that a research gap is closed.
 
 ## 3. What the project does
 
@@ -111,7 +127,9 @@ It trains on one dataset and tests on another, in six directions with seeds 11, 
 
 My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is replaced by this result. Report this as a separate few-shot study. It does not change the zero-shot 0/36.
 
-*Option B: stronger zero-shot test.* Check byte-count meanings first (Gap 8), then finish the V11 study with all three seeds. One V11 setup with bytes reached AUC 0.80 on E1 and 0.83 on E6, but fell to 0.40–0.50 on E2, E4 and E5. No setup was above 0.5 in every direction, so expect a partial gain at best.
+*Option B, done: zero-shot retry with matched bytes.* [The result](results/gap1_bytes/REPORT.md) is **0/36**, and no threshold could pass any check. The byte features also change meaning between datasets. In addition, CIC has no UDP attacks in this sample, while about 47% of the UNSW target attacks are UDP.
+
+*What is left:* no zero-shot option worth trying on these three targets. Report the negative result with its causes, and use the few-label study as the practical answer.
 
 **Do not** flip the scores after seeing the target labels. That is leakage.
 
@@ -119,11 +137,11 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 ### Gap 2 · Three-signal risk fusion — FAILED
 
-**Target:** fusion at least 10% better than the best single signal in every direction, with the 95% lower bound also ≥10%. **Latest result: −16.0%, lower bound −32.9%.**
+**Target:** fusion at least 10% better than the best single signal in every direction, with the 95% lower bound also ≥10%. **Latest result, with a working V: −24.1%, lower bound −41.5%** (old V: −16.0%).
 
 **Why it is not filled**
 
-1. **V is almost always zero, so there are really only two signals. [new]** V is constant in 12 of 18 target runs. In the other 6 (CIC as target) it fires on just 8 of 200,000 flows. The cause is in [constraints.yaml](configs/constraints.yaml):
+1. **The original V was almost always zero. Replaced in Phase 1. [new]** It was constant in 12 of 18 target runs. In the other 6 (CIC as target) it fires on just 8 of 200,000 flows. The cause is in [constraints.yaml](configs/constraints.yaml):
 
    | Rule | What happens |
    |---|---|
@@ -140,9 +158,9 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 **Solution**
 
-1. Make V real. Replace the YAML rules with a source-trained signal: [pca_consistency.py](src/defense/pca_consistency.py) already exists. Add byte and protocol rules once Gap 8 verifies them.
-2. Require `three_signals_active: true` in `gap2_v2_gate.json` before claiming three-signal fusion. It is `false` now.
-3. Choose weights using **simulated shift inside the source**: hold out one day or attack family, and fit weights on that error.
+1. Done: [size_consistency.py](src/defense/size_consistency.py) is active in 18/18 runs and is the best single signal in 10. Fusion ignores it, because V looks useless on source data.
+2. Require `three_signals_active: true` in `gap2_v2_gate.json` before claiming three-signal fusion. It is `false` for the old V and `true` in the Phase 1 gate.
+3. Next: choose weights using **simulated shift inside the source**: hold out one day or attack family, and fit weights on that error.
 4. Use the project's `aurc()` in [risk_fusion.py](src/defense/risk_fusion.py) in any new script, because it breaks ties randomly.
 5. Rerun `evaluate_gap2` unchanged after the Gap 1 classifier is final.
 
@@ -247,14 +265,14 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 1. The "filled" status was fixed text in [run_csv_gaps_completion.py](scripts/run_csv_gaps_completion.py). It is now calculated, and a retrospective audit can be "partially filled" at most.
 2. For 12 of 18 runs the target hash was created **afterwards**. That proves what the data is now, not what was used then.
-3. [leakage.py](src/utils/leakage.py) trusts a role label such as `source_val`. Code that calls `model.fit()` directly bypasses it, and newer scripts do this.
+3. [leakage.py](src/utils/leakage.py) trusts a role label such as `source_val`. Code that calls `model.fit()` directly bypasses it, and newer scripts do this. The new [label_vault.py](src/utils/label_vault.py) stops both, for scripts that use it.
 4. The same target sets were studied many times across versions, so they are no longer unseen. There are only 4 distinct target cohorts for 18 runs.
 
 **Solution**
 
 1. Done: status is calculated from the 18 run records.
 2. Save row IDs, split, model and threshold hashes **before** opening target labels. `csv_final_study.py` already does this well, so reuse its pattern.
-3. Add a test that inserts a leaked row and confirms the audit fails.
+3. Done: a test plants one leaked row and the audit catches it.
 4. For independent proof, use one dataset never touched before, once, after freezing everything. Until then say "no leakage found in a retrospective audit".
 
 ---
@@ -270,14 +288,14 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 | `TON-IOT.zip` | **Cut off**; no network PCAP found |
 | ToN-IoT processed CSV | Complete, but CSV only |
 
-1. The three CSV sets were made by different tools (CICFlowMeter, Argus/Bro, Zeek). Only 6 of 43 NetFlow fields match exactly; 13 are approximate and 24 are missing.
-2. The parity table lists byte counts as "EXACT_MATCH", but [feature_mapping.yaml](configs/feature_mapping.yaml) says `needs_verification`. Both cannot be right.
+1. The three CSV sets were made by different tools (CICFlowMeter, Argus/Bro, Zeek). Only 4 of 43 NetFlow fields match exactly; 2 need a byte conversion, 13 are approximate and 24 are missing.
+2. Byte columns use different units: CIC and ToN-IoT `src_bytes` count payload, UNSW counts IP bytes. The parity table called them "EXACT_MATCH"; it is now corrected.
 3. Drive D has about 21 GB free. Your report puts the full UNSW collection near 100 GB.
 4. Track B does not replace this. Its "CIC" is **CSE-CIC-IDS2018**, not CIC-IDS2017.
 
 **Solution**
 
-1. *Now:* settle the byte question. Compare CIC PCAP byte totals with the CSV columns to see whether headers are counted, then correct whichever file is wrong.
+1. Done: [ip_bytes.py](src/data/ip_bytes.py) converts all three to IP bytes, exact for UDP and within 0–6 bytes per packet for TCP.
 2. *With a download:* get individual captures for UNSW and ToN-IoT from the official pages instead of whole archives. Extract one at a time, save the features, then delete that temporary capture.
 3. Extract all three with the same NFStream settings already in [flows.py](src/proposed/flows.py), then rerun E1–E6.
 4. *If you cannot download:* call it "blocked by data availability" and keep the CIC and UNSW studies separate.
@@ -286,9 +304,9 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 | Item | State | Action |
 |---|---|---|
-| Working V signal | Almost always zero | Replace, see Gap 2 |
+| Working V signal | Built, active in 18/18 runs | Fusion must learn to use it, see Gap 2 |
 | `csv_final_study.py` | No saved output | Run once, or remove from claims |
-| Gap 1 V11 | Screening only, 1 seed | Finish or mark abandoned |
+| Gap 1 V11 | Screening only, 1 seed, mixed byte units | Abandoned. Replaced by `run_gap1_bytes.py` (0/36) |
 | Few-shot adaptation | Built, 26/36 at best | Report as a separate study |
 | Explanation reuse | Built, in `run_phase_4_6.py` | Use it in the final pipeline |
 | Six-direction attack table `attack_results.csv` | Missing from `results/tables`; causes 7 of the 12 skipped tests | Link V6 results or regenerate |
@@ -304,10 +322,10 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 | Step | Work | Closes or improves |
 |---|---|---|
 | 1 | **Done:** status files agree, fixed "FILLED" text removed | Credibility, Gap 7 |
-| 2 | **Done:** Gap 2 and 3 bugs fixed with tests. **Still to do:** build a working V | Validity of 2 and 3 |
-| 3 | Settle byte meanings | Gap 8, input to Gap 1 |
+| 2 | **Done:** Gap 2 and 3 bugs fixed with tests. **Done:** working V. **Still to do:** source-shift weights | Validity of 2 and 3 |
+| 3 | **Done:** byte meanings settled | Gap 8, input to Gap 1 |
 | 4 | **Done:** few-shot experiment | Separate Gap 1 evidence, not a pass |
-| 5 | Freeze the new model, then rerun Gaps 2, 3 and 5 once | 2, 3, 5 |
+| 5 | **Done:** zero-shot retry with matched bytes, 0/36. No better model to freeze, so Gaps 2, 3 and 5 are not rerun | 1 |
 | 6 | **Done for the current models:** noise and cost tests. Repeat if the model changes | 4, 6 |
 | 7 | Get missing captures if possible | 8, full Gap 1 |
 
@@ -315,7 +333,7 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 ## 7. Text you can use in your report
 
-> QACS-IDS was tested on six transfers between CIC-IDS2017, UNSW-NB15 and ToN-IoT. No zero-shot transfer check met all targets (0/36). Analysis showed that the relationship between flow features and attacks reverses between datasets, giving ROC-AUC below 0.5 in four of the six directions, so threshold tuning cannot solve the problem. The validity signal was almost inactive under the shared feature set, which limited risk fusion. Predictions were stable under 5% duration noise in all 18 runs, but not under all packet-count noise, and attack recall was low. Explaining only flagged flows and reusing identical explanations cut SHAP time by at least 10% in every run (61% on average). Complete packet-level validation was not possible because original captures were missing.
+> QACS-IDS was tested on six transfers between CIC-IDS2017, UNSW-NB15 and ToN-IoT. No zero-shot transfer check met all targets (0/36). Analysis showed that the relationship between flow features and attacks reverses between datasets, giving ROC-AUC below 0.5 in four of the six directions, so threshold tuning cannot solve the problem. Adding byte features, converted to one confirmed unit, improved source validation but lowered target ROC-AUC in all six directions. The original validity signal was almost inactive. A replacement based on packet size worked in every run, but fusion weights learned on source data did not carry over to the target. Predictions were stable under 5% duration noise in all 18 runs, but not under all packet-count noise, and attack recall was low. Explaining only flagged flows and reusing identical explanations cut SHAP time by at least 10% in every run (61% on average). Complete packet-level validation was not possible because original captures were missing.
 
 ---
 
@@ -323,7 +341,7 @@ My earlier quick test (8 of 9 cases at 500 labels) was too optimistic and is rep
 
 "Used by" counts direct imports from other source files or scripts, then from tests. Scripts normally show 0 because they are started from the command line. Loader code inside `results/` is not counted.
 
-Added after this analysis: `scripts/run_fewshot_gap1.py`, `scripts/run_phase_4_6.py`, `src/evaluation/phase_gates.py`, `tests/test_fewshot_gap1.py` and `tests/test_phase_4_6.py`.
+Added after this analysis: `scripts/run_fewshot_gap1.py`, `scripts/run_phase_4_6.py`, `src/evaluation/phase_gates.py`, `tests/test_fewshot_gap1.py`, `tests/test_phase_4_6.py`, `src/data/ip_bytes.py`, `src/defense/size_consistency.py`, `src/utils/label_vault.py`, `scripts/run_phase1_bytes.py`, `scripts/run_phase1_gap2.py`, `tests/test_phase1_open_gaps.py`, `scripts/run_gap1_bytes.py` and `tests/test_gap1_bytes.py`.
 
 ### `src/attacks` (6 files)
 

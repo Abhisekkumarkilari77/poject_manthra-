@@ -1,0 +1,46 @@
+# QACS-IDS two-dataset study. Written on 24 December 2026, before any model of this study was trained.
+# Disclosure: both datasets were used in this project's earlier studies, so results are retrospective, not blind.
+seeds: [11, 22, 42]
+datasets: [cic, unsw]
+experiments: {E01: [cic, cic], E02: [unsw, unsw], E03: [cic, unsw], E04: [unsw, cic]}
+population:
+  protocols: [tcp, udp]            # byte units are confirmed only for these
+  minimum_packet_size: 46          # removes the Ethernet padding difference
+  maximum_flows_per_signature: 20  # identical flows beyond this are dropped at random, labels not consulted
+split: {train: 6, validation: 2, test: 2}   # tenths of signature groups; no signature crosses partitions
+rows: {train: 40000, validation: 20000, test: 40000}
+threshold: maximum macro-F1 on the source validation half not used for calibration
+baselines:                         # best setting per algorithm = source validation macro-F1
+  logistic_regression: [{C: 0.1}, {C: 10}]
+  decision_tree: [{max_depth: 8}, {max_depth: 16}]
+  random_forest: [{max_depth: 12}, {max_depth: 20}]
+  xgboost: [{max_depth: 4}, {max_depth: 8}]
+  lightgbm: [{num_leaves: 15}, {num_leaves: 63}]
+proposed:                          # network trained on L = L_class + a*L_generalization + b*L_robustness + c*L_explanation
+  hidden: 64
+  epochs: 12
+  batch: 1024
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  variants:                        # [a, b, c]
+    base: [0, 0, 0]
+    gen: [1, 0, 0]
+    rob: [0, 1, 0]
+    exp: [0, 0, 0.2]
+    gen_rob: [1, 1, 0]
+    full: [1, 1, 0.2]
+  selection: highest mean ROC-AUC when attack families and benign time blocks of the SOURCE are held out in 3 folds
+adversarial:                       # attacker controls the forward direction only and can only add traffic
+  strengths: {mild: 1.5, strong: 5.0}   # largest factor for duration, forward packets and forward bytes
+  budgets: [10, 50, 200]
+  flows: 300
+  transfer_candidates: 50
+drift:
+  windows: 12
+  rows_per_window: 5000
+  reference: {cic: Monday to Wednesday, unsw: 22-23 January 2015}
+  stream: {cic: Thursday to Friday, unsw: 17-18 February 2015}
+  alarm_quantile: 0.95             # of the same statistic between chronological reference windows
+  label_fraction: 0.1              # labels available from past windows only
+explanation: {flows: 200, permutations: 20, top_k: 3, noise: 0.05}
+bootstrap: 500

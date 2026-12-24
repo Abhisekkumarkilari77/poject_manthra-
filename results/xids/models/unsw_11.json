@@ -1,0 +1,4 @@
+{
+ "proposed": "net_rob",
+ "baseline": "xgboost"
+}

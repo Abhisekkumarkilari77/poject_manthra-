@@ -45,7 +45,11 @@ class ProtocolExpertClassifier:
                     random_state=self.random_state,
                 )
                 sw = sample_weight[mask] if sample_weight is not None else None
-                clf.fit(X[mask], y[mask], sample_weight=sw)
+                part = X[mask]
+                empty = np.isnan(part).all(axis=0)
+                if empty.any():  # sklearn cannot bin an all-missing column; a constant is never split on
+                    part[:, empty] = 0.0
+                clf.fit(part, y[mask], sample_weight=sw)
                 self.experts_[pid] = clf
         return self
 

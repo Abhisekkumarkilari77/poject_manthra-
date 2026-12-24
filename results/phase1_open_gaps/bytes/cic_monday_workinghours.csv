@@ -1,0 +1,9 @@
+dataset,unit,protocol,direction,column,joined_flows,flows,converted,exact_share,bounded_share,median_ratio,verdict
+cic,monday_workinghours,tcp,fwd,converted,91984,3898,3898,0.37147255002565416,1.0,1.0103258153645496,BOUNDED
+cic,monday_workinghours,tcp,fwd,raw_column,91984,3898,3898,0.0,0.0,0.6388140161725068,NOT_VERIFIED
+cic,monday_workinghours,udp,fwd,converted,91984,87361,87361,0.999484896006227,1.0,1.0,EXACT
+cic,monday_workinghours,udp,fwd,raw_column,91984,87361,87361,0.0,0.0,0.5692307692307692,NOT_VERIFIED
+cic,monday_workinghours,tcp,bwd,converted,91984,3985,3985,0.14328732747804265,1.0,1.002514668901928,BOUNDED
+cic,monday_workinghours,tcp,bwd,raw_column,91984,3985,3985,0.0,0.0,0.8800436205016358,NOT_VERIFIED
+cic,monday_workinghours,udp,bwd,converted,91984,86603,86603,1.0,1.0,1.0,EXACT
+cic,monday_workinghours,udp,bwd,raw_column,91984,86603,86603,0.0,0.0,0.7846153846153846,NOT_VERIFIED

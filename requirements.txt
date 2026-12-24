@@ -24,3 +24,10 @@ torch>=2.1.0
 
 # Testing
 pytest>=7.4.0
+
+# Two-dataset study (src/xids)
+xgboost>=3.0
+lightgbm>=4.0
+fastapi>=0.104
+uvicorn>=0.24
+httpx>=0.27

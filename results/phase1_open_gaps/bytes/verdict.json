@@ -1,0 +1,148 @@
+{
+  "unit": "IP bytes (IP header and above, no Ethernet header)",
+  "evidence": {
+    "cic": "capture",
+    "unsw": "capture",
+    "ton": "second exporter, no capture"
+  },
+  "confirmation": {
+    "cic": {
+      "converted": {
+        "tcp": {
+          "verdict": "BOUNDED",
+          "flows": 452533,
+          "minimum_exact_share": 0.009171785897843805,
+          "minimum_bounded_share": 0.9999938813969994,
+          "median_ratio_range": [
+            1.0,
+            1.15
+          ]
+        },
+        "udp": {
+          "verdict": "EXACT",
+          "flows": 620356,
+          "minimum_exact_share": 0.9988189864515187,
+          "minimum_bounded_share": 0.9996682546212131,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "raw_column": {
+        "tcp": {
+          "verdict": "NOT_VERIFIED",
+          "flows": 452533,
+          "minimum_exact_share": 0.0,
+          "minimum_bounded_share": 0.0,
+          "median_ratio_range": [
+            0.045454545454545456,
+            0.911538005454761
+          ]
+        },
+        "udp": {
+          "verdict": "NOT_VERIFIED",
+          "flows": 620356,
+          "minimum_exact_share": 0.0,
+          "minimum_bounded_share": 0.0,
+          "median_ratio_range": [
+            0.5625,
+            0.78125
+          ]
+        }
+      }
+    },
+    "ton": {
+      "converted": {
+        "tcp": {
+          "verdict": "EXACT",
+          "flows": 711761,
+          "minimum_exact_share": 1.0,
+          "minimum_bounded_share": 1.0,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "udp": {
+          "verdict": "EXACT",
+          "flows": 3080,
+          "minimum_exact_share": 1.0,
+          "minimum_bounded_share": 1.0,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "raw_column": {
+        "tcp": {
+          "verdict": "NOT_VERIFIED",
+          "flows": 711761,
+          "minimum_exact_share": 0.0,
+          "minimum_bounded_share": 0.0,
+          "median_ratio_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "udp": {
+          "verdict": "NOT_VERIFIED",
+          "flows": 3080,
+          "minimum_exact_share": 0.0,
+          "minimum_bounded_share": 0.0,
+          "median_ratio_range": [
+            0.5254237288135594,
+            0.7741788617886178
+          ]
+        }
+      }
+    },
+    "unsw": {
+      "converted": {
+        "tcp": {
+          "verdict": "BOUNDED",
+          "flows": 135525,
+          "minimum_exact_share": 0.9239085667215815,
+          "minimum_bounded_share": 1.0,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "udp": {
+          "verdict": "EXACT",
+          "flows": 62410,
+          "minimum_exact_share": 0.9753527751646284,
+          "minimum_bounded_share": 0.9755409219190969,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "raw_column": {
+        "tcp": {
+          "verdict": "BOUNDED",
+          "flows": 135525,
+          "minimum_exact_share": 0.9239085667215815,
+          "minimum_bounded_share": 1.0,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "udp": {
+          "verdict": "EXACT",
+          "flows": 62410,
+          "minimum_exact_share": 0.9753527751646284,
+          "minimum_bounded_share": 0.9755409219190969,
+          "median_ratio_range": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

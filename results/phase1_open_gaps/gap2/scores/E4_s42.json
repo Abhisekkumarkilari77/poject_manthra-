@@ -1,0 +1,19 @@
+{
+ "experiment": "E4",
+ "seed": 42,
+ "rows": {
+  "source_train": 104726,
+  "source_selection": 16649,
+  "source_calibration": 17800,
+  "target": 200000
+ },
+ "row_order_sha256": "1fc0c387e385b03822e1727aa8e9bbafbf3fc25c2a8deba713a80b9708ead567",
+ "selected": "oof_stacking",
+ "best_single_on_source": "U",
+ "weights_brier": [
+  0.852105029688003,
+  0.1478949703119971,
+  1.409583783800142e-17
+ ],
+ "v_error_auroc_source": 0.3226241923720351
+}
