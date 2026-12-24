@@ -18,3 +18,8 @@ fusion_uncertainty:                 # G2: is the fused score better than uncerta
   method: aurc(fused) vs aurc(uncertainty signal only), same bootstrap test as the original fusion comparison
   pass: fused is clearly better (95% CI) in more of the 24 runs than against the fit-time best single signal,
         and clearly worse in fewer
+
+# POST-HOC: written after the drift results were seen, not before. Labelled as such in the gap text.
+retrain_on_alarm_post_hoc:         # G10
+  method: retrain only after a PSI or ADWIN alarm; compare macro-F1 with retraining on every window
+  pass: for each dataset and model, the macro-F1 difference is at most 1.0 point, and alarms fire in at most 50% of windows

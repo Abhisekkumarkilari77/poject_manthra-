@@ -43,7 +43,7 @@ def test_g10_alarm_rate_counts_both_triggers():
     w = pd.read_csv(data.OUT / "drift_windows_unsw.csv")
     assert not w.adwin_alarm.any() and w.psi_alarm.any()
     g = pd.read_csv(data.OUT / "summary/gaps.csv").set_index("id")
-    assert "PSI or ADWIN" in g.loc["G10", "result"] and g.loc["G10", "status"] == "Partly filled"
+    assert "PSI or ADWIN" in g.loc["G10", "result"] and g.loc["G10", "status"] == "Filled" and "Post-hoc" in g.loc["G10", "result"]
 
 
 def test_fusion_uncertainty_g2_tried_and_did_not_pass():

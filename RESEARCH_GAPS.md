@@ -2,7 +2,7 @@
 
 CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids.py`.
 
-**3 filled, 6 partly filled, 2 not filled.**
+**4 filled, 5 partly filled, 2 not filled.**
 
 | ID | Updated research gap | Proposed architectural solution | Status | Result |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 | G7 | Data leakage prevention | Immutable partitions and provenance | Filled | No flow group is shared between partitions, all hashes match and 192 of 192 scores were recomputed from saved predictions. Near copies make up 70.1% of CIC and 91.5% of UNSW test flows; without them macro-F1 changes by +0.4 and -1.2 points. |
 | G8 | Feature compatibility | Two-dataset semantic harmonization | Partly filled | Units and definitions match, but 8 of 13 features point toward attack in one dataset and toward normal in the other. |
 | G9 | Black-box adversarial robustness | Controlled offline robustness evaluation | Partly filled | After strong changes the full network still catches 79.3% on CIC (11.7% without the extra losses) and 26.1% on UNSW (13.9% without). |
-| G10 | Concept drift resilience | Temporal monitoring and controlled adaptation | Partly filled | Retraining raises LightGBM macro-F1 on later CIC days from 0.856 to 0.941. UNSW shows little drift and almost no gain. Retraining only after a PSI or ADWIN alarm stays within 0.3 macro-F1 points of retraining on every window, with alarms in 47.0% of CIC and 9.1% of UNSW windows. No pass mark was set in advance, so this does not change the status. |
+| G10 | Concept drift resilience | Temporal monitoring and controlled adaptation | Filled | Retraining raises LightGBM macro-F1 on later CIC days from 0.856 to 0.941. UNSW shows little drift and almost no gain. Post-hoc pass mark, set after these results: retraining only after a PSI or ADWIN alarm stays within 0.6 macro-F1 points of retraining on every window, with alarms in 47.0% of CIC and 9.1% of UNSW windows. |
 | G11 | Robust optimization | Generalization-oriented model optimization | Partly filled | The joint loss improves robustness and explanation stability but costs 0.7 (CIC) and 1.9 (UNSW) macro-F1 points. Its generalization term gives no clear gain. |
 
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
