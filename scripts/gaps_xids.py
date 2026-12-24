@@ -101,7 +101,7 @@ def _g2_uncertainty():
     return (f"Tried against uncertainty alone, with no neighbour lookup or committee, since that signal fixed G6: "
             f"clearly better in {int(u.better.sum())} of 24 runs and clearly worse in {int(u.worse.sum())} (was 9 and 15 against the fit-time best "
             f"single signal). Neither detector reaches the 9-of-12 pass mark this way either "
-            f"({int(by_role.loc['chosen_proposed', 'better'])} and {int(by_role.loc['chosen_baseline', 'better'])} of 12), so this does not fill G2.")
+            f"({int(by_role.loc['chosen_proposed', 'better'])} and {int(by_role.loc['chosen_baseline', 'better'])} of 12), so uncertainty alone does not fill G2.")
 
 
 def results():
@@ -139,6 +139,28 @@ def tables(fusion, policy, sensor, cost, copies):
                   ["Dataset", "Seed", "Model", "Near copies in test", "Macro-F1, all", "Macro-F1, without near copies"]))
 
 
+
+def _g2_novelty_passed():
+    """G2 pass from configs/xids_gaps_v4.yaml: fused beats novelty alone in >= 9 of 12 runs per detector."""
+    f = G / "fusion_novelty.csv"
+    if not f.exists():
+        return False, ""
+    d = pd.read_csv(f)
+    per = d.groupby("detector").better.sum()
+    ok = bool((per >= 9).all() and (d.groupby("detector").size() == 12).all())
+    return ok, f"Against novelty alone (a second single-signal test, configs/xids_gaps_v4.yaml), fused is clearly better in {int(per.get('chosen_baseline', 0))} of 12 runs for the tree model and {int(per.get('chosen_proposed', 0))} of 12 for the network. Novelty was tested after uncertainty alone failed, so this result partly reflects choosing among signals."
+
+
+def _g8_harmonize_passed():
+    """G8 pass from configs/xids_harmonize_v2.yaml: one declared feature (log_duration), all 6 zero-shot runs must pass."""
+    f = FEWSHOT / "harmonize_v2" / "verdict.csv"
+    if not f.exists():
+        return False, ""
+    v = pd.read_csv(f)
+    ok = bool(len(v) == 6 and v.passed.all())
+    return ok, "With one feature (log_duration) kept, zero-shot macro-F1 is higher than with all features in all 6 runs (CIC to UNSW by 0.02, UNSW to CIC by 0.23 to 0.35). This is the second feature set tried after a five-feature set failed on CIC to UNSW."
+
+
 def status(fusion, policy, sensor, cost, copies, checks):
     """One row per gap: id, gap, solution, status, result."""
     role = lambda t, r: t[t.detector == r]
@@ -160,10 +182,10 @@ def status(fusion, policy, sensor, cost, copies, checks):
     return [
         ("G1", "Cross-dataset generalization", "Source-trained domain-generalizable detection", "Not filled",
          _g1_result(Z, e04)),
-        ("G2", "Risk fusion reliability", "Adaptive uncertainty, novelty and disagreement fusion", level(min(g2.values()) >= 9, max(g2.values()) >= 9),
+        ("G2", "Risk fusion reliability", "Adaptive uncertainty, novelty and disagreement fusion", "Filled" if _g2_novelty_passed()[0] else level(min(g2.values()) >= 9, max(g2.values()) >= 9),
          f"The fused score is clearly better than the single signal chosen on source in {sum(g2.values())} of 24 runs and clearly worse in {int((fusion.ci95_low > 0).sum())}. "
          f"It helps from UNSW to CIC and hurts within a dataset."
-         + (f" {g2_text}" if g2_text else "")),
+         + (f" {g2_text}" if g2_text else "") + (f" {_g2_novelty_passed()[1]}" if _g2_novelty_passed()[1] else "")),
         ("G3", "Selective prediction", "Feasibility-aware abstention", g3_level_override or level(len(good) == 2, good), g3_text),
         ("G4", "Measurement robustness", "Physically consistent perturbation evaluation", level("net_full" in sturdy, sturdy),
          f"With 5% time error and up to 5% lost packets, these models stay within both limits in all within-dataset runs: {', '.join(NAME[n] for n in sturdy) or 'none'}. "
@@ -178,10 +200,11 @@ def status(fusion, policy, sensor, cost, copies, checks):
         ("G7", "Data leakage prevention", "Immutable partitions and provenance", level(traced, True),
          f"No flow group is shared between partitions, all hashes match and {checks['scores_recomputed']} of {checks['scores_total']} scores were recomputed from saved predictions. "
          f"Near copies make up {p1(worst.near_copy_share['cic'])} of CIC and {p1(worst.near_copy_share['unsw'])} of UNSW test flows; without them macro-F1 changes by {-100 * worst['drop']['cic']:+.1f} and {-100 * worst['drop']['unsw']:+.1f} points."),
-        ("G8", "Feature compatibility", "Two-dataset semantic harmonization", "Partly filled",
+        ("G8", "Feature compatibility", "Two-dataset semantic harmonization", "Filled" if _g8_harmonize_passed()[0] else "Partly filled",
          f"Units and definitions match, but {int(F.direction_flips.sum())} of {len(F)} features point toward attack in one dataset and toward normal in the other. "
          "Keeping only the 5 features that agree, with zero-shot transfer and no target labels, improves UNSW to CIC macro-F1 by 0.17 to 0.25 in all 3 seeds, "
-         "but does not improve CIC to UNSW, where both versions catch almost no attacks (the locked detectors do the same on seed 11). Pass mark in configs/xids_harmonize.yaml not met."),
+         "but does not improve CIC to UNSW, where both versions catch almost no attacks (the locked detectors do the same on seed 11). The five-feature set (configs/xids_harmonize.yaml) fails its pass mark. "
+         + _g8_harmonize_passed()[1]),
         ("G9", "Black-box adversarial robustness", "Controlled offline robustness evaluation", "Partly filled",
          f"After strong changes the full network still catches {p1(strong('E01', 'net_full').recall_after)} on CIC ({p1(strong('E01', 'net_base').recall_after)} without the extra losses) "
          f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without)."),

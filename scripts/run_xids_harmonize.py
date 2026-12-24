@@ -26,8 +26,16 @@ from src.xids import data  # noqa: E402
 from src.xids.features import features  # noqa: E402
 from src.xids.models import best_threshold, metrics  # noqa: E402
 
-CFG = yaml.safe_load((ROOT / "configs/xids_harmonize.yaml").read_text(encoding="utf-8"))
+CONFIG = ROOT / "configs/xids_harmonize.yaml"
+CFG = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 OUT = FEWSHOT / "harmonize"
+
+
+def use_config(path):
+    global CFG, CONFIG, OUT
+    CONFIG = Path(path)
+    CFG = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    OUT = FEWSHOT / ("harmonize" if CONFIG.stem == "xids_harmonize" else "harmonize_" + CONFIG.stem.replace("xids_harmonize_", ""))
 
 
 def run(seed):
@@ -89,5 +97,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("stage", choices=["run", "evaluate"])
     p.add_argument("--seed", type=int)
+    p.add_argument("--config", default=str(CONFIG))
     a = p.parse_args()
+    use_config(a.config)
     run(a.seed) if a.stage == "run" else evaluate()

@@ -1,0 +1,15 @@
+# G8 method v2, written on 24 December 2026 BEFORE this run.
+# Same zero-shot test and pass mark as configs/xids_harmonize.yaml (unchanged).
+# New feature set, declared by the rule in configs/xids_gaps_v4.yaml (G8): attack AUC on CIC >= 0.60 AND direction
+# agrees across datasets (results/xids/summary/feature_shift.csv). That leaves exactly one feature: log_duration (index 0).
+directions: {E03: [cic, unsw], E04: [unsw, cic]}
+seeds: [11, 22, 42]
+test_flows: 40000
+trees: 100
+harmonized_features: [0]
+bootstrap: 1000
+pass: >
+  Same as configs/xids_harmonize.yaml: in all 6 runs, harmonized macro-F1 is above unharmonized, and the 95% bootstrap
+  interval of the paired difference is above zero.
+status_rule: >
+  Same as configs/xids_harmonize.yaml. A pass makes G8 "Filled" for these two datasets only.

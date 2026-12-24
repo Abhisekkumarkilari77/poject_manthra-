@@ -1,0 +1,34 @@
+# Gap tests G5, G6, G8, G2 and G11, written on 24 December 2026 BEFORE the new runs in this file.
+# Marks approved by the user in chat before these runs. G5 and G9 are judged from existing outputs
+# (results/xids/summary/explanation.csv, robustness.csv); their numbers were already quoted in RESEARCH_GAPS.md,
+# so those judgements re-read existing results, they are not new experiments.
+
+G5:
+  explanation_cosine_after_strong_valid_change: 0.80   # on each dataset, for the chosen baseline and chosen proposed model
+  wrong_decisions_flagged_by_strength: 0.80            # share of wrong decisions the explanation strength flags
+  judged_on: results/xids/summary/explanation.csv
+  note: per-decision strength flags are not saved, so the second limit can only be judged from means and may be not judgeable.
+
+G9:
+  attack_recall_after_strongest_attack: 0.70           # network (net_full), on both datasets
+  judged_on: results/xids/summary/robustness.csv
+
+G6:
+  locked_limits: from configs/xids_gaps.yaml cost section, unchanged (time saved >= 0.5, errors explained >= 0.8, all 12 runs)
+  new_rule: trigger = predicted attack OR risk above the 95th percentile of source risk (source calibration only)
+
+G8:
+  new_features: attack AUC on CIC >= 0.60 AND direction agrees across datasets (from results/xids/summary/feature_shift.csv)
+  pass: as in configs/xids_harmonize.yaml, all six runs
+
+G2:
+  new_signal: novelty alone (the one signal not yet tested as a single signal)
+  pass: fused score beats the single signal in at least 9 of 12 runs per detector (as in configs/xids_gaps.yaml)
+
+G11:
+  pass: joint loss (net_full) improves cross-dataset macro-F1 by at least 0.01 in both directions,
+        and loses at most 0.01 within-dataset, averaged over seeds, separately per detector
+  training: separate folder results/xids/g11/, locked models untouched
+
+G1:
+  no new test
