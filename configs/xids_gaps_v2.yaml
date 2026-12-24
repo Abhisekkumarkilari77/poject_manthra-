@@ -9,3 +9,12 @@ fast_risk:                          # G6: a one-signal risk score (uncertainty o
   method: percentile of the detector's own margin against ordinary source flows; drops the nearest-neighbour
           novelty lookup and the baseline-committee disagreement signal used by the full fused score
   pass: both G6 limits (configs/xids_gaps.yaml) met in more of the 24 runs than the original fused-risk trigger
+
+# Written 2026-12-24, before the experiment ran. G6 found that uncertainty alone, with no neighbour lookup or
+# committee, outperforms the full fused score. G2 asks the same question for ranking wrong decisions: this
+# compares the fused score against uncertainty alone, instead of against whichever single signal looked best
+# on source data at fit time.
+fusion_uncertainty:                 # G2: is the fused score better than uncertainty alone at ranking wrong decisions?
+  method: aurc(fused) vs aurc(uncertainty signal only), same bootstrap test as the original fusion comparison
+  pass: fused is clearly better (95% CI) in more of the 24 runs than against the fit-time best single signal,
+        and clearly worse in fewer

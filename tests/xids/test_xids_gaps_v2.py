@@ -36,3 +36,23 @@ def test_fast_risk_improves_within_dataset_runs():
     within = df[df.experiment.isin(["E01", "E02"])]
     assert within.passed.all()  # all within-dataset runs pass with the fast score
     assert df.passed.sum() > 3  # more total passes than the original fused score (3 of 24)
+
+
+def test_g10_alarm_rate_counts_both_triggers():
+    """Retraining follows a PSI or an ADWIN alarm. UNSW has PSI alarms only, so counting ADWIN alone would report none."""
+    w = pd.read_csv(data.OUT / "drift_windows_unsw.csv")
+    assert not w.adwin_alarm.any() and w.psi_alarm.any()
+    g = pd.read_csv(data.OUT / "summary/gaps.csv").set_index("id")
+    assert "PSI or ADWIN" in g.loc["G10", "result"] and g.loc["G10", "status"] == "Partly filled"
+
+
+def test_fusion_uncertainty_g2_tried_and_did_not_pass():
+    """Unlike G6, uncertainty alone does not fix G2: this records that honestly rather than hiding the attempt."""
+    path = G / "fusion_uncertainty.csv"
+    if not path.exists():
+        pytest.skip("run `python scripts/run_xids_gaps_v2.py g2` first")
+    df = pd.read_csv(path)
+    assert len(df) == 24
+    assert set(df.detector) == {"chosen_proposed", "chosen_baseline"}
+    by_role = df.groupby("detector")[["better", "worse"]].sum()
+    assert (by_role["better"] < 9).all()  # neither detector reaches the 9-of-12 pass mark this way either

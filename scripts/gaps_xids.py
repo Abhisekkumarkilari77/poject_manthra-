@@ -62,6 +62,16 @@ def _g3_margin(good, broken, within):
     return ("Filled" if len(good_m) == 2 else None, text)
 
 
+def _g10_alarm():
+    """G10: how close retrain-on-alarm gets to retraining on every window, and how often it retrains."""
+    w = pd.concat([pd.read_csv(data.OUT / f"drift_windows_{n}.csv") for n in ("cic", "unsw")])
+    w = w[w.window < w.window.max()]  # an alarm acts on the next window, so one in the last window changes nothing
+    rate = (w.psi_alarm | w.adwin_alarm).groupby(w.dataset).mean()
+    gap = max(DR[n, m, "retrain_always"] - DR[n, m, "retrain_on_alarm"] for n in ("cic", "unsw") for m in ("lightgbm", "net_full"))
+    return (f"Retraining only after a PSI or ADWIN alarm stays within {100 * gap:.1f} macro-F1 points of retraining on every window, "
+            f"with alarms in {p1(rate['cic'])} of CIC and {p1(rate['unsw'])} of UNSW windows. No pass mark was set in advance, so this does not change the status.")
+
+
 def _g6_fast(g6):
     """G6: a one-signal risk score (configs/xids_gaps_v2.yaml), tested the same way. Returns the result text."""
     path = G / "cost_fast.csv"
@@ -71,6 +81,24 @@ def _g6_fast(g6):
     return (f"A one-signal score (uncertainty only, no neighbour lookup or committee) passes {int(fast.passed.sum())} of 24 runs, "
             f"up from {sum(g6.values())} of 24, and all 12 within-dataset runs. Cross-dataset runs still mostly fail: "
             f"UNSW to CIC explains most flows regardless ({p1(fast[fast.experiment == 'E04'].explained_share.mean())}), so time saved stays low.")
+
+
+def _g2_uncertainty():
+    """G2: the fused score against uncertainty alone (configs/xids_gaps_v2.yaml), same bootstrap test. Returns the result text.
+
+    G6 found that uncertainty alone beats the full fused score for deciding what to explain. That did not carry
+    over here: neither detector reaches the 9-of-12 pass mark against uncertainty alone either, so the status is
+    unchanged. Reported anyway, since a tested hypothesis that did not hold is still evidence.
+    """
+    path = G / "fusion_uncertainty.csv"
+    if not path.exists():
+        return None
+    u = pd.read_csv(path)
+    by_role = u.groupby("detector")[["better", "worse"]].sum()
+    return (f"Tried against uncertainty alone, with no neighbour lookup or committee, since that signal fixed G6: "
+            f"clearly better in {int(u.better.sum())} of 24 runs and clearly worse in {int(u.worse.sum())} (was 9 and 15 against the fit-time best "
+            f"single signal). Neither detector reaches the 9-of-12 pass mark this way either "
+            f"({int(by_role.loc['chosen_proposed', 'better'])} and {int(by_role.loc['chosen_baseline', 'better'])} of 12), so this does not fill G2.")
 
 
 def results():
@@ -124,12 +152,15 @@ def status(fusion, policy, sensor, cost, copies, checks):
     worst = copies.assign(drop=copies.macro_f1_all - copies.macro_f1_without_near_copies).groupby("dataset")[["near_copy_share", "drop"]].mean()
     g3_level_override, g3_text = _g3_margin(good, broken, within)
     g6_text = _g6_fast(g6)
+    g10_text = _g10_alarm()
+    g2_text = _g2_uncertainty()
     return [
         ("G1", "Cross-dataset generalization", "Source-trained domain-generalizable detection", "Not filled",
          _g1_result(Z, e04)),
         ("G2", "Risk fusion reliability", "Adaptive uncertainty, novelty and disagreement fusion", level(min(g2.values()) >= 9, max(g2.values()) >= 9),
          f"The fused score is clearly better than the single signal chosen on source in {sum(g2.values())} of 24 runs and clearly worse in {int((fusion.ci95_low > 0).sum())}. "
-         f"It helps from UNSW to CIC and hurts within a dataset."),
+         f"It helps from UNSW to CIC and hurts within a dataset."
+         + (f" {g2_text}" if g2_text else "")),
         ("G3", "Selective prediction", "Feasibility-aware abstention", g3_level_override or level(len(good) == 2, good), g3_text),
         ("G4", "Measurement robustness", "Physically consistent perturbation evaluation", level("net_full" in sturdy, sturdy),
          f"With 5% time error and up to 5% lost packets, these models stay within both limits in all within-dataset runs: {', '.join(NAME[n] for n in sturdy) or 'none'}. "
@@ -150,7 +181,8 @@ def status(fusion, policy, sensor, cost, copies, checks):
          f"After strong changes the full network still catches {p1(strong('E01', 'net_full').recall_after)} on CIC ({p1(strong('E01', 'net_base').recall_after)} without the extra losses) "
          f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without)."),
         ("G10", "Concept drift resilience", "Temporal monitoring and controlled adaptation", "Partly filled",
-         f"Retraining raises LightGBM macro-F1 on later CIC days from {f3(DR['cic', 'lightgbm', 'static'])} to {f3(DR['cic', 'lightgbm', 'retrain_always'])}. UNSW shows little drift and almost no gain."),
+         f"Retraining raises LightGBM macro-F1 on later CIC days from {f3(DR['cic', 'lightgbm', 'static'])} to {f3(DR['cic', 'lightgbm', 'retrain_always'])}. UNSW shows little drift and almost no gain."
+         f" {g10_text}"),
         ("G11", "Robust optimization", "Generalization-oriented model optimization", "Partly filled",
          f"The joint loss improves robustness and explanation stability but costs {100 * (AB.loc[('E01', 'net_base')].macro_f1 - AB.loc[('E01', 'net_full')].macro_f1):.1f} (CIC) and "
          f"{100 * (AB.loc[('E02', 'net_base')].macro_f1 - AB.loc[('E02', 'net_full')].macro_f1):.1f} (UNSW) macro-F1 points. Its generalization term gives no clear gain."),

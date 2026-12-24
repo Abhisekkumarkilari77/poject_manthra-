@@ -1,9 +1,10 @@
-"""G3 safety margin and G6 faster risk scoring, on top of the locked gap models.
+"""G3 safety margin, G6 faster risk scoring and G2 fusion-vs-uncertainty, on top of the locked gap models.
 
-Both are method changes only: the official pass marks in configs/xids_gaps.yaml are unchanged.
+All are method changes only: the official pass marks in configs/xids_gaps.yaml are unchanged.
 
     python scripts/run_xids_gaps_v2.py margin    # G3: stricter internal target, tested on fresh flows
     python scripts/run_xids_gaps_v2.py fast      # G6: one-signal risk score, timed the same way as cost()
+    python scripts/run_xids_gaps_v2.py g2        # G2: fused score vs uncertainty alone, not the fit-time best
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ from src.utils.label_vault import SealedLabels  # noqa: E402
 from src.xids import data  # noqa: E402
 from src.xids.explain import shapley  # noqa: E402
 from src.xids.features import features  # noqa: E402
-from src.xids.risk import fit_policy, policy_rows  # noqa: E402
+from src.xids.risk import aurc, fit_policy, policy_rows  # noqa: E402
 
 V2 = yaml.safe_load((ROOT / "configs/xids_gaps_v2.yaml").read_text(encoding="utf-8"))
 GLOCK = OUT / "lock.json"
@@ -86,6 +87,42 @@ def margin():
                   + (f" ({', '.join(f'{r.detector}/{r.source}/seed{r.seed}:{r.miss_rate:.3f}' for r in broken.itertuples())})" if len(broken) else ""))
 
 
+def g2():
+    """G2: is the fused score clearly better at ranking wrong decisions than uncertainty alone?
+
+    The original fusion.csv compares the fused score against whichever single signal looked best on source
+    data at fit time (best_single): fused was clearly better in 9 of 24 runs, clearly worse in 15. This
+    reruns the same evaluation and bootstrap, but always against uncertainty alone (G6's fast_risk signal),
+    since novelty and disagreement rely on a neighbour lookup and baseline committee that may generalize
+    poorly under cross-dataset shift and drag the fused score down with them.
+    """
+    cfg, rows = data.config(), []
+    for exp, (source, target) in cfg["experiments"].items():
+        for seed in cfg["seeds"]:
+            bundle, chosen = load(source, seed)
+            test = data.partitions(target, seed)["test"]
+            x = features(data.flows(target)[test])
+            y = _labels(target).open(GLOCK)[test].astype(int)
+            for role, name in names(chosen).items():
+                saved = joblib.load(OUT / f"{role}_{source}_{seed}.joblib")
+                m, d = saved["model"], bundle[name]
+                s, h = m.signals(x), d.predict(x)
+                wrong, r, uncertainty = (h != y).astype(int), m.risk(s), s[:, 0]
+                rng, gaps = np.random.default_rng(seed), []
+                for _ in range(GAPS["risk"]["bootstrap"]):
+                    w = np.bincount(rng.integers(0, len(y), len(y)), minlength=len(y))
+                    gaps.append(aurc(r, wrong, weight=w) - aurc(uncertainty, wrong, weight=w))
+                rows.append(dict(experiment=exp, seed=seed, detector=role, model=name, error=wrong.mean(),
+                                 aurc_fused=aurc(r, wrong), aurc_uncertainty=aurc(uncertainty, wrong),
+                                 ci95_low=np.quantile(gaps, .025), ci95_high=np.quantile(gaps, .975)))
+            print("g2", exp, seed, flush=True)
+    df = pd.DataFrame(rows)
+    df["better"], df["worse"] = df.ci95_high < 0, df.ci95_low > 0
+    df.to_csv(OUT / "fusion_uncertainty.csv", index=False)
+    print(f"\nfused vs uncertainty alone: clearly better in {int(df.better.sum())} of {len(df)}, "
+          f"clearly worse in {int(df.worse.sum())} (was 9 better / 15 worse vs the fit-time best single signal)")
+
+
 def fast():
     """G6: time the same cost test, triggering on the one-signal fast score instead of the fused score."""
     cfg, c = data.config(), GAPS["cost"]
@@ -137,6 +174,6 @@ def fast():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["margin", "fast"])
+    p.add_argument("stage", choices=["margin", "fast", "g2"])
     a = p.parse_args()
-    {"margin": margin, "fast": fast}[a.stage]()
+    {"margin": margin, "fast": fast, "g2": g2}[a.stage]()
