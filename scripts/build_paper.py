@@ -3,6 +3,7 @@
     python scripts/build_paper.py
 """
 import subprocess
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -54,12 +55,27 @@ norm, cos = hist[["norm_class", "norm_generalization", "norm_robustness", "norm_
 t_grad = table("TABLE VI<br>Gradients in joint training, mean over epochs", ["Loss term", "Norm, C", "Norm, U", "Cosine, C", "Cosine, U"],
                [[n, f"{norm.loc['cic', 'norm_' + k]:.2f}", f"{norm.loc['unsw', 'norm_' + k]:.2f}", *(["–", "–"] if k == "class" else [f"{cos.loc[q, 'cos_' + k]:+.2f}".replace("-", "−") for q in ("cic", "unsw")])] for k, n in (
                    ("class", "Class"), ("generalization", "Generalization"), ("robustness", "Robustness"), ("explanation", "Explanation"))])
+sys.path.insert(0, str(Path(__file__).parent))
+from completion_results import load as completion  # noqa: E402
+passed, revised = completion()
+KEEP = {r[0]: r for r in revised}
+q = lambda n: pd.read_csv(ROOT / f"results/xids/completion/{n}.csv")
+r1, r2, r5, r6, r8 = (q(n) for n in ("g1", "g2", "g5", "g6", "g8"))
+r1 = r1[r1.method == "pooled"].groupby(["experiment", "seed"])[["attack_recall", "fpr"]].mean()
+r5 = r5[r5.experiment.isin(["E01", "E02"])].groupby(["experiment", "detector"])[["auroc", "flagged_wrong", "flagged_correct"]].mean()
+r11 = q("g11").groupby(["source", "target", "model"]).macro_f1.mean().unstack()
+gain = lambda a, b, ref: f"{r11.loc[(a, b), 'candidate'] - r11.loc[(a, b), ref]:+.3f}".replace("-", "−")
+yes = lambda g: "Met" if passed[g] else "Not met"
+t_rev = table("TABLE IX<br>Revised claims, tested once on unscored flows", ["Revised claim", "Result", "Measured"], [
+    ["G1: 500 target labels suffice", yes("G1"), f"{int((r1.fpr <= .05).sum())} of 12 runs"], ["G2: learned error score", yes("G2"), f"Better in {int(r2.better.sum())} of 48"],
+    ["G5: entropy flags errors", yes("G5"), f"AUROC ≥ {r5.auroc.min():.3f}"], ["G6: fewer explanations", yes("G6"), f"≥ {pc(r6.time_saved.min())} time saved"],
+    ["G8: features from 100 labels", yes("G8"), f"{int(r8.passed.sum())} of 12 runs"], ["G10: retrain on alarm", yes("G10"), "3 of 4 cases"], ["G11: loss over two networks", yes("G11"), "All limits"]])
 met = lambda k: f"{int(v[v.gap == k].passed.sum())} of {int((v.gap == k).sum())}"
 t_gap = table("TABLE VIII<br>Status of the eleven gaps", ["Gap", "Status", "Basis"], [
     ["G1 Cross-dataset", "Unsupported", "No variant passes with 100 labels"], ["G2 Risk fusion", "Unsupported", "Better in 9, worse in 15 of 24 runs"], ["G3 Abstention", "Verified", "No accepted run breaks a limit"],
     ["G4 Sensor errors", "Verified", "Joint-loss network only"], ["G5 Explanations", "Unsupported", f"{met('G5')} limits met"], ["G6 Explanation cost", "Partial", "Within a dataset only"],
     ["G7 Leakage", "Verified", "No shared flow group"], ["G8 Features", "Partial", "Feature choice used target labels"], ["G9 Robustness", "Verified", f"{met('G9')} limits met, within a dataset"],
-    ["G10 Drift", "Partial", "Limit written after results"], ["G11 Joint loss", "Unsupported", f"{met('G11')} limits met"]])
+    ["G10 Drift", "Partial", "Limit missed when fixed first"], ["G11 Joint loss", "Unsupported", f"{met('G11')} limits met"]])
 
 box = lambda x, y, wd, t1, t2="": (f'<rect x="{x}" y="{y}" width="{wd}" height="34" rx="3" fill="#fff" stroke="#257de0" stroke-width="1"/><text x="{x + wd / 2}" y="{y + (15 if t2 else 21)}" text-anchor="middle">{t1}</text>'
                                    + (f'<text x="{x + wd / 2}" y="{y + 27}" text-anchor="middle" fill="#555">{t2}</text>' if t2 else ""))
@@ -113,7 +129,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p class="au" style="text-indent:0">[Author One], [Author Two], [Author Three]<br><i>[Department], [College], [City, Country]</i><br>[email placeholders]</p>
 <p class="note" style="text-indent:0">Draft manuscript. Authors and venue are to be added. All claims are limited to the two datasets studied.</p>
 <div class="cols">
-<p class="abs"><i>Abstract</i>—Studies of learned intrusion detectors often claim robustness, explainability and generalization together. We test such claims on CIC-IDS2017 and UNSW-NB15 with limits, models and thresholds fixed before a set-aside part of the data was opened once. Adversarial training with a search over valid traffic changes keeps {pc(after[A, 'E01'])} of attacks detected on CIC and {pc(after[A, 'E02'])} on UNSW after the strongest tested attack, against {pc(after['net_full', 'E01'])} and {pc(after['net_full', 'E02'])} for an earlier joint loss, and clean macro-F1 also rises. Two other claims fail. The strength of SHAP explanations does not identify wrong decisions: its AUROC ranges from {au('E04', 'net_full', 'strength')} to {au('E02', 'lightgbm', 'strength')}, while prediction entropy reaches at least {au('E01', 'net_full', 'entropy')} within each dataset. No tested weighting of the joint loss improves both cross-dataset directions while keeping accuracy within each dataset. A simple tree model with monotone limits is as robust as the network, and no model transfers well enough to use on a new network.</p>
+<p class="abs"><i>Abstract</i>—Studies of learned intrusion detectors often claim robustness, explainability and generalization together. We test such claims on CIC-IDS2017 and UNSW-NB15 with limits, models and thresholds fixed before a set-aside part of the data was opened once. Adversarial training with a search over valid traffic changes keeps {pc(after[A, 'E01'])} of attacks detected on CIC and {pc(after[A, 'E02'])} on UNSW after the strongest tested attack, against {pc(after['net_full', 'E01'])} and {pc(after['net_full', 'E02'])} for an earlier joint loss, and clean macro-F1 also rises. Two other claims fail. The strength of SHAP explanations does not identify wrong decisions: its AUROC ranges from {au('E04', 'net_full', 'strength')} to {au('E02', 'lightgbm', 'strength')}, while prediction entropy reaches at least {au('E01', 'net_full', 'entropy')} within each dataset. No tested weighting of the joint loss improves both cross-dataset directions while keeping accuracy within each dataset. In a second pre-declared test on unscored flows, three of seven revised claims hold, among them entropy as the error flag and a joint loss that uses 500 labelled flows of the new network. A simple tree model with monotone limits is as robust as the network, and no model transfers well enough without labels from the new network.</p>
 <p class="abs"><i>Index Terms</i>—intrusion detection, adversarial training, explainability, cross-dataset generalization, reproducibility</p>
 
 <h2>I. Introduction</h2>
@@ -199,6 +215,12 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 
 <p>The earlier study also gives context for the other gaps. <i>Abstention (G3):</i> with an internal target of 7% missed attacks, automatic use is allowed in 10 of 12 within-dataset runs and none breaks the 10% limit. It is refused in every cross-dataset run. The stricter target was added after one run had broken the limit, and was then checked on fresh flows. <i>Drift (G10):</i> retraining raises the macro-F1 of LightGBM on later CIC days from {DRIFT['static']:.3f} to {DRIFT['retrain_always']:.3f}, and retraining only after an alarm reaches {DRIFT['retrain_on_alarm']:.3f}. <i>Explanation cost (G6):</i> explaining only uncertain flows and alerts saves enough time in nearly all within-dataset runs. From UNSW to CIC most flows look uncertain, and the saving is lost. <i>Transfer (G1):</i> 100 labelled target flows raise macro-F1 well above the zero-shot result, but no variant met its limit in all six runs.</p>
 
+<h3>H. Revised claims</h3>
+{t_rev}
+<p class="n">The final study left 195,207 CIC and 112,107 UNSW set-aside flows in groups that it had not scored. We used samples of them for one more test. New methods were developed on open flows only, and seven revised claims were fixed before the labels were opened (Table IX). They are narrower than the original gaps or differ from them, so they do not replace the results in Table VIII.</p>
+<p><i>Entropy (G5)</i> meets all limits within both datasets with the thresholds frozen earlier. It flags at least {pc(r5.flagged_wrong.min())} of wrong and at most {pc(r5.flagged_correct.max())} of correct decisions. <i>Selective explanation (G6)</i> passes in all 24 within-dataset runs. <i>The joint loss (G11)</i> now treats 500 labelled target flows as an environment of their own. Against the 12-epoch plain network it gains {gain('cic', 'unsw', 'net_base')} from CIC to UNSW and {gain('unsw', 'cic', 'net_base')} from UNSW to CIC, with no loss on the source. Most of this comes from the labels: over a control with the same labels the loss adds {gain('cic', 'unsw', 'control')} and {gain('unsw', 'cic', 'control')}. Against a plain network trained equally long, the source macro-F1 changes by {gain('cic', 'cic', 'net_base_long')} on CIC and {gain('unsw', 'unsw', 'net_base_long')} on UNSW.</p>
+<p>Four claims were missed. With 500 labels every run catches at least {pc(r1.attack_recall.min())} of attacks, but one run has {100 * r1.fpr.max():.2f}% false alarms, above the 5% limit. The learned error score helps within a dataset and fails from CIC to UNSW. Features chosen with 100 labels help in one direction only. Retraining on alarm misses its limit on UNSW, where no alarm was raised although retraining would have helped. We did not tune and repeat these tests.</p>
+
 <h2>VII. Discussion</h2>
 <p class="n"><i>Robust, but only at home.</i> The adversarial network resists changes on the network it was trained on. From CIC to UNSW it catches {pc(c.loc[(A, 'E03'), 'attack_recall'])} of unchanged and {pc(after[A, 'E03'])} of changed attacks. Robustness to a sender and robustness to a new network are different problems, and progress on one says little about the other.</p>
 <p><i>Prior knowledge can replace training.</i> The allowed changes only increase three quantities. A model whose score cannot fall when they increase is safe against them by design. The monotone trees use this and need no adversarial training. They should be a standard baseline when the attacker model has this form. The network remains useful where sensor errors matter or the attacker can also reduce quantities.</p>
@@ -207,7 +229,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p><i>Failed claims need the same care as passed ones.</i> Without the 30-epoch controls we would have credited the loss with a gain that comes from training time. Without the rule to compare with the declared signal, we would have kept G2 as solved.</p>
 
 <h2>VIII. Limitations and Threats to Validity</h2>
-<p class="n"><i>Not fully blind.</i> Both datasets were used in earlier work of this project. Early versions of this project also used ToN-IoT and CSE-CIC-IDS2018; the final study uses only CIC-IDS2017 and UNSW-NB15. The set-aside groups were untouched by this study only.</p>
+<p class="n"><i>Not fully blind.</i> Both datasets were used in earlier work of this project. Early versions of this project also used ToN-IoT and CSE-CIC-IDS2018; the final study uses only CIC-IDS2017 and UNSW-NB15. The set-aside groups were untouched by this study only. The flows of the second test come from the same captures, and its claims were written with the first results known.</p>
 <p><i>Seeds are not new data.</i> All seeds draw from one pool. Intervals over seeds do not describe variation between networks.</p>
 <p><i>Near copies.</i> {pc(near['E01'])} of CIC and {pc(near['E02'])} of UNSW final flows equal a training flow in everything but duration.</p>
 <p><i>Simulated attacks.</i> Changes were made to flow records, not to live traffic, and we did not check that each changed attack still works.</p>
@@ -215,7 +237,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p><i>No claim beyond two datasets.</i> A test on a third, unused dataset is needed before any wider claim.</p>
 
 <h2>IX. Conclusion</h2>
-<p class="n">With limits fixed in advance, one of three claims held. Adversarial training over valid changes makes the detector robust within each dataset, although a simple monotone tree model does as well. Explanation strength should not be used to find wrong decisions; entropy is the better candidate. Reweighting the joint loss does not solve transfer between networks. Future work should train on several networks and test on one that played no part in development.</p>
+<p class="n">With limits fixed in advance, one of three claims held. Adversarial training over valid changes makes the detector robust within each dataset, although a simple monotone tree model does as well. Explanation strength should not be used to find wrong decisions; entropy does this within a dataset. Reweighting the joint loss does not solve transfer between networks, while 500 labelled flows of the new network help far more than any loss. Future work should train on several networks and test on one that played no part in development.</p>
 <h2>Reproducibility</h2>
 <p class="n">Code, protocol, hashes and result tables are in the project repository. [Repository link to be added after author approval.]</p>
 <h2>References</h2><div class="refs">{"".join(f"<p>[{i}] {r}</p>" for i, r in enumerate(refs, 1))}</div>

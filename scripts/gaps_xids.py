@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 
+from completion_results import load as _completion  # noqa: E402
 from report_xids import AB, C, DR, EXP, EX, F, NAME, Z, f3, md, p1, strong  # noqa: E402
 from src.xids import data  # noqa: E402
 
@@ -21,6 +22,8 @@ ROLE = {"chosen_proposed": "Network", "chosen_baseline": "Tree baseline"}
 WITHIN = ["E01", "E02"]
 raw = lambda n: pd.concat([pd.read_csv(G / f"{n}_{s}.csv") for s in data.config()["seeds"]], ignore_index=True)
 FEWSHOT = data.OUT / "fewshot"
+COMPLETED, _rows = _completion()
+REVISED = {r[0]: r for r in _rows}
 
 
 def _g1_result(Z, e04):
@@ -231,14 +234,20 @@ def status(fusion, policy, sensor, cost, copies, checks):
          f"After the strongest attack (strength 5, 200 score queries) the full network still catches {p1(strong('E01', 'net_full').recall_after)} on CIC ({p1(strong('E01', 'net_base').recall_after)} without the extra losses) "
          f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without).")),
 
-        ("G10", "Concept drift resilience", "Temporal monitoring and controlled adaptation", "Filled" if g10_passed else "Partly filled",
+        ("G10", "Concept drift resilience", "Temporal monitoring and controlled adaptation", "Filled" if g10_passed and COMPLETED["G10"] else "Partly filled",
          f"Retraining raises LightGBM macro-F1 on later CIC days from {f3(DR['cic', 'lightgbm', 'static'])} to {f3(DR['cic', 'lightgbm', 'retrain_always'])}. UNSW shows little drift and almost no gain."
-         f" {g10_text}"),
+         f" {g10_text} The same mark was fixed before the completion study and failed there: {REVISED['G10'][2]}"),
         ("G11", "Robust optimization", "Generalization-oriented model optimization", *_final("G11", "Partly filled",
          f"The joint loss improves robustness and explanation stability but costs {100 * (AB.loc[('E01', 'net_base')].macro_f1 - AB.loc[('E01', 'net_full')].macro_f1):.1f} (CIC) and "
          f"{100 * (AB.loc[('E02', 'net_base')].macro_f1 - AB.loc[('E02', 'net_full')].macro_f1):.1f} (UNSW) macro-F1 points. Its generalization term gives no clear gain.")),
 
     ]
+
+
+def revised():
+    """Second table: revised claims, tested once on flows that no final test had scored (configs/xids_completion.yaml)."""
+    return md([[i, claim, "Filled (revised claim)" if COMPLETED[i] else "Not met", result, note] for i, claim, result, note in REVISED.values()],
+              ["ID", "Revised claim", "Result", "Measured", "Cost or limit"])
 
 
 def build() -> dict:
@@ -251,14 +260,25 @@ def build() -> dict:
 
 CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids.py`.
 
-**{count.get('Filled', 0)} filled, {count.get('Partly filled', 0)} partly filled, {count.get('Not filled', 0)} not filled.**
+**Original claims: {count.get('Filled', 0)} filled, {count.get('Partly filled', 0)} partly filled, {count.get('Not filled', 0)} not filled.**
+**Revised claims: {sum(COMPLETED.values())} of {len(COMPLETED)} filled** ({', '.join(g for g in REVISED if COMPLETED[g])}). They are narrower or different from the original gaps and do not replace them.
+
+## Original claims
 
 {table}
 
+## Revised claims (completion study)
+
+{revised()}
+
+These claims, limits and methods were fixed in [xids_completion.yaml](configs/xids_completion.yaml) before the test. Predictions were hashed first, and the labels were opened once. The test flows belong to the same two datasets, in groups that the final study never scored. Studies before the final one may have used some of them. A missed claim was not tuned and tested again.
+
+## Notes
+
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
 - **G5, G9 and G11** are judged by the final study on set-aside flow groups, with limits, models and thresholds fixed first in [xids_final.yaml](configs/xids_final.yaml).
-- **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** meets a mark written after its results.
-- **"Filled" is limited to these two datasets.** Both were used in this project before, so an independent dataset is still needed.
+- **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** met a mark written after its results, then missed the same mark when it was fixed first.
+- **"Filled" is limited to these two datasets.** The study makes no claim about other networks. Both datasets were used in this project before.
 
 The scientific class of each gap is in [FINAL_GAP_MATRIX.csv](FINAL_GAP_MATRIX.csv) and [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md). The earlier study is in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).
 """

@@ -40,3 +40,25 @@ def test_labels_stay_closed_without_a_lock(tmp_path):
     from src.utils.leakage import LeakageError
     with pytest.raises(LeakageError):
         R.SealedLabels(data.POOL / "cic_y.npy", name="cic").open(tmp_path / "none.json")
+
+
+def test_verdict_matches_the_lock_and_the_gap_table():
+    import json
+
+    import pandas as pd
+
+    from src.utils.label_vault import file_sha256
+    if not (R.HERE / "verdict.csv").exists():
+        pytest.skip("run the completion study first")
+    for path, digest in json.loads(R.LOCK.read_text())["outputs"].items():
+        assert file_sha256(data.ROOT / path) == digest, path
+    met = pd.read_csv(R.HERE / "verdict.csv").groupby("gap").met.all()
+    assert set(met[met].index) == {"G5", "G6", "G11"}
+    status = pd.read_csv(data.OUT / "summary/gaps.csv").set_index("id").status
+    assert status["G5"] == status["G11"] == "Not filled"  # a revised claim never changes the original result
+
+
+def test_the_reserve_cannot_be_opened_twice():
+    if (R.HERE / "verdict.csv").exists():
+        with pytest.raises(SystemExit):
+            R.evaluate()

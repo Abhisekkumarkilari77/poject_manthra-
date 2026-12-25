@@ -8,7 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 import pandas as pd  # noqa: E402
+from completion_results import load as completion  # noqa: E402
 
 OUT = ROOT / "results/xids/final"
 EXP = {"E01": "CIC → CIC", "E02": "UNSW → UNSW", "E03": "CIC → UNSW", "E04": "UNSW → CIC"}
@@ -69,10 +71,18 @@ def main():
         ("G7", "Data leakage prevention", "Complete", "Verified", "No shared flow group, all hashes match, all scores recomputed", f"No shared group, 192 of 192 scores recomputed, {audit['locked_files']} final files unchanged. Flows that differ only in duration remain: {pc(n.near_copy_share['E01'].iloc[0])} of CIC and {pc(n.near_copy_share['E02'].iloc[0])} of UNSW test flows", "gaps/provenance.json; final/audit.json"),
         ("G8", "Feature compatibility", "Complete", "Partially verified", "Chosen features beat all features in zero-shot transfer in all 6 runs", "Units and definitions match. log_duration alone passes, but it was chosen with labels of both datasets, so the zero-shot claim is not supported", "fewshot/harmonize_v2; summary/feature_shift.csv"),
         ("G9", "Black-box adversarial robustness", "Complete", "Verified", ">= 70% recall after the strongest attack on both datasets; macro-F1 drop <= 0.01", f"{pc(after.loc['adv_atk_pair', 'E01'])} on CIC and {pc(after.loc['adv_atk_pair', 'E02'])} on UNSW, macro-F1 higher than the reference on both. Within-dataset only: {pc(after.loc['adv_atk_pair', 'E03'])} from CIC to UNSW", "final/verdict.csv; final/exploratory_grid_attack.csv"),
-        ("G10", "Concept drift resilience", "Complete", "Partially verified", "Alarm-based retraining within 1.0 macro-F1 point of always retraining, alarms in <= 50% of windows", "Met (0.6 points; 47.0% and 9.1% of windows), but the mark was written after the results", "summary/drift_performance.csv"),
+        ("G10", "Concept drift resilience", "Complete", "Partially verified", "Alarm-based retraining within 1.0 macro-F1 point of always retraining, alarms in <= 50% of windows", "Met once (0.6 points; 47.0% and 9.1% of windows) with a mark written after the results. Missed when the same mark was fixed first: UNSW with the network differs by 2.0 points", "summary/drift_strategies.csv; completion/g10.csv"),
         ("G11", "Robust optimization", "Complete", "Unsupported", "Macro-F1 gain >= 0.01 in both cross-dataset directions and loss <= 0.01 within datasets", f"{ratio('G11')} limits met; UNSW → CIC falls by {-pr.loc[('within_long', 'net_base', 'E04'), 'difference']:.3f}", "final/verdict.csv"),
     ]
     m = pd.DataFrame(matrix, columns=["id", "gap", "implementation", "scientific_status", "criterion", "measured", "evidence"])
+    passed, revised = completion()
+    claims = {r[0]: r for r in revised}
+    for k, col in enumerate(("revised_claim", "revised_measured", "revised_limits"), 1):
+        m[col] = [claims[i][k] if i in claims else "" for i in m.id]
+    m["revised_status"] = [("Verified (revised claim)" if passed[i] else "Not met") if i in passed else "" for i in m.id]
+    good = [i for i in claims if passed[i]]
+    revised_table = md([[i, c, "**met**" if passed[i] else "not met", r, n_] for i, c, r, n_ in revised], ["Gap", "Revised claim", "Result", "Measured", "Cost or limit"])
+    revised_line = f"**Revised claims (completion study):** {len(good)} of {len(claims)} met: {', '.join(good)}. They are narrower or different from the original gaps and do not change the statuses above."
     m.to_csv(ROOT / "FINAL_GAP_MATRIX.csv", index=False, encoding="utf-8-sig")
     count = m.scientific_status.value_counts()
     totals = ", ".join(f"{count.get(k, 0)} {k.lower()}" for k in ("Verified", "Partially verified", "Unsupported", "Blocked", "Not implemented"))
@@ -190,7 +200,18 @@ Macro-F1 difference from the plain 12-epoch network, mean of six seeds. Settings
 | G2 | A single signal, usually uncertainty or disagreement, is already strong within a dataset, and learned weights add noise | Drop the learned fusion and use one signal |
 | G6 | On a new network most flows exceed the source risk threshold, so most get explained | A fixed budget of explanations instead of a threshold |
 | G8 | Feature choice used labels of both datasets | Choose features before seeing target labels, then test on a new dataset |
-| G10 | The mark was written after the results | Repeat with the same mark on new time-ordered data |
+| G10 | The mark was written after the results | Done in the completion study: the mark was missed on UNSW |
+
+## Why four revised claims were missed
+
+| Gap | Result | Likely cause (not tested separately) |
+|---|---|---|
+| G1 | {claims["G1"][2]} | The threshold comes from about 250 labelled normal flows, so the real false alarm rate varies around its 4% target. |
+| G2 | {claims["G2"][2]} | The score is learned from errors on the source. From CIC to UNSW the errors are missed attacks that look certain, which the source never showed. |
+| G8 | {claims["G8"][2]} | The chosen features do not help where the source model finds almost no attacks. |
+| G10 | {claims["G10"][2]} | The alarm watches inputs and the error rate. Here the gain from retraining came without a change large enough to raise it. |
+
+No claim was tuned and tested again. A lower false alarm target for G1 is the obvious change, but it would need new test data.
 """)
     write("FINAL_MODEL_COMPARISON.md", f"""
 # Final model comparison
@@ -295,6 +316,10 @@ Python {platform.python_version()}, {", ".join(f"{p} {version(p)}" for p in ("nu
 
 "Verified" means that a limit written before the test was met on these two datasets. It does not mean the claim holds on other networks.
 
+{revised_line}
+
+{revised_table}
+
 ## Corrections to earlier claims
 
 | Gap | Earlier claim | Correct result |
@@ -302,6 +327,7 @@ Python {platform.python_version()}, {", ".join(f"{p} {version(p)}" for p in ("nu
 | G2 | Filled | Unsupported. The pass used novelty alone, a weaker comparator than the one in the locked mark |
 | G8 | Filled, with no target label used | Partially verified. The feature was chosen with labels of both datasets |
 | G9 | 82% and 41% of attacks kept by the old network | 79.3% and 26.1%. The earlier values were averages over several attacks |
+| G10 | Filled | Partially verified. The mark was written after the results and was missed when fixed first |
 | G11 | Retraining gives identical files | Not shown. The comparison used a backup that already held the retrained file |
 
 ## Threats to validity
@@ -328,6 +354,14 @@ The model backups, some models for seeds 33, 55 and 77, and many older result fi
 - **G5 is unsupported.** Explanation strength does not reveal wrong decisions. Entropy does so within a dataset.
 - **G11 is unsupported.** The selected loss gains {signed(pr.loc[('within_long', 'net_base', 'E03'), 'difference'])} from CIC to UNSW but loses {-pr.loc[('within_long', 'net_base', 'E04'), 'difference']:.3f} from UNSW to CIC.
 - **Over all 11 gaps:** {totals}.
+
+- {revised_line}
+
+## Completion study: revised claims
+
+{revised_table}
+
+After the final study, 195,207 CIC and 112,107 UNSW set-aside flows were left in groups that it had never scored. New methods were developed on open flows only. Claims and limits were committed, predictions were hashed, and then the labels were opened once. Studies before the final one may have used some of these flows.
 
 ## Criteria fixed in advance
 
@@ -376,7 +410,7 @@ The study is complete for CIC-IDS2017 and UNSW-NB15. Every claim is limited to t
 **Outside this study (future work):**
 
 1. A test on a network never used in this project, before any wider claim.
-2. A new test for entropy as the error flag.
+2. New data for the four missed revised claims: G1, G2, G8 and G10.
 3. Training data from several networks for G1 and G11.
 
 **Still to add to the paper:** authors, venue and its template.
