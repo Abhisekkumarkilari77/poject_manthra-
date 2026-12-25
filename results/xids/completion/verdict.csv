@@ -1,0 +1,33 @@
+gap,check,value,limit,met
+G1,lowest recall of 12 runs,0.9639219934994584,>= 0.80,True
+G1,highest false alarm rate of 12 runs,0.05110831630246817,<= 0.05,False
+G1,smallest macro-F1 gain over zero-shot,0.18945719094447444,> 0,True
+G2,lightgbm: share of 24 runs clearly better,0.625,>= 0.75,False
+G2,net_full: share of 24 runs clearly better,0.625,>= 0.75,False
+G5,E01 lightgbm: auroc,0.9739755346908169,>= 0.80,True
+G5,E01 lightgbm: flagged_wrong,0.965018493479799,>= 0.80,True
+G5,E01 lightgbm: flagged_correct,0.14008435325488375,<= 0.20,True
+G5,E01 net_full: auroc,0.9552141813143122,>= 0.80,True
+G5,E01 net_full: flagged_wrong,0.9460874858538658,>= 0.80,True
+G5,E01 net_full: flagged_correct,0.16652447991458502,<= 0.20,True
+G5,E02 lightgbm: auroc,0.9874197237971277,>= 0.80,True
+G5,E02 lightgbm: flagged_wrong,0.9992936829904376,>= 0.80,True
+G5,E02 lightgbm: flagged_correct,0.19352121366393185,<= 0.20,True
+G5,E02 net_full: auroc,0.970950858216855,>= 0.80,True
+G5,E02 net_full: flagged_wrong,0.9906843302563925,>= 0.80,True
+G5,E02 net_full: flagged_correct,0.19301929153801967,<= 0.20,True
+G6,smallest time saved of 24 runs,0.5411988227256669,>= 0.50,True
+G6,smallest share of errors explained of 24 runs,0.974025974025974,>= 0.80,True
+G8,runs clearly better than all features,9.0,12 of 12,False
+G10,cic lightgbm: macro-F1 gap between always and alarm,0.0009755086441357586,<= 0.01,True
+G10,cic net_full: macro-F1 gap between always and alarm,2.9084333274975727e-05,<= 0.01,True
+G10,unsw lightgbm: macro-F1 gap between always and alarm,0.001939762965998959,<= 0.01,True
+G10,unsw net_full: macro-F1 gap between always and alarm,0.019931472055769395,<= 0.01,False
+G10,cic: share of windows with an alarm,0.4696969696969697,<= 0.50,True
+G10,unsw: share of windows with an alarm,0.0,<= 0.50,True
+G11,cic to cic: macro-F1 change from net_base,0.005616876269110782,>= -0.01,True
+G11,cic to unsw: macro-F1 change from net_base,0.2826418239833458,>= 0.01,True
+G11,cic to unsw: macro-F1 above the control,0.004908568528810053,> 0,True
+G11,unsw to cic: macro-F1 change from net_base,0.23759465933089108,>= 0.01,True
+G11,unsw to cic: macro-F1 above the control,0.03540382184980373,> 0,True
+G11,unsw to unsw: macro-F1 change from net_base,0.00905612788708432,>= -0.01,True
