@@ -1,0 +1,61 @@
+# Recovery study for the open gaps G1, G2, G8 and G10. Written on 25 December 2026 BEFORE any run of this study.
+# STATUS: EXPLORATORY. Every holdout label of xids_final.yaml has been opened, and no untouched comparable flows are left in the two
+# datasets. A pass here means "development target met". It never changes the original status of a gap.
+# DATA: open development groups only; holdout labels stay masked. The open groups are split once by hash: adapt (labelled flows and all
+# training), inner (method selection) and outer (one look at the frozen choice). Outer groups were used by earlier studies, and the
+# locked source models may have been trained on some of them, so outer limits selection bias in THIS study only.
+seeds: [11, 22, 42, 101, 202, 303]
+cohorts: {salt: 90210417, outer: 3, inner: 2, adapt: 5}      # tenths of the open signature groups
+eval_rows: 40000
+directions: {E03: [cic, unsw], E04: [unsw, cic]}
+
+g1:
+  original_mark: "xids_adapt.yaml: 100 labels, 6 runs, above zero-shot and target-only with intervals above zero, recall >= 0.80, false alarms <= 0.05"
+  target: {labels: 500, runs: 12, recall_min: 0.80, false_alarm_max: 0.05, macro_f1: above both zero-shot detectors}   # mark of xids_completion.yaml
+  draws: 5                                                    # a run is the mean over the label draws
+  attacks: [250, 200, 150, 100, 50, random]                   # of 500 labels. Fixed numbers need class knowledge before labelling (oracle); random does not
+  policies: {quantile: [0.04, 0.035, 0.03, 0.025, 0.02], bound: [0.95]}   # bound = one-sided Clopper-Pearson upper limit <= 0.05 on out-of-fold normal scores
+  stage_1: [pooled]
+  stage_2: [head, weighted, coral, ensemble]                  # only if no stage 1 setting passes all 12 inner runs
+  skipped: Platt and beta calibration are monotone, so they cannot change an order-statistic threshold. Isotonic only adds ties.
+  selection: runs passed, then share of single draws passing, then mean macro-F1. A random-acquisition setting is preferred if it passes all 12 runs.
+g10:
+  target: {macro_f1_gap_max: 0.01, alarm_share_max: 0.5}      # original mark, each dataset and model, mean over seeds
+  extra: {event_effect: 0.01, event_recall_min: 0.8, gain_min: 0.02}   # reported; an event is a decision after which always-retraining beats the deployed model by event_effect
+  models: [lightgbm, net_full]
+  rows_per_window: 5000
+  label_fraction: 0.1
+  score_rows: 8000
+  label_note: the existing detector feeds ADWIN with the labels of all 5000 sampled flows. New policies use only the 10% that are labelled.
+  policies:                                                   # benefit = shadow minus deployed macro-F1 on labelled flows neither has seen, pooled since the last promotion
+    existing: {use: [existing]}
+    ks: {use: [existing, ks]}
+    error: {use: [error]}
+    benefit_0: {use: [benefit], effect: 0.0}
+    benefit_1: {use: [benefit], effect: 0.01}
+    benefit_2: {use: [benefit], effect: 0.02}
+    union_1: {use: [existing, benefit], effect: 0.01}
+    error_benefit: {use: [error, benefit], effect: 0.01}
+  variants: {bucket: [false, true], deploy: [refreshed, evaluated]}   # bucket: an alarm is allowed only while alarms stay within half of the windows so far
+  comparators: [static, always, every_second_window]
+  selection: conditions met (4 gaps, 2 shares), then smallest worst gap, then fewest alarms
+g2:
+  original_mark: AURC lower than the best single signal chosen on source, 95% interval below zero, in at least 75% of the runs of each detector
+  target: {wins_min: 36, of: 48, each_detector_min: 18, weak_direction_min: 9}   # weak direction = CIC to UNSW, 12 runs
+  labels: 500                                                 # random acquisition, the same flows as G1 random
+  fair_comparator: the single signal with the lowest AURC on the same 500 labelled flows. A win must beat BOTH comparators.
+  bootstrap: 200
+  candidates: [source_gbm, convex, logistic, gbm, gbm_target, expert]
+  expert_note: expert adds a target detector trained on the 500 labels. Its signal is then also a possible single comparator.
+  selection: runs won, then wins from CIC to UNSW, then lowest mean AURC
+g8:
+  original_mark: chosen features beat all 13 features in macro-F1 with the 95% interval above zero, in all 12 runs
+  target: {wins: 12, stretch: {recall_min: 0.80, false_alarm_max: 0.05}}
+  labels: 100                                                 # 50 attacks, 50 normal; both feature sets get the same flows
+  bootstrap: 500
+  selectors: [agreement, stable, forward]
+  treatments: [original, threshold, aligned, coral, pooled]   # threshold: cut set on the 100 labels; the last three also use that cut
+  rule: chosen and all features always get the same treatment. A win must beat the all-feature model with that treatment AND the original one.
+  selection: runs won, then mean macro-F1
+stop: a gap stops when its target is met on inner, or when its listed candidates are used up. Nothing is added after the outer look.
+outer: only the frozen choice and its comparators are scored, once per gap.

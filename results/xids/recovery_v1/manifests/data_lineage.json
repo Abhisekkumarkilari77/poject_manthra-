@@ -1,0 +1,52 @@
+{
+ "datasets": {
+  "cic": {
+   "raw_rows": 2830743,
+   "comparable_rows": 2114796,
+   "holdout_rows": 424253,
+   "holdout_labels": "opened by the final and completion studies",
+   "other_protocol_rows": 1696,
+   "groups_shared_between_parts": 0,
+   "outer": {
+    "rows": 506624,
+    "groups": 427074,
+    "attack_share": 0.1603
+   },
+   "inner": {
+    "rows": 337362,
+    "groups": 285155,
+    "attack_share": 0.1618
+   },
+   "adapt": {
+    "rows": 846557,
+    "groups": 714718,
+    "attack_share": 0.1631
+   }
+  },
+  "unsw": {
+   "raw_rows": 2540047,
+   "comparable_rows": 1653775,
+   "holdout_rows": 330853,
+   "holdout_labels": "opened by the final and completion studies",
+   "other_protocol_rows": 54538,
+   "groups_shared_between_parts": 0,
+   "outer": {
+    "rows": 396875,
+    "groups": 302175,
+    "attack_share": 0.0395
+   },
+   "inner": {
+    "rows": 264273,
+    "groups": 201781,
+    "attack_share": 0.0396
+   },
+   "adapt": {
+    "rows": 661774,
+    "groups": 504417,
+    "attack_share": 0.04
+   }
+  }
+ },
+ "confirmation": "CONFIRMATION_BLOCKED",
+ "reason": "All 20% holdout groups belong to studies whose labels were opened. The flows left out of the prepared data are other protocols, for which byte counts are not comparable, and extra copies of flows already in it. Neither is an independent test set."
+}

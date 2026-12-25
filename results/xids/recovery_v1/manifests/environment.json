@@ -1,0 +1,19 @@
+{
+ "commit": "c1a03471d5859eb68d28fbf79bdadbd7668b47b3",
+ "changed_files": [],
+ "python": "3.11.9",
+ "cores": 8,
+ "gpu": "none used",
+ "free_disk_gb": 82,
+ "locked_entries": 267,
+ "locked_changed": [],
+ "packages": {
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "torch": "2.15.0"
+ }
+}
