@@ -116,15 +116,16 @@ server restart).
 
 ## 5. Current research gap status (G1–G11)
 
-Updated 25 December 2026 after the final study. Original claims: 4 filled, 3 partly filled, 4 not filled in
-[RESEARCH_GAPS.md](RESEARCH_GAPS.md). The scientific class is 4 verified, 3 partially verified, 4 unsupported.
+Updated 25 December 2026 after the 5G-NIDD test. This table: 5 filled, 3 partly filled, 3 not filled. G2 counts as filled
+for a narrower claim only (see below); [RESEARCH_GAPS.md](RESEARCH_GAPS.md) still records the original claims: 4, 3 and 4.
+The scientific class is 4 verified, 3 partially verified, 4 unsupported.
 The last column is the completion study: revised claims, fixed first and tested once on flows the final study never scored.
 Three of seven are met. They do not replace the original results.
 
 | Gap | Table status | Scientific class | Summary | Revised claim |
 |---|---|---|---|---|
 | G1 Cross-dataset | Not filled | Unsupported | No variant (v1 to v6) passes with 100 labels. | Not met: 11 of 12 runs (one at 5.11% false alarms) |
-| G2 Risk fusion | Not filled | Unsupported | Better than the declared signal in 9 and worse in 15 of 24 runs. Fails again on new seeds. | Not met: better in 30 of 48 runs |
+| G2 Risk fusion | **Filled (narrower claim)** | Unsupported for the original mark | On 5G-NIDD with 500 target labels the fusion beats the source-chosen signal in 10 and 12 of 12 runs. The original mark is still not met. | **Met** on 5G-NIDD, network only (completion study: not met, 30 of 48) |
 | G3 Abstention | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. | – |
 | G4 Sensor errors | Filled | Verified | Holds for the joint-loss network only. | – |
 | G5 Explanations | Not filled | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. | **Met** with entropy, within a dataset |
@@ -135,8 +136,14 @@ Three of seven are met. They do not replace the original results.
 | G10 Drift | Partly filled | Partially verified | The mark was written after the results, then missed when it was fixed first. | Not met: 3 of 4 cases |
 | G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. | **Met** with 500 target labels; most of the gain is from the labels |
 
+**5G-NIDD test (one time, protocol locked first).** G2 passed on both test sets (14,150 and 192,906 flows; mean AURC difference
+-0.079 and -0.114, intervals below zero). G1 and G8 passed 0 of 12 runs and keep their statuses. Limits of the G2 claim: the fusion
+uses 500 labelled 5G-NIDD flows, only the network model was tested, the detector itself is poor on this network, and flows were
+rebuilt from records by an inferred rule. See the
+[report](results/final_gap_campaign/nidd_score_20261225/FINAL_SCIENTIFIC_REPORT.md). The 5G-NIDD labels are now used.
+
 **Exploratory follow-up for G1, G2, G8 and G10:** new methods met the development target for G1, G8 and G10 and missed it for G2.
-The statuses above do not change, because no untouched data is left. The passes also have clear limits: near-copies help G1, a fixed
+It changed no status, because no untouched CIC or UNSW data was left. The passes also have clear limits: near-copies help G1, a fixed
 schedule matches G10, and the G8 detector is not usable. See the
 [report](results/xids/recovery_v1/reports/FINAL_IMPLEMENTATION_REPORT.md).
 

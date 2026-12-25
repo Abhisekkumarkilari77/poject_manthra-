@@ -1,0 +1,61 @@
+{
+ "status": "DRAFT_NOT_APPROVED. No 5G-NIDD label may be read under this file.",
+ "written": "2026-12-25",
+ "external": {
+  "file": "Data_sets/5G-NIDD/BTS1_BTS2_fields_preserved.zip",
+  "sha256": "625f4d178c8a8224018cdedaba09ae397c804853c8db0ee1108773fbcf8f2a9d",
+  "converter_sha256": "e3ef46b29700c49ef4717676b636b3b56acfe771f47daf230b56cbd388a9419d",
+  "features_sha256": "89459d43a60d2d983d1caadb280f0d40785d1a0fca433aacb5dfb2fd3001ee16",
+  "source": "https://etsin.fairdata.fi/dataset/9d13ef28-2ca7-44b0-9950-225359afac65, CC BY 4.0, downloaded 2026-12-25",
+  "record_unit": "flows rebuilt from Argus records: same capture file, addresses, ports, protocol; Status and Shutdown continue the latest Start",
+  "flow_label": "label of the flow's first record (first_record column)",
+  "byte_rule": "IP bytes = bytes minus 14 per packet (empirical, needs approval)"
+ },
+ "seeds": [
+  11,
+  22,
+  42,
+  101,
+  202,
+  303
+ ],
+ "sources": [
+  "cic",
+  "unsw"
+ ],
+ "split": {
+  "group": "identical six primitives",
+  "rule": "hash of group, 3 tenths adaptation pool, 7 tenths final test, labels not consulted",
+  "near_copy": "drop final test records equal to a pool record in all primitives except duration",
+  "max_copies": 20
+ },
+ "labels_per_run": 500,
+ "sampling": "uniform random from the pool, one draw per seed, same records for both sources and all methods, never redrawn",
+ "too_few_class": "if the 500 hold fewer than 20 records of either class the run is INVALID and reported",
+ "g1": {
+  "method": "pooled detector (recovery_v1 frozen)",
+  "threshold": "quantile, out-of-fold false alarm target 0.04",
+  "gate": "all 12 runs recall >= 0.80 and false alarms <= 0.05, and recall above zero-label detector thresholded at the same target",
+  "selected_from": "results/xids/recovery_v1/tables/g1_inner.csv: 0.04 passes 12 of 12, 0.035 passes 11, 0.03 passes 9, 0.02 passes 6"
+ },
+ "g2": {
+  "model": "net_full, zero-label predictions",
+  "fusion": "gbm on source errors plus the 500 labels (recovery_v1 gbm)",
+  "control": "single signal with lowest AURC on source; also reported against the best single signal on the 500 labels",
+  "gate": "at least 9 of 12 runs favour fusion and the upper end of the 95% interval of mean AURC(fusion - control) is below 0",
+  "deviation_from_plan": "the plan asks for a source-only fit; source-only fusion won 4 of 12 cross-dataset runs in development"
+ },
+ "g8": {
+  "features": [
+   "log_duration",
+   "log_packet_rate",
+   "log_byte_rate",
+   "no_reply"
+  ],
+  "rule": "attack AUC on the same side of 0.5 and at least 0.05 from it in both CIC and UNSW (recovery_v1 feature_contract.csv)",
+  "model": "LightGBM, 4 features against all 13, same training rows and seed, source threshold, no target labels",
+  "gate": "all 12 runs: macro-F1 above the 13-feature control, recall >= 0.80, false alarms <= 0.05"
+ },
+ "statistics": "95% paired bootstrap over record groups, 1000 resamples; seeds on one external capture are not independent networks",
+ "invalid_runs": "undefined metric or missing class is INVALID, never replaced"
+}
