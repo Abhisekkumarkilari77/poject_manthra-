@@ -1,0 +1,19 @@
+{
+ "dataset": "cic",
+ "seed": 101,
+ "model": "net_full",
+ "alarms": [
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true
+ ]
+}

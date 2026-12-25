@@ -1,0 +1,19 @@
+{
+ "dataset": "unsw",
+ "seed": 101,
+ "model": "lightgbm",
+ "alarms": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "dataset": "unsw",
+ "seed": 202,
+ "model": "net_full",
+ "alarms": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ]
+}
