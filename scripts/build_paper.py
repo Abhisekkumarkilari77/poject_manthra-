@@ -1,0 +1,229 @@
+"""Build docs/PAPER_IEEE_PROVISIONAL.html and .pdf (two-column, US Letter). Results are read from results/xids/final.
+
+    python scripts/build_paper.py
+"""
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT, DOC = ROOT / "results/xids/final", ROOT / "docs"
+EXP = {"E01": "C→C", "E02": "U→U", "E03": "C→U", "E04": "U→C"}
+read = lambda n: pd.read_csv(OUT / f"{n}.csv")
+c, g, p = read("summary_clean").set_index(["model", "experiment"]), read("summary_g5").set_index(["experiment", "detector", "signal"]), read("summary_pairs").set_index(["model", "reference", "experiment"])
+w = read("summary_strongest_attack")
+after = w[w.strength == 5].groupby(["model", "experiment"]).recall_after.mean()
+grid = read("exploratory_grid_attack").groupby(["model", "experiment"]).recall_after_grid.agg(["mean", "min"])
+near = read("near_copies").groupby("experiment").near_copy_share.mean()
+v = read("verdict")
+f1 = lambda m, e: f"{c.loc[(m, e), 'macro_f1']:.3f}"
+pc = lambda x: f"{100 * x:.1f}%"
+d = lambda m, r, e: f"{p.loc[(m, r, e), 'difference']:+.3f}".replace("-", "−")
+au = lambda e, m, s: f"{g.loc[(e, m, s), 'auroc']:.3f}"
+
+
+def table(caption, head, rows):
+    return (f"<table><caption>{caption}</caption><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"
+            + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows) + "</table>")
+
+
+t_clean = table("TABLE I<br>Clean macro-F1, mean of six seeds. C = CIC, U = UNSW", ["Model", *EXP.values()], [[n, *[f1(m, e) for e in EXP]] for m, n in (
+    ("lightgbm", "LightGBM"), ("xgboost", "XGBoost"), ("logistic_regression", "Logistic regr."), ("net_base", "Plain net, 12 ep."), ("net_base_long", "Plain net, 30 ep."),
+    ("net_full", "Joint loss, 12 ep."), ("net_full_long", "Joint loss, 30 ep."), ("adv_atk_pair", "Adversarial"), ("within_long", "Class-heavy, 30 ep."), ("monotone_lgbm", "Monotone trees"))])
+t_rob = table("TABLE III<br>Attacks still caught after changes of up to 5×", ["Model", *EXP.values(), "Grid C→C", "Grid U→U"], [[n, *[pc(after[m, e]) for e in EXP], *[pc(grid.loc[(m, e), "mean"]) for e in ("E01", "E02")]] for m, n in (
+    ("lightgbm", "LightGBM"), ("net_base", "Plain net"), ("net_full", "Joint loss"), ("net_full_long", "Joint, 30 ep."), ("adv_atk_pair", "Adversarial"), ("monotone_lgbm", "Monotone trees"))])
+t_err = table("TABLE IV<br>AUROC for detecting wrong decisions", ["Direction", "Detector", "SHAP strength", "Entropy", "Novelty", "Disagr."],
+              [[EXP[e], n, *[au(e, m, s) for s in ("strength", "entropy", "novelty", "disagreement")]] for e in EXP for m, n in (("lightgbm", "LightGBM"), ("net_full", "Network"))])
+t_loss = table("TABLE V<br>Macro-F1 change from the plain 12-epoch network", ["Loss setting", *EXP.values()], [[n, *[d(m, "net_base", e) for e in EXP]] for m, n in (
+    ("full_fixed", "Fixed weights"), ("within_heavy", "Class loss ×4"), ("cross_heavy", "Gen. loss ×4"), ("adaptive", "Uncertainty weights"), ("gradnorm", "Gradient-norm"), ("ablate_gen", "No gen. loss"),
+    ("ablate_rob", "No rob. loss"), ("ablate_exp", "No expl. loss"), ("within_long", "<b>Class ×4, 30 ep.</b>"), ("net_base_long", "Plain, 30 ep."))])
+dev = read("dev_candidates").groupby(["model", "source"])[["macro_f1", "recall_after"]].mean()
+opts = {"adv_b1": "β=1", "adv_b3": "β=3", "adv_b1_long": "β=1, 30 ep.", "adv_b3_long": "β=3, 30 ep.", "adv_pair": "α=0, λ=0.1, 30 ep.", "adv_b3_noise": "α=0, β=3, noise, 30 ep.",
+        "adv_atk": "Attacks only, 30 ep.", "adv_atk_b3": "Attacks only, β=3, noise", "adv_atk_pair": "<b>Attacks only, λ=0.1, noise</b>"}
+t_dev = table("TABLE II<br>Development results for the adversarial settings", ["Setting", "F1, C", "F1, U", "Caught, C", "Caught, U"],
+              [[n, *[f"{dev.loc[(m, x), 'macro_f1']:.3f}" for x in ("cic", "unsw")], *[pc(dev.loc[(m, x), 'recall_after']) for x in ("cic", "unsw")]] for m, n in {"net_full": "Joint loss, random changes", **opts}.items()])
+sec = read("fit_seconds").groupby("model").fit_seconds.mean()
+us = c[c.index.get_level_values(1).isin(["E01", "E02"])].groupby(level=0)[["microseconds_per_flow", "explain_microseconds_per_flow"]].mean()
+t_cost = table("TABLE VII<br>Cost per model", ["Model", "Training (s)", "Prediction (µs/flow)", "SHAP (ms/flow)"], [[n, f"{sec[m]:.1f}", f"{us.microseconds_per_flow[m]:.1f}", "–" if pd.isna(us.explain_microseconds_per_flow[m]) else f"{us.explain_microseconds_per_flow[m] / 1000:.1f}"] for m, n in (
+    ("lightgbm", "LightGBM"), ("monotone_lgbm", "Monotone trees"), ("net_full", "Joint loss, 12 ep."), ("net_full_long", "Joint loss, 30 ep."), ("adv_atk_pair", "Adversarial"))])
+SUM = ROOT / "results/xids/summary"
+dr = pd.read_csv(SUM / "drift_strategies.csv")
+hist = read("dev_training_history").query("model == 'full_fixed'").groupby("source")
+norm, cos = hist[["norm_class", "norm_generalization", "norm_robustness", "norm_explanation"]].mean(), hist[["cos_generalization", "cos_robustness", "cos_explanation"]].mean()
+t_grad = table("TABLE VI<br>Gradients in joint training, mean over epochs", ["Loss term", "Norm, C", "Norm, U", "Cosine, C", "Cosine, U"],
+               [[n, f"{norm.loc['cic', 'norm_' + k]:.2f}", f"{norm.loc['unsw', 'norm_' + k]:.2f}", *(["–", "–"] if k == "class" else [f"{cos.loc[q, 'cos_' + k]:+.2f}".replace("-", "−") for q in ("cic", "unsw")])] for k, n in (
+                   ("class", "Class"), ("generalization", "Generalization"), ("robustness", "Robustness"), ("explanation", "Explanation"))])
+met = lambda k: f"{int(v[v.gap == k].passed.sum())} of {int((v.gap == k).sum())}"
+t_gap = table("TABLE VIII<br>Status of the eleven gaps", ["Gap", "Status", "Basis"], [
+    ["G1 Cross-dataset", "Unsupported", "No variant passes with 100 labels"], ["G2 Risk fusion", "Unsupported", "Better in 9, worse in 15 of 24 runs"], ["G3 Abstention", "Verified", "No accepted run breaks a limit"],
+    ["G4 Sensor errors", "Verified", "Joint-loss network only"], ["G5 Explanations", "Unsupported", f"{met('G5')} limits met"], ["G6 Explanation cost", "Partial", "Within a dataset only"],
+    ["G7 Leakage", "Verified", "No shared flow group"], ["G8 Features", "Partial", "Feature choice used target labels"], ["G9 Robustness", "Verified", f"{met('G9')} limits met, within a dataset"],
+    ["G10 Drift", "Partial", "Limit written after results"], ["G11 Joint loss", "Unsupported", f"{met('G11')} limits met"]])
+
+box = lambda x, y, wd, t1, t2="": (f'<rect x="{x}" y="{y}" width="{wd}" height="34" rx="3" fill="#fff" stroke="#257de0" stroke-width="1"/><text x="{x + wd / 2}" y="{y + (15 if t2 else 21)}" text-anchor="middle">{t1}</text>'
+                                   + (f'<text x="{x + wd / 2}" y="{y + 27}" text-anchor="middle" fill="#555">{t2}</text>' if t2 else ""))
+arrow = lambda x1, y1, x2, y2: f'<path d="M{x1} {y1}L{x2} {y2}" stroke="#555" stroke-width="1" marker-end="url(#a)"/>'
+svg = ('<svg viewBox="0 0 340 178" font-family="Arial" font-size="8.6"><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#555"/></marker></defs>'
+       + box(2, 4, 96, "Flow records", "6 quantities") + arrow(98, 21, 120, 21) + box(122, 4, 96, "Feature contract", "13 features") + arrow(218, 21, 240, 21) + box(242, 4, 96, "Detector", "2 × 64 units")
+       + box(2, 72, 96, "Valid-change search", "24 steps, up to 5×") + arrow(98, 89, 120, 89) + box(122, 72, 96, "Adversarial copies", "attack flows") + arrow(218, 89, 240, 89) + box(242, 72, 96, "Joint loss", "Eq. (1)")
+       + arrow(290, 72, 290, 40) + arrow(50, 38, 50, 70)
+       + box(242, 140, 96, "Decision", "calibrated threshold") + box(122, 140, 96, "Error flag", "Eq. (4)") + box(2, 140, 96, "SHAP values", "why, not whether")
+       + '<path d="M338 21h1.2v136" stroke="#555" fill="none" stroke-width="1"/>' + arrow(242, 157, 220, 157) + arrow(122, 157, 100, 157) + "</svg>")
+
+refs = [
+    'R. Sommer and V. Paxson, "Outside the closed world: On using machine learning for network intrusion detection," in <i>Proc. IEEE Symp. Security and Privacy</i>, 2010, pp. 305–316.',
+    'M. Cantone, C. Marrocco, and A. Bria, "Machine learning in network intrusion detection: A cross-dataset generalization study," <i>IEEE Access</i>, 2024, doi: 10.1109/ACCESS.2024.3472907.',
+    'S. Layeghy and M. Portmann, "Explainable cross-domain evaluation of ML-based network intrusion detection systems," <i>Comput. Electr. Eng.</i>, vol. 108, Art. no. 108692, 2023.',
+    'G. Apruzzese, M. Andreolini, L. Ferretti, M. Marchetti, and M. Colajanni, "Modeling realistic adversarial attacks against network intrusion detection systems," <i>Digit. Threats: Res. Pract.</i>, vol. 3, no. 3, Art. no. 31, 2022.',
+    'A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu, "Towards deep learning models resistant to adversarial attacks," in <i>Proc. ICLR</i>, 2018.',
+    'D. Krueger <i>et al.</i>, "Out-of-distribution generalization via risk extrapolation (REx)," in <i>Proc. ICML</i>, PMLR 139, 2021, pp. 5815–5826.',
+    'A. Kendall, Y. Gal, and R. Cipolla, "Multi-task learning using uncertainty to weigh losses for scene geometry and semantics," in <i>Proc. CVPR</i>, 2018, pp. 7482–7491.',
+    'Z. Chen, V. Badrinarayanan, C.-Y. Lee, and A. Rabinovich, "GradNorm: Gradient normalization for adaptive loss balancing in deep multitask networks," in <i>Proc. ICML</i>, PMLR 80, 2018, pp. 794–803.',
+    'S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in <i>Proc. NeurIPS</i>, 2017, pp. 4765–4774.',
+    'J. Adebayo <i>et al.</i>, "Sanity checks for saliency maps," in <i>Proc. NeurIPS</i>, 2018, pp. 9505–9515.',
+    'D. Hendrycks and K. Gimpel, "A baseline for detecting misclassified and out-of-distribution examples in neural networks," in <i>Proc. ICLR</i>, 2017.',
+    'Y. Geifman and R. El-Yaniv, "Selective classification for deep neural networks," in <i>Proc. NeurIPS</i>, 2017, pp. 4878–4887.',
+    'A. Bifet and R. Gavaldà, "Learning from time-changing data with adaptive windowing," in <i>Proc. SIAM Int. Conf. Data Mining</i>, 2007, pp. 443–448.',
+    'D. Arp <i>et al.</i>, "Dos and don\'ts of machine learning in computer security," in <i>Proc. USENIX Security</i>, 2022, pp. 3971–3988.',
+    'I. Sharafaldin, A. Habibi Lashkari, and A. A. Ghorbani, "Toward generating a new intrusion detection dataset and intrusion traffic characterization," in <i>Proc. ICISSP</i>, 2018, pp. 108–116.',
+    'N. Moustafa and J. Slay, "UNSW-NB15: A comprehensive data set for network intrusion detection systems," in <i>Proc. MilCIS</i>, 2015, pp. 1–6.',
+    'G. Engelen, V. Rimmer, and W. Joosen, "Troubleshooting an intrusion detection dataset: The CICIDS2017 case study," in <i>Proc. IEEE Security and Privacy Workshops</i>, 2021, pp. 7–12.',
+    'G. Ke <i>et al.</i>, "LightGBM: A highly efficient gradient boosting decision tree," in <i>Proc. NeurIPS</i>, 2017, pp. 3146–3154.']
+
+A, W = "adv_atk_pair", "within_long"
+DRIFT = dr[(dr.dataset == "cic") & (dr.model == "lightgbm")].set_index("strategy").macro_f1.to_dict()
+html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Provisional manuscript</title><style>
+@page {{ size: 8.5in 11in; margin: .75in .62in 1in; }}
+body {{ font: 10pt/1.17 "Times New Roman", serif; margin: 0; color: #000; }}
+h1 {{ font-size: 21pt; font-weight: normal; text-align: center; margin: 0 0 8pt; line-height: 1.12; }}
+.au {{ text-align: center; margin: 0 0 4pt; }} .note {{ text-align: center; font-size: 8.5pt; font-style: italic; margin: 0 0 10pt; }}
+.cols {{ column-count: 2; column-gap: .25in; text-align: justify; hyphens: auto; }}
+p {{ margin: 0; text-indent: 1.2em; }} p.n {{ text-indent: 0; }} .abs {{ font-weight: bold; font-size: 9pt; text-indent: 0; margin-bottom: 5pt; }}
+h2 {{ font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; margin: 9pt 0 4pt; break-after: avoid; }}
+h3 {{ font-size: 10pt; font-weight: normal; font-style: italic; margin: 6pt 0 2pt; break-after: avoid; text-align: left; }}
+.eq {{ display: flex; justify-content: space-between; margin: 5pt 0; text-indent: 0; }} .eq span:first-child {{ flex: 1; text-align: center; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 8pt; margin: 7pt 0; break-inside: avoid; text-align: left; line-height: 1.12; }}
+caption {{ font-size: 8pt; margin-bottom: 3pt; text-align: center; }} th {{ border-top: 1px solid #000; border-bottom: .6px solid #000; font-weight: normal; font-style: italic; padding: 1.5pt 2pt; }}
+td {{ padding: 1.1pt 2pt; }} th:not(:first-child), td:not(:first-child) {{ white-space: nowrap; }} tr:last-child td {{ border-bottom: 1px solid #000; }}
+figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width: 100%; display: block; }} figcaption {{ font-size: 8pt; text-align: left; margin-top: 3pt; }}
+.wide {{ column-span: all; margin: 8pt 0; }} .wide img {{ width: 86%; margin: 0 auto; }} .refs p {{ font-size: 8pt; text-indent: -1.6em; padding-left: 1.6em; margin-bottom: 1.5pt; line-height: 1.12; }}
+</style></head><body>
+<h1>Verified and Unsupported Claims in Robust, Explainable Network Intrusion Detection: A Pre-Declared Two-Dataset Study</h1>
+<p class="au" style="text-indent:0">[Author One], [Author Two], [Author Three]<br><i>[Department], [College], [City, Country]</i><br>[email placeholders]</p>
+<p class="note" style="text-indent:0">Provisional manuscript. Venue, authors and page limit are not confirmed. Not ready for submission: an independent dataset is still missing.</p>
+<div class="cols">
+<p class="abs"><i>Abstract</i>—Studies of learned intrusion detectors often claim robustness, explainability and generalization together. We test such claims on CIC-IDS2017 and UNSW-NB15 with limits, models and thresholds fixed before a set-aside part of the data was opened once. Adversarial training with a search over valid traffic changes keeps {pc(after[A, 'E01'])} of attacks detected on CIC and {pc(after[A, 'E02'])} on UNSW after the strongest tested attack, against {pc(after['net_full', 'E01'])} and {pc(after['net_full', 'E02'])} for an earlier joint loss, and clean macro-F1 also rises. Two other claims fail. The strength of SHAP explanations does not identify wrong decisions: its AUROC ranges from {au('E04', 'net_full', 'strength')} to {au('E02', 'lightgbm', 'strength')}, while prediction entropy reaches at least {au('E01', 'net_full', 'entropy')} within each dataset. No tested weighting of the joint loss improves both cross-dataset directions while keeping accuracy within each dataset. A simple tree model with monotone limits is as robust as the network, and no model transfers well enough to use on a new network.</p>
+<p class="abs"><i>Index Terms</i>—intrusion detection, adversarial training, explainability, cross-dataset generalization, reproducibility</p>
+
+<h2>I. Introduction</h2>
+<p class="n">A network intrusion detector is useful only if it works on traffic it was not trained on. Results on one dataset say little about this [1], and studies across datasets report large losses [2], [3]. A deployed detector must also resist attackers who change their traffic, and an analyst must know when a decision may be wrong.</p>
+<p>These properties are often reported for the same system without a limit that could have failed. We therefore wrote limits first, froze every model and threshold, and then tested once on set-aside data. This paper reports what passed and what did not.</p>
+<p>Our contributions are:</p>
+<p>1) An adversarial training method for flow data that searches only changes a sender can make, with an evaluation on two datasets, four change sizes and a denser attack not used in training.</p>
+<p>2) A test of whether explanation strength reveals wrong decisions, against seven other signals. It does not.</p>
+<p>3) A controlled study of loss weighting that separates the loss from longer training. The extra training explains the gain within a dataset.</p>
+<p>4) An audit of eleven research gaps, including results that we had first judged too favourably and then corrected.</p>
+
+<h2>II. Related Work</h2>
+<p class="n"><i>Generalization.</i> Cantone <i>et al.</i> found cross-dataset accuracy close to chance for most pairs of attacks and datasets [2]. Layeghy and Portmann combined cross-domain tests with explanations [3]. We use the same models for generalization, robustness and explanation tests.</p>
+<p><i>Adversarial traffic.</i> Apruzzese <i>et al.</i> show that many published attacks assume more than a real attacker can do [4]. We follow them: the attacker sees at most a score and can only add or delay traffic. Adversarial training solves an inner search for the worst input [5]. We replace its gradient step by a search over valid flows.</p>
+<p><i>Loss design.</i> Risk extrapolation penalizes differences in loss between environments [6]. Loss weights can be learned from uncertainty [7] or from gradient norms [8]. We compare both with fixed weights.</p>
+<p><i>Explanations and errors.</i> SHAP assigns each feature a share of the score [9]. Explanations need sanity checks [10]. The largest class probability is a strong baseline for finding wrong decisions [11] and supports selective prediction [12].</p>
+<p><i>Drift and evaluation.</i> ADWIN detects changes in a stream [13]. Arp <i>et al.</i> list common errors such as leakage and unsuitable baselines [14].</p>
+
+<h2>III. Research Gaps</h2>
+<p class="n">The project tracks eleven gaps, listed in Table VIII. This paper gives new evidence for three of them. <b>G5:</b> can explanation strength flag wrong decisions? <b>G9:</b> does the detector keep at least 70% of attacks after the strongest tested change? <b>G11:</b> does a weighted joint loss improve transfer in both directions at little cost within a dataset?</p>
+
+<h2>IV. Method</h2>
+<h3>A. Features and valid changes</h3>
+<p class="n">A flow is described by duration, forward and backward packets, forward and backward IP bytes, and whether it uses UDP. Thirteen features with one definition for both datasets are calculated from these values. The sender may slow a flow, add forward packets and pad them. For a flow <i>x</i> and size <i>s</i>, the valid set <i>V<sub>s</sub></i>(<i>x</i>) holds all flows whose duration and forward packets grow by at most a factor <i>s</i> (plus a fixed allowance of a few hundredths of a second and one packet), whose packets are not padded above 1,500 bytes or their original size, and whose responder values are unchanged. Every changed flow is checked against this set.</p>
+<figure>{svg}<figcaption>Fig. 1. Architecture. The search for adversarial copies uses the current detector and is repeated in every epoch.</figcaption></figure>
+<h3>B. Joint loss</h3>
+<p class="n">The detector <i>f</i> has two hidden layers of 64 units. It minimizes</p>
+<div class="eq"><span><i>L</i> = <i>w</i><i>L</i><sub>cls</sub> + <i>αL</i><sub>gen</sub> + <i>βL</i><sub>rob</sub> + <i>γL</i><sub>exp</sub>.</span><span>(1)</span></div>
+<p class="n"><i>L</i><sub>cls</sub> is class-weighted cross-entropy ℓ. <i>L</i><sub>gen</sub> is the variance of <i>L</i><sub>cls</sub> over three groups of source attack families and normal time blocks. <i>L</i><sub>rob</sub> is the cross-entropy on changed flows. <i>L</i><sub>exp</sub> is one minus the cosine similarity between the gradient-times-input explanations of a flow and its changed copy.</p>
+<h3>C. Adversarial training</h3>
+<p class="n">The earlier joint loss used random valid changes. We replace them with</p>
+<div class="eq"><span><i>x</i>* ≈ argmin<sub><i>x</i>′ ∈ <i>V<sub>s</sub></i>(<i>x</i>)</sub> <i>f</i>(<i>x</i>′),</span><span>(2)</span></div>
+<p class="n">for attack flows, found by a 24-step search. Normal flows stay unchanged. The size <i>s</i> grows from 1.5 to 5 over the first half of training. The robustness term becomes</p>
+<div class="eq"><span><i>L</i><sub>rob</sub> = ℓ(<i>f</i>(<i>x</i>*), <i>y</i>) + <i>λ</i>(<i>f</i>(<i>x</i>) − <i>f</i>(<i>x</i>*))²,</span><span>(3)</span></div>
+<p class="n">with <i>λ</i> = 0.1. In every second epoch the clean flows also carry sensor errors of up to 5% in time and 5% lost packets. The selected setting uses <i>w</i> = <i>β</i> = 1, <i>α</i> = <i>γ</i> = 0 and 30 epochs.</p>
+<h3>D. Loss weighting</h3>
+<p class="n">We compare fixed weights (1, 1, 1, 0.2), four times more class loss, four times more generalization loss, uncertainty weights [7], gradient-norm balancing [8], removal of each extra term, and more class loss with 30 epochs.</p>
+<h3>E. Error flag</h3>
+<p class="n">With SHAP values <i>φ<sub>j</sub></i>(<i>x</i>) of the score, explanation strength is <i>S</i>(<i>x</i>) = Σ<sub><i>j</i></sub> |<i>φ<sub>j</sub></i>(<i>x</i>)|. A decision is flagged when</p>
+<div class="eq"><span><i>σS</i>(<i>x</i>) &gt; <i>τ</i>, <i>σ</i> ∈ {{−1, +1}}.</span><span>(4)</span></div>
+<p class="n">Development flows set the direction <i>σ</i> and the threshold <i>τ</i>, which flags 18% of correct decisions there. The same rule is applied to seven other signals, among them entropy, distance to training flows and disagreement with two other models.</p>
+
+<h2>V. Experimental Setup</h2>
+<p class="n"><i>Data.</i> CIC-IDS2017 [15] and UNSW-NB15 [16] hold 2,114,796 and 1,653,775 flows after keeping TCP and UDP and at most 20 copies of an identical flow. Flows with the same signature form a group. About 20% of the groups of each dataset were set aside, and their labels were masked during development. The other groups are split 60/20/20 into training, validation and development parts, and no group crosses a split. Each run uses 40,000 training and 40,000 final flows.</p>
+<p><i>Protocol.</i> Limits, candidates and selection rules were committed before the first run. Nine adversarial and nine loss settings were trained on three seeds and compared on development flows only. The selected settings were trained on six seeds, three of them new. Models and thresholds were hashed, and the set-aside labels were opened once.</p>
+<p><i>Limits.</i> G5: at least 80% of wrong and at most 20% of correct decisions flagged, and AUROC of at least 0.80, for LightGBM [18] and the network in all four directions. G9: recall of at least 70% after the attack and at most 0.01 loss of macro-F1, on both datasets. G11: a gain of at least 0.01 in both cross-dataset directions and a loss of at most 0.01 within each dataset.</p>
+<p><i>Attack.</i> Score-guided and decision-only searches use up to 200 queries on 300 attack flows per run. We report the lower recall of the two. A flow counts as caught only if it is caught before and after the change.</p>
+<p><i>Controls.</i> The selected settings train for 30 epochs and the references for 12. Before the final test we therefore added 30-epoch versions of both references.</p>
+
+<h2>VI. Results</h2>
+<h3>A. Clean detection</h3>
+{t_clean}
+<p class="n">Tree ensembles are best within a dataset (Table I). From CIC to UNSW they catch almost no attacks. The best network reaches a macro-F1 of {f1(W, 'E03')} there and catches {pc(c.loc[(W, 'E03'), 'attack_recall'])} of attacks, which is not enough for use.</p>
+<h3>B. Robustness (G9)</h3>
+{t_dev}
+<p class="n">Table II shows how the setting was chosen. The rule took the highest recall on the weaker dataset among settings that lost at most 0.01 macro-F1. Searching for the hardest change helps most on UNSW. Leaving normal flows unchanged helps further: an attacker has no reason to change normal traffic, so changing it only makes the task harder.</p>
+{t_rob}
+<figure><img src="../results/xids/final/figures/g9_strength.png" alt="Attacks still caught by size of the allowed change"><figcaption>Fig. 2. Attacks still caught, by size of the change. Lines are means and bands the range of six seeds. The dashed line is the 70% limit. Training used changes of up to 5×.</figcaption></figure>
+<p class="n">All G9 limits are met in every seed (Table III, Fig. 2). Compared with the joint loss, recall after the attack rises by {100 * (after[A, 'E01'] - after['net_full', 'E01']):.1f} points on CIC and {100 * (after[A, 'E02'] - after['net_full', 'E02']):.1f} points on UNSW, and macro-F1 by {d(A, 'net_full', 'E01')} and {d(A, 'net_full', 'E02')}. Longer training explains the higher macro-F1, since the 30-epoch joint loss reaches {f1('net_full_long', 'E01')} and {f1('net_full_long', 'E02')}. It does not explain the robustness, where that control keeps only {pc(after['net_full_long', 'E02'])} on UNSW.</p>
+<p>The test attack resembles the training search. We therefore tried a grid of 1,000 valid changes per flow after the final test. Mean recall stays at {pc(grid.loc[(A, 'E01'), 'mean'])} and {pc(grid.loc[(A, 'E02'), 'mean'])}. The lowest single run is {pc(grid.loc[(A, 'E02'), 'min'])} on UNSW, just below 70%.</p>
+<p>LightGBM limited to scores that cannot fall when the sender adds time, packets or bytes keeps {pc(after['monotone_lgbm', 'E01'])} and {pc(after['monotone_lgbm', 'E02'])} with better clean results. Its weakness is sensor error, which changes {pc(c.loc[('monotone_lgbm', 'E01'), 'changed_by_sensor_error'])} of its CIC decisions, against {pc(c.loc[(A, 'E01'), 'changed_by_sensor_error'])} for the network.</p>
+<figure class="wide"><img src="../results/xids/final/figures/g5_roc.png" alt="ROC curves for detecting wrong decisions"><figcaption>Fig. 3. ROC curves for detecting wrong decisions, mean of six seeds. A useful flag must pass through the dashed box at the upper left. The direction of each signal was fixed on development flows, so a curve can fall below the diagonal.</figcaption></figure>
+<h3>C. Explanations and errors (G5)</h3>
+{t_err}
+<p class="n">Only {met('G5')} limits are met, and all three only for LightGBM within UNSW (Table IV, Fig. 3). The useful direction differs between detectors and datasets, and the scale moves between networks: the frozen threshold flags {pc(g.loc[('E04', 'lightgbm', 'strength'), 'flagged_correct'])} of correct LightGBM decisions from UNSW to CIC. Strength measures how hard the features push in total, not how close the decision is.</p>
+<p>Entropy meets all three limits for both detectors within each dataset, and in no cross-dataset case. It was a comparison signal here, so this needs its own confirmation. Even then most flags are false alarms, because errors are rare within a dataset.</p>
+<h3>D. Loss weighting and ablation (G11)</h3>
+{t_loss}
+<p class="n">The rule selected more class loss with 30 epochs. It gains {d(W, 'net_base', 'E03')} from CIC to UNSW and loses {-p.loc[(W, 'net_base', 'E04'), 'difference']:.3f} in the other direction, so G11 fails (Table V). None of the other settings meets all four limits either.</p>
+<p>The plain network with 30 epochs shows the same pattern. Against it, the selected loss changes macro-F1 by {d(W, 'net_base_long', 'E01')} and {d(W, 'net_base_long', 'E02')} within the datasets. The gain there comes from longer training. Longer training also fits the source more closely, and 8 of the 13 features point toward attack in one dataset and toward normal in the other. Source validation could not show this: the selected setting had the best held-out score on UNSW and the lowest result of all loss settings on CIC.</p>
+{t_grad}
+<p class="n">Table VI shows the gradients of each term with fixed weights. The generalization term has by far the smallest gradient. Its environments are parts of one network, which may be too similar to teach the model about another. The robustness gradient mostly agrees with the class gradient, while the explanation gradient opposes it on UNSW. Balancing the norms did not help: it raises the weight of a term that carries little information about the other network.</p>
+<figure><img src="../results/xids/final/figures/g11_convergence.png" alt="Class loss by epoch"><figcaption>Fig. 4. Class loss during training, mean of three seeds. At epoch 12 the loss is still falling, so the 12-epoch references are not fully trained.</figcaption></figure>
+<p>Fig. 4 explains why the controls matter. After 12 epochs training has not converged, and a comparison of settings with different training length mixes two effects.</p>
+<h3>E. Cost</h3>
+{t_cost}
+<p class="n">Adversarial training takes {sec['adv_atk_pair'] / sec['net_full']:.1f} times as long as the 12-epoch joint loss and {sec['adv_atk_pair'] / sec['net_full_long']:.1f} times as long as the 30-epoch one (Table VII). It adds nothing to prediction time. Entropy comes with the prediction, while SHAP values cost milliseconds per flow. As an error flag, explanation strength is therefore both weaker and far more expensive. Times were measured with six runs in parallel on eight CPU cores and serve for comparison only.</p>
+<h3>F. Statistical analysis</h3>
+<p class="n">Within each run we resampled flow groups 300 times. The adversarial network has a clearly higher macro-F1 than the joint loss in {p.loc[(A, 'net_full', 'E01'), 'better']} of 6 runs on CIC and {p.loc[(A, 'net_full', 'E02'), 'better']} of 6 on UNSW. The selected G11 loss is clearly worse than the plain network in {p.loc[(W, 'net_base', 'E04'), 'worse']} of 6 runs from UNSW to CIC. Over seeds we used an exact sign-flip test. With six seeds its smallest p-value is 0.031, and none of the comparisons stays below 0.05 after Holm correction. We therefore rely on effect size and consistency and claim no significance.</p>
+<h3>G. All gaps</h3>
+{t_gap}
+<p class="n">Table VIII covers the whole project. "Verified" means that a limit written before the test was met on these two datasets. The gaps not discussed above come from an earlier locked study with three seeds. Two of them, G2 and G8, had first been marked as filled. We withdrew this because G2 had been compared with a weaker signal than declared, and the features for G8 had been chosen with labels of both datasets.</p>
+
+<p>The earlier study also gives context for the other gaps. <i>Abstention (G3):</i> with an internal target of 7% missed attacks, automatic use is allowed in 10 of 12 within-dataset runs and none breaks the 10% limit. It is refused in every cross-dataset run. The stricter target was added after one run had broken the limit, and was then checked on fresh flows. <i>Drift (G10):</i> retraining raises the macro-F1 of LightGBM on later CIC days from {DRIFT['static']:.3f} to {DRIFT['retrain_always']:.3f}, and retraining only after an alarm reaches {DRIFT['retrain_on_alarm']:.3f}. <i>Explanation cost (G6):</i> explaining only uncertain flows and alerts saves enough time in nearly all within-dataset runs. From UNSW to CIC most flows look uncertain, and the saving is lost. <i>Transfer (G1):</i> 100 labelled target flows raise macro-F1 well above the zero-shot result, but no variant met its limit in all six runs.</p>
+
+<h2>VII. Discussion</h2>
+<p class="n"><i>Robust, but only at home.</i> The adversarial network resists changes on the network it was trained on. From CIC to UNSW it catches {pc(c.loc[(A, 'E03'), 'attack_recall'])} of unchanged and {pc(after[A, 'E03'])} of changed attacks. Robustness to a sender and robustness to a new network are different problems, and progress on one says little about the other.</p>
+<p><i>Prior knowledge can replace training.</i> The allowed changes only increase three quantities. A model whose score cannot fall when they increase is safe against them by design. The monotone trees use this and need no adversarial training. They should be a standard baseline when the attacker model has this form. The network remains useful where sensor errors matter or the attacker can also reduce quantities.</p>
+<p><i>Explanations answer another question.</i> SHAP values describe why the model gave a score. They do not tell whether the score is right. A confident error has a strong explanation. Interfaces for analysts should show an uncertainty value next to the explanation and should not present a strong explanation as evidence.</p>
+<p><i>Validation on the source can mislead.</i> The G11 setting had the best source macro-F1 of all loss settings on both datasets and was the worst one in one transfer direction. Source-only selection, which avoids leakage, gives no warning of this.</p>
+<p><i>Failed claims need the same care as passed ones.</i> Without the 30-epoch controls we would have credited the loss with a gain that comes from training time. Without the rule to compare with the declared signal, we would have kept G2 as solved.</p>
+
+<h2>VIII. Limitations and Threats to Validity</h2>
+<p class="n"><i>Not fully blind.</i> Both datasets were used in earlier work of this project. The set-aside groups were untouched by this study only.</p>
+<p><i>Seeds are not new data.</i> All seeds draw from one pool. Intervals over seeds do not describe variation between networks.</p>
+<p><i>Near copies.</i> {pc(near['E01'])} of CIC and {pc(near['E02'])} of UNSW final flows equal a training flow in everything but duration.</p>
+<p><i>Simulated attacks.</i> Changes were made to flow records, not to live traffic, and we did not check that each changed attack still works.</p>
+<p><i>Data quality.</i> CIC-IDS2017 has known errors in labels and flow construction [17], and each dataset comes from one laboratory.</p>
+<p><i>No claim beyond two datasets.</i> A test on a third, unused dataset is needed before any wider claim.</p>
+
+<h2>IX. Conclusion</h2>
+<p class="n">With limits fixed in advance, one of three claims held. Adversarial training over valid changes makes the detector robust within each dataset, although a simple monotone tree model does as well. Explanation strength should not be used to find wrong decisions; entropy is the better candidate. Reweighting the joint loss does not solve transfer between networks. Future work should train on several networks and test on one that played no part in development.</p>
+<h2>Reproducibility</h2>
+<p class="n">Code, protocol, hashes and result tables are in the project repository. [Repository link to be added after author approval.]</p>
+<h2>References</h2><div class="refs">{"".join(f"<p>[{i}] {r}</p>" for i, r in enumerate(refs, 1))}</div>
+</div></body></html>"""
+page = DOC / "PAPER_IEEE_PROVISIONAL.html"
+page.write_text(html, encoding="utf-8")
+edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+if edge.exists():
+    pdf = page.with_suffix(".pdf")
+    subprocess.run([str(edge), "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True, timeout=120)
+    print(pdf, pdf.stat().st_size)

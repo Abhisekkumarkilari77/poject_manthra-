@@ -166,6 +166,22 @@ def _g8_text():
             "This is not zero-shot evidence: both feature sets were chosen from attack AUCs computed with labels of both datasets, so target labels guided the choice.")
 
 
+def _final(gap, old_status, old_text):
+    """G5, G9 and G11 are judged by the frozen final study (configs/xids_final.yaml) once it has run."""
+    f = data.OUT / "final" / "verdict.csv"
+    if not f.exists():
+        return old_status, old_text
+    v = pd.read_csv(f)
+    v = v[v.gap == gap]
+    if gap == "G5":
+        s = v[v["item"].str.contains("AUROC")]
+        text = (f"Final study: explanation strength should separate wrong from correct decisions with an AUROC of at least 0.80 in all 8 detector and direction pairs. "
+                f"It does so in {int(s.passed.sum())} (range {s.actual.min():.2f} to {s.actual.max():.2f}), and only LightGBM from UNSW to UNSW meets all three limits.")
+    else:
+        text = "Final study: " + "; ".join(f"{r.item} {r.actual:.3f} (limit {r.expected}, {'met' if r.passed else 'missed'})" for r in v.itertuples()) + "."
+    return ("Filled" if v.passed.all() else "Not filled"), f"{old_text} {text}"
+
+
 def status(fusion, policy, sensor, cost, copies, checks):
     """One row per gap: id, gap, solution, status, result."""
     role = lambda t, r: t[t.detector == r]
@@ -195,9 +211,10 @@ def status(fusion, policy, sensor, cost, copies, checks):
         ("G4", "Measurement robustness", "Physically consistent perturbation evaluation", level("net_full" in sturdy, sturdy),
          f"With 5% time error and up to 5% lost packets, these models stay within both limits in all within-dataset runs: {', '.join(NAME[n] for n in sturdy) or 'none'}. "
          f"The other {len(s) - len(sturdy)} models each miss a limit at least once."),
-        ("G5", "SHAP reliability", "Explanation fidelity, stability and sensitivity", "Partly filled",
+        ("G5", "SHAP reliability", "Explanation fidelity, stability and sensitivity", *_final("G5", "Partly filled",
          f"Explanations pass additivity, deletion and random-label checks. After strong valid changes, LightGBM similarity is {f3(EX.loc[('E01', 'lightgbm', 'valid_change_strong')].cosine)} on CIC and "
-         f"{f3(EX.loc[('E02', 'lightgbm', 'valid_change_strong')].cosine)} on UNSW. Explanation strength does not reveal wrong decisions."),
+         f"{f3(EX.loc[('E02', 'lightgbm', 'valid_change_strong')].cosine)} on UNSW. Explanation strength does not reveal wrong decisions.")),
+
         ("G6", "Computational efficiency", "Risk-triggered explanations and caching", level(min(g6.values()) == 12, max(g6.values()) == 12 or cost.time_saved.mean() > 0),
          f"Mean time saved is {p1(role(cost, 'chosen_baseline').time_saved.mean())} for tree models and {p1(role(cost, 'chosen_proposed').time_saved.mean())} for the network, including risk scoring. "
          f"{int(cost.passed.sum())} of 24 runs save half the time and also explain 80% of wrong decisions."
@@ -210,15 +227,17 @@ def status(fusion, policy, sensor, cost, copies, checks):
          "Training on only the 5 features that agree improves UNSW to CIC macro-F1 by 0.17 to 0.25 in all 3 seeds, "
          "but does not improve CIC to UNSW, where both versions catch almost no attacks (the locked detectors do the same on seed 11). The five-feature set (configs/xids_harmonize.yaml) fails its pass mark. "
          + _g8_text()),
-        ("G9", "Black-box adversarial robustness", "Controlled offline robustness evaluation", "Partly filled",
+        ("G9", "Black-box adversarial robustness", "Controlled offline robustness evaluation", *_final("G9", "Partly filled",
          f"After the strongest attack (strength 5, 200 score queries) the full network still catches {p1(strong('E01', 'net_full').recall_after)} on CIC ({p1(strong('E01', 'net_base').recall_after)} without the extra losses) "
-         f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without)."),
+         f"and {p1(strong('E02', 'net_full').recall_after)} on UNSW ({p1(strong('E02', 'net_base').recall_after)} without).")),
+
         ("G10", "Concept drift resilience", "Temporal monitoring and controlled adaptation", "Filled" if g10_passed else "Partly filled",
          f"Retraining raises LightGBM macro-F1 on later CIC days from {f3(DR['cic', 'lightgbm', 'static'])} to {f3(DR['cic', 'lightgbm', 'retrain_always'])}. UNSW shows little drift and almost no gain."
          f" {g10_text}"),
-        ("G11", "Robust optimization", "Generalization-oriented model optimization", "Partly filled",
+        ("G11", "Robust optimization", "Generalization-oriented model optimization", *_final("G11", "Partly filled",
          f"The joint loss improves robustness and explanation stability but costs {100 * (AB.loc[('E01', 'net_base')].macro_f1 - AB.loc[('E01', 'net_full')].macro_f1):.1f} (CIC) and "
-         f"{100 * (AB.loc[('E02', 'net_base')].macro_f1 - AB.loc[('E02', 'net_full')].macro_f1):.1f} (UNSW) macro-F1 points. Its generalization term gives no clear gain."),
+         f"{100 * (AB.loc[('E02', 'net_base')].macro_f1 - AB.loc[('E02', 'net_full')].macro_f1):.1f} (UNSW) macro-F1 points. Its generalization term gives no clear gain.")),
+
     ]
 
 
@@ -237,10 +256,11 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 {table}
 
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
-- **G1, G5, G8, G9, G10 and G11** had no pass mark in advance. Their status is a reading of the results.
+- **G5, G9 and G11** are judged by the final study on set-aside flow groups, with limits, models and thresholds fixed first in [xids_final.yaml](configs/xids_final.yaml).
+- **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** meets a mark written after its results.
 - **"Filled" is limited to these two datasets.** Both were used in this project before, so an independent dataset is still needed.
 
-Details are in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).
+The scientific class of each gap is in [FINAL_GAP_MATRIX.csv](FINAL_GAP_MATRIX.csv) and [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md). The earlier study is in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).
 """
     (data.ROOT / "RESEARCH_GAPS.md").write_text(text, encoding="utf-8")
     return {"gaps": table, **{f"gap_{k}": v for k, v in tables(*r[:5]).items()}}
