@@ -1,0 +1,20 @@
+{
+ "g1": {
+  "method": "pooled",
+  "attacks": "random",
+  "policy": "quantile",
+  "value": 0.04
+ },
+ "g10": {
+  "policy": "error_benefit",
+  "bucket": true,
+  "deploy": "refreshed"
+ },
+ "g2": {
+  "candidate": "gbm"
+ },
+ "g8": {
+  "treatment": "original",
+  "selector": "forward"
+ }
+}
