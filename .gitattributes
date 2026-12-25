@@ -8,3 +8,7 @@ configs/xids_completion.yaml -text
 scripts/run_xids_completion.py -text
 scripts/explore_xids_completion.py -text
 results/xids/completion/** -text
+# These locked files were hashed with Windows line endings.
+results/xids/models/*.json text eol=crlf
+results/xids/models/*_selection.csv text eol=crlf
+results/xids/gaps/chosen_*.json text eol=crlf
