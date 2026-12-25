@@ -12,6 +12,7 @@ import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 
 from completion_results import load as _completion  # noqa: E402
+from report_xids_recovery import summary_table as recovery_table  # noqa: E402
 from report_xids import AB, C, DR, EXP, EX, F, NAME, Z, f3, md, p1, strong  # noqa: E402
 from src.xids import data  # noqa: E402
 
@@ -272,6 +273,12 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 {revised()}
 
 These claims, limits and methods were fixed in [xids_completion.yaml](configs/xids_completion.yaml) before the test. Predictions were hashed first, and the labels were opened once. The test flows belong to the same two datasets, in groups that the final study never scored. Studies before the final one may have used some of them. A missed claim was not tuned and tested again.
+
+## Exploratory follow-up (recovery study)
+
+New methods for the four open gaps, tested on development flows only. **A target met here does not fill a gap:** all test labels are already opened, so nothing can confirm it. Rules are in [xids_recovery_v1.yaml](configs/xids_recovery_v1.yaml), details in the [report](results/xids/recovery_v1/reports/FINAL_IMPLEMENTATION_REPORT.md).
+
+{recovery_table()}
 
 ## Notes
 

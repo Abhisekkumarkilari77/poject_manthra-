@@ -14,6 +14,8 @@ The project is a completed study on CIC-IDS2017 and UNSW-NB15. It tests eleven r
 
 **Completion study:** seven revised claims were fixed first and tested once on flows that the final study had not scored. Three are met: G5 (entropy flags wrong decisions within a dataset), G6 (fewer explanations within a dataset) and G11 (a joint loss with 500 labelled flows of the new network). G1, G2, G8 and G10 are not met. The revised claims do not replace the original results above.
 
+**Recovery study (exploratory):** new methods for G1, G2, G8 and G10, tested on development flows only. It changes no status. See its [report](results/xids/recovery_v1/reports/FINAL_IMPLEMENTATION_REPORT.md).
+
 **Read:** [final report](FINAL_RESEARCH_REPORT.md), [paper](docs/PAPER_IEEE_PROVISIONAL.pdf), [why G5 and G11 failed](FINAL_ROOT_CAUSE_ANALYSIS.md), [audit](FINAL_SCIENTIFIC_AUDIT.md), [how to reproduce](FINAL_REPRODUCIBILITY_REPORT.md), [architecture](ARCHITECTURE.md). The [first two-dataset report](FINAL_SCIENTIFIC_REPORT.md) is kept as history.
 
 Run the tests and the dashboard:

@@ -28,7 +28,8 @@ final_year_sample/
 │   ├── xids_harmonize*.yaml    G8
 │   ├── xids_confirm.yaml       G2 and G8 on new seeds
 │   ├── xids_final.yaml         G5, G9, G11
-│   └── xids_completion.yaml    revised claims
+│   ├── xids_completion.yaml    revised claims
+│   └── xids_recovery_v1.yaml   exploratory follow-up
 ├── src/
 │   ├── xids/               the system (see the next table)
 │   ├── data/               byte conversion for both datasets
@@ -45,6 +46,7 @@ final_year_sample/
 │   │   ├── fewshot/            G1 and G8
 │   │   ├── final/              final study, models and figures
 │   │   ├── completion/         completion study and its predictions
+│   │   ├── recovery_v1/        exploratory study for G1, G2, G8, G10
 │   │   └── backup_*/           local model backups (not in Git)
 │   └── other folders       older versions, kept as history
 ├── docs/                   paper (HTML and PDF) and templates
@@ -66,6 +68,7 @@ final_year_sample/
 | Risk signals, fusion and abstention | `src/xids/risk.py` |
 | Drift measures and ADWIN | `src/xids/drift.py` |
 | SHAP values and similarity | `src/xids/explain.py` |
+| Exploratory methods for G1, G2, G8, G10 (not used by the dashboard) | `src/xids/recovery/` |
 | API and dashboard | `src/xids/api.py`, `src/xids/dashboard.html` |
 
 ## Scripts
@@ -78,6 +81,7 @@ final_year_sample/
 | G1 with few labels, G8 feature choice | `scripts/run_xids_adapt.py`, `scripts/run_xids_adapt_v2.py`, `scripts/run_xids_harmonize.py` |
 | Final study | `scripts/run_xids_final.py`, `scripts/analyse_xids_final.py`, `scripts/audit_xids_final.py`, `scripts/stress_xids_final.py` |
 | Completion study | `scripts/explore_xids_completion.py`, `scripts/run_xids_completion.py`, `scripts/completion_results.py` |
+| Recovery study | `scripts/run_xids_recovery.py`, `scripts/audit_xids_recovery.py`, `scripts/diagnose_xids_recovery.py`, `scripts/check_xids_recovery_copies.py`, `scripts/report_xids_recovery.py` |
 | Tables, gap status, reports, figures | `scripts/summarize_xids.py`, `scripts/gaps_xids.py`, `scripts/report_xids.py`, `scripts/write_xids_final_reports.py`, `scripts/figures_xids_final.py` |
 | Paper | `scripts/build_paper.py` |
 

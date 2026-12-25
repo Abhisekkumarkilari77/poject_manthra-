@@ -1,0 +1,52 @@
+{
+ "note": "The recovery models are small and are refitted from fixed seeds, so no model file is stored. The source models are the locked files of the final study.",
+ "frozen_choice": {
+  "g1": {
+   "method": "pooled",
+   "attacks": "random",
+   "policy": "quantile",
+   "value": 0.04
+  },
+  "g10": {
+   "policy": "error_benefit",
+   "bucket": true,
+   "deploy": "refreshed"
+  },
+  "g2": {
+   "candidate": "gbm"
+  },
+  "g8": {
+   "treatment": "original",
+   "selector": "forward"
+  }
+ },
+ "source_models": [
+  "results/xids/final/models_cic_11.joblib",
+  "results/xids/final/models_cic_22.joblib",
+  "results/xids/final/models_cic_42.joblib",
+  "results/xids/final/models_cic_101.joblib",
+  "results/xids/final/models_cic_202.joblib",
+  "results/xids/final/models_cic_303.joblib",
+  "results/xids/final/models_unsw_11.joblib",
+  "results/xids/final/models_unsw_22.joblib",
+  "results/xids/final/models_unsw_42.joblib",
+  "results/xids/final/models_unsw_101.joblib",
+  "results/xids/final/models_unsw_202.joblib",
+  "results/xids/final/models_unsw_303.joblib"
+ ],
+ "code": {
+  "src/xids/recovery/__init__.py": "ec1f48c8d94ad77fbdeeb6e29730f208ab20ff663ba2d68f67aed8bbfb364793",
+  "src/xids/recovery/adaptation.py": "f0e8ba62abbafac867e78894c3f6966f244b6d342d454cf74ef3a972dc1ac16d",
+  "src/xids/recovery/calibration.py": "cc8670d741b904e91c66b5f2a2d19c289a1b5bc4786a15e2195ec408af83c357",
+  "src/xids/recovery/drift_policy.py": "7432f999383662ddf4aef778154cc02d6ff345f71602d9918b06e3799ff7f380",
+  "src/xids/recovery/feature_alignment.py": "0100c0e99f88544655182c5ee6ef4274a876f69832d6170b8e63088d9616f341",
+  "src/xids/recovery/partitions.py": "b779a5e92572b4c872b4c604d73203e2020eff1145d9026a83a8f36857d8ffd8",
+  "src/xids/recovery/risk_fusion.py": "1c7821c85bc04123c640491a86e0219cbffb1d7956363e8e61af95cee6ce85a6",
+  "scripts/audit_xids_recovery.py": "3b9f9e79cd39fe54b38792bb7d479edd732a1090a5a0a19ca15d268a891b570f",
+  "scripts/check_xids_recovery_copies.py": "9b5dd0c7eeaae9d0a9246d74c53908c7795062c6c928f109769f355986874998",
+  "scripts/diagnose_xids_recovery.py": "2814941efe3619a4e6b04ad63a8ec487d940a6e286dbff7102e3b43abf2159ca",
+  "scripts/report_xids_recovery.py": "09bdfa06b21e02dc05d9ca716bab55e58e53ffcc9fdc646a0bdbb6fc5da1b538",
+  "scripts/run_xids_recovery.py": "198d0a9e3e9c43321ace0aeb5268072d3f1c120200e128850b095b18ce79a1f9",
+  "configs/xids_recovery_v1.yaml": "b7f229d6184a60c8ff7abb97425996ac375fd0923cccf9c1bec641bfe22764bf"
+ }
+}

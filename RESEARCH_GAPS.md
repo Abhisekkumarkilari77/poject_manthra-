@@ -35,6 +35,17 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 
 These claims, limits and methods were fixed in [xids_completion.yaml](configs/xids_completion.yaml) before the test. Predictions were hashed first, and the labels were opened once. The test flows belong to the same two datasets, in groups that the final study never scored. Studies before the final one may have used some of them. A missed claim was not tuned and tested again.
 
+## Exploratory follow-up (recovery study)
+
+New methods for the four open gaps, tested on development flows only. **A target met here does not fill a gap:** all test labels are already opened, so nothing can confirm it. Rules are in [xids_recovery_v1.yaml](configs/xids_recovery_v1.yaml), details in the [report](results/xids/recovery_v1/reports/FINAL_IMPLEMENTATION_REPORT.md).
+
+| Gap | Development target | Result on outer groups | What limits it |
+| --- | --- | --- | --- |
+| G1 | met | 12 of 12 runs with 500 flows labelled as they come. Recall at least 85.8%, false alarms at most 4.7%. | Without test flows that copy a labelled flow in all but duration, 6 of 12 runs pass; from CIC to UNSW false alarms rise to 6.1%. Source data adds little: macro-F1 0.871 against 0.870 for the labelled flows alone. |
+| G10 | met | Within 0.002 macro-F1 of retraining on every window, with alarms in 22.0% (CIC) and 45.5% (UNSW) of windows. | Retraining on every second window does as well (0.001), so the detector shows no advantage over a schedule. The old detector also passes on these flows (0.008). Only 61.1% of useful retraining moments are caught (target 80%). |
+| G2 | missed | Better than both comparators in 33 of 48 runs; 36 are needed. One detector wins only 9 of 24, and CIC to UNSW wins 6 of 12. | It wins 37 runs against the original comparator. The gap comes from LightGBM, whose uncertainty or a signal picked with the same labels is already as good. |
+| G8 | met | Chosen features beat all 13 in 12 of 12 runs under the original rule. | Not a usable detector: recall is 9.4% from CIC to UNSW, and false alarms reach 56.1%. With the same 100 labels, training on all 13 features scores macro-F1 0.803 against 0.531, and there choosing features only hurts. |
+
 ## Notes
 
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.

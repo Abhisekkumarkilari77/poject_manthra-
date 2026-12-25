@@ -135,6 +135,11 @@ Three of seven are met. They do not replace the original results.
 | G10 Drift | Partly filled | Partially verified | The mark was written after the results, then missed when it was fixed first. | Not met: 3 of 4 cases |
 | G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. | **Met** with 500 target labels; most of the gain is from the labels |
 
+**Exploratory follow-up for G1, G2, G8 and G10:** new methods met the development target for G1, G8 and G10 and missed it for G2.
+The statuses above do not change, because no untouched data is left. The passes also have clear limits: near-copies help G1, a fixed
+schedule matches G10, and the G8 detector is not usable. See the
+[report](results/xids/recovery_v1/reports/FINAL_IMPLEMENTATION_REPORT.md).
+
 **Model backups in `results/xids/`:** `backup_before_g11_2026-12-24` and `backup_v3_before_final_2026-12-25` match the lock
 file. `backup_before_retrain_2026-12-24` was copied while a training run was replacing files, so it mixes retrained and
 original models. Do not restore from it.
@@ -148,4 +153,4 @@ original models. Do not restore from it.
 - [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md): all gaps, corrections and threats to validity.
 - [docs/PAPER_IEEE_PROVISIONAL.pdf](docs/PAPER_IEEE_PROVISIONAL.pdf): provisional paper, not ready for submission.
 
-**Tests:** 68 passed in `tests/xids` on 25 December 2026. All 267 locked files match their hashes.
+**Tests:** 83 passed in `tests/xids` on 25 December 2026. All 267 locked files match their hashes.
