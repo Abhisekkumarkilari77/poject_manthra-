@@ -119,3 +119,31 @@ def test_selectors_drop_a_feature_that_flips():
     x = np.c_[y + rng.normal(size=100) * .3, -y + rng.normal(size=100) * .3]
     for f in A.SELECTORS.values():
         assert f(xs, ys, x, y, 0).tolist() == [0]
+
+
+def test_original_statuses_do_not_change():
+    import pandas as pd
+    t = pd.read_csv(data.OUT / "summary/gaps.csv").set_index("id").status
+    assert t[["G1", "G2", "G8", "G10"]].tolist() == ["Not filled", "Not filled", "Partly filled", "Partly filled"]
+    r = pd.read_csv(data.OUT / "recovery_v1/tables/gap_matrix.csv").set_index("gap")
+    assert r.confirmation.str.startswith("blocked").all() and r.development_target.to_dict() == dict(G1="met", G10="met", G2="missed", G8="met")
+
+
+def test_choice_follows_the_written_rule_and_cannot_be_repeated():
+    import json
+
+    import pandas as pd
+    import run_xids_recovery as S
+    c, t = json.loads(S.FROZEN.read_text()), S.TABLES
+    g1 = pd.read_csv(t / "g1_inner.csv", dtype={"attacks": str})
+    assert g1[(g1.attacks == "random") & (g1.runs_passed == 12)].iloc[0][["policy", "value"]].tolist() == [c["g1"]["policy"], c["g1"]["value"]]
+    assert pd.read_csv(t / "g2_inner.csv").candidate[0] == c["g2"]["candidate"]
+    for f in (S.choose, lambda: S.outer("g1", 1)):
+        with pytest.raises(SystemExit):
+            f()
+
+
+def test_locked_files_are_unchanged():
+    from audit_xids_recovery import verify
+    n, changed = verify()
+    assert n == 267 and not changed
