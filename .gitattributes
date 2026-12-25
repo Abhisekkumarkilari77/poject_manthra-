@@ -4,3 +4,7 @@ configs/xids_gaps.yaml -text
 configs/xids_final.yaml -text
 src/xids/*.py -text
 results/xids/final/** -text
+configs/xids_completion.yaml -text
+scripts/run_xids_completion.py -text
+scripts/explore_xids_completion.py -text
+results/xids/completion/** -text

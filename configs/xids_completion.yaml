@@ -1,0 +1,73 @@
+# Completion study for the seven open gaps. Written on 25 December 2026 BEFORE any run on the reserve flows.
+# WHY A NEW STUDY: the earlier tests of these gaps failed or were not fully valid. Their results stay on record. This study tests
+# REVISED claims. Most are narrower than the original gap, and every one says what it no longer claims ("not_claimed").
+# TEST DATA: "reserve" = the part of the xids_final.yaml holdout whose flow groups were never scored in the final study.
+# DISCLOSURES: (1) the reserve comes from the same two datasets and the same capture as the scored part, so it is not a new
+# network; (2) flows in it may have been used by studies before xids_final.yaml; (3) the claims were revised knowing the earlier
+# results; (4) methods were chosen on open groups only (results/xids/completion/dev). Predictions are saved and hashed before
+# the reserve labels are opened, once.
+seeds: [11, 22, 42, 101, 202, 303]
+test_flows: 40000
+
+g1:
+  claim: With 500 labelled flows (half attacks) from the new network, a pooled detector catches at least 80% of attacks at no more than 5% false alarms.
+  labels: 500
+  draws: 5
+  source_rows: 5000
+  false_alarm_target: 0.04          # threshold from out-of-fold scores of the labelled normal flows
+  accept: {recall_min: 0.80, false_alarm_max: 0.05, macro_f1: above the zero-shot LightGBM and network}
+  judged: every one of 12 runs (2 directions x 6 seeds), averaged over the label draws
+  not_claimed: transfer without labels; passing with 100 labels; that source data helps (a target-only control is reported)
+g2:
+  claim: A risk score learned from ordinary source errors ranks wrong decisions better than the best single signal chosen on source.
+  method: monotone gradient boosting on uncertainty, novelty, disagreement, margin and uncertainty x disagreement; source flows only
+  fit_rows: 60000
+  bootstrap: 200
+  accept: AURC lower with the 95% interval below zero in at least 75% of runs of each detector (the original mark, 9 of 12)
+  judged: 24 runs per detector (4 directions x 6 seeds)
+  not_claimed: a gain in every run; an advantage of the original weighted sum
+g5:
+  claim: Prediction entropy, not explanation strength, flags wrong decisions within a dataset.
+  thresholds: frozen in results/xids/final/frozen.json, unchanged
+  accept: {flagged_wrong_min: 0.80, flagged_correct_max: 0.20, auroc_min: 0.80}   # original limits
+  judged: LightGBM and net_full, E01 and E02, mean over six seeds. Cross-dataset results are reported, not judged.
+  not_claimed: that SHAP values reveal errors; use on a new network
+g6:
+  claim: Within a dataset, explaining only alerts and uncertain flows halves the time and still explains 80% of wrong decisions.
+  flows: 2000
+  repeats: 3
+  trigger_quantile: 0.8
+  accept: {time_saved_min: 0.5, errors_explained_min: 0.8}                        # original limits
+  judged: all 24 within-dataset runs (E01, E02 x 6 seeds x LightGBM and net_full)
+  not_claimed: a saving on a new network
+g8:
+  claim: 100 labelled flows from the new network are enough to choose features that transfer better than all 13 features.
+  labels: 100
+  agreement_min: 0.10                # smaller of the two |AUC - 0.5| values, same direction in source and labelled flows
+  trees: 100
+  bootstrap: 1000
+  accept: macro-F1 above the all-feature model with the 95% paired interval above zero, in all 12 runs   # original mark
+  not_claimed: feature choice without target labels; a usable detector (recall is reported)
+g10:
+  claim: Retraining only after an alarm is as good as retraining on every window.
+  seeds: [101, 202, 303]
+  models: [lightgbm, net_full]
+  accept: {macro_f1_gap_max: 0.01, alarm_share_max: 0.5}   # the old post-hoc mark, now fixed before the test
+  judged: each dataset and model, counts pooled over windows and averaged over seeds; test flows are the reserve flows of each window
+  not_claimed: new time periods. The days are the ones studied before; the seeds, models and scored flows are new.
+g11:
+  claim: One network trained with a joint loss over both networks, using 500 labelled target flows, gains on the new network without losing on its own.
+  labels: 500
+  candidate: {weights: [1, 0.3, 0, 0], repeat: 2, epochs: 30}   # the labelled target flows are their own environment
+  control: {weights: [1, 0, 0, 0], repeat: 2, epochs: 30}       # same flows, no generalization loss
+  accept:
+    cross_gain_min: 0.01             # original limits, macro-F1 against net_base
+    within_loss_max: 0.01
+    above_control: mean cross-dataset macro-F1 above the control in both directions, otherwise the gain belongs to the labels
+  judged: mean over six seeds
+  reported_not_judged: the same differences against net_base_long (equal training length). On open data this shows a loss of about 0.02 on UNSW.
+  not_claimed: transfer without target labels; that reweighting the source-only loss works (it failed, and 8 more settings failed on open data)
+
+status_rule: >
+  A pass gives the status "Filled (revised claim)". The original claim keeps its earlier result next to it. A fail is reported as a fail.
+  No second opening of the reserve.
