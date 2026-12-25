@@ -1,0 +1,6 @@
+use,labels_in_one_use,class_screening,separate_draws_in_study
+G1 detector,500,"none, flows are labelled as they come",5
+G2 risk score,500,"none, the same 500 flows as G1 draw 0",1
+G8 feature choice,100,"yes: 50 attacks and 50 normal, so more flows must be looked at",1
+G10 policy,500,"none, 500 per window",1
+G1 + G2 + G8 together,600,as above,1

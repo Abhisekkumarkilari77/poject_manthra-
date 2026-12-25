@@ -1,0 +1,11 @@
+gap,check,direction,value,limit,met
+G4,changed by sensor error,CIC → UNSW,0.0243,<= 2%,False
+G4,changed by sensor error,UNSW → CIC,0.0129,<= 2%,True
+G4,macro-F1 drop,CIC → UNSW,0.0459,<= 0.01,False
+G4,macro-F1 drop,UNSW → CIC,0.0117,<= 0.01,False
+G5,wrong decisions flagged by entropy,CIC → UNSW,0.9568,>= 80%,True
+G5,wrong decisions flagged by entropy,UNSW → CIC,0.8397,>= 80%,True
+G5,correct decisions flagged by entropy,CIC → UNSW,0.1699,<= 20%,True
+G5,correct decisions flagged by entropy,UNSW → CIC,0.1505,<= 20%,True
+G9,"attacks kept after valid changes, 50 queries",CIC → UNSW,0.4228,>= 70%,False
+G9,"attacks kept after valid changes, 50 queries",UNSW → CIC,0.8267,>= 70%,True

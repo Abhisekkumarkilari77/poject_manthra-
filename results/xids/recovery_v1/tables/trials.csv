@@ -1,0 +1,93 @@
+gap,candidate,result
+G1,"pooled, attacks 150, bound 0.95",12/12
+G1,"pooled, attacks 150, quantile 0.03",12/12
+G1,"pooled, attacks 200, quantile 0.03",12/12
+G1,"pooled, attacks 200, bound 0.95",12/12
+G1,"pooled, attacks 200, quantile 0.035",12/12
+G1,"pooled, attacks 50, quantile 0.035",12/12
+G1,"pooled, attacks 250, quantile 0.035",12/12
+G1,"pooled, attacks 100, bound 0.95",12/12
+G1,"pooled, attacks 100, quantile 0.03",12/12
+G1,"pooled, attacks 150, quantile 0.035",12/12
+G1,"pooled, attacks 100, quantile 0.035",12/12
+G1,"pooled, attacks 50, bound 0.95",12/12
+G1,"pooled, attacks 200, quantile 0.025",12/12
+G1,"pooled, attacks 50, quantile 0.03",12/12
+G1,"pooled, attacks 100, quantile 0.04",12/12
+G1,"pooled, attacks 100, quantile 0.025",12/12
+G1,"pooled, attacks 50, quantile 0.025",12/12
+G1,"pooled, attacks 250, quantile 0.04",12/12
+G1,"pooled, attacks 50, quantile 0.04",12/12
+G1,"pooled, attacks random, quantile 0.04",12/12
+G1,"pooled, attacks 150, quantile 0.025",11/12
+G1,"pooled, attacks 250, quantile 0.03",11/12
+G1,"pooled, attacks 200, quantile 0.04",11/12
+G1,"pooled, attacks 200, quantile 0.02",11/12
+G1,"pooled, attacks 250, bound 0.95",11/12
+G1,"pooled, attacks 250, quantile 0.025",11/12
+G1,"pooled, attacks random, quantile 0.035",11/12
+G1,"pooled, attacks 150, quantile 0.04",11/12
+G1,"pooled, attacks random, bound 0.95",10/12
+G1,"pooled, attacks 150, quantile 0.02",9/12
+G1,"pooled, attacks 100, quantile 0.02",9/12
+G1,"pooled, attacks 50, quantile 0.02",9/12
+G1,"pooled, attacks random, quantile 0.03",9/12
+G1,"pooled, attacks 250, quantile 0.02",8/12
+G1,"pooled, attacks random, quantile 0.025",7/12
+G1,"pooled, attacks random, quantile 0.02",6/12
+G10,"every_second_window, bucket False, -",6/6
+G10,"error_benefit, bucket True, refreshed",6/6
+G10,"ks, bucket False, refreshed",6/6
+G10,"ks, bucket True, refreshed",6/6
+G10,"union_1, bucket False, refreshed",6/6
+G10,"union_1, bucket True, refreshed",6/6
+G10,"error, bucket True, refreshed",6/6
+G10,"existing, bucket False, refreshed",6/6
+G10,"existing, bucket True, refreshed",6/6
+G10,"error_benefit, bucket False, refreshed",5/6
+G10,"error, bucket False, refreshed",5/6
+G10,"always, bucket False, -",4/6
+G10,"benefit_0, bucket False, refreshed",4/6
+G10,"benefit_0, bucket True, refreshed",4/6
+G10,"benefit_0, bucket False, evaluated",4/6
+G10,"benefit_0, bucket True, evaluated",4/6
+G10,"error_benefit, bucket True, evaluated",4/6
+G10,"union_1, bucket False, evaluated",4/6
+G10,"union_1, bucket True, evaluated",4/6
+G10,"error, bucket True, evaluated",4/6
+G10,"error_benefit, bucket False, evaluated",3/6
+G10,"ks, bucket False, evaluated",3/6
+G10,"ks, bucket True, evaluated",3/6
+G10,"existing, bucket False, evaluated",3/6
+G10,"existing, bucket True, evaluated",3/6
+G10,"benefit_1, bucket False, refreshed",3/6
+G10,"benefit_1, bucket True, refreshed",3/6
+G10,"benefit_2, bucket False, refreshed",3/6
+G10,"benefit_2, bucket True, refreshed",3/6
+G10,"benefit_1, bucket False, evaluated",3/6
+G10,"benefit_1, bucket True, evaluated",3/6
+G10,"benefit_2, bucket False, evaluated",3/6
+G10,"benefit_2, bucket True, evaluated",3/6
+G10,"error, bucket False, evaluated",3/6
+G10,"static, bucket False, -",3/6
+G2,gbm,33/48
+G2,gbm_target,26/48
+G2,logistic,22/48
+G2,source_gbm,22/48
+G2,convex,13/48
+G2,expert,8/48
+G8,"original, forward",12/12
+G8,"original, stable",11/12
+G8,"original, agreement",11/12
+G8,"threshold, stable",9/12
+G8,"threshold, agreement",9/12
+G8,"coral, agreement",8/12
+G8,"threshold, forward",8/12
+G8,"coral, stable",7/12
+G8,"aligned, agreement",3/12
+G8,"aligned, stable",2/12
+G8,"aligned, forward",1/12
+G8,"coral, forward",1/12
+G8,"pooled, forward",0/12
+G8,"pooled, agreement",0/12
+G8,"pooled, stable",0/12

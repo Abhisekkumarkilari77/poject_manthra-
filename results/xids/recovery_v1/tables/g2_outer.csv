@@ -1,0 +1,2 @@
+candidate,wins,runs,worse,wins_original,wins_fair,aurc,fewest_wins_of_a_detector,wins_cic_to_unsw
+gbm,33,48,3,37,33,0.03479072293967205,9,6
