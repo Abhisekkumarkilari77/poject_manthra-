@@ -1,0 +1,75 @@
+predicted cic 42
+predicted cic 11
+predicted cic 22
+predicted cic 101
+predicted cic 202
+predicted cic 303
+predicted unsw 22
+predicted unsw 42
+predicted unsw 11
+predicted unsw 101
+predicted unsw 202
+predicted unsw 303
+{
+ "G1": {
+  "status": "NOT_CONFIRMED"
+ },
+ "G2": {
+  "status": "CONFIRMED"
+ },
+ "G8": {
+  "status": "NOT_CONFIRMED"
+ },
+ "test_sets": {
+  "near_copies_removed": {
+   "test_flows": 14150,
+   "test_attacks": 10235,
+   "test_normal": 3915,
+   "G1": {
+    "status": "NOT_CONFIRMED",
+    "runs_passed": 0,
+    "runs": 12
+   },
+   "G2": {
+    "status": "CONFIRMED",
+    "wins": 10,
+    "runs": 12,
+    "mean_difference": -0.07942394662385706,
+    "interval": [
+     -0.08245163396758606,
+     -0.07653715083317085
+    ]
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "runs_passed": 0,
+    "runs": 12
+   }
+  },
+  "near_copies_kept": {
+   "test_flows": 192906,
+   "test_attacks": 137647,
+   "test_normal": 55259,
+   "G1": {
+    "status": "NOT_CONFIRMED",
+    "runs_passed": 0,
+    "runs": 12
+   },
+   "G2": {
+    "status": "CONFIRMED",
+    "wins": 12,
+    "runs": 12,
+    "mean_difference": -0.11390813023251424,
+    "interval": [
+     -0.11502836298109424,
+     -0.11269331846477781
+    ]
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "runs_passed": 0,
+    "runs": 12
+   }
+  }
+ }
+}

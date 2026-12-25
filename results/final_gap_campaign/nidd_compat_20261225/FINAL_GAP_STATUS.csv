@@ -1,0 +1,8 @@
+gap,original_status,new_status,gate,observed,evidence,blocker,next_action
+G1,Not filled,BLOCKED,configs/external_nidd/protocol_draft.json,no external score,results/final_gap_campaign/nidd_compat_20261225,record unit and protocol not approved,user decision
+G2,Not filled,BLOCKED,same,no external score,same,same,same
+G8,Partly filled,BLOCKED,same,no external score,same,same,same
+G5,Not filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,1 of 12 cases meet all limits; exploratory data,results/xids/improve_v1/g5,no untouched CIC/UNSW holdout,none without new data
+G6,Partly filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,6 of 12 cases; exploratory data,results/xids/improve_v1/g6,same,same
+G11,Not filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,"gain +0.064 UNSW to CIC, -0.022 CIC to UNSW",results/xids/improve_v1/g11,same,same
+G10,Partly filled,NOT_TESTED,-,not run in this campaign,-,needs its own authorised protocol,-

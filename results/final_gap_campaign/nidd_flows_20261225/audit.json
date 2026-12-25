@@ -1,0 +1,24 @@
+{
+ "records": 1215890,
+ "flows": 486525,
+ "captures": 20,
+ "continuations_without_start": 2,
+ "rows": 486525,
+ "other_protocol_rows": 29626,
+ "invalid_or_missing_rows": 0,
+ "duplicate_rows": 285927,
+ "signatures": 170972,
+ "kept_rows": 275404,
+ "labels_read": false,
+ "archive_sha256": "625f4d178c8a8224018cdedaba09ae397c804853c8db0ee1108773fbcf8f2a9d",
+ "converter_sha256": "e3ef46b29700c49ef4717676b636b3b56acfe771f47daf230b56cbd388a9419d",
+ "features_sha256": "89459d43a60d2d983d1caadb280f0d40785d1a0fca433aacb5dfb2fd3001ee16",
+ "monotone_packet_share_in_long_flows": 0.087,
+ "udp_flows": 195223,
+ "duration_quantiles": [
+  23.14,
+  38.44,
+  41.95,
+  1750.92
+ ]
+}

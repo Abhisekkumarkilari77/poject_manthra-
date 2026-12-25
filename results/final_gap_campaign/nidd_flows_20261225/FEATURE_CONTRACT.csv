@@ -1,0 +1,7 @@
+primitive,source_field,formula,unit,missing_or_invalid,evidence
+duration_s,Dur,sum of records and pauses,seconds of the rebuilt flow,row dropped,"records joined; median 23 s"
+fwd_packets,SrcPkts,as is,"packets, initiator",row dropped,column name; Argus source
+bwd_packets,DstPkts,as is,"packets, responder",row dropped,column name
+fwd_bytes,SrcBytes,"max(SrcBytes-14*SrcPkts, 46*SrcPkts); 0 if no packet",IP bytes,row dropped,min 54 (TCP) and 42 (UDP) per packet
+bwd_bytes,DstBytes,"max(DstBytes-14*DstPkts, 46*DstPkts); 0 if no packet",IP bytes,row dropped,same
+is_udp,Proto,1 if udp; only tcp and udp kept,flag,other protocols excluded,column values

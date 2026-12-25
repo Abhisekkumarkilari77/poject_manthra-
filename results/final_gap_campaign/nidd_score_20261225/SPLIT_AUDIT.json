@@ -1,0 +1,40 @@
+{
+ "rows": 275404,
+ "pool": 82498,
+ "test": 14150,
+ "near_copies_removed": 178756,
+ "shared_groups": 0,
+ "test_with_near_copies": 192906,
+ "samples": {
+  "11": {
+   "attacks": 351,
+   "normal": 149,
+   "valid": true
+  },
+  "22": {
+   "attacks": 374,
+   "normal": 126,
+   "valid": true
+  },
+  "42": {
+   "attacks": 361,
+   "normal": 139,
+   "valid": true
+  },
+  "101": {
+   "attacks": 345,
+   "normal": 155,
+   "valid": true
+  },
+  "202": {
+   "attacks": 353,
+   "normal": 147,
+   "valid": true
+  },
+  "303": {
+   "attacks": 357,
+   "normal": 143,
+   "valid": true
+  }
+ }
+}

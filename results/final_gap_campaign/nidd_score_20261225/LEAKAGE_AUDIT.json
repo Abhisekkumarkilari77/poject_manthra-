@@ -1,0 +1,16 @@
+{
+ "labels_read": [
+  "500 pool flows per seed for fitting",
+  "test flows after all 18 prediction files were saved and hashed"
+ ],
+ "earlier_label_access": "none; the converter and split never loaded a label column",
+ "pool_test_shared_groups": 0,
+ "locked_files_changed": 0,
+ "predictions_changed_after_manifest": false,
+ "limitations": [
+  "flows rebuilt by an inferred join rule",
+  "14 bytes per packet removed on empirical evidence",
+  "one capture campaign: the 12 runs are not independent networks",
+  "the near-copy set keeps flows that differ from labelled flows only in duration"
+ ]
+}

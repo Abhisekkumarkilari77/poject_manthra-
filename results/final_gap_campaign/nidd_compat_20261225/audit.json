@@ -1,0 +1,16 @@
+{
+ "rows": 1215890,
+ "other_protocol_rows": 34179,
+ "invalid_or_missing_rows": 0,
+ "duplicate_rows": 943037,
+ "signatures": 238674,
+ "kept_rows": 535612,
+ "labels_read": false,
+ "archive_sha256": "07531b251f3f35be70bf1d3dcca2e27274bd1b267c5a057c0fcea18668b9293d",
+ "converter_sha256": "b19d7227c2ab3de92eea68adcd8fd56a179e0398738040a92970be492b1d456f",
+ "features_sha256": "ca188dcbbfbdf0d7daadbb99e9a58e74c20358edf61f98533eccf328c4fe058a",
+ "udp_rows": 388171,
+ "no_reply_rows": 360012,
+ "median_duration": 2.583173,
+ "max_duration": 19.92063
+}

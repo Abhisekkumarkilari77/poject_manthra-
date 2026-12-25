@@ -1,0 +1,8 @@
+gap,original_status,campaign_status,gate,observed,note
+G1,Not filled,NOT_CONFIRMED,configs/external_nidd/protocol.json,"0 of 12 runs on both test sets; mean recall 0.47-0.71, false alarms mean at most 0.05",improves on zero-label recall in most runs but below 0.80
+G2,Not filled,CONFIRMED,same,"fusion wins 10 of 12 and 12 of 12; mean AURC difference -0.079 and -0.114, intervals below 0",network only; fusion uses 500 target labels; original source-only mark is not met by this
+G8,Partly filled,NOT_CONFIRMED,same,0 of 12 runs on both test sets,4-feature model raises false alarms or misses attacks
+G5,Not filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,1 of 12 cases,"exploratory, not rerun"
+G6,Partly filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,6 of 12 cases,"exploratory, not rerun"
+G11,Not filled,NOT_CONFIRMED,configs/xids_improve_v1.yaml,+0.064 and -0.022,"exploratory, not rerun"
+G10,Partly filled,NOT_TESTED,-,-,outside this campaign
