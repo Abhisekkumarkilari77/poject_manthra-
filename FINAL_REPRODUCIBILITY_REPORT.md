@@ -17,6 +17,11 @@
 | d841239 | 2026-12-25 10:28 | Add final gap matrix, reports, status and provisional paper |
 | f9f2447 | 2026-12-25 10:28 | Store locked source files with their exact bytes |
 | 808479a | 2026-12-25 10:46 | Disclose the datasets used in earlier project versions in the paper |
+| 9e7ee01 | 2026-12-25 11:24 | Declare completion study rules, code and open-data development before testing |
+| 2906f2d | 2026-12-25 12:00 | Lock completion study predictions before opening the reserve labels |
+| cc0d938 | 2026-12-25 12:05 | Describe the project as a completed two-dataset study |
+| cfd083a | 2026-12-25 12:05 | Record completion study results: G5, G6 and G11 revised claims pass, G1, G2, G8 and G10 do not |
+| 8d02d27 | 2026-12-25 12:07 | Report revised claims next to the original gap results |
 
 The protocol was committed before any run. Models, thresholds and hashes were committed before the final labels were read.
 

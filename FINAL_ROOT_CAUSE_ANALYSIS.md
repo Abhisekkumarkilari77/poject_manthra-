@@ -102,4 +102,15 @@ Macro-F1 difference from the plain 12-epoch network, mean of six seeds. Settings
 | G2 | A single signal, usually uncertainty or disagreement, is already strong within a dataset, and learned weights add noise | Drop the learned fusion and use one signal |
 | G6 | On a new network most flows exceed the source risk threshold, so most get explained | A fixed budget of explanations instead of a threshold |
 | G8 | Feature choice used labels of both datasets | Choose features before seeing target labels, then test on a new dataset |
-| G10 | The mark was written after the results | Repeat with the same mark on new time-ordered data |
+| G10 | The mark was written after the results | Done in the completion study: the mark was missed on UNSW |
+
+## Why four revised claims were missed
+
+| Gap | Result | Likely cause (not tested separately) |
+|---|---|---|
+| G1 | Recall is at least 96.4% in every run. 11 of 12 runs meet the false alarm limit; the highest is 5.11%. | The threshold comes from about 250 labelled normal flows, so the real false alarm rate varies around its 4% target. |
+| G2 | Clearly better in 30 of 48 runs, 62.5% for each detector. Within a dataset 20 of 24 are better and 0 worse. | The score is learned from errors on the source. From CIC to UNSW the errors are missed attacks that look certain, which the source never showed. |
+| G8 | Clearly better in 9 of 12 runs: 6 of 6 from UNSW to CIC, 3 of 6 from CIC to UNSW. | The chosen features do not help where the source model finds almost no attacks. |
+| G10 | Three of four cases meet it. UNSW with the network misses by a gap of 0.020: no alarm was raised, but retraining would have helped. | The alarm watches inputs and the error rate. Here the gain from retraining came without a change large enough to raise it. |
+
+No claim was tuned and tested again. A lower false alarm target for G1 is the obvious change, but it would need new test data.

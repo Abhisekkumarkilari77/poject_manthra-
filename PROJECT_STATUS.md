@@ -116,22 +116,24 @@ server restart).
 
 ## 5. Current research gap status (G1–G11)
 
-Updated 25 December 2026 after the final study. 5 filled, 2 partly filled, 4 not filled in
-[RESEARCH_GAPS.md](RESEARCH_GAPS.md). The scientific class is stricter: 4 verified, 3 partially verified, 4 unsupported.
+Updated 25 December 2026 after the final study. Original claims: 4 filled, 3 partly filled, 4 not filled in
+[RESEARCH_GAPS.md](RESEARCH_GAPS.md). The scientific class is 4 verified, 3 partially verified, 4 unsupported.
+The last column is the completion study: revised claims, fixed first and tested once on flows the final study never scored.
+Three of seven are met. They do not replace the original results.
 
-| Gap | Table status | Scientific class | Summary |
-|---|---|---|---|
-| G1 Cross-dataset | Not filled | Unsupported | No variant (v1 to v6) passes with 100 labels. |
-| G2 Risk fusion | Not filled | Unsupported | Better than the declared signal in 9 and worse in 15 of 24 runs. Fails again on new seeds. |
-| G3 Abstention | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. |
-| G4 Sensor errors | Filled | Verified | Holds for the joint-loss network only. |
-| G5 Explanations | Not filled | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. |
-| G6 Explanation cost | Partly filled | Partially verified | Works within a dataset in nearly all runs, not across datasets. |
-| G7 Leakage | Filled | Verified | No shared flow group, all hashes match. Copies that differ only in duration remain. |
-| G8 Features | Partly filled | Partially verified | Units match. The feature choice used labels of both datasets. |
-| G9 Robustness | Filled | Verified | 88.4% (CIC) and 80.6% (UNSW) of attacks kept after the strongest attack. Within a dataset only. |
-| G10 Drift | Filled (post-hoc mark) | Partially verified | The mark was written after the results. |
-| G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. |
+| Gap | Table status | Scientific class | Summary | Revised claim |
+|---|---|---|---|---|
+| G1 Cross-dataset | Not filled | Unsupported | No variant (v1 to v6) passes with 100 labels. | Not met: 11 of 12 runs (one at 5.11% false alarms) |
+| G2 Risk fusion | Not filled | Unsupported | Better than the declared signal in 9 and worse in 15 of 24 runs. Fails again on new seeds. | Not met: better in 30 of 48 runs |
+| G3 Abstention | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. | – |
+| G4 Sensor errors | Filled | Verified | Holds for the joint-loss network only. | – |
+| G5 Explanations | Not filled | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. | **Met** with entropy, within a dataset |
+| G6 Explanation cost | Partly filled | Partially verified | Works within a dataset in nearly all runs, not across datasets. | **Met** within a dataset, 24 of 24 runs |
+| G7 Leakage | Filled | Verified | No shared flow group, all hashes match. Copies that differ only in duration remain. | – |
+| G8 Features | Partly filled | Partially verified | Units match. The feature choice used labels of both datasets. | Not met: 9 of 12 runs |
+| G9 Robustness | Filled | Verified | 88.4% (CIC) and 80.6% (UNSW) of attacks kept after the strongest attack. Within a dataset only. | – |
+| G10 Drift | Partly filled | Partially verified | The mark was written after the results, then missed when it was fixed first. | Not met: 3 of 4 cases |
+| G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. | **Met** with 500 target labels; most of the gain is from the labels |
 
 **Model backups in `results/xids/`:** `backup_before_g11_2026-12-24` and `backup_v3_before_final_2026-12-25` match the lock
 file. `backup_before_retrain_2026-12-24` was copied while a training run was replacing files, so it mixes retrained and
@@ -146,4 +148,4 @@ original models. Do not restore from it.
 - [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md): all gaps, corrections and threats to validity.
 - [docs/PAPER_IEEE_PROVISIONAL.pdf](docs/PAPER_IEEE_PROVISIONAL.pdf): provisional paper, not ready for submission.
 
-**Tests:** 61 passed in `tests/xids` on 25 December 2026. All 71 locked files match their hashes.
+**Tests:** 68 passed in `tests/xids` on 25 December 2026. All 267 locked files match their hashes.

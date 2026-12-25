@@ -9,6 +9,22 @@
 - **G11 is unsupported.** The selected loss gains +0.151 from CIC to UNSW but loses 0.129 from UNSW to CIC.
 - **Over all 11 gaps:** 4 verified, 3 partially verified, 4 unsupported, 0 blocked, 0 not implemented.
 
+- **Revised claims (completion study):** 3 of 7 met: G5, G6, G11. They are narrower or different from the original gaps and do not change the statuses above.
+
+## Completion study: revised claims
+
+| Gap | Revised claim | Result | Measured | Cost or limit |
+| --- | --- | --- | --- | --- |
+| G1 | 500 labelled flows from the new network are enough to catch at least 80% of attacks with at most 5% false alarms, in every run | not met | Recall is at least 96.4% in every run. 11 of 12 runs meet the false alarm limit; the highest is 5.11%. | Needs labels from the new network. Source data adds almost nothing: macro-F1 +0.002 over training on the 500 flows alone. |
+| G2 | A risk score learned from ordinary source errors beats the best single signal in at least 75% of runs | not met | Clearly better in 30 of 48 runs, 62.5% for each detector. Within a dataset 20 of 24 are better and 0 worse. | Fails from CIC to UNSW: 1 of 12 better, 8 worse. |
+| G5 | Prediction entropy, not explanation strength, flags wrong decisions within a dataset | **met** | All 12 limits met. AUROC 0.955 to 0.987; it flags 94.6% or more of wrong and at most 19.4% of correct decisions. | The signal is not an explanation. Across datasets 0 of 4 cases meet the limits. Most flags are false alarms, because errors are rare. |
+| G6 | Within a dataset, explaining only alerts and uncertain flows halves the time and explains 80% of wrong decisions | **met** | All 24 runs pass. Smallest time saved 54.1%, smallest share of errors explained 97.4%. | No claim for a new network, where most flows look uncertain. |
+| G8 | 100 labelled flows are enough to choose features that transfer better than all 13, in every run | not met | Clearly better in 9 of 12 runs: 6 of 6 from UNSW to CIC, 3 of 6 from CIC to UNSW. | From CIC to UNSW both versions catch almost no attacks (at most 0.3%). |
+| G10 | Retraining only after an alarm stays within 0.01 macro-F1 of retraining on every window | not met | Three of four cases meet it. UNSW with the network misses by a gap of 0.020: no alarm was raised, but retraining would have helped. | The mark was the old one, this time fixed before the test. |
+| G11 | One network trained with a joint loss over both networks and 500 labelled target flows gains on the new network without losing on its own | **met** | All limits met. New network: +0.283 (CIC to UNSW) and +0.238 (UNSW to CIC) macro-F1. Own network: +0.006 and +0.009. | Most of the gain comes from the labels: the joint loss adds +0.005 and +0.035 over a control with the same labels. Against a plain network trained equally long it loses 0.004 (CIC) and 0.017 (UNSW) on its own network. |
+
+After the final study, 195,207 CIC and 112,107 UNSW set-aside flows were left in groups that it had never scored. New methods were developed on open flows only. Claims and limits were committed, predictions were hashed, and then the labels were opened once. Studies before the final one may have used some of these flows.
+
 ## Criteria fixed in advance
 
 | Gap | Criterion | Expected | Measured | Measured minus limit | Seeds meeting it | Met |
@@ -89,7 +105,7 @@ The study is complete for CIC-IDS2017 and UNSW-NB15. Every claim is limited to t
 **Outside this study (future work):**
 
 1. A test on a network never used in this project, before any wider claim.
-2. A new test for entropy as the error flag.
+2. New data for the four missed revised claims: G1, G2, G8 and G10.
 3. Training data from several networks for G1 and G11.
 
 **Still to add to the paper:** authors, venue and its template.

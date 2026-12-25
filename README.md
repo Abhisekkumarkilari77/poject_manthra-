@@ -10,7 +10,9 @@ The project is a completed study on CIC-IDS2017 and UNSW-NB15. It tests eleven r
 | Partially verified | G6 explanation cost, G8 feature compatibility, G10 drift |
 | Unsupported | G1 cross-dataset detection, G2 risk fusion, G5 explanation reliability, G11 joint loss |
 
-**Main result:** adversarial training keeps 88.4% (CIC) and 80.6% (UNSW) of attacks detected after the strongest tested attack, within each dataset. Detection from CIC to UNSW is too weak to use for every model.
+**Main result:** adversarial training keeps 88.4% (CIC) and 80.6% (UNSW) of attacks detected after the strongest tested attack, within each dataset. Detection from CIC to UNSW is too weak to use for every model without labels from the new network.
+
+**Completion study:** seven revised claims were fixed first and tested once on flows that the final study had not scored. Three are met: G5 (entropy flags wrong decisions within a dataset), G6 (fewer explanations within a dataset) and G11 (a joint loss with 500 labelled flows of the new network). G1, G2, G8 and G10 are not met. The revised claims do not replace the original results above.
 
 **Read:** [final report](FINAL_RESEARCH_REPORT.md), [paper](docs/PAPER_IEEE_PROVISIONAL.pdf), [why G5 and G11 failed](FINAL_ROOT_CAUSE_ANALYSIS.md), [audit](FINAL_SCIENTIFIC_AUDIT.md), [how to reproduce](FINAL_REPRODUCIBILITY_REPORT.md), [architecture](ARCHITECTURE.md). The [first two-dataset report](FINAL_SCIENTIFIC_REPORT.md) is kept as history.
 

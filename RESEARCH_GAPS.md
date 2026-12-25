@@ -2,7 +2,10 @@
 
 CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids.py`.
 
-**5 filled, 2 partly filled, 4 not filled.**
+**Original claims: 4 filled, 3 partly filled, 4 not filled.**
+**Revised claims: 3 of 7 filled** (G5, G6, G11). They are narrower or different from the original gaps and do not replace them.
+
+## Original claims
 
 | ID | Updated research gap | Proposed architectural solution | Status | Result |
 |---|---|---|---|---|
@@ -15,12 +18,28 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 | G7 | Data leakage prevention | Immutable partitions and provenance | Filled | No flow group is shared between partitions, all hashes match and 192 of 192 scores were recomputed from saved predictions. Near copies make up 70.1% of CIC and 91.5% of UNSW test flows; without them macro-F1 changes by +0.4 and -1.2 points. |
 | G8 | Feature compatibility | Two-dataset semantic harmonization | Partly filled | Units and definitions match, but 8 of 13 features point toward attack in one dataset and toward normal in the other. Training on only the 5 features that agree improves UNSW to CIC macro-F1 by 0.17 to 0.25 in all 3 seeds, but does not improve CIC to UNSW, where both versions catch almost no attacks (the locked detectors do the same on seed 11). The five-feature set (configs/xids_harmonize.yaml) fails its pass mark. Keeping only log_duration gives a higher macro-F1 than all features in 6 of 6 runs (CIC to UNSW by about 0.02, UNSW to CIC by 0.23 to 0.35). This is not zero-shot evidence: both feature sets were chosen from attack AUCs computed with labels of both datasets, so target labels guided the choice. |
 | G9 | Black-box adversarial robustness | Controlled offline robustness evaluation | Filled | After the strongest attack (strength 5, 200 score queries) the full network still catches 79.3% on CIC (11.7% without the extra losses) and 26.1% on UNSW (13.9% without). Final study: E01 adv_atk_pair: recall after the strongest attack 0.884 (limit >= 0.70, met); E01 adv_atk_pair: macro-F1 drop from net_full -0.012 (limit <= 0.01, met); E02 adv_atk_pair: recall after the strongest attack 0.806 (limit >= 0.70, met); E02 adv_atk_pair: macro-F1 drop from net_full -0.034 (limit <= 0.01, met). |
-| G10 | Concept drift resilience | Temporal monitoring and controlled adaptation | Filled | Retraining raises LightGBM macro-F1 on later CIC days from 0.856 to 0.941. UNSW shows little drift and almost no gain. Post-hoc pass mark, set after these results: retraining only after a PSI or ADWIN alarm stays within 0.6 macro-F1 points of retraining on every window, with alarms in 47.0% of CIC and 9.1% of UNSW windows. |
+| G10 | Concept drift resilience | Temporal monitoring and controlled adaptation | Partly filled | Retraining raises LightGBM macro-F1 on later CIC days from 0.856 to 0.941. UNSW shows little drift and almost no gain. Post-hoc pass mark, set after these results: retraining only after a PSI or ADWIN alarm stays within 0.6 macro-F1 points of retraining on every window, with alarms in 47.0% of CIC and 9.1% of UNSW windows. The same mark was fixed before the completion study and failed there: Three of four cases meet it. UNSW with the network misses by a gap of 0.020: no alarm was raised, but retraining would have helped. |
 | G11 | Robust optimization | Generalization-oriented model optimization | Not filled | The joint loss improves robustness and explanation stability but costs 0.7 (CIC) and 1.9 (UNSW) macro-F1 points. Its generalization term gives no clear gain. Final study: E01 within_long: macro-F1 loss from net_base -0.011 (limit <= 0.01, met); E02 within_long: macro-F1 loss from net_base -0.024 (limit <= 0.01, met); E03 within_long: macro-F1 gain over net_base 0.151 (limit >= 0.01, met); E04 within_long: macro-F1 gain over net_base -0.129 (limit >= 0.01, missed). |
+
+## Revised claims (completion study)
+
+| ID | Revised claim | Result | Measured | Cost or limit |
+|---|---|---|---|---|
+| G1 | 500 labelled flows from the new network are enough to catch at least 80% of attacks with at most 5% false alarms, in every run | Not met | Recall is at least 96.4% in every run. 11 of 12 runs meet the false alarm limit; the highest is 5.11%. | Needs labels from the new network. Source data adds almost nothing: macro-F1 +0.002 over training on the 500 flows alone. |
+| G2 | A risk score learned from ordinary source errors beats the best single signal in at least 75% of runs | Not met | Clearly better in 30 of 48 runs, 62.5% for each detector. Within a dataset 20 of 24 are better and 0 worse. | Fails from CIC to UNSW: 1 of 12 better, 8 worse. |
+| G5 | Prediction entropy, not explanation strength, flags wrong decisions within a dataset | Filled (revised claim) | All 12 limits met. AUROC 0.955 to 0.987; it flags 94.6% or more of wrong and at most 19.4% of correct decisions. | The signal is not an explanation. Across datasets 0 of 4 cases meet the limits. Most flags are false alarms, because errors are rare. |
+| G6 | Within a dataset, explaining only alerts and uncertain flows halves the time and explains 80% of wrong decisions | Filled (revised claim) | All 24 runs pass. Smallest time saved 54.1%, smallest share of errors explained 97.4%. | No claim for a new network, where most flows look uncertain. |
+| G8 | 100 labelled flows are enough to choose features that transfer better than all 13, in every run | Not met | Clearly better in 9 of 12 runs: 6 of 6 from UNSW to CIC, 3 of 6 from CIC to UNSW. | From CIC to UNSW both versions catch almost no attacks (at most 0.3%). |
+| G10 | Retraining only after an alarm stays within 0.01 macro-F1 of retraining on every window | Not met | Three of four cases meet it. UNSW with the network misses by a gap of 0.020: no alarm was raised, but retraining would have helped. | The mark was the old one, this time fixed before the test. |
+| G11 | One network trained with a joint loss over both networks and 500 labelled target flows gains on the new network without losing on its own | Filled (revised claim) | All limits met. New network: +0.283 (CIC to UNSW) and +0.238 (UNSW to CIC) macro-F1. Own network: +0.006 and +0.009. | Most of the gain comes from the labels: the joint loss adds +0.005 and +0.035 over a control with the same labels. Against a plain network trained equally long it loses 0.004 (CIC) and 0.017 (UNSW) on its own network. |
+
+These claims, limits and methods were fixed in [xids_completion.yaml](configs/xids_completion.yaml) before the test. Predictions were hashed first, and the labels were opened once. The test flows belong to the same two datasets, in groups that the final study never scored. Studies before the final one may have used some of them. A missed claim was not tuned and tested again.
+
+## Notes
 
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
 - **G5, G9 and G11** are judged by the final study on set-aside flow groups, with limits, models and thresholds fixed first in [xids_final.yaml](configs/xids_final.yaml).
-- **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** meets a mark written after its results.
+- **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** met a mark written after its results, then missed the same mark when it was fixed first.
 - **"Filled" is limited to these two datasets.** The study makes no claim about other networks. Both datasets were used in this project before.
 
 The scientific class of each gap is in [FINAL_GAP_MATRIX.csv](FINAL_GAP_MATRIX.csv) and [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md). The earlier study is in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).
