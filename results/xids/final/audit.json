@@ -1,0 +1,24 @@
+{
+ "locked_files": 22,
+ "locked_files_changed": [],
+ "datasets": {
+  "cic": {
+   "rows": 2114796,
+   "holdout_rows": 424253,
+   "finite": true,
+   "non_negative": true,
+   "labels_binary": true,
+   "holdout_labels_masked": true,
+   "holdout_rows_in_development": 0
+  },
+  "unsw": {
+   "rows": 1653775,
+   "holdout_rows": 330853,
+   "finite": true,
+   "non_negative": true,
+   "labels_binary": true,
+   "holdout_labels_masked": true,
+   "holdout_rows_in_development": 0
+  }
+ }
+}

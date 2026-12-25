@@ -1,0 +1,13 @@
+frozen unsw 22
+frozen unsw 11
+frozen unsw 42
+frozen cic 11
+frozen cic 42
+frozen cic 22
+frozen unsw 101
+frozen cic 101
+frozen unsw 202
+frozen unsw 303
+frozen cic 202
+frozen cic 303
+locked 22 {'g9': 'adv_atk_pair', 'g9_eligible': ['adv_b1', 'adv_b3', 'adv_b1_long', 'adv_b3_long', 'adv_pair', 'adv_b3_noise', 'adv_atk', 'adv_atk_b3', 'adv_atk_pair'], 'g11': 'within_long', 'g11_eligible': ['within_long']}
