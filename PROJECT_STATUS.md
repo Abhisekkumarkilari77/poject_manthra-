@@ -1,6 +1,6 @@
 # QACS-IDS — Project Status
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-25. Sections 1 to 4 describe the clean-up of 24 December and are kept as history._
 
 This file records what was done to clean up, merge, and verify the project in
 this round of work. It covers branch state, what was removed, how the merge
@@ -116,17 +116,23 @@ server restart).
 
 ## 5. Current research gap status (G1–G11)
 
+4 filled, 5 partly filled, 2 not filled.
+
+**Model backups in `results/xids/`:** `backup_before_g11_2026-12-24` and `backup_v3_before_final_2026-12-25` match the lock
+file. `backup_before_retrain_2026-12-24` was copied while a training run was replacing files, so it mixes retrained and
+original models. Do not restore from it.
+
 | Gap | Status | Summary |
 |---|---|---|
-| G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks across datasets. Five few-label variants (v2 to v6) all fail the locked pass mark; the target-only model beats the adapted one on UNSW to CIC. |
-| G2 | **Filled** | Risk fusion reliability, limited to CIC and UNSW. Fused score is clearly better than novelty alone in 12/12 runs (tree) and 11/12 (network), against a 9/12 pass mark. Novelty was the second single-signal test after uncertainty alone failed, so this partly reflects choosing among signals. The locked fused-vs-best-source-signal test still fails. Confirmed on new seeds 33, 55, 77: 12 of 12 runs for both detectors (configs/xids_confirm.yaml). |
+| G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks from CIC to UNSW. Five few-label variants (v2 to v6) all fail the locked pass mark. |
+| G2 | **Not filled** (corrected 25 December) | Risk fusion reliability. The locked mark compares the fused score with the best single signal chosen on source data. Fused is clearly better in 9 of 24 runs and clearly worse in 15. An earlier version of this file said Filled by comparing with novelty alone, a weaker signal picked after the locked test failed. That was wrong. |
 | G3 | **Filled** | Selective prediction. With a stricter internal target (7% instead of 10%), all accepted within-dataset runs now stay within limits. |
-| G4 | Filled | Measurement robustness. All within-dataset models stay within limits under timing/packet-loss error. |
+| G4 | Filled | Measurement robustness. The full-loss network stays within both limits in all 6 within-dataset runs. The other 7 models each miss a limit at least once. |
 | G5 | Partly filled | SHAP reliability. Explanation similarity after strong changes is 0.70 for the baseline on UNSW (limit 0.80). The wrong-decision flag limit cannot be checked: per-decision flags are not saved. |
-| G6 | Partly filled | Computational efficiency. Locked limits need all 12 runs per detector. Within-dataset runs pass. Cross-dataset fails under three trigger rules: OR (5 and 8 of 12 runs), source-only AND (1 and 4), and 95th-percentile OR (5 and 6). |
+| G6 | Partly filled | Computational efficiency. Both limits must hold in all 12 runs per detector. Runs passing both: OR rule 5 and 8 of 12, source-only AND 1 and 4, 95th-percentile OR 5 and 6. The OR rule passed 15 of 24 in its first run and 13 of 24 when repeated, because measured time varies. |
 | G7 | Filled | Data leakage prevention. No shared flow groups, all hashes match, 192/192 scores recomputed. |
-| G8 | **Filled** | Feature compatibility, limited to CIC and UNSW. With one feature (log_duration), zero-shot macro-F1 is higher than with all features in all 6 runs. This is the second feature set tried after a five-feature set failed on CIC to UNSW. Confirmed on new seeds 33, 55, 77: higher macro-F1 in all 6 runs (configs/xids_harmonize_confirm.yaml). |
-| G9 | Partly filled | Black-box adversarial robustness. Network keeps 82% of attacks on CIC after the strongest attack, but 41% on UNSW (limit 70% on both). |
+| G8 | **Partly filled** (corrected 25 December) | Feature compatibility. Keeping only log_duration raises macro-F1 in all 6 runs and again on seeds 33, 55 and 77, by only about 0.02 from CIC to UNSW. The feature was chosen from attack AUCs that use labels of both datasets, so the earlier claim that no target label was used was wrong, and new seeds do not fix that. |
+| G9 | Partly filled | Black-box adversarial robustness. After the strongest attack (strength 5, 200 score queries) the full network keeps 79.3% of attacks on CIC and 26.1% on UNSW (limit 70% on both). An earlier version gave 82% and 41%, which were averages over several attacks. |
 | G10 | **Filled** (post-hoc pass mark) | Concept drift resilience. Retraining raises CIC macro-F1 from 0.856 to 0.941 on later days; UNSW shows little drift. The pass mark was written after these results and is labelled as post-hoc. |
 | G11 | Partly filled | Robust optimization. Joint loss gains 2.1 (CIC to UNSW) and 3.6 (UNSW to CIC) macro-F1 points cross-dataset, but loses 1.9 points within UNSW (limit 1.0). Judged from existing outputs; not retrained. |
 
