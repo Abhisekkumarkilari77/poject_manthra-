@@ -14,6 +14,9 @@
 | 7dee05f | 2026-12-25 10:28 | Add final audit, stress test, report and paper scripts |
 | 019adbd | 2026-12-25 10:28 | Add final models, logs, figures and exploratory checks |
 | 0bef63e | 2026-12-25 10:28 | Keep the result tables behind the G1, G2, G6 and G8 statuses |
+| d841239 | 2026-12-25 10:28 | Add final gap matrix, reports, status and provisional paper |
+| f9f2447 | 2026-12-25 10:28 | Store locked source files with their exact bytes |
+| 808479a | 2026-12-25 10:46 | Disclose the datasets used in earlier project versions in the paper |
 
 The protocol was committed before any run. Models, thresholds and hashes were committed before the final labels were read.
 

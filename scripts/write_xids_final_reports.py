@@ -369,12 +369,17 @@ The model backups, some models for seeds 33, 55 and 77, and many older result fi
 
 ![Training convergence](results/xids/final/figures/g11_convergence.png)
 
-## What is still needed
+## Scope
 
-1. A dataset or network never used in this project, for any claim beyond these two.
+The study is complete for CIC-IDS2017 and UNSW-NB15. Every claim is limited to these two datasets. The unsupported gaps are reported as negative findings.
+
+**Outside this study (future work):**
+
+1. A test on a network never used in this project, before any wider claim.
 2. A new test for entropy as the error flag.
 3. Training data from several networks for G1 and G11.
-4. Venue, authors and page limit for the paper.
+
+**Still to add to the paper:** authors, venue and its template.
 """)
     print(totals)
     print(cos.round(2), conflict.round(2), rho.round(2), lim[["entropy", "strength"]], sep="\n")

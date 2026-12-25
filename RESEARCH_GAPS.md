@@ -21,6 +21,6 @@ CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
 - **G5, G9 and G11** are judged by the final study on set-aside flow groups, with limits, models and thresholds fixed first in [xids_final.yaml](configs/xids_final.yaml).
 - **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** meets a mark written after its results.
-- **"Filled" is limited to these two datasets.** Both were used in this project before, so an independent dataset is still needed.
+- **"Filled" is limited to these two datasets.** The study makes no claim about other networks. Both datasets were used in this project before.
 
 The scientific class of each gap is in [FINAL_GAP_MATRIX.csv](FINAL_GAP_MATRIX.csv) and [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md). The earlier study is in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).

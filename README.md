@@ -1,10 +1,24 @@
 # Extended QACS-IDS
 
-## Current study: two datasets, 24 December 2026
+## Current study: two datasets, 25 December 2026
 
-The active project uses CIC-IDS2017 and UNSW-NB15 only. It covers eleven research gaps, listed with their results in [RESEARCH_GAPS.md](RESEARCH_GAPS.md).
+The project is a completed study on CIC-IDS2017 and UNSW-NB15. It tests eleven research gaps, listed in [RESEARCH_GAPS.md](RESEARCH_GAPS.md). All claims are limited to these two datasets.
 
-**Main result:** detection from CIC to UNSW fails for every model. Joint training improves robustness and explanation stability within a dataset. See the [scientific report](FINAL_SCIENTIFIC_REPORT.md), [protocol](EXPERIMENTAL_PROTOCOL.md), [architecture](ARCHITECTURE.md), [open problems](REMAINING_BLOCKERS.md) and [paper draft](docs/PAPER_DRAFT_TWO_DATASETS.md).
+| Scientific status | Gaps |
+|---|---|
+| Verified | G3 abstention, G4 sensor errors, G7 leakage prevention, G9 robustness |
+| Partially verified | G6 explanation cost, G8 feature compatibility, G10 drift |
+| Unsupported | G1 cross-dataset detection, G2 risk fusion, G5 explanation reliability, G11 joint loss |
+
+**Main result:** adversarial training keeps 88.4% (CIC) and 80.6% (UNSW) of attacks detected after the strongest tested attack, within each dataset. Detection from CIC to UNSW is too weak to use for every model.
+
+**Read:** [final report](FINAL_RESEARCH_REPORT.md), [paper](docs/PAPER_IEEE_PROVISIONAL.pdf), [why G5 and G11 failed](FINAL_ROOT_CAUSE_ANALYSIS.md), [audit](FINAL_SCIENTIFIC_AUDIT.md), [how to reproduce](FINAL_REPRODUCIBILITY_REPORT.md), [architecture](ARCHITECTURE.md). The [first two-dataset report](FINAL_SCIENTIFIC_REPORT.md) is kept as history.
+
+Run the tests and the dashboard:
+
+```powershell
+python -m pytest -q tests/xids
+```
 
 ```powershell
 python -m src.xids.api
