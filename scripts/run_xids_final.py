@@ -56,7 +56,7 @@ def make(name, seed, diagnose=False):
         return JointNet(NET, (0, 0, 0), seed)
     if name == "net_full":
         return JointNet(NET, (1, 1, 0.2), seed)
-    options = dict({**CFG["g9"]["candidates"], **CFG["g11"]["candidates"]}[name])
+    options = dict({**CFG["g9"]["candidates"], **CFG["g11"]["candidates"], **CFG["controls"]}[name])
     return TunedNet(NET, options.pop("weights"), seed, diagnose=diagnose, **options)
 
 
@@ -146,7 +146,7 @@ def freeze_one(job):
     torch.set_num_threads(1)
     s = split(source, seed)
     names = dict.fromkeys(["net_base", "net_full", "lightgbm", "xgboost", "logistic_regression", "monotone_lgbm", chosen["g9"], chosen["g11"],
-                           *CFG["g11"]["candidates"]])
+                           *CFG["g11"]["candidates"], *CFG["controls"]])
     bundle, took = {}, {}
     for n in names:
         start = time.perf_counter()
@@ -208,14 +208,15 @@ def evaluate_one(job):
     rng = np.random.default_rng([seed, 11])
     draw = [np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids))[inverse].astype(float) for _ in range(CFG["bootstrap"])]
     compare = [(n, "net_base") for n in dict.fromkeys(["net_full", chosen["g11"], *CFG["g11"]["candidates"]])] + [
-        (chosen["g9"], "net_full"), ("net_full", "lightgbm"), (chosen["g11"], "lightgbm")]
+        (chosen["g9"], "net_full"), ("net_full", "lightgbm"), (chosen["g11"], "lightgbm"),
+        (chosen["g11"], "net_base_long"), (chosen["g9"], "net_full_long"), ("net_base_long", "net_base")]
     one = np.ones(len(y))
     for a, b in dict.fromkeys(compare):
         gap = [weighted_f1(y, predicted[a], w) - weighted_f1(y, predicted[b], w) for w in draw]
         pairs.append(dict(**common, model=a, reference=b, difference=weighted_f1(y, predicted[a], one) - weighted_f1(y, predicted[b], one),
                           ci_low=np.quantile(gap, .025), ci_high=np.quantile(gap, .975)))
     q = attack_flows(target, r, ys, seed)
-    for name in dict.fromkeys(["net_base", "net_full", chosen["g9"], chosen["g11"], "lightgbm", "monotone_lgbm"]):
+    for name in dict.fromkeys(["net_base", "net_full", chosen["g9"], chosen["g11"], *CFG["controls"], "lightgbm", "monotone_lgbm"]):
         for strength in CFG["g9"]["strengths_reported"]:
             before, after = robust_recall(bundle[name], q, seed, strength)
             robust += [dict(**common, model=name, strength=strength, attack=k, queries=n, recall_before=before, recall_after=v) for (k, n), v in after.items()]

@@ -89,7 +89,7 @@ def main():
         judge("G9", f"{exp} {chosen['g9']}: macro-F1 drop from net_full", "<= 0.01", (f1.loc[exp]["net_full"] - f1.loc[exp][chosen["g9"]]).loc[seeds].to_numpy(),
               a["clean_macro_f1_drop_max"], False)
     for exp in CFG["experiments"]:
-        for other in ("net_full", "net_base", "lightgbm", "monotone_lgbm"):
+        for other in ("net_full", "net_base", "lightgbm", "monotone_lgbm", "net_full_long"):
             compare("G9 recall after attack", exp, chosen["g9"], other, "recall", r.loc[exp][chosen["g9"]].loc[seeds], r.loc[exp][other].loc[seeds])
 
     a = CFG["g11"]["accept"]
@@ -99,8 +99,11 @@ def main():
             judge("G11", f"{exp} {chosen['g11']}: macro-F1 loss from net_base", "<= 0.01", -gain, a["within_loss_max"], False)
         else:
             judge("G11", f"{exp} {chosen['g11']}: macro-F1 gain over net_base", ">= 0.01", gain, a["cross_gain_min"], True)
-        for name in dict.fromkeys(["net_full", chosen["g11"], *CFG["g11"]["candidates"]]):
+        for name in dict.fromkeys(["net_full", chosen["g11"], *CFG["g11"]["candidates"], "net_base_long"]):
             compare("G11 macro-F1", exp, name, "net_base", "macro-F1", f1.loc[exp][name].loc[seeds], f1.loc[exp]["net_base"].loc[seeds])
+
+    for exp in CFG["experiments"]:
+        compare("Longer training control", exp, chosen["g11"], "net_base_long", "macro-F1", f1.loc[exp][chosen["g11"]].loc[seeds], f1.loc[exp]["net_base_long"].loc[seeds])
 
     v, t = pd.DataFrame(verdict), pd.DataFrame(tests)
     t["p_holm"] = np.concatenate([holm(g.p) for _, g in t.groupby("family", sort=False)])

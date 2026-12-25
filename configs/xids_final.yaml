@@ -55,3 +55,9 @@ g11:
     ablate_rob:     {weights: [1, 1, 0, 0.2]}
     ablate_exp:     {weights: [1, 1, 1, 0]}
 bootstrap: 300
+# Added 25 December 2026 after the development sweep and before freezing or opening the holdout. Both selected candidates train
+# for 30 epochs, the references for 12. These controls separate the effect of the loss from longer training.
+# Diagnostic only: they change no acceptance limit and no selection.
+controls:
+  net_base_long: {weights: [1, 0, 0, 0], epochs: 30}
+  net_full_long: {weights: [1, 1, 1, 0.2], epochs: 30}
