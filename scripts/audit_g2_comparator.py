@@ -41,7 +41,7 @@ def one(job):
 
 if __name__ == "__main__":
     pairs = dict(E01=("cic", "cic"), E02=("unsw", "unsw"), E03=("cic", "unsw"), E04=("unsw", "cic"))
-    with ProcessPoolExecutor(6) as p:
+    with ProcessPoolExecutor(2) as p:
         rows = [r for o in p.map(one, [(e, *v, s) for s in (33, 55, 77) for e, v in pairs.items()]) for r in o]
     t = pd.DataFrame(rows)
     t.to_csv(Path(__file__).resolve().parents[1] / "results/xids/gaps/fusion_confirm_locked_rule.csv", index=False)

@@ -125,7 +125,7 @@ original models. Do not restore from it.
 | Gap | Status | Summary |
 |---|---|---|
 | G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks from CIC to UNSW. Five few-label variants (v2 to v6) all fail the locked pass mark. |
-| G2 | **Not filled** (corrected 25 December) | Risk fusion reliability. The locked mark compares the fused score with the best single signal chosen on source data. Fused is clearly better in 9 of 24 runs and clearly worse in 15. An earlier version of this file said Filled by comparing with novelty alone, a weaker signal picked after the locked test failed. That was wrong. |
+| G2 | **Not filled** (corrected 25 December) | Risk fusion reliability. The locked mark compares the fused score with the best single signal chosen on source data. Fused is clearly better in 9 of 24 runs and clearly worse in 15. An earlier version of this file said Filled by comparing with novelty alone, a weaker signal picked after the locked test failed. That was wrong. On new seeds 33, 55 and 77 the locked comparison fails again: better in 7 of 24 runs, worse in 15. |
 | G3 | **Filled** | Selective prediction. With a stricter internal target (7% instead of 10%), all accepted within-dataset runs now stay within limits. |
 | G4 | Filled | Measurement robustness. The full-loss network stays within both limits in all 6 within-dataset runs. The other 7 models each miss a limit at least once. |
 | G5 | Partly filled | SHAP reliability. Explanation similarity after strong changes is 0.70 for the baseline on UNSW (limit 0.80). The wrong-decision flag limit cannot be checked: per-decision flags are not saved. |
