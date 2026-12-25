@@ -116,32 +116,34 @@ server restart).
 
 ## 5. Current research gap status (G1–G11)
 
-4 filled, 5 partly filled, 2 not filled.
+Updated 25 December 2026 after the final study. 5 filled, 2 partly filled, 4 not filled in
+[RESEARCH_GAPS.md](RESEARCH_GAPS.md). The scientific class is stricter: 4 verified, 3 partially verified, 4 unsupported.
+
+| Gap | Table status | Scientific class | Summary |
+|---|---|---|---|
+| G1 Cross-dataset | Not filled | Unsupported | No variant (v1 to v6) passes with 100 labels. |
+| G2 Risk fusion | Not filled | Unsupported | Better than the declared signal in 9 and worse in 15 of 24 runs. Fails again on new seeds. |
+| G3 Abstention | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. |
+| G4 Sensor errors | Filled | Verified | Holds for the joint-loss network only. |
+| G5 Explanations | Not filled | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. |
+| G6 Explanation cost | Partly filled | Partially verified | Works within a dataset in nearly all runs, not across datasets. |
+| G7 Leakage | Filled | Verified | No shared flow group, all hashes match. Copies that differ only in duration remain. |
+| G8 Features | Partly filled | Partially verified | Units match. The feature choice used labels of both datasets. |
+| G9 Robustness | Filled | Verified | 88.4% (CIC) and 80.6% (UNSW) of attacks kept after the strongest attack. Within a dataset only. |
+| G10 Drift | Filled (post-hoc mark) | Partially verified | The mark was written after the results. |
+| G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. |
 
 **Model backups in `results/xids/`:** `backup_before_g11_2026-12-24` and `backup_v3_before_final_2026-12-25` match the lock
 file. `backup_before_retrain_2026-12-24` was copied while a training run was replacing files, so it mixes retrained and
 original models. Do not restore from it.
 
-| Gap | Status | Summary |
-|---|---|---|
-| G1 | Not filled | Cross-dataset generalization. Zero-shot catches at most 15.5% of attacks from CIC to UNSW. Five few-label variants (v2 to v6) all fail the locked pass mark. |
-| G2 | **Not filled** (corrected 25 December) | Risk fusion reliability. The locked mark compares the fused score with the best single signal chosen on source data. Fused is clearly better in 9 of 24 runs and clearly worse in 15. An earlier version of this file said Filled by comparing with novelty alone, a weaker signal picked after the locked test failed. That was wrong. On new seeds 33, 55 and 77 the locked comparison fails again: better in 7 of 24 runs, worse in 15. |
-| G3 | **Filled** | Selective prediction. With a stricter internal target (7% instead of 10%), all accepted within-dataset runs now stay within limits. |
-| G4 | Filled | Measurement robustness. The full-loss network stays within both limits in all 6 within-dataset runs. The other 7 models each miss a limit at least once. |
-| G5 | Partly filled | SHAP reliability. Explanation similarity after strong changes is 0.70 for the baseline on UNSW (limit 0.80). The wrong-decision flag limit cannot be checked: per-decision flags are not saved. |
-| G6 | Partly filled | Computational efficiency. Both limits must hold in all 12 runs per detector. Runs passing both: OR rule 5 and 8 of 12, source-only AND 1 and 4, 95th-percentile OR 5 and 6. The OR rule passed 15 of 24 in its first run and 13 of 24 when repeated, because measured time varies. |
-| G7 | Filled | Data leakage prevention. No shared flow groups, all hashes match, 192/192 scores recomputed. |
-| G8 | **Partly filled** (corrected 25 December) | Feature compatibility. Keeping only log_duration raises macro-F1 in all 6 runs and again on seeds 33, 55 and 77, by only about 0.02 from CIC to UNSW. The feature was chosen from attack AUCs that use labels of both datasets, so the earlier claim that no target label was used was wrong, and new seeds do not fix that. |
-| G9 | Partly filled | Black-box adversarial robustness. After the strongest attack (strength 5, 200 score queries) the full network keeps 79.3% of attacks on CIC and 26.1% on UNSW (limit 70% on both). An earlier version gave 82% and 41%, which were averages over several attacks. |
-| G10 | **Filled** (post-hoc pass mark) | Concept drift resilience. Retraining raises CIC macro-F1 from 0.856 to 0.941 on later days; UNSW shows little drift. The pass mark was written after these results and is labelled as post-hoc. |
-| G11 | Partly filled | Robust optimization. Joint loss gains 2.1 (CIC to UNSW) and 3.6 (UNSW to CIC) macro-F1 points cross-dataset, but loses 1.9 points within UNSW (limit 1.0). Judged from existing outputs; not retrained. |
-
 ---
 
-## 6. Bottom line
+## 6. Where to read more
 
-- `main` and `final-gap-resolution` are both clean, tested, and fully pushed.
-- Nothing is broken by the cleanup or the merge.
-- The project's "clean code with updated system architecture" goal is met on
-  `main`: the old three-dataset pipeline is gone, and the active two-dataset
-  `src/xids` system (with G1–G11) is the one in place and verified working.
+- [FINAL_RESEARCH_REPORT.md](FINAL_RESEARCH_REPORT.md): start here.
+- [FINAL_ROOT_CAUSE_ANALYSIS.md](FINAL_ROOT_CAUSE_ANALYSIS.md): why G5 and G11 failed.
+- [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md): all gaps, corrections and threats to validity.
+- [docs/PAPER_IEEE_PROVISIONAL.pdf](docs/PAPER_IEEE_PROVISIONAL.pdf): provisional paper, not ready for submission.
+
+**Tests:** 61 passed in `tests/xids` on 25 December 2026. All 71 locked files match their hashes.
