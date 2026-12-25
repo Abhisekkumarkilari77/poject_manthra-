@@ -1,0 +1,107 @@
+{
+ "locked_files": 267,
+ "locked_files_changed": 0,
+ "inputs_before": {
+  "results/xids/data/cic.parquet": "09a4047924864b8d74999c4c019b061505f0ae7cbd2e083a3c57a677f94f33b4",
+  "results/xids/data/cic_y.npy": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589",
+  "results/xids/data/unsw.parquet": "e146acb6383ad2886e2745567b57fb46f2e25777a2d8f0982fe5af4b4951fc0b",
+  "results/xids/data/unsw_y.npy": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98",
+  "results/xids/final/models_cic_11.joblib": "2b08dc4188547a3afba2ded969165b97ee4193a3827629fd3a08ec3f2e7e7a2e",
+  "results/xids/final/models_cic_22.joblib": "2d21c2473d464cbb2e640b1509d1006dd2c7b12c70010dff813d50416cb88461",
+  "results/xids/final/models_cic_42.joblib": "2c06fe327699508361140ab30bcad4a3613d6e2ebfc16fe092b07a23fb2d3049",
+  "results/xids/final/models_unsw_11.joblib": "d2c417a300137527fd46a67f12c790111507fc053802fd9486139469125eabb0",
+  "results/xids/final/models_unsw_22.joblib": "c8cbe10c125401eb4a5af384ac27c803fa7e62143e7fb4d18d3a5eaf11c64037",
+  "results/xids/final/models_unsw_42.joblib": "91dc4fbea9be2b7adbbeecf867f1a037b3a75cf082044a2bc9186122c47beb64"
+ },
+ "inputs_after": {
+  "results/xids/data/cic.parquet": "09a4047924864b8d74999c4c019b061505f0ae7cbd2e083a3c57a677f94f33b4",
+  "results/xids/data/cic_y.npy": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589",
+  "results/xids/data/unsw.parquet": "e146acb6383ad2886e2745567b57fb46f2e25777a2d8f0982fe5af4b4951fc0b",
+  "results/xids/data/unsw_y.npy": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98",
+  "results/xids/final/models_cic_11.joblib": "2b08dc4188547a3afba2ded969165b97ee4193a3827629fd3a08ec3f2e7e7a2e",
+  "results/xids/final/models_cic_22.joblib": "2d21c2473d464cbb2e640b1509d1006dd2c7b12c70010dff813d50416cb88461",
+  "results/xids/final/models_cic_42.joblib": "2c06fe327699508361140ab30bcad4a3613d6e2ebfc16fe092b07a23fb2d3049",
+  "results/xids/final/models_unsw_11.joblib": "d2c417a300137527fd46a67f12c790111507fc053802fd9486139469125eabb0",
+  "results/xids/final/models_unsw_22.joblib": "c8cbe10c125401eb4a5af384ac27c803fa7e62143e7fb4d18d3a5eaf11c64037",
+  "results/xids/final/models_unsw_42.joblib": "91dc4fbea9be2b7adbbeecf867f1a037b3a75cf082044a2bc9186122c47beb64"
+ },
+ "configuration_and_code_unchanged_since_preflight": true,
+ "protocol_frozen_at": "2026-12-25T08:57:50.114625+00:00",
+ "runs": [
+  {
+   "stage": "g11",
+   "expected": 168,
+   "completed": 168,
+   "failed": 0,
+   "infeasible": 0,
+   "missing": 0
+  },
+  {
+   "stage": "g5",
+   "expected": 12,
+   "completed": 12,
+   "failed": 0,
+   "infeasible": 0,
+   "missing": 0
+  },
+  {
+   "stage": "g6",
+   "expected": 12,
+   "completed": 12,
+   "failed": 0,
+   "infeasible": 0,
+   "missing": 0
+  }
+ ],
+ "tests": {
+  "folder": "tests/xids",
+  "passed": 100,
+  "failed": 0,
+  "skipped": 0,
+  "parts": [
+   {
+    "files": "test_xids.py",
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+   },
+   {
+    "files": "test_xids_adapt.py, test_xids_gaps.py, test_xids_gaps_v2.py",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+   },
+   {
+    "files": "test_xids_final.py, test_xids_completion.py",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+   },
+   {
+    "files": "recovery",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+   },
+   {
+    "files": "test_xids_improve.py (new)",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+   }
+  ]
+ },
+ "holdout_labels_read": false,
+ "independent_holdout": "none: every comparable holdout label was opened by an earlier study",
+ "discrepancies": [
+  "G6 timing was unsteady, probably because of other programs. The same work took up to 2.8 times longer in another repeat. The rules did not name the statistic over repeats; medians are used",
+  "Entropy and uncertainty rank flows the same way in a two-class task, so they are one selector, not two",
+  "The protocol was frozen by hash and time stamp but was not committed to Git before the runs",
+  "The smoke run read up to 1,500 evaluation flows per job in reduced settings. Its results were not used for any choice"
+ ]
+}

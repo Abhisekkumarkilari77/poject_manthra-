@@ -1,0 +1,43 @@
+{
+ "folder": "tests/xids",
+ "passed": 100,
+ "failed": 0,
+ "skipped": 0,
+ "parts": [
+  {
+   "files": "test_xids.py",
+   "passed": 35,
+   "failed": 0,
+   "skipped": 0,
+   "exit_code": 0
+  },
+  {
+   "files": "test_xids_adapt.py, test_xids_gaps.py, test_xids_gaps_v2.py",
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "exit_code": 0
+  },
+  {
+   "files": "test_xids_final.py, test_xids_completion.py",
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "exit_code": 0
+  },
+  {
+   "files": "recovery",
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0,
+   "exit_code": 0
+  },
+  {
+   "files": "test_xids_improve.py (new)",
+   "passed": 17,
+   "failed": 0,
+   "skipped": 0,
+   "exit_code": 0
+  }
+ ]
+}

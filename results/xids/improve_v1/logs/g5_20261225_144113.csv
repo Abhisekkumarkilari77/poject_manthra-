@@ -1,0 +1,13 @@
+stage,run,status,seconds,error
+g5,CIC_to_UNSW_11_lightgbm,completed,351.26009689999046,
+g5,CIC_to_UNSW_22_lightgbm,completed,294.86393339998904,
+g5,CIC_to_UNSW_42_lightgbm,completed,341.67581549999886,
+g5,UNSW_to_CIC_11_lightgbm,completed,358.41155920000165,
+g5,UNSW_to_CIC_22_lightgbm,completed,332.46485009999014,
+g5,UNSW_to_CIC_42_lightgbm,completed,302.65255759999854,
+g5,CIC_to_UNSW_11_net_full,completed,104.4608247000142,
+g5,CIC_to_UNSW_22_net_full,completed,103.13054780001403,
+g5,CIC_to_UNSW_42_net_full,completed,102.10281290000421,
+g5,UNSW_to_CIC_11_net_full,completed,106.01606789999641,
+g5,UNSW_to_CIC_22_net_full,completed,82.6316947999876,
+g5,UNSW_to_CIC_42_net_full,completed,87.64854629998445,

@@ -1,0 +1,51 @@
+{
+ "frozen_at": "2026-12-25T08:57:50.114625+00:00",
+ "config": "a983127c0a3fcf29eddd1ef1ad5becd6d984d6b6648bfab5ed41f6ba35a5a896",
+ "code": "dc78532374fbc9bb7e5d46cfc21ba8c471345e22adcc956ae9e6cdfa4afddd2d",
+ "locked_files": 267,
+ "locked_files_changed": 0,
+ "inputs": {
+  "results/xids/data/cic.parquet": "09a4047924864b8d74999c4c019b061505f0ae7cbd2e083a3c57a677f94f33b4",
+  "results/xids/data/cic_y.npy": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589",
+  "results/xids/data/unsw.parquet": "e146acb6383ad2886e2745567b57fb46f2e25777a2d8f0982fe5af4b4951fc0b",
+  "results/xids/data/unsw_y.npy": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98",
+  "results/xids/final/models_cic_11.joblib": "2b08dc4188547a3afba2ded969165b97ee4193a3827629fd3a08ec3f2e7e7a2e",
+  "results/xids/final/models_cic_22.joblib": "2d21c2473d464cbb2e640b1509d1006dd2c7b12c70010dff813d50416cb88461",
+  "results/xids/final/models_cic_42.joblib": "2c06fe327699508361140ab30bcad4a3613d6e2ebfc16fe092b07a23fb2d3049",
+  "results/xids/final/models_unsw_11.joblib": "d2c417a300137527fd46a67f12c790111507fc053802fd9486139469125eabb0",
+  "results/xids/final/models_unsw_22.joblib": "c8cbe10c125401eb4a5af384ac27c803fa7e62143e7fb4d18d3a5eaf11c64037",
+  "results/xids/final/models_unsw_42.joblib": "91dc4fbea9be2b7adbbeecf867f1a037b3a75cf082044a2bc9186122c47beb64"
+ },
+ "features": [
+  "log_duration",
+  "log_fwd_packets",
+  "log_bwd_packets",
+  "log_fwd_bytes",
+  "log_bwd_bytes",
+  "fwd_mean_size",
+  "bwd_mean_size",
+  "log_packet_rate",
+  "log_byte_rate",
+  "fwd_packet_share",
+  "fwd_byte_share",
+  "no_reply",
+  "is_udp"
+ ],
+ "git_head": "e90eae817c33beacacd2ecdd8cfcabb50280fcbd",
+ "dirty_tracked_files": [],
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+ "cores": 8,
+ "memory_gb": 16.9,
+ "gpu": false,
+ "threads_per_process": 1,
+ "packages": {
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.15.0+cpu"
+ },
+ "independent_holdout": "none: every comparable holdout label was opened by an earlier study"
+}

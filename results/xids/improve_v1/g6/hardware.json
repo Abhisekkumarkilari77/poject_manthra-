@@ -1,0 +1,18 @@
+{
+ "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+ "cores": 8,
+ "memory_gb": 16.9,
+ "gpu": false,
+ "platform": "Windows-10-10.0.26300-SP0",
+ "python": "3.11.9",
+ "packages": {
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.15.0+cpu"
+ },
+ "threads_per_process": 1,
+ "highest_other_cpu_percent_before_a_repeat": 23.5,
+ "highest_process_memory_mb": 634.368
+}

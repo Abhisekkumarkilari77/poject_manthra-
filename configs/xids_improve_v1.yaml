@@ -1,0 +1,73 @@
+# Exploratory study for G5, G6 and G11. Written on 25 December 2026 BEFORE any run of this study.
+# It changes no historical status. Every flow here comes from open groups that earlier studies used, so no result can confirm a claim.
+study: xids_improve_v1
+mode: exploratory
+seeds: [11, 22, 42]
+directions: {CIC_to_UNSW: [cic, unsw], UNSW_to_CIC: [unsw, cic]}
+detectors: [lightgbm, net_full]        # locked source models of the final study, with their source thresholds
+allow_overwrite: false
+
+# Target flows. A cluster = all flows that are equal in everything but duration. A cluster lies in one part only, and no
+# connection group occurs in two parts. The parts are not split by time: in CIC each attack type belongs to one day.
+partition:
+  salt: 77123401
+  tenths: {fit: [0, 4], calibration: [4, 6], evaluation: [6, 10]}
+  rows: {fit: 2000, unlabelled: 5000, calibration: 2000, evaluation: 20000}   # unlabelled comes from the fit clusters
+labels: flows are labelled as they come, without class screening
+
+g5:
+  permutations: 20                     # same Shapley method and output scale (log-odds) as the locked studies
+  background: 200                      # source training flows
+  C: [0.01, 0.1, 1.0, 10.0]            # chosen by AUROC in 5 cluster folds of the fit part
+  sets:
+    A: [entropy]
+    B: [uncertainty]
+    C: [strength]
+    D: [conflict]
+    E: [spread]
+    F: [strength, conflict, spread, zero_strength]
+    G: [entropy, strength, conflict, spread, zero_strength]
+    H: [entropy, uncertainty]
+  tree: {inputs: G, max_depth: 4, min_samples_leaf: 40}    # extra exploratory variant T, never judged
+  judged: F                            # the claim "explanations reveal wrong decisions"
+  comparisons: [[F, A], [G, A], [G, H]]
+  max_correct_flag_rate: 0.20
+  min_auroc: 0.80
+  min_error_recall: 0.80
+  accept: all three limits in every direction, seed and detector
+  confident: 0.5                       # confident decisions: above this quantile of the top probability on calibration flows
+  bootstrap: 200                       # clusters are resampled
+
+g6:
+  flows: 2000
+  budgets: [0.10, 0.20, 0.30, 0.40, 0.50]
+  selectors: [random, entropy, uncertainty, combined]
+  combined: small LightGBM that predicts an error from the 13 features, entropy, distance to the threshold and the decision; trained on the fit part
+  choose: smallest budget whose error coverage on calibration flows is at least 0.85, then the higher coverage; if none, the highest coverage
+  calibration_coverage: 0.85           # above the limit, to leave room
+  min_time_saving: 0.50
+  min_error_coverage: 0.80
+  accept: both limits for the policy chosen on calibration flows, in every direction, seed and detector
+  timing_repeats: 5
+  threads: 1
+  max_other_cpu: 25                    # percent. Timing waits for a quiet computer and stops if it does not become quiet
+
+g11:
+  target_label_budgets: [0, 100, 250, 500]
+  target_rows: 1000                    # each labelled flow is repeated to give this many rows (the weight alpha), as with 500 x 2 before
+  epochs: 30                           # fixed for all runs, no early stopping
+  lambda_grid: [0.01, 0.1, 1.0]        # 0 is the control
+  candidate: vrex                      # existing loss: variance of the risk between environments; labelled target flows are one environment
+  extra: coral                         # registered separately: covariance distance of the embeddings, uses the unlabelled flows
+  calibration_labels: 500              # target flows for the threshold and lambda. They count as labels. Not used at budget 0
+  choose_lambda: highest mean macro-F1 over seeds on calibration flows, per direction and budget; at budget 0 on source validation flows
+  primary_metric: macro_f1
+  primary: candidate with 250 labels minus control with 250 labels
+  min_gain: 0.01                       # taken from the original G11 limit. To be agreed with the supervisor before any confirmatory test
+  accept: mean gain at least min_gain with the 95% interval above zero, in both directions
+  noninferiority: not tested. The margin needs the supervisor's agreement. Candidate 250 against control 500 is described only
+  bootstrap: 300
+
+statistics: 95% intervals from resampled clusters. No p-values and so no Holm correction, because three seeds of two datasets are not independent evidence.
+missing_runs: a failed or missing run stays in the inventory and counts as not met
+stop_rule: one pass over the evaluation part. Nothing is changed or added after it

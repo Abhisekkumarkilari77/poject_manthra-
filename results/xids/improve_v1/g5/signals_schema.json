@@ -1,0 +1,47 @@
+{
+ "attribution": "Shapley values of the detector margin (log-odds) by permutation sampling",
+ "permutations": 20,
+ "background_flows": 200,
+ "strength": "sum of absolute attributions",
+ "conflict": "1 - |sum of attributions| / strength, 0 to 1",
+ "spread": "entropy of the attribution shares / log(number of features), 0 to 1",
+ "zero_strength": "1 if strength is 0. Conflict and spread are then 0",
+ "entropy": "entropy of the detector probability",
+ "uncertainty": "1 - highest class probability",
+ "sets": {
+  "A": [
+   "entropy"
+  ],
+  "B": [
+   "uncertainty"
+  ],
+  "C": [
+   "strength"
+  ],
+  "D": [
+   "conflict"
+  ],
+  "E": [
+   "spread"
+  ],
+  "F": [
+   "strength",
+   "conflict",
+   "spread",
+   "zero_strength"
+  ],
+  "G": [
+   "entropy",
+   "strength",
+   "conflict",
+   "spread",
+   "zero_strength"
+  ],
+  "H": [
+   "entropy",
+   "uncertainty"
+  ]
+ },
+ "T": "shallow tree on the inputs of G. Extra variant, never judged",
+ "note": "In a two-class task entropy and uncertainty put flows in the same order, so A, B and H are close to one signal"
+}
