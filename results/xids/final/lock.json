@@ -1,0 +1,40 @@
+{
+ "labels": [
+  {
+   "name": "cic",
+   "path": "D:/final_year_sample/results/xids/data/cic_y.npy",
+   "key": null,
+   "sha256": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589"
+  },
+  {
+   "name": "unsw",
+   "path": "D:/final_year_sample/results/xids/data/unsw_y.npy",
+   "key": null,
+   "sha256": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98"
+  }
+ ],
+ "outputs": {
+  "results/xids/final/models_cic_11.joblib": "2b08dc4188547a3afba2ded969165b97ee4193a3827629fd3a08ec3f2e7e7a2e",
+  "results/xids/final/models_cic_22.joblib": "2d21c2473d464cbb2e640b1509d1006dd2c7b12c70010dff813d50416cb88461",
+  "results/xids/final/models_cic_42.joblib": "2c06fe327699508361140ab30bcad4a3613d6e2ebfc16fe092b07a23fb2d3049",
+  "results/xids/final/models_cic_101.joblib": "4b5dd5322b27a3f53f3e8144e6ac0b593cfdc1bdbb30c851d7dc69b00fe48f95",
+  "results/xids/final/models_cic_202.joblib": "306b10df89f5a62a8099696d66a2958aae056a912f69549078cfd6a650ffcc75",
+  "results/xids/final/models_cic_303.joblib": "ee32fb744e708773bebbbf73a24a570f9132038d78cdfe7f2089855989be1f93",
+  "results/xids/final/models_unsw_11.joblib": "d2c417a300137527fd46a67f12c790111507fc053802fd9486139469125eabb0",
+  "results/xids/final/models_unsw_22.joblib": "c8cbe10c125401eb4a5af384ac27c803fa7e62143e7fb4d18d3a5eaf11c64037",
+  "results/xids/final/models_unsw_42.joblib": "91dc4fbea9be2b7adbbeecf867f1a037b3a75cf082044a2bc9186122c47beb64",
+  "results/xids/final/models_unsw_101.joblib": "036bdca1f44992feabe499734b60a8f50d1b1a70fdb9414903a0495f5857cda0",
+  "results/xids/final/models_unsw_202.joblib": "fb5b5cac463a89e350d6d1025c8d9202309ae51dde6af63a87492b0942f9a1a8",
+  "results/xids/final/models_unsw_303.joblib": "25023ac209807059be599cc7017a240a6682a56a1dc97f740fa618617076417f",
+  "results/xids/final/frozen.json": "bc8e45c0b5714d54430126fcdb3e54efbd00089af50c2c423ec8b8d70ba89ac0",
+  "results/xids/final/dev_candidates.csv": "8f53f59ca89020d6ab224cf1c7075919158be4371cb70f44436cff6c101b96ac",
+  "results/xids/final/g5_dev_signals.parquet": "c8b1414e4cc7f4d7e292ab62a53d5c77a975e294b1c54b552c97d1d2bdec3982",
+  "results/xids/data/cic.parquet": "09a4047924864b8d74999c4c019b061505f0ae7cbd2e083a3c57a677f94f33b4",
+  "results/xids/data/unsw.parquet": "e146acb6383ad2886e2745567b57fb46f2e25777a2d8f0982fe5af4b4951fc0b",
+  "configs/xids_final.yaml": "beed435e116986e8ccea46e4bc9d19110867f514a3663255f23b1cb8154cb4a0",
+  "src/xids/final.py": "bb0274631c5c71041a3e281dcf89a8367566984afde90ed0e83457a71407b61d",
+  "src/xids/robust.py": "91ea7f51dd539499696ffc12696a9791d836c47c7f981e231d2e5ae9db9276f9",
+  "src/xids/features.py": "63fd1b1bdb109b974633a04a4b4d50100e507532d5b9407144a613288e46e4c1",
+  "src/xids/models.py": "b06c520c49604df54f4fd716234981df6677ea1539218fb925891c21396d7dd6"
+ }
+}
