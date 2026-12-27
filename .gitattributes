@@ -14,3 +14,8 @@ results/xids/models/*_selection.csv text eol=crlf
 results/xids/gaps/chosen_*.json text eol=crlf
 # Recovery study
 configs/xids_recovery_v1.yaml -text
+# IoT-23 test: locked code, configs and hashed results
+configs/external_iot23/** -text
+scripts/external_iot23/*.py -text
+src/xids/external/iot23.py -text
+results/final_gap_campaign/iot23_*/** -text

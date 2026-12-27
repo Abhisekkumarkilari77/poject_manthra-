@@ -1,0 +1,27 @@
+{
+ "status": "DRAFT for approval, written 2026-12-27. Not locked. No IoT-23 label has been read.",
+ "purpose": "One-time external test on IoT-23 of the gaps that are not filled. A pass counts only for the claim written here.",
+ "third_dataset": "IoT-23 adds a third test network, and 5G-NIDD is now used as a source, although the study was planned on CIC and UNSW. Every report says so.",
+ "sources": ["CIC-IDS2017", "UNSW-NB15", "5G-NIDD (labels already used in its own test; no further claim on it)"],
+ "data": {
+  "cleaning": "src.xids.data.build rules, as in the label-free check",
+  "per_capture_cap": 20000,
+  "cap_reason": "Capture 35-1 holds about three quarters of the kept flows. The cap is applied at random, without labels.",
+  "label_pool": "3 tenths of flow groups, by hash. The rest is the test set.",
+  "test_sets": ["near copies of pool flows removed", "near copies kept"],
+  "rule": "A gap passes only if it passes on both test sets. Every result is also reported per capture."
+ },
+ "seeds": [11, 22, 42, 101, 202, 303],
+ "labels_per_run": 500,
+ "run_is_invalid_if": "fewer than 20 attacks or fewer than 20 normal flows among the 500; an invalid run counts as not passed",
+ "adapted_detector": "mean of random forest, extra trees and LightGBM on 5000 flows of each source (weight 0.2 each) plus the 500 labelled IoT-23 flows; alarm threshold = 4% of out-of-fold labelled normal flows",
+ "gaps": {
+  "G1": {"method": "adapted detector", "pass": "every run: attack recall >= 0.80, false alarms <= 0.05, and recall above the source-only detectors", "development": "5 of 9 runs; 5G-NIDD as the new network fails", "expected": "fail"},
+  "G5": {"method": "entropy of the adapted detector flags wrong decisions; flag threshold set on the 500 labelled flows", "pass": "every run: AUROC >= 0.80, wrong decisions flagged >= 0.80, correct decisions flagged <= 0.20", "scope": "revised claim only; it does not show that explanations reveal errors", "development": "AUROC met in 9 of 9 runs; all three limits in 3 of 9", "expected": "fail"},
+  "G6": {"method": "explain only the 40% of flows with the highest entropy of the adapted detector; Shapley, 20 permutations, 200 source background flows", "pass": "every run: time saved >= 0.50 including scoring, and >= 0.80 of wrong decisions explained", "scope": "a new network with 500 labelled flows", "development": "wrong decisions covered in 9 of 9 runs (lowest 0.935); time not measured", "expected": "likely pass"},
+  "G8": {"method": "the frozen 100-label feature choice of configs/xids_recovery_v1.yaml, unchanged", "pass": "every run: chosen features beat all 13 in macro-F1, 95% interval above zero", "development": "no better method found on three networks; this method was not rerun there", "expected": "uncertain, low"},
+  "G10": {"method": "the frozen recovery drift policy, unchanged, on time-ordered windows within captures", "pass": "both models: macro-F1 within 0.01 of retraining on every window, alarms in at most half of the windows", "development": "met on CIC and UNSW in the recovery study; not rerun", "expected": "uncertain"},
+  "G11": {"method": "network with V-REx weight 1.0 over three sources and the 500 labelled flows", "pass": "gain of at least 0.01 macro-F1 on IoT-23 over the same network without the term, losing at most 0.01 on each source", "development": "gain on 1 of 3 networks, loss on 2", "expected": "fail"}
+ },
+ "once": "Code is rehearsed on source data, then protocol, code and features are hashed. Predictions are saved before test labels are read. A failed gap is not changed and tested again."
+}

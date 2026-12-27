@@ -1,0 +1,18 @@
+{
+ "rows": 224581,
+ "pool": 67739,
+ "test": 3713,
+ "near_copies_removed": 153129,
+ "shared_groups": 0,
+ "test_with_near_copies": 156842,
+ "pool_attacks": 45928,
+ "pool_normal": 21811,
+ "labelled_500": {
+  "11": 322,
+  "22": 342,
+  "42": 325,
+  "101": 338,
+  "202": 335,
+  "303": 366
+ }
+}
