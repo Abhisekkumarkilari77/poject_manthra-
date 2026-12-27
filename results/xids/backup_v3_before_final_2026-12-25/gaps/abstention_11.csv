@@ -1,0 +1,9 @@
+experiment,seed,detector,model,novel_share,verdict,automatic,coverage,miss_rate,false_alarm_rate,limits_met,miss_rate_without_policy,false_alarm_rate_without_policy
+E01,11,chosen_proposed,net_full,0.046325,accepted,True,0.9838,0.10471122241352325,0.008282013166277342,False,0.11923252626770214,0.01133610504591272
+E01,11,chosen_baseline,lightgbm,0.048825,accepted,True,1.0,0.027409776153494745,0.0017946340442078186,True,0.027409776153494745,0.0017946340442078186
+E02,11,chosen_proposed,net_rob,0.048025,accepted,True,0.983925,0.056555269922879174,0.02037182508510081,True,0.17211597779148674,0.0245707287839704
+E02,11,chosen_baseline,xgboost,0.048025,source limits not reachable,False,0.0,,,False,0.16964836520666254,0.009562521170431746
+E03,11,chosen_proposed,net_full,0.877225,too many unfamiliar flows,False,0.78925,1.0,0.0007181562969249853,False,0.9882788402220851,0.03040725396701321
+E03,11,chosen_baseline,lightgbm,0.878375,too many unfamiliar flows,False,1.0,1.0,0.0005471742359102634,False,1.0,0.0005471742359102634
+E04,11,chosen_proposed,net_rob,0.97515,too many unfamiliar flows,False,0.701475,0.877370417193426,0.053317891305280314,False,0.6916400182731841,0.0850656536954506
+E04,11,chosen_baseline,xgboost,0.93805,source limits not reachable,False,0.0,,,False,0.9937566620983707,0.3162145185894176

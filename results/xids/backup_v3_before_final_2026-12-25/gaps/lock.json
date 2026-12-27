@@ -1,0 +1,43 @@
+{
+ "labels": [
+  {
+   "name": "cic",
+   "path": "D:/final_year_sample/results/xids/data/cic_y.npy",
+   "key": null,
+   "sha256": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589"
+  },
+  {
+   "name": "unsw",
+   "path": "D:/final_year_sample/results/xids/data/unsw_y.npy",
+   "key": null,
+   "sha256": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98"
+  }
+ ],
+ "outputs": {
+  "results/xids/gaps/chosen_proposed_cic_11.joblib": "ce1cf80d0cca4bd3302f20d27f52b207fae2e5a35a94eddc7b7371b501ab8df6",
+  "results/xids/gaps/chosen_proposed_cic_11.json": "bc29fa6010ccee125079875d0de2247414c67d0d75e5ec6c99ae4f2ae5358b7f",
+  "results/xids/gaps/chosen_proposed_cic_22.joblib": "c4d733252512cba384b1f398950c1067acec85d22ad8689b9630eeb9abf8b2ac",
+  "results/xids/gaps/chosen_proposed_cic_22.json": "53e0e63f5520d1e51f75abbd6e0130fb4bc175bbe3f4d00f998df2287d5b38ea",
+  "results/xids/gaps/chosen_proposed_cic_42.joblib": "2d600c214fc12f0e1ae903af10524d46f1e712bd598b6d888bd0e505c0e952d7",
+  "results/xids/gaps/chosen_proposed_cic_42.json": "f774875fbda12f199a28a6e6a6535ad8cb3fbd9c7561b7d42a8838e1045bc209",
+  "results/xids/gaps/chosen_proposed_unsw_11.joblib": "9c61317c386180cd7131da08ecd73cdf8a35eab472f76efa199d8575c5d912c5",
+  "results/xids/gaps/chosen_proposed_unsw_11.json": "91af201c1c427e8ad3d8bdb2db8c6404747d5ae08b3bf981d7171a3a8ff31b01",
+  "results/xids/gaps/chosen_proposed_unsw_22.joblib": "4dc6913be2bd60570f0a4c8b7aa9216d8cd007192f00f968fdf2429421f2d671",
+  "results/xids/gaps/chosen_proposed_unsw_22.json": "dc0150f94d73bc4fdec4e0b08e56c06a984e681c341c858a51c65c627448124c",
+  "results/xids/gaps/chosen_proposed_unsw_42.joblib": "7d1e6582314c9c4d88b4aaed6cee20e150c42b50f161b8e5eb0165ab41111534",
+  "results/xids/gaps/chosen_proposed_unsw_42.json": "3c16c561521ae89533a10ab048b7040497ff77dbb3463738ef5149aea2bcf40f",
+  "results/xids/gaps/chosen_baseline_cic_11.joblib": "cee722c654f2c0bf47c32b6cdca20c56f89264343985dda9048a3d6042505c9f",
+  "results/xids/gaps/chosen_baseline_cic_11.json": "95fa70b0dd10ea745517627344005f9d77cd5f17c0666d7569b8948eedd7c02d",
+  "results/xids/gaps/chosen_baseline_cic_22.joblib": "e447b1d2287e487ee4fd78ceafa7fef6e5f69ff61084a8b1532da46d5176eb96",
+  "results/xids/gaps/chosen_baseline_cic_22.json": "07399dd4644592192ce6041418e4bd351bf856c182ada7bf08bb77a2cdf693de",
+  "results/xids/gaps/chosen_baseline_cic_42.joblib": "8982e68d6daaac83cc5ab2e1a16a7098d2c124ef5a83599123392e0421400ba8",
+  "results/xids/gaps/chosen_baseline_cic_42.json": "01d3f23a1d09dc3889636339b0ac0a7a3cf775c91681f1dbcbc143c1e62b1696",
+  "results/xids/gaps/chosen_baseline_unsw_11.joblib": "1ead6d621c1e8e32a249fb0a91bc2873170fb0b779b1e512008fecca17bc6989",
+  "results/xids/gaps/chosen_baseline_unsw_11.json": "aaac606e0170a3d0cd5288fc1204e0cabdd61895dd5c9f2fc885c5630ffd5b1a",
+  "results/xids/gaps/chosen_baseline_unsw_22.joblib": "7aa7d72723b7d9c935d5d27d18eab9eadd7868cc4419140785d72f3ae1daacd2",
+  "results/xids/gaps/chosen_baseline_unsw_22.json": "44fd6ce0d7d76ffe337da4bde63786e95988c6ba234a934bc687eb0197cc7967",
+  "results/xids/gaps/chosen_baseline_unsw_42.joblib": "09ad9fb85d16bee3f7fc23e01b8ebed6cd2c6d5daf368c42fa6c04434fc331cd",
+  "results/xids/gaps/chosen_baseline_unsw_42.json": "cebb5c625a75508122b9a0f57c05a9d9deb470fbbd4bb2643870f1e3a3221b67",
+  "configs/xids_gaps.yaml": "4fd4b5db6108933e1fd40fd3f7528a7860c9f1a178593d1287145aaed290bb71"
+ }
+}

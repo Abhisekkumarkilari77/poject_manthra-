@@ -1,0 +1,109 @@
+{
+ "raw": {
+  "GeneratedLabelledFlows.zip": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+  "UNSW-NB15_1.csv": "7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511",
+  "UNSW-NB15_2.csv": "6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8",
+  "UNSW-NB15_3.csv": "ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640",
+  "UNSW-NB15_4.csv": "cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a"
+ },
+ "tables": {
+  "cic.parquet": "09a4047924864b8d74999c4c019b061505f0ae7cbd2e083a3c57a677f94f33b4",
+  "cic_y.npy": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589",
+  "unsw.parquet": "e146acb6383ad2886e2745567b57fb46f2e25777a2d8f0982fe5af4b4951fc0b",
+  "unsw_y.npy": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98"
+ },
+ "partitions": {
+  "cic_11": {
+   "train": "795c6715a92173e458aba80fb1b1b26c0ad5b6366f8e6dad0ef7c9ac36f15773",
+   "validation": "ceb0a66d95d0f2ed2e0c9298670ca95b4d0e101f1aa4d18ebddbaf267ecbe11b",
+   "test": "cb0606afbfcfab5d83ba62ab5c323f2ac578b490a9fc88db0c2cbd1345adf06e"
+  },
+  "cic_22": {
+   "train": "67ea9e941be5d9f6dbe3010af91d89f7186009ba368e897bb03058a6c5400e91",
+   "validation": "9d0954b429e3ee038438cc466c786734c20d1f7abfeabbf3b32c9e53f0790fa2",
+   "test": "b8854e5bb88764bc0a6a9e69a115db88823ef11d2973982ee8ec66121202364e"
+  },
+  "cic_42": {
+   "train": "50eb9147e52d9965791e7174032901112480e84beb36f6a84b0bb8ca02cec43b",
+   "validation": "6d79ee59fafb66b70c6e6621e39dee3f10eb3ae99254362c7502584a210cdf24",
+   "test": "4bc81d611c9f78a6875fbd31bb71a6d0695535c5b75d301c0144994b33e0d4b4"
+  },
+  "unsw_11": {
+   "train": "8f358143fe69fb7878e6bc5e2bc259d9e503298d5be36d45ed222abf8ec5f079",
+   "validation": "fe04fac1ca5ad9c9ce2340428ea13e84b628c29a817707905858ab09502d6833",
+   "test": "aa79e1ff3277b428b22a26d36a3865d7b7c1ca093e7a994cbde8f164a74114a4"
+  },
+  "unsw_22": {
+   "train": "1cc6d6858dae16697f7824bdf757e98dc088d7ed7c1253330c75ed7b7154abc3",
+   "validation": "69ced2ccecb814587a2576285a80dddf5ebf3f10dedc597f61b69ce6f5266336",
+   "test": "a26c1068664551922571f530993a462e2f2588246d059d6e638272a33b8a356b"
+  },
+  "unsw_42": {
+   "train": "30268230216e6170d4621c6a69bddcc10fc3b1f8fe6b5429c362fda3a43f9cbb",
+   "validation": "b6df2da28a90950b58e2101a0cac0b667e1db472de1b30b6822c8412461e09d8",
+   "test": "e402d15f1175134059637136482c89c28a8ab6f234626059ae5b97dac2b62029"
+  }
+ },
+ "results": {
+  "ablation_11.csv": "fd5eaf64fd10bf49072742cd390781a3c5a4ffa2f43816e257ce8f0fb2d30648",
+  "ablation_22.csv": "32e40d47154a3d221bd82c0d5a6603ea14b4a1b97e16c672a6d8eb2365589cc4",
+  "ablation_42.csv": "507d34abb82693e538fafad165e164a3893236d7d6be173ed91c2e34ec51bea3",
+  "adversarial_11.csv": "0f7aab64d9bd3d394e1a80885becb8b88113cdf28cf89224e690953c0bad4fb1",
+  "adversarial_22.csv": "f569bed4b417beda59d61cb0f457b7b63950d46c1d57569aa2d18c69fc842fd4",
+  "adversarial_42.csv": "48571af1b0938321bf66619c05bd8bfc8ab6fb350d0367b9feafab060436425f",
+  "drift_cic.csv": "ad4842b2ee5e53d919dca6823ff9990bebe211507549bcbb24547cfa152000b4",
+  "drift_unsw.csv": "ecce9f16385215b761aca6a43166c5f7a0f331564dda64a602324b12c985dfad",
+  "drift_windows_cic.csv": "fd5fe8c2ab2b28b8fa2975732023213374ce8448ccde79453550fb3c8a55525f",
+  "drift_windows_unsw.csv": "de22b54a7d306beaadc6627888c424444417d999cb982bf795046b5c21676a02",
+  "evaluation_11.csv": "c619da3405e3e1388573f064be677cada5597a9160591f9d56041f60e5c88608",
+  "evaluation_22.csv": "7209bbd680fec1078d664a5b3f2e55003785595abb6f7da54ca392c2c6cf848b",
+  "evaluation_42.csv": "f0b8128f9cc6890b2f2f4784d671b391942101b3673e556215abc9fb47866c1b",
+  "explanation_11.csv": "54b3d5b240bc839204ebd2e788664c9275680ece24c3345663fa51cec5628a6b",
+  "explanation_22.csv": "86bdc3f22a1aa106697395e4589f0d1eb367d57c876f9a267f1834a1f6470e65",
+  "explanation_42.csv": "5bbc357b781634ff0f591339889cc880097f34f228ddcac5570ba34866607e6d",
+  "gains_11.csv": "f3023b37d9936926714a161098194e76487bbd653abaeb3425c495ae06885a66",
+  "gains_22.csv": "4ffad54fcc1100283f9a574ff72635617f79a3e7fa5d33b2caf3e18a2cd383ca",
+  "gains_42.csv": "95acbdd3aa636837dc4f968c5cf3fa1b472956a3fdff29095604a98f3a8b3d84",
+  "gaps/abstention_11.csv": "9a02ac0ad05aaf36696e783a6cd5e01ae8df025187edeed2b700fba4efe81e3f",
+  "gaps/abstention_22.csv": "fc1cd906e7d67806de72cc91cda1c4bd151f3f3c9d8e61cd5c9881b8ed3815bd",
+  "gaps/abstention_42.csv": "b85205ad7cdf05ce6b74ee0eb47ce01bf8281caf04a5bfd525fe83b2dc31b399",
+  "gaps/cost.csv": "2a291d63bef460e1059b389e14fec0174bf35a08cc54d4cc46b7fd666f5dd347",
+  "gaps/fusion_11.csv": "f37b76301dabe23d02120c3039ba1b77601309fe5abf760c417682f9c389d13c",
+  "gaps/fusion_22.csv": "dc529b5c55947f8a25c50a17875b911004ec39c039c9dd2e24eaaefa61f56ccb",
+  "gaps/fusion_42.csv": "c76e64979597b1183a8b0dfea04bb58443b75b12ae52b6730e96530f074db95a",
+  "gaps/measurement_11.csv": "ab0a7b3ea39014ea9cd316fc6abbcfefb591c5cad9eb2d1f84d750a398c30de4",
+  "gaps/measurement_22.csv": "7137bd929bab42db3e733949b8465f1d2b4edeed51996a217edf77e6c873544f",
+  "gaps/measurement_42.csv": "a11f49b7dd6a36748d0f38a00dd67380bee754dc6cd95453aae94f5fa03630bb",
+  "importance_11.csv": "97d476599465cd4d189e4654e542650db04ce8ea4d568d443980133f40715858",
+  "importance_22.csv": "94f205935a8f625a7276648749c5db8322778c1e79fc71636c5f2da7743b0cb6",
+  "importance_42.csv": "fe5adad9308ded4ec73b312b1d47e16b99442d656a249f0522f74a3009e5236e",
+  "predictions_E01_11.npz": "d276a6b2697e58f208267087d6d30079a92a6dc0b16f785b777fbd728c378de6",
+  "predictions_E01_22.npz": "dab128908f519887f3d5a4e475aae81aacbb0f9f3131d8f00bbc8292d7e16141",
+  "predictions_E01_42.npz": "66d15ff99d7cb3ee9fa431f65c5173426ddc593807f2abdd8e0bf214dbaada50",
+  "predictions_E02_11.npz": "38ad20395819b7e19d215ae086c366cdb3feb4b7dcd9cfd9b6700e59d1b8e56a",
+  "predictions_E02_22.npz": "233bb546bc2bc9059812ab787d99fad698538b128d332fb0ee78e2c6a1d29978",
+  "predictions_E02_42.npz": "e422092b274dbb8e6408f1af80e79a5c76638b19b63e39f26f9b4651c59caeca",
+  "predictions_E03_11.npz": "a8a9422432fe6be1a4589614b54b6fb7d1daa973f3e75d348338732b646d8a2e",
+  "predictions_E03_22.npz": "d4154044c22df02900cba94988e18e8f932197220ba89a0194068d8f4c7aa875",
+  "predictions_E03_42.npz": "64ee3f5f5d5b3dd7aea2c0c0f55c37dfbc82d53dfeeab25e8e7a5390b612722e",
+  "predictions_E04_11.npz": "39db3ebe95130273bc44696b5d977cd0e8d8596e7eeaa1a273a681771b8c474d",
+  "predictions_E04_22.npz": "0aa5db948be8965c8954217dc9bbb35ffaa0e86a847f8d91a591a0eb5d6c8927",
+  "predictions_E04_42.npz": "66e55f167f9fd69211627451a1a89d5207865ba3edd38a499699a6f620a07b8b"
+ },
+ "checks": {
+  "partitions_without_shared_groups": 6,
+  "locks_unchanged": 2,
+  "scores_recomputed": 192,
+  "scores_total": 192
+ },
+ "software": {
+  "python": "3.11.9",
+  "commit": "5c5199de350b57dd646dfb4f58ee841448a1308b",
+  "numpy": "2.0.2",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.2.0",
+  "lightgbm": "4.7.0",
+  "torch": "2.15.0"
+ }
+}

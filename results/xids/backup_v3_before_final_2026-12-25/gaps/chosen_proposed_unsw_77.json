@@ -1,0 +1,13 @@
+{
+ "source": "unsw",
+ "seed": 77,
+ "detector": "chosen_proposed",
+ "model": "net_rob",
+ "uncertainty": 0.1627,
+ "novelty": 0.1867,
+ "disagreement": 0.6506,
+ "best_single": "disagreement",
+ "limit": 0.9808806116529148,
+ "source_coverage": 0.99195,
+ "trigger": 0.7117647850352077
+}

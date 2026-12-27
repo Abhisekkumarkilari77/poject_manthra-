@@ -1,0 +1,13 @@
+{
+ "source": "cic",
+ "seed": 22,
+ "detector": "chosen_proposed",
+ "model": "net_full",
+ "uncertainty": 0.7133,
+ "novelty": 0.2867,
+ "disagreement": 0.0,
+ "best_single": "uncertainty",
+ "limit": 0.9984178525027129,
+ "source_coverage": 1.0,
+ "trigger": 0.7152060064315773
+}

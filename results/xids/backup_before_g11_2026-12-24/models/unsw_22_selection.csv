@@ -1,0 +1,22 @@
+source,seed,model,kind,validation_macro_f1,setting,held_out_auc,fit_seconds
+unsw,22,logistic_regression,baseline,0.7606320967934559,"{""C"": 0.1}",,
+unsw,22,logistic_regression,baseline,0.7642105263157895,"{""C"": 10}",,
+unsw,22,decision_tree,baseline,0.8734229366917339,"{""max_depth"": 8}",,
+unsw,22,decision_tree,baseline,0.8938252444829182,"{""max_depth"": 16}",,
+unsw,22,random_forest,baseline,0.8971752253643328,"{""max_depth"": 12}",,
+unsw,22,random_forest,baseline,0.9056461352657005,"{""max_depth"": 20}",,
+unsw,22,xgboost,baseline,0.9028077645434699,"{""max_depth"": 4}",,
+unsw,22,xgboost,baseline,0.9023066652394136,"{""max_depth"": 8}",,
+unsw,22,lightgbm,baseline,0.8939272952224004,"{""num_leaves"": 15}",,
+unsw,22,lightgbm,baseline,0.8994412705595465,"{""num_leaves"": 63}",,
+unsw,22,lightgbm_defended,defence,0.8957654723127035,,,
+unsw,22,without_bytes,feature_ablation,0.8794535156159236,,,
+unsw,22,without_duration,feature_ablation,0.8930894275294616,,,
+unsw,22,without_protocol,feature_ablation,0.8987675575017458,,,
+unsw,22,without_direction,feature_ablation,0.9001378659375254,,,
+unsw,22,net_base,proposed,0.857472661862256,,0.9783566941893226,3.1923959999985527
+unsw,22,net_gen,proposed,0.8553624153992583,,0.9774223176974205,5.664920600000187
+unsw,22,net_rob,proposed,0.837328364118652,,0.9762956566613878,9.01069020000432
+unsw,22,net_exp,proposed,0.8558248149319063,,0.9752866473743377,13.212808100004622
+unsw,22,net_gen_rob,proposed,0.8389026363020291,,0.9758713152799287,7.2562657999951625
+unsw,22,net_full,proposed,0.834819373078531,,0.9747227321716504,15.577214100005222

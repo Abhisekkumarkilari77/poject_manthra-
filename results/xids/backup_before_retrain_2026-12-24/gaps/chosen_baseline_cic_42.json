@@ -1,0 +1,13 @@
+{
+ "source": "cic",
+ "seed": 42,
+ "detector": "chosen_baseline",
+ "model": "lightgbm",
+ "uncertainty": 0.2676,
+ "novelty": 0.3006,
+ "disagreement": 0.4319,
+ "best_single": "disagreement",
+ "limit": 0.9978273048127463,
+ "source_coverage": 1.0,
+ "trigger": 0.7025232855727972
+}

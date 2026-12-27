@@ -1,0 +1,21 @@
+{
+ "labels": [
+  {
+   "name": "cic",
+   "path": "D:/final_year_sample/results/xids/data/cic_y.npy",
+   "key": null,
+   "sha256": "5606cf0471bb345f65a1cb7c71d03632c91e6b45f833418445c5e2a2cd3a3589"
+  },
+  {
+   "name": "unsw",
+   "path": "D:/final_year_sample/results/xids/data/unsw_y.npy",
+   "key": null,
+   "sha256": "6ef0d516027246a4909ff4f3463746ffd999096ca5c711058b06d0b80ed60e98"
+  }
+ ],
+ "outputs": {
+  "D:/final_year_sample/results/xids/fewshot/adapt_11.csv": "e6f5d5cbdf01a6f9e94372a7f3f10e397e034268e25c06785366b93b35ec73db",
+  "D:/final_year_sample/results/xids/fewshot/adapt_22.csv": "a3b4ec46f909ff3db0e2abf50b000b7038f64176ec752acbe5b4ec778c111fe9",
+  "D:/final_year_sample/results/xids/fewshot/adapt_42.csv": "ccd2c65804314c72c7ef81d072e10fff383c6e15443a5c8317dd15bfb4978519"
+ }
+}

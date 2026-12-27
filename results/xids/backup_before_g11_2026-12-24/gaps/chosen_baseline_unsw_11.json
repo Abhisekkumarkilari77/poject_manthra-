@@ -1,0 +1,13 @@
+{
+ "source": "unsw",
+ "seed": 11,
+ "detector": "chosen_baseline",
+ "model": "xgboost",
+ "uncertainty": 0.5777,
+ "novelty": 0.1081,
+ "disagreement": 0.3141,
+ "best_single": "uncertainty",
+ "limit": null,
+ "source_coverage": null,
+ "trigger": 0.7309353365229186
+}

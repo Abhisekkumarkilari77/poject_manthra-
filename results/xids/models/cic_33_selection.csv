@@ -1,0 +1,22 @@
+source,seed,model,kind,validation_macro_f1,setting,held_out_auc,fit_seconds
+cic,33,logistic_regression,baseline,0.9515691089788451,"{""C"": 0.1}",,
+cic,33,logistic_regression,baseline,0.951338709254434,"{""C"": 10}",,
+cic,33,decision_tree,baseline,0.9788641579254749,"{""max_depth"": 8}",,
+cic,33,decision_tree,baseline,0.9850880131830693,"{""max_depth"": 16}",,
+cic,33,random_forest,baseline,0.9892889294223233,"{""max_depth"": 12}",,
+cic,33,random_forest,baseline,0.9887797587716904,"{""max_depth"": 20}",,
+cic,33,xgboost,baseline,0.9885041260615088,"{""max_depth"": 4}",,
+cic,33,xgboost,baseline,0.9897540042971977,"{""max_depth"": 8}",,
+cic,33,lightgbm,baseline,0.9895701255127922,"{""num_leaves"": 15}",,
+cic,33,lightgbm,baseline,0.9901214929039761,"{""num_leaves"": 63}",,
+cic,33,lightgbm_defended,defence,0.98741790175236,,,
+cic,33,without_bytes,feature_ablation,0.95345647771373,,,
+cic,33,without_duration,feature_ablation,0.9801163264861632,,,
+cic,33,without_protocol,feature_ablation,0.9902109333577747,,,
+cic,33,without_direction,feature_ablation,0.9901190944189922,,,
+cic,33,net_base,proposed,0.9623421354764639,,0.6876070121875785,1.2785234000039054
+cic,33,net_gen,proposed,0.9632697280723903,,0.6971636640026956,2.043674699991243
+cic,33,net_rob,proposed,0.9606132487920022,,0.7974846792298246,2.5587161000003107
+cic,33,net_exp,proposed,0.9621184950978484,,0.7529309265683578,5.305951500005904
+cic,33,net_gen_rob,proposed,0.9577953427374857,,0.7964520021918275,3.3171652000019094
+cic,33,net_full,proposed,0.9588462704302546,,0.8488825411894582,6.103394999998272

@@ -1,0 +1,4 @@
+stage,run,status,seconds,error
+g11,CIC_to_UNSW_11_250_control_0.0,completed,13.416645300021628,
+g11,CIC_to_UNSW_11_250_vrex_0.1,completed,13.53557649999857,
+g11,CIC_to_UNSW_11_250_coral_0.1,completed,13.963085800001863,

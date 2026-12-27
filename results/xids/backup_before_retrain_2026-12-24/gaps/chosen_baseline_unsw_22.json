@@ -1,0 +1,13 @@
+{
+ "source": "unsw",
+ "seed": 22,
+ "detector": "chosen_baseline",
+ "model": "random_forest",
+ "uncertainty": 0.4762,
+ "novelty": 0.1018,
+ "disagreement": 0.422,
+ "best_single": "uncertainty",
+ "limit": 1.044459283901001,
+ "source_coverage": 1.0,
+ "trigger": 0.7812160247234345
+}
