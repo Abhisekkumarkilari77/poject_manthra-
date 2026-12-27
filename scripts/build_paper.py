@@ -116,12 +116,12 @@ refs = [
     'D. Arp <i>et al.</i>, "Dos and don\'ts of machine learning in computer security," in <i>Proc. USENIX Security</i>, 2022, pp. 3971–3988.',
     'I. Sharafaldin, A. Habibi Lashkari, and A. A. Ghorbani, "Toward generating a new intrusion detection dataset and intrusion traffic characterization," in <i>Proc. ICISSP</i>, 2018, pp. 108–116.',
     'N. Moustafa and J. Slay, "UNSW-NB15: A comprehensive data set for network intrusion detection systems," in <i>Proc. MilCIS</i>, 2015, pp. 1–6.',
-    'G. Engelen, V. Rimmer, and W. Joosen, "Troubleshooting an intrusion detection dataset: The CICIDS2017 case study," in <i>Proc. IEEE Security and Privacy Workshops</i>, 2021, pp. 7–12.',
     'G. Ke <i>et al.</i>, "LightGBM: A highly efficient gradient boosting decision tree," in <i>Proc. NeurIPS</i>, 2017, pp. 3146–3154.',
     'Y. Siriwardhana <i>et al.</i>, "Descriptor: 5G wireless network intrusion detection dataset (5G-NIDD)," <i>IEEE Data Descriptions</i>, vol. 2, pp. 358–369, 2025, doi: 10.1109/IEEEDATA.2025.3592888.',
     'S. Garcia, A. Parmisano, and M. J. Erquiaga, "IoT-23: A labeled dataset with malicious and benign IoT network traffic," version 1.0.0, Zenodo, 2020, doi: 10.5281/zenodo.4743746.',
     'N. Moustafa, "A new distributed architecture for evaluating AI-based security systems at the edge: Network TON_IoT datasets," <i>Sustain. Cities Soc.</i>, vol. 72, Art. no. 102994, 2021, doi: 10.1016/j.scs.2021.102994.',
-    'A. Ferriyan, A. H. Thamrin, K. Takeda, and J. Murai, "Generating network intrusion detection dataset based on real and encrypted synthetic attack traffic," <i>Appl. Sci.</i>, vol. 11, no. 17, Art. no. 7868, 2021, doi: 10.3390/app11177868.']
+    'A. Ferriyan, A. H. Thamrin, K. Takeda, and J. Murai, "Generating network intrusion detection dataset based on real and encrypted synthetic attack traffic," <i>Appl. Sci.</i>, vol. 11, no. 17, Art. no. 7868, 2021, doi: 10.3390/app11177868.',
+    'G. Engelen, V. Rimmer, and W. Joosen, "Troubleshooting an intrusion detection dataset: The CICIDS2017 case study," in <i>Proc. IEEE Security and Privacy Workshops</i>, 2021, pp. 7–12.']
 
 A, W = "adv_atk_pair", "within_long"
 DRIFT = dr[(dr.dataset == "cic") & (dr.model == "lightgbm")].set_index("strategy").macro_f1.to_dict()
@@ -191,7 +191,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <h2>V. Experimental Setup</h2>
 <p class="n"><i>Data.</i> CIC-IDS2017 [15] and UNSW-NB15 [16] hold 2,114,796 and 1,653,775 flows after keeping TCP and UDP and at most 20 copies of an identical flow. Flows with the same signature form a group. About 20% of the groups of each dataset were set aside, and their labels were masked during development. The other groups are split 60/20/20 into training, validation and development parts, and no group crosses a split. Each run uses 40,000 training and 40,000 final flows.</p>
 <p><i>Protocol.</i> Limits, candidates and selection rules were committed before the first run. Nine adversarial and nine loss settings were trained on three seeds and compared on development flows only. The selected settings were trained on six seeds, three of them new. Models and thresholds were hashed, and the set-aside labels were opened once.</p>
-<p><i>Limits.</i> G5: at least 80% of wrong and at most 20% of correct decisions flagged, and AUROC of at least 0.80, for LightGBM [18] and the network in all four directions. G9: recall of at least 70% after the attack and at most 0.01 loss of macro-F1, on both datasets. G11: a gain of at least 0.01 in both cross-dataset directions and a loss of at most 0.01 within each dataset.</p>
+<p><i>Limits.</i> G5: at least 80% of wrong and at most 20% of correct decisions flagged, and AUROC of at least 0.80, for LightGBM [17] and the network in all four directions. G9: recall of at least 70% after the attack and at most 0.01 loss of macro-F1, on both datasets. G11: a gain of at least 0.01 in both cross-dataset directions and a loss of at most 0.01 within each dataset.</p>
 <p><i>Attack.</i> Score-guided and decision-only searches use up to 200 queries on 300 attack flows per run. We report the lower recall of the two. A flow counts as caught only if it is caught before and after the change.</p>
 <p><i>Controls.</i> The selected settings train for 30 epochs and the references for 12. Before the final test we therefore added 30-epoch versions of both references.</p>
 
@@ -240,7 +240,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p class="n">We then tried new methods for G1, G2, G8 and G10 on development flows only. A part of these flows was kept back and scored once with the chosen settings. No unopened test data is left, so these results confirm nothing and change no status. With 500 flows labelled as they come, G1 meets its limits in {int(rec['g1'].loc['pooled'].runs_passed)} of 12 runs. Without test flows that equal a labelled flow in all but duration, only {int(rec['clean'].sum())} pass. A retraining policy that watches labelled errors meets the G10 limits, but so does retraining on every second window. Fusion with target labels wins {int(rec['g2'].wins)} of 48 runs, short of the 36 needed. Chosen features beat all 13 in every run, yet they catch only {pc(rec['g8'].loc['forward'].recall_E03)} of attacks from CIC to UNSW.</p>
 
 <h3>J. Tests on other networks</h3>
-<p class="n">We then tested gaps on four further networks: 5G-NIDD [19], IoT-23 [20], ToN-IoT [21] and HIKARI-2021 [22]. Each test had its own limits and methods, locked with the code before the labels of that network were read, and was scored once. A gap passes only if it passes both with and without test flows that equal a labelled-pool flow in everything but duration. Most of these tests use labelled flows of the new network (Table X).</p>
+<p class="n">We then tested gaps on four further networks: 5G-NIDD [18], IoT-23 [19], ToN-IoT [20] and HIKARI-2021 [21]. Each test had its own limits and methods, locked with the code before the labels of that network were read, and was scored once. A gap passes only if it passes both with and without test flows that equal a labelled-pool flow in everything but duration. Most of these tests use labelled flows of the new network (Table X).</p>
 {t_ext}
 <p><i>G2</i> passed on 5G-NIDD: fusing risk signals with 500 target labels ranks the errors of the network better than the signal chosen on the source. The detector being ranked is poor there. <i>G10</i> met its mark on IoT-23, but never retraining met it too. On ToN-IoT, where never retraining fails the mark, the policy also missed it. <i>G6</i> saved 55–57% of the time on IoT-23 and 54–56% on ToN-IoT. It failed where the detector was wrong on a large share of flows, because a fixed share of explanations cannot cover most of the errors then. All other tests failed.</p>
 <p>The HIKARI-2021 test came last. Its marks for G1 and G8 were easier than before and were chosen after the earlier results were known: an average recall of 80% with at most 5% false alarms, and better features in 9 of 12 runs. Both were missed. The detector raised few false alarms but caught only about one attack in five.</p>
@@ -260,7 +260,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p><i>Seeds are not new data.</i> All seeds draw from one pool. Intervals over seeds do not describe variation between networks.</p>
 <p><i>Near copies.</i> {pc(near['E01'])} of CIC and {pc(near['E02'])} of UNSW final flows equal a training flow in everything but duration.</p>
 <p><i>Simulated attacks.</i> Changes were made to flow records, not to live traffic, and we did not check that each changed attack still works.</p>
-<p><i>Data quality.</i> CIC-IDS2017 has known errors in labels and flow construction [17], and each dataset comes from one laboratory.</p>
+<p><i>Data quality.</i> CIC-IDS2017 has known errors in labels and flow construction [22], and each dataset comes from one laboratory.</p>
 <p><i>Limited claims beyond two datasets.</i> The tests of Section VI-J are single tests on one capture campaign each, and only G2 gives a positive result that means something.</p>
 
 <h2>IX. Conclusion</h2>
