@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import json
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +87,22 @@ t_ext = table("TABLE X<br>One-time tests on other networks. Runs passed without/
     ["G10", "–", "pass‡", "fail", "–"], ["G11", "–", "0, 0 of 6", "–", "–"]])
 t_ext += '<p class="note" style="text-indent:0">NIDD = 5G-NIDD, ToN = ToN-IoT, HIKARI = HIKARI-2021. *Mean recall 0.20 and 0.19. †Passed. ‡No benefit over never retraining.</p>'
 
+# exploratory study on flows rebuilt from raw captures (scripts/g1g8_v2)
+XP = json.loads((ROOT / "results/g1g8_v2/pilot_result.json").read_text())
+XC = json.loads((ROOT / "results/g1g8_v2/cic_friday_result.json").read_text())
+xr = pd.read_csv(ROOT / "results/g1g8_v2/explore_runs.csv")
+xr = xr[~xr.run.str.endswith("within")].assign(met=lambda r: (r.recall >= 0.8) & (r.false_alarm <= 0.05))
+xm = xr.groupby(["source", "run"])[["recall", "false_alarm"]].mean()
+t_raw = table("TABLE XII<br>Exploratory: attacks caught / false alarms on flows rebuilt from raw captures", ["Setup", "C→U", "U→C", "Met"], [
+    [name, *[f"{100 * xm.loc[(src, run), 'recall']:.0f}% / {100 * xm.loc[(src, run), 'false_alarm']:.1f}%" for src in ("cic", "unsw")],
+     f"{int(xr[xr.run == run].met.sum())}/12"] for run, name in (
+        ("old_0", "13 features, no labels"), ("new_0", "All, no labels"), ("old_500", "13 features, 500"),
+        ("new_500", "All, 500"), ("stable_500", "Stable, 500"), ("anomaly_500", "All + anomaly, 500"))])
+t_raw += ('<p class="note" style="text-indent:0">Means of six seeds. "All" adds packet-size, timing, TCP-flag and host-activity features. '
+          '"Met" counts runs with recall of at least 80% and at most 5% false alarms.</p>')
+xf = xr.pivot_table(index=["source", "seed"], columns="run", values="macro_f1")
+x8 = xf.stable_500 - xf.new_500
+
 t_scope = table("TABLE XI<br>Status of the gaps by the scope of the claim", ["Status", "Gaps"], [
     ["As first defined", "G3, G4, G7, G9"], ["Narrower claim", "G2, G5, G6, G11"], ["Weak pass", "G10"], ["Open", "G1, G8"]])
 t_scope += '<p class="note" style="text-indent:0">G3 and G9 hold within a dataset; G4 for the joint-loss network. G2: network model, 5G-NIDD, 500 labels. G5: entropy, not SHAP. G6: within a dataset. G11: 500 target labels. G10: IoT-23 only.</p>'
@@ -121,6 +139,7 @@ refs = [
     'S. Garcia, A. Parmisano, and M. J. Erquiaga, "IoT-23: A labeled dataset with malicious and benign IoT network traffic," version 1.0.0, Zenodo, 2020, doi: 10.5281/zenodo.4743746.',
     'N. Moustafa, "A new distributed architecture for evaluating AI-based security systems at the edge: Network TON_IoT datasets," <i>Sustain. Cities Soc.</i>, vol. 72, Art. no. 102994, 2021, doi: 10.1016/j.scs.2021.102994.',
     'A. Ferriyan, A. H. Thamrin, K. Takeda, and J. Murai, "Generating network intrusion detection dataset based on real and encrypted synthetic attack traffic," <i>Appl. Sci.</i>, vol. 11, no. 17, Art. no. 7868, 2021, doi: 10.3390/app11177868.',
+    'Z. Aouini and A. Pekar, "NFStream: A flexible network data analysis framework," <i>Comput. Netw.</i>, vol. 204, Art. no. 108719, 2022, doi: 10.1016/j.comnet.2021.108719.',
     'G. Engelen, V. Rimmer, and W. Joosen, "Troubleshooting an intrusion detection dataset: The CICIDS2017 case study," in <i>Proc. IEEE Security and Privacy Workshops</i>, 2021, pp. 7–12.']
 
 A, W = "adv_atk_pair", "within_long"
@@ -248,6 +267,11 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p>Table XI summarizes all gaps by the scope of the claim that passed. The narrower claims were chosen after earlier results were known, so they are weaker evidence than the claims fixed at the start. Table VIII is unchanged.</p>
 {t_scope}
 
+<h3>K. Exploratory: features from raw captures (G1, G8)</h3>
+<p class="n">Last, we rebuilt flows from raw captures with NFStream [22], using eight UNSW-NB15 captures and the Friday capture of CIC-IDS2017, taken from a third-party mirror because the official host could not be reached. Matching limits were fixed first. UNSW passed: all but {round(XP["events_in_capture_time"] * (1 - XP["matched_event_share"]))} of {XP["events_in_capture_time"]:,} attack events within capture time matched a flow, and {100 * XP["conflicting_flow_share"]:.2f}% of matched flows carried two attack types. CIC failed: {100 * XC["conflicting_flow_share"]:.1f}% of its attack flows also matched a row labelled normal, mostly in the denial-of-service traffic, against a limit of 1%. We left the conflicting and unmatched flows out and went on. These results are therefore exploratory. They fill no gap and cannot be compared with the earlier tables, since the flows differ (Table XII).</p>
+{t_raw}
+<p>From CIC to UNSW with 500 target labels, the richer features raise recall clearly over the 13 features, but no setup meets the mark in every run. Without target labels none is usable. Keeping only features that point the same way in both networks changes macro-F1 by {f"{x8.mean():+.3f}".replace("-", "−")} on average and gains more than 0.01 in {int((x8 > 0.01).sum())} of 12 runs. The labelled and test flows come from the same capture, which favours the setups with labels.</p>
+
 <h2>VII. Discussion</h2>
 <p class="n"><i>Robust, but only at home.</i> The adversarial network resists changes on the network it was trained on. From CIC to UNSW it catches {pc(c.loc[(A, 'E03'), 'attack_recall'])} of unchanged and {pc(after[A, 'E03'])} of changed attacks. Robustness to a sender and robustness to a new network are different problems, and progress on one says little about the other.</p>
 <p><i>Prior knowledge can replace training.</i> The allowed changes only increase three quantities. A model whose score cannot fall when they increase is safe against them by design. The monotone trees use this and need no adversarial training. They should be a standard baseline when the attacker model has this form. The network remains useful where sensor errors matter or the attacker can also reduce quantities.</p>
@@ -260,11 +284,11 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p><i>Seeds are not new data.</i> All seeds draw from one pool. Intervals over seeds do not describe variation between networks.</p>
 <p><i>Near copies.</i> {pc(near['E01'])} of CIC and {pc(near['E02'])} of UNSW final flows equal a training flow in everything but duration.</p>
 <p><i>Simulated attacks.</i> Changes were made to flow records, not to live traffic, and we did not check that each changed attack still works.</p>
-<p><i>Data quality.</i> CIC-IDS2017 has known errors in labels and flow construction [22], and each dataset comes from one laboratory.</p>
+<p><i>Data quality.</i> CIC-IDS2017 has known errors in labels and flow construction [23], and each dataset comes from one laboratory.</p>
 <p><i>Limited claims beyond two datasets.</i> The tests of Section VI-J are single tests on one capture campaign each, and only the G2 pass is a clear positive result.</p>
 
 <h2>IX. Conclusion</h2>
-<p class="n">With limits fixed in advance, only one of our three claims held. Adversarial training over valid changes makes the detector robust within each dataset, although a simple monotone tree model does as well. Explanation strength should not be used to find wrong decisions. Within a dataset, entropy does that job. Reweighting the joint loss does not solve transfer between networks, while 500 labelled flows of the new network help far more than any loss. Tests on four further networks mostly failed, including easier claims for transfer and feature choice. Future work should train on several networks and test on a newly collected one that played no part in development.</p>
+<p class="n">With limits fixed in advance, only one of our three claims held. Adversarial training over valid changes makes the detector robust within each dataset, although a simple monotone tree model does as well. Explanation strength should not be used to find wrong decisions. Within a dataset, entropy does that job. Reweighting the joint loss does not solve transfer between networks, while 500 labelled flows of the new network help far more than any loss. Tests on four further networks mostly failed, including easier claims for transfer and feature choice. In an exploratory study, richer features from raw captures improved one transfer direction with 500 labels but met neither mark. Future work should train on several networks and test on a newly collected one that played no part in development.</p>
 <h2>Reproducibility</h2>
 <p class="n">Code, protocol, hashes and result tables are in the project repository. [Repository link to be added after author approval.]</p>
 <h2>References</h2><div class="refs">{"".join(f"<p>[{i}] {r}</p>" for i, r in enumerate(refs, 1))}</div>
