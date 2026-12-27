@@ -1,0 +1,63 @@
+# G5 and G6 on a new network: development rules. Written 27 December 2026 BEFORE any run or code of this study.
+status: approved by the user on 27 December 2026, before any code or run. No limit, method or seed may change.
+evidence: development only. All flows were used in earlier studies, so a pass here fills no gap.
+claims:
+  G5: "With 1,000 labelled flows of a new network, a small error checker using entropy and SHAP signals finds wrong decisions."
+  G6: "With the same labels, explaining only the riskiest 40% of flows halves the time and still explains 80% of wrong decisions."
+  replaces_original: no. The original G5 claim (SHAP strength alone reveals errors) stays unfilled whatever happens here.
+
+known_before:                          # disclosed, because it shaped these rules
+  - "improve_v1 G5: entropy with SHAP signals (set G) met all limits in 1 of 12 cases, the tree T in 4 of 12."
+  - "improve_v1 G6: 6 of 12 cases. Read afterwards from its evaluation flows, a fixed 40% budget would have met both limits in 10 of 12. The 40% below comes from that."
+  - "New here: the detector is adapted first, more SHAP samples, one flow budget, slowest-repeat timing, six seeds."
+
+directions: {CIC_to_UNSW: [cic, unsw], UNSW_to_CIC: [unsw, cic]}
+seeds: [11, 22, 42, 101, 202, 303]
+detectors: [lightgbm, network]
+runs: 24                               # 2 directions x 6 seeds x 2 detectors
+threads: 1                             # Phase 1 showed that results can depend on the thread count
+
+data:
+  source: open development groups only. The final and completion test labels stay closed.
+  clusters: flows equal in everything but duration stay in one part. No connection group is in two parts.
+  target_rows: {adapt: 500, checker: 500, evaluation: 20000}
+  labels: taken as they come, without looking at the class. Total cost 1,000 labels, always stated with the result.
+
+detector:
+  training: 40,000 source flows and the 500 adapt flows; both sides have equal total weight, classes balanced
+  cut_off: flags 4% of the normal adapt flows, from 5 out-of-fold cluster folds
+  report: macro-F1, recall and false alarms of the adapted detector, next to the unadapted one
+
+g5:
+  shap_orders: 200                     # was 20
+  background: 200 source training flows
+  signals: [entropy, strength, conflict, spread, predicted_class]
+  checker: decision tree, depth 4, at least 20 flows per leaf, balanced classes, trained on the 500 checker flows
+  cut_off: flags 15% of correct decisions, from 5 out-of-fold cluster folds of the checker flows
+  accept: {auroc_min: 0.80, wrong_flagged_min: 0.80, correct_flagged_max: 0.20}   # original limits
+  judged: all three limits in 24 of 24 runs
+  shap_adds_something: AUROC of the checker minus the same checker without SHAP signals, 95% cluster interval above 0 in every run
+  if_only_limits_pass: the claim is reworded to "an error checker" and SHAP is not credited
+
+g6:
+  flows: 2000                          # random evaluation flows
+  budget: 0.40                         # riskiest share is explained; not tuned
+  risk: the g5 checker without SHAP signals (entropy, distance to the cut-off, predicted class), so that ranking needs no explanation
+  accept: {time_saved_min: 0.50, errors_explained_min: 0.80}                      # original limits
+  judged: both limits in 24 of 24 runs
+  timing:
+    repeats: 5
+    counted: the slowest repeat. Risk scoring is included in the time.
+    quiet: other programs below 25% CPU during the repeat. A disturbed repeat is measured again, at most 3 times, else the run is not met.
+  compared_with: [random 40%, entropy 40%]
+
+few_errors: a run with fewer than 20 wrong decisions among the judged flows cannot be judged and counts as not met
+intervals: 300 resamples of clusters
+missing_runs: failed or missing runs count as not met
+near_copies: every result is also shown without evaluation flows that equal a labelled or source training flow in all but duration
+stop_rule: one pass over the evaluation flows. No second version is tried on them.
+
+next_step:
+  if_passed: lock the code, models and rules, then test once on a dataset never used before. The user must approve the dataset and any download.
+  if_failed: report it. The narrower within-dataset claims of G5 and G6 are unchanged.
+  independent: G5 and G6 are judged separately. One may go on without the other.
