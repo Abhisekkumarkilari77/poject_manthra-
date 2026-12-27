@@ -1,0 +1,2 @@
+{"arm": "A4_10x50_source_correction", "written": "after A0-A3 results, before any A4 run", "C": 0.1, "min_per_class": 5, "cautious": 0.2,
+ "labels": "the A2_10x50 queries", "note": "logistic correction on [source-forest logit, 13 standardized features]; one setting, no search"}

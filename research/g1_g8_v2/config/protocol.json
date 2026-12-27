@@ -1,0 +1,33 @@
+{
+ "campaign": "c1",
+ "written_on": "2026-12-27, before any run of this campaign",
+ "plan": "XIDS | Advanced G1 and G8 recovery plan (given by the user)",
+ "status": "DEVELOPMENT. Uses CIC-IDS2017 and UNSW-NB15 open groups only. Holdout labels stay masked.",
+ "known_before_writing": "Registered 500-label G1 passed 11 of 12 runs (one at 5.11% false alarms). Registered G8 had the interval above zero in 9 of 12. Raw-capture studies met neither mark; with labels from the earlier half and tests on the later half, 3 to 4 of 12 G1 runs passed.",
+ "runs": {"directions": [["unsw", "cic"], ["cic", "unsw"]], "seeds": [11, 22, 42, 101, 202, 303]},
+ "gates": {
+  "g1": "every one of 12 runs: recall >= 0.80, false alarms <= 0.05, and macro-F1 above arm A0 on the same flows",
+  "g8": "every one of 12 pairs: macro-F1(subset) - macro-F1(matched all-13) > 0.01 and the 95% time-block bootstrap interval above zero",
+  "external": "a never-used network stays sealed unless both gates pass"
+ },
+ "stream": {"order": "flow start time, ties by row index", "available_at": "start + duration (CIC: plus 60 s, its times have minute resolution)",
+            "warmup_flows": 100000, "block_flows": 100000, "label_delay_s": 3600, "annotation_lane_tenths": 1,
+            "annotation_lane": "by flow group and seed; evaluation flows are never queried"},
+ "budget": {"labels_per_run": 500, "source_rows": 5000, "false_alarm_target": 0.04},
+ "model": {"g1": {"trees": 200}, "g8": {"trees": 100}, "note": "random forest and weights of the registered 500-label recipe (few_label)"},
+ "g1_arms": {
+  "A0_source_only": {"queries": {}},
+  "A1_one_early_batch": {"queries": {"1": 500}},
+  "A2_10x50": {"queries": {"1": 50, "2": 50, "3": 50, "4": 50, "5": 50, "6": 50, "7": 50, "8": 50, "9": 50, "10": 50}},
+  "A2_5x100": {"queries": {"1": 100, "3": 100, "5": 100, "7": 100, "9": 100}},
+  "A3_10x50_cautious": {"queries": {"1": 50, "2": 50, "3": 50, "4": 50, "5": 50, "6": 50, "7": 50, "8": 50, "9": 50, "10": 50}, "cautious": 0.2},
+  "O0_registered_balanced_not_causal": {"oracle": 500}
+ },
+ "g1_a4": "a classifier change is run only if the best-threshold recall at 5% false alarms (diagnostic) is below 0.80 in some run",
+ "g8_arms": {"labels": "the A2_10x50 queries, shared by every arm", "sizes": [3, 5, 7, 9, 11], "shift_penalty": 0.1,
+             "relative": {"kappa": 10000, "epsilon": 0.001, "clip": 10, "history": "target flows available before the block, unlabelled"},
+             "kinds": ["subset", "subset of relative features", "random subset of the same size", "agreement selector with the first 100 released labels"]},
+ "bootstrap": {"replicates": 2000, "unit": "time block", "seed": 7},
+ "selection_note": "With two networks there is no third network for inner selection. Every arm is reported; a pass picked from this table would be optimistic and would still need an external test.",
+ "stop": "the arms above, plus A4 if its condition holds. Nothing else is added after seeing results."
+}

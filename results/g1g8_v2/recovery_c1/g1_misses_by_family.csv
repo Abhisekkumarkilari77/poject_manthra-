@@ -1,0 +1,205 @@
+run,to,family,state,attacks,caught
+unsw>cic:11,cic,Bot,family already labelled,0,0
+unsw>cic:11,cic,Bot,family not yet labelled,899,31
+unsw>cic:11,cic,BruteForce,family already labelled,2195,12
+unsw>cic:11,cic,BruteForce,family not yet labelled,4269,216
+unsw>cic:11,cic,DDoS,family already labelled,0,0
+unsw>cic:11,cic,DDoS,family not yet labelled,91953,91021
+unsw>cic:11,cic,DoS,family already labelled,1,0
+unsw>cic:11,cic,DoS,family not yet labelled,141811,4557
+unsw>cic:11,cic,Heartbleed,family already labelled,0,0
+unsw>cic:11,cic,Heartbleed,family not yet labelled,9,0
+unsw>cic:11,cic,Infiltration,family already labelled,0,0
+unsw>cic:11,cic,Infiltration,family not yet labelled,28,25
+unsw>cic:11,cic,PortScan,family already labelled,0,0
+unsw>cic:11,cic,PortScan,family not yet labelled,3436,257
+unsw>cic:11,cic,WebAttack,family already labelled,0,0
+unsw>cic:11,cic,WebAttack,family not yet labelled,1470,0
+unsw>cic:22,cic,Bot,family already labelled,0,0
+unsw>cic:22,cic,Bot,family not yet labelled,889,23
+unsw>cic:22,cic,BruteForce,family already labelled,2183,12
+unsw>cic:22,cic,BruteForce,family not yet labelled,4096,3031
+unsw>cic:22,cic,DDoS,family already labelled,0,0
+unsw>cic:22,cic,DDoS,family not yet labelled,92236,58821
+unsw>cic:22,cic,DoS,family already labelled,2,0
+unsw>cic:22,cic,DoS,family not yet labelled,141749,297
+unsw>cic:22,cic,Heartbleed,family already labelled,0,0
+unsw>cic:22,cic,Heartbleed,family not yet labelled,8,0
+unsw>cic:22,cic,Infiltration,family already labelled,0,0
+unsw>cic:22,cic,Infiltration,family not yet labelled,27,21
+unsw>cic:22,cic,PortScan,family already labelled,0,0
+unsw>cic:22,cic,PortScan,family not yet labelled,3712,2104
+unsw>cic:22,cic,WebAttack,family already labelled,0,0
+unsw>cic:22,cic,WebAttack,family not yet labelled,1459,11
+unsw>cic:42,cic,Bot,family already labelled,0,0
+unsw>cic:42,cic,Bot,family not yet labelled,898,27
+unsw>cic:42,cic,BruteForce,family already labelled,2200,8
+unsw>cic:42,cic,BruteForce,family not yet labelled,4192,12
+unsw>cic:42,cic,DDoS,family already labelled,0,0
+unsw>cic:42,cic,DDoS,family not yet labelled,92156,58729
+unsw>cic:42,cic,DoS,family already labelled,2,0
+unsw>cic:42,cic,DoS,family not yet labelled,141970,2386
+unsw>cic:42,cic,Heartbleed,family already labelled,0,0
+unsw>cic:42,cic,Heartbleed,family not yet labelled,9,0
+unsw>cic:42,cic,Infiltration,family already labelled,0,0
+unsw>cic:42,cic,Infiltration,family not yet labelled,28,21
+unsw>cic:42,cic,PortScan,family already labelled,0,0
+unsw>cic:42,cic,PortScan,family not yet labelled,3658,223
+unsw>cic:42,cic,WebAttack,family already labelled,0,0
+unsw>cic:42,cic,WebAttack,family not yet labelled,1460,10
+unsw>cic:101,cic,Bot,family already labelled,0,0
+unsw>cic:101,cic,Bot,family not yet labelled,924,397
+unsw>cic:101,cic,BruteForce,family already labelled,2221,11
+unsw>cic:101,cic,BruteForce,family not yet labelled,4128,1502
+unsw>cic:101,cic,DDoS,family already labelled,0,0
+unsw>cic:101,cic,DDoS,family not yet labelled,91979,60147
+unsw>cic:101,cic,DoS,family already labelled,2,0
+unsw>cic:101,cic,DoS,family not yet labelled,142033,2994
+unsw>cic:101,cic,Heartbleed,family already labelled,0,0
+unsw>cic:101,cic,Heartbleed,family not yet labelled,8,0
+unsw>cic:101,cic,Infiltration,family already labelled,0,0
+unsw>cic:101,cic,Infiltration,family not yet labelled,27,23
+unsw>cic:101,cic,PortScan,family already labelled,0,0
+unsw>cic:101,cic,PortScan,family not yet labelled,3622,714
+unsw>cic:101,cic,WebAttack,family already labelled,0,0
+unsw>cic:101,cic,WebAttack,family not yet labelled,1470,4
+unsw>cic:202,cic,Bot,family already labelled,0,0
+unsw>cic:202,cic,Bot,family not yet labelled,904,33
+unsw>cic:202,cic,BruteForce,family already labelled,2194,2
+unsw>cic:202,cic,BruteForce,family not yet labelled,4230,222
+unsw>cic:202,cic,DDoS,family already labelled,0,0
+unsw>cic:202,cic,DDoS,family not yet labelled,92124,88078
+unsw>cic:202,cic,DoS,family already labelled,2,0
+unsw>cic:202,cic,DoS,family not yet labelled,141847,3773
+unsw>cic:202,cic,Heartbleed,family already labelled,0,0
+unsw>cic:202,cic,Heartbleed,family not yet labelled,10,0
+unsw>cic:202,cic,Infiltration,family already labelled,0,0
+unsw>cic:202,cic,Infiltration,family not yet labelled,26,9
+unsw>cic:202,cic,PortScan,family already labelled,0,0
+unsw>cic:202,cic,PortScan,family not yet labelled,3576,111
+unsw>cic:202,cic,WebAttack,family already labelled,0,0
+unsw>cic:202,cic,WebAttack,family not yet labelled,1466,0
+unsw>cic:303,cic,Bot,family already labelled,0,0
+unsw>cic:303,cic,Bot,family not yet labelled,889,33
+unsw>cic:303,cic,BruteForce,family already labelled,2210,12
+unsw>cic:303,cic,BruteForce,family not yet labelled,4184,276
+unsw>cic:303,cic,DDoS,family already labelled,0,0
+unsw>cic:303,cic,DDoS,family not yet labelled,91965,91047
+unsw>cic:303,cic,DoS,family already labelled,2,0
+unsw>cic:303,cic,DoS,family not yet labelled,142005,1930
+unsw>cic:303,cic,Heartbleed,family already labelled,0,0
+unsw>cic:303,cic,Heartbleed,family not yet labelled,8,8
+unsw>cic:303,cic,Infiltration,family already labelled,0,0
+unsw>cic:303,cic,Infiltration,family not yet labelled,29,25
+unsw>cic:303,cic,PortScan,family already labelled,0,0
+unsw>cic:303,cic,PortScan,family not yet labelled,3560,279
+unsw>cic:303,cic,WebAttack,family already labelled,0,0
+unsw>cic:303,cic,WebAttack,family not yet labelled,1468,0
+cic>unsw:11,unsw,Analysis,family already labelled,0,0
+cic>unsw:11,unsw,Analysis,family not yet labelled,399,278
+cic>unsw:11,unsw,Backdoor,family already labelled,0,0
+cic>unsw:11,unsw,Backdoor,family not yet labelled,227,213
+cic>unsw:11,unsw,DoS,family already labelled,0,0
+cic>unsw:11,unsw,DoS,family not yet labelled,2432,1868
+cic>unsw:11,unsw,Exploits,family already labelled,17232,14464
+cic>unsw:11,unsw,Exploits,family not yet labelled,203,20
+cic>unsw:11,unsw,Fuzzers,family already labelled,8819,8507
+cic>unsw:11,unsw,Fuzzers,family not yet labelled,2246,1824
+cic>unsw:11,unsw,Generic,family already labelled,2910,2497
+cic>unsw:11,unsw,Generic,family not yet labelled,22,1
+cic>unsw:11,unsw,Reconnaissance,family already labelled,4543,4440
+cic>unsw:11,unsw,Reconnaissance,family not yet labelled,66,27
+cic>unsw:11,unsw,Shellcode,family already labelled,316,313
+cic>unsw:11,unsw,Shellcode,family not yet labelled,621,579
+cic>unsw:11,unsw,Worms,family already labelled,0,0
+cic>unsw:11,unsw,Worms,family not yet labelled,104,101
+cic>unsw:22,unsw,Analysis,family already labelled,0,0
+cic>unsw:22,unsw,Analysis,family not yet labelled,392,187
+cic>unsw:22,unsw,Backdoor,family already labelled,0,0
+cic>unsw:22,unsw,Backdoor,family not yet labelled,224,209
+cic>unsw:22,unsw,DoS,family already labelled,0,0
+cic>unsw:22,unsw,DoS,family not yet labelled,2413,1822
+cic>unsw:22,unsw,Exploits,family already labelled,17092,13731
+cic>unsw:22,unsw,Exploits,family not yet labelled,208,15
+cic>unsw:22,unsw,Fuzzers,family already labelled,10864,9964
+cic>unsw:22,unsw,Fuzzers,family not yet labelled,221,0
+cic>unsw:22,unsw,Generic,family already labelled,0,0
+cic>unsw:22,unsw,Generic,family not yet labelled,2982,2433
+cic>unsw:22,unsw,Reconnaissance,family already labelled,4563,4537
+cic>unsw:22,unsw,Reconnaissance,family not yet labelled,63,0
+cic>unsw:22,unsw,Shellcode,family already labelled,0,0
+cic>unsw:22,unsw,Shellcode,family not yet labelled,920,912
+cic>unsw:22,unsw,Worms,family already labelled,0,0
+cic>unsw:22,unsw,Worms,family not yet labelled,104,103
+cic>unsw:42,unsw,Analysis,family already labelled,0,0
+cic>unsw:42,unsw,Analysis,family not yet labelled,379,368
+cic>unsw:42,unsw,Backdoor,family already labelled,147,145
+cic>unsw:42,unsw,Backdoor,family not yet labelled,77,74
+cic>unsw:42,unsw,DoS,family already labelled,0,0
+cic>unsw:42,unsw,DoS,family not yet labelled,2384,2223
+cic>unsw:42,unsw,Exploits,family already labelled,17217,15708
+cic>unsw:42,unsw,Exploits,family not yet labelled,204,15
+cic>unsw:42,unsw,Fuzzers,family already labelled,6867,6824
+cic>unsw:42,unsw,Fuzzers,family not yet labelled,4269,3979
+cic>unsw:42,unsw,Generic,family already labelled,1955,1741
+cic>unsw:42,unsw,Generic,family not yet labelled,960,818
+cic>unsw:42,unsw,Reconnaissance,family already labelled,4628,4561
+cic>unsw:42,unsw,Reconnaissance,family not yet labelled,65,1
+cic>unsw:42,unsw,Shellcode,family already labelled,949,916
+cic>unsw:42,unsw,Shellcode,family not yet labelled,8,0
+cic>unsw:42,unsw,Worms,family already labelled,0,0
+cic>unsw:42,unsw,Worms,family not yet labelled,107,104
+cic>unsw:101,unsw,Analysis,family already labelled,0,0
+cic>unsw:101,unsw,Analysis,family not yet labelled,394,380
+cic>unsw:101,unsw,Backdoor,family already labelled,0,0
+cic>unsw:101,unsw,Backdoor,family not yet labelled,228,211
+cic>unsw:101,unsw,DoS,family already labelled,2379,1945
+cic>unsw:101,unsw,DoS,family not yet labelled,29,7
+cic>unsw:101,unsw,Exploits,family already labelled,13945,11302
+cic>unsw:101,unsw,Exploits,family not yet labelled,3467,2835
+cic>unsw:101,unsw,Fuzzers,family already labelled,10870,9739
+cic>unsw:101,unsw,Fuzzers,family not yet labelled,215,6
+cic>unsw:101,unsw,Generic,family already labelled,3052,2318
+cic>unsw:101,unsw,Generic,family not yet labelled,22,1
+cic>unsw:101,unsw,Reconnaissance,family already labelled,0,0
+cic>unsw:101,unsw,Reconnaissance,family not yet labelled,4719,4458
+cic>unsw:101,unsw,Shellcode,family already labelled,746,520
+cic>unsw:101,unsw,Shellcode,family not yet labelled,174,157
+cic>unsw:101,unsw,Worms,family already labelled,0,0
+cic>unsw:101,unsw,Worms,family not yet labelled,108,103
+cic>unsw:202,unsw,Analysis,family already labelled,0,0
+cic>unsw:202,unsw,Analysis,family not yet labelled,385,338
+cic>unsw:202,unsw,Backdoor,family already labelled,0,0
+cic>unsw:202,unsw,Backdoor,family not yet labelled,230,206
+cic>unsw:202,unsw,DoS,family already labelled,0,0
+cic>unsw:202,unsw,DoS,family not yet labelled,2393,1734
+cic>unsw:202,unsw,Exploits,family already labelled,17055,12614
+cic>unsw:202,unsw,Exploits,family not yet labelled,202,6
+cic>unsw:202,unsw,Fuzzers,family already labelled,10846,9926
+cic>unsw:202,unsw,Fuzzers,family not yet labelled,210,1
+cic>unsw:202,unsw,Generic,family already labelled,0,0
+cic>unsw:202,unsw,Generic,family not yet labelled,2942,2174
+cic>unsw:202,unsw,Reconnaissance,family already labelled,4622,4295
+cic>unsw:202,unsw,Reconnaissance,family not yet labelled,65,0
+cic>unsw:202,unsw,Shellcode,family already labelled,0,0
+cic>unsw:202,unsw,Shellcode,family not yet labelled,931,708
+cic>unsw:202,unsw,Worms,family already labelled,0,0
+cic>unsw:202,unsw,Worms,family not yet labelled,111,87
+cic>unsw:303,unsw,Analysis,family already labelled,0,0
+cic>unsw:303,unsw,Analysis,family not yet labelled,387,382
+cic>unsw:303,unsw,Backdoor,family already labelled,0,0
+cic>unsw:303,unsw,Backdoor,family not yet labelled,232,222
+cic>unsw:303,unsw,DoS,family already labelled,0,0
+cic>unsw:303,unsw,DoS,family not yet labelled,2413,2019
+cic>unsw:303,unsw,Exploits,family already labelled,17129,14230
+cic>unsw:303,unsw,Exploits,family not yet labelled,209,10
+cic>unsw:303,unsw,Fuzzers,family already labelled,10922,10669
+cic>unsw:303,unsw,Fuzzers,family not yet labelled,220,3
+cic>unsw:303,unsw,Generic,family already labelled,2007,1761
+cic>unsw:303,unsw,Generic,family not yet labelled,963,716
+cic>unsw:303,unsw,Reconnaissance,family already labelled,2992,2991
+cic>unsw:303,unsw,Reconnaissance,family not yet labelled,1678,1610
+cic>unsw:303,unsw,Shellcode,family already labelled,948,948
+cic>unsw:303,unsw,Shellcode,family not yet labelled,8,0
+cic>unsw:303,unsw,Worms,family already labelled,0,0
+cic>unsw:303,unsw,Worms,family not yet labelled,112,111

@@ -1,0 +1,30 @@
+{
+ "g1": {
+  "A0_source_only": false,
+  "A1_one_early_batch": false,
+  "A2_10x50": false,
+  "A2_5x100": false,
+  "A3_10x50_cautious": false,
+  "A4_10x50_source_correction": false,
+  "A5_30_per_block_cautious": false,
+  "O0_registered_balanced_not_causal": false
+ },
+ "g8": {
+  "agree": false,
+  "rand11": false,
+  "rand3": false,
+  "rand5": false,
+  "rand7": false,
+  "rand9": false,
+  "sub11": false,
+  "sub11_rel": false,
+  "sub3": false,
+  "sub3_rel": false,
+  "sub5": false,
+  "sub5_rel": false,
+  "sub7": false,
+  "sub7_rel": false,
+  "sub9": false,
+  "sub9_rel": false
+ }
+}

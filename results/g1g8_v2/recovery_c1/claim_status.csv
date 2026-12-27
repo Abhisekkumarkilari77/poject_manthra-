@@ -1,0 +1,6 @@
+claim,status,best_result,unmet_condition,evidence
+G1-O,not confirmed,11 of 12 (registered-style recipe on the same stream; labels drawn from all time periods),one run: false alarms 0.058 > 0.05,g1_by_run.csv
+G1-C,not confirmed,6 of 12 (A1 one early batch; A3 batches with cautious threshold),every UNSW-to-CIC run fails,g1_by_run.csv
+G8-S,not confirmed,1 of 12 (sub5),gain > 0.01 with interval above zero in 1 run at most,g8_by_run.csv
+G8-R,not confirmed,1 of 12 (relative features); learned encoder untested,same as G8-S,g8_by_run.csv
+External confirmation,blocked,not run,both development gates failed; no new data downloaded,gates.json

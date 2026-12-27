@@ -1,0 +1,3 @@
+{"arm": "A5_30_per_block_cautious", "written": "after A0-A4 results, before any A5 run", "per_block": 30, "cautious": 0.2,
+ "why": "A2 and A3 spent all 500 labels in blocks 1-10, which on CIC ends on Wednesday, so Thursday and Friday had no labels. 30 per block spreads the same 500 over up to 17 blocks.",
+ "note": "a repair of a schedule defect; one setting, no search; chosen after seeing results on these flows"}
