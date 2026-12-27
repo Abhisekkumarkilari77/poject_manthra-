@@ -1,6 +1,6 @@
 # QACS-IDS — Project Status
 
-_Last updated: 2026-12-25. Sections 1 to 4 describe the clean-up of 24 December and are kept as history._
+_Last updated: 2026-12-27. Sections 1 to 4 describe the clean-up of 24 December and are kept as history._
 
 This file records what was done to clean up, merge, and verify the project in
 this round of work. It covers branch state, what was removed, how the merge
@@ -141,6 +141,11 @@ Three of seven are met. They do not replace the original results.
 uses 500 labelled 5G-NIDD flows, only the network model was tested, the detector itself is poor on this network, and flows were
 rebuilt from records by an inferred rule. See the
 [report](results/final_gap_campaign/nidd_score_20261225/FINAL_SCIENTIFIC_REPORT.md). The 5G-NIDD labels are now used.
+
+**IoT-23 and ToN-IoT tests (27 December, one time each, locked first).** No status changed. IoT-23 tested G1, G5, G6, G8, G10 and
+G11; only G10 met its mark, and never retraining met it too. ToN-IoT tested G6, G8 and G10; none passed (G6 missed in one of 12
+checks). An earlier project phase had used ToN-IoT, so it was not new to the project. The table of all three external tests is in
+[RESEARCH_GAPS.md](RESEARCH_GAPS.md). The IoT-23 and ToN-IoT labels are now used.
 
 **Exploratory follow-up for G1, G2, G8 and G10:** new methods met the development target for G1, G8 and G10 and missed it for G2.
 It changed no status, because no untouched CIC or UNSW data was left. The passes also have clear limits: near-copies help G1, a fixed

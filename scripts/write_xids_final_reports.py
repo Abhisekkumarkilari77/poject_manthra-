@@ -83,6 +83,7 @@ def main():
     good = [i for i in claims if passed[i]]
     revised_table = md([[i, c, "**met**" if passed[i] else "not met", r, n_] for i, c, r, n_ in revised], ["Gap", "Revised claim", "Result", "Measured", "Cost or limit"])
     revised_line = f"**Revised claims (completion study):** {len(good)} of {len(claims)} met: {', '.join(good)}. They are narrower or different from the original gaps and do not change the statuses above."
+    m = m.merge(pd.read_csv(ROOT / "docs/external_tests.csv"), on="id", how="left")
     m.to_csv(ROOT / "FINAL_GAP_MATRIX.csv", index=False, encoding="utf-8-sig")
     count = m.scientific_status.value_counts()
     totals = ", ".join(f"{count.get(k, 0)} {k.lower()}" for k in ("Verified", "Partially verified", "Unsupported", "Blocked", "Not implemented"))

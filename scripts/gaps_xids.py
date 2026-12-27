@@ -280,12 +280,33 @@ New methods for the four open gaps, tested on development flows only. **A target
 
 {recovery_table()}
 
+## External tests on other networks
+
+Three one-time tests, each with its own pass marks, locked before that network's labels were read. A gap passes only if both test sets (near copies removed and kept) pass. They change no status above.
+
+| Gap | 5G-NIDD (25 December) | IoT-23 (27 December) | ToN-IoT (27 December) |
+|---|---|---|---|
+| G1 | Not confirmed (0 of 12 runs) | Not confirmed (0 of 6 on both test sets) | Not tested |
+| G2 | Confirmed for a narrower claim (10 and 12 of 12 runs) | Not tested | Not tested |
+| G5 | Not tested | Not confirmed (0 of 6; 3 of 6 with near copies) | Not tested |
+| G6 | Not tested | Not confirmed (0 of 6; 6 of 6 with near copies) | Not confirmed (5 of 6; 6 of 6 with near copies) |
+| G8 | Not confirmed (0 of 12 runs) | Not confirmed (5 of 12; 11 of 12 with near copies) | Not confirmed (10 of 12 on both test sets) |
+| G10 | Not tested | Mark met, but never retraining meets it too | Not confirmed (limit missed by both models) |
+| G11 | Not tested | Not confirmed (0 of 6 on both test sets) | Not tested |
+
+- **G2** passed on 5G-NIDD only for the network model, with 500 labels from that network.
+- **G10** shows no benefit: the mark was met on IoT-23, where never retraining also met it, and missed on ToN-IoT.
+- ToN-IoT was not new to the project. An earlier three-dataset phase trained and tested on it, although this study had not read its labels.
+- IoT-23 and 5G-NIDD were used as sources in the later tests. All three label sets are now used.
+
+Reports: [5G-NIDD](results/final_gap_campaign/nidd_score_20261225/FINAL_SCIENTIFIC_REPORT.md), [IoT-23](results/final_gap_campaign/iot23_score_20261227/FINAL_SCIENTIFIC_REPORT.md), [ToN-IoT](results/final_gap_campaign/toniot_score_20261227/FINAL_SCIENTIFIC_REPORT.md).
+
 ## Notes
 
 - **G2, G3, G4, G6 and G7** have pass marks written before those experiments ran, in [xids_gaps.yaml](configs/xids_gaps.yaml). "Filled" means the pass mark was met.
 - **G5, G9 and G11** are judged by the final study on set-aside flow groups, with limits, models and thresholds fixed first in [xids_final.yaml](configs/xids_final.yaml).
 - **G1** failed the locked mark in [xids_adapt.yaml](configs/xids_adapt.yaml). **G8** has no valid pass, because its features were chosen with labels of both datasets. **G10** met a mark written after its results, then missed the same mark when it was fixed first.
-- **"Filled" is limited to these two datasets.** The study makes no claim about other networks. Both datasets were used in this project before.
+- **"Filled" is limited to these two datasets.** Claims about other networks rest only on the external tests above. Both datasets were used in this project before.
 
 The scientific class of each gap is in [FINAL_GAP_MATRIX.csv](FINAL_GAP_MATRIX.csv) and [FINAL_SCIENTIFIC_AUDIT.md](FINAL_SCIENTIFIC_AUDIT.md). The earlier study is in the [scientific report](FINAL_SCIENTIFIC_REPORT.md).
 """

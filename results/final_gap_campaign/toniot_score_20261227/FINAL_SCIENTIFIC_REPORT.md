@@ -34,6 +34,8 @@ Never retraining fails the 0.01 limit here, so this was a real test of the polic
 retraining than never retraining on average, but not within the limit. Alarms stayed in 30% of windows.
 
 ## Limitations
+- ToN-IoT was not new to the project: an earlier three-dataset phase trained and tested on it. This study had not read its labels,
+  and no method here was developed on it. (Added after the test.)
 - ToN-IoT comes from the same university lab as UNSW-NB15, a source in this test.
 - The label pool was 91% attacks (104,277 attacks, 10,100 normal). The 500 labels held only 38 to 47 normal flows.
 - 245,092 of 266,293 test flows differ from a pool flow only in duration.
