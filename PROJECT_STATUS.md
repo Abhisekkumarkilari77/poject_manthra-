@@ -147,6 +147,13 @@ G11; only G10 met its mark, and never retraining met it too. ToN-IoT tested G6, 
 checks). An earlier project phase had used ToN-IoT, so it was not new to the project. The table of all three external tests is in
 [RESEARCH_GAPS.md](RESEARCH_GAPS.md). The IoT-23 and ToN-IoT labels are now used.
 
+**HIKARI-2021 test (27 December, one time, locked first).** Easier marks for G1 and G8, chosen after seeing earlier results. Both were
+missed: G1 mean recall 0.19-0.20 (needed 0.80); G8 gain 0.001-0.008 with 5-6 of 12 runs better (needed 0.01 and 9). The
+[report](results/final_gap_campaign/hikari_score_20261227/FINAL_SCIENTIFIC_REPORT.md) has the limits. The labels are now used.
+
+**Status by scope:** 9 of 11 addressed. As first defined: G3, G4, G7, G9. Narrower claims: G2, G5, G6, G11. Weak pass: G10
+(never retraining passes too). Open: G1, G8. The statuses in the table above are unchanged.
+
 **Exploratory follow-up for G1, G2, G8 and G10:** new methods met the development target for G1, G8 and G10 and missed it for G2.
 It changed no status, because no untouched CIC or UNSW data was left. The passes also have clear limits: near-copies help G1, a fixed
 schedule matches G10, and the G8 detector is not usable. See the

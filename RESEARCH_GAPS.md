@@ -48,24 +48,43 @@ New methods for the four open gaps, tested on development flows only. **A target
 
 ## External tests on other networks
 
-Three one-time tests, each with its own pass marks, locked before that network's labels were read. A gap passes only if both test sets (near copies removed and kept) pass. They change no status above.
+Four one-time tests, each with its own pass marks, locked before that network's labels were read. A gap passes only if both test sets (near copies removed and kept) pass. They change no status above.
 
-| Gap | 5G-NIDD (25 December) | IoT-23 (27 December) | ToN-IoT (27 December) |
-|---|---|---|---|
-| G1 | Not confirmed (0 of 12 runs) | Not confirmed (0 of 6 on both test sets) | Not tested |
-| G2 | Confirmed for a narrower claim (10 and 12 of 12 runs) | Not tested | Not tested |
-| G5 | Not tested | Not confirmed (0 of 6; 3 of 6 with near copies) | Not tested |
-| G6 | Not tested | Not confirmed (0 of 6; 6 of 6 with near copies) | Not confirmed (5 of 6; 6 of 6 with near copies) |
-| G8 | Not confirmed (0 of 12 runs) | Not confirmed (5 of 12; 11 of 12 with near copies) | Not confirmed (10 of 12 on both test sets) |
-| G10 | Not tested | Mark met, but never retraining meets it too | Not confirmed (limit missed by both models) |
-| G11 | Not tested | Not confirmed (0 of 6 on both test sets) | Not tested |
+| Gap | 5G-NIDD (25 December) | IoT-23 (27 December) | ToN-IoT (27 December) | HIKARI-2021 (27 December) |
+|---|---|---|---|---|
+| G1 | Not confirmed (0 of 12 runs) | Not confirmed (0 of 6 on both test sets) | Not tested | Not confirmed (recall 0.20 and 0.19 against 0.80) |
+| G2 | Confirmed for a narrower claim (10 and 12 of 12 runs) | Not tested | Not tested | Not tested |
+| G5 | Not tested | Not confirmed (0 of 6; 3 of 6 with near copies) | Not tested | Not tested |
+| G6 | Not tested | Not confirmed (0 of 6; 6 of 6 with near copies) | Not confirmed (5 of 6; 6 of 6 with near copies) | Not tested |
+| G8 | Not confirmed (0 of 12 runs) | Not confirmed (5 of 12; 11 of 12 with near copies) | Not confirmed (10 of 12 on both test sets) | Not confirmed (5 of 12; 6 of 12 with near copies) |
+| G10 | Not tested | Mark met, but never retraining meets it too | Not confirmed (limit missed by both models) | Not tested |
+| G11 | Not tested | Not confirmed (0 of 6 on both test sets) | Not tested | Not tested |
 
 - **G2** passed on 5G-NIDD only for the network model, with 500 labels from that network.
 - **G10** shows no benefit: the mark was met on IoT-23, where never retraining also met it, and missed on ToN-IoT.
 - ToN-IoT was not new to the project. An earlier three-dataset phase trained and tested on it, although this study had not read its labels.
-- IoT-23 and 5G-NIDD were used as sources in the later tests. All three label sets are now used.
+- IoT-23 and 5G-NIDD were used as sources in the later tests. All four label sets are now used.
+- HIKARI-2021 used easier marks for G1 and G8, chosen after seeing the earlier results. Both were still missed. It has no timestamps, so G10 was not tested.
 
-Reports: [5G-NIDD](results/final_gap_campaign/nidd_score_20261225/FINAL_SCIENTIFIC_REPORT.md), [IoT-23](results/final_gap_campaign/iot23_score_20261227/FINAL_SCIENTIFIC_REPORT.md), [ToN-IoT](results/final_gap_campaign/toniot_score_20261227/FINAL_SCIENTIFIC_REPORT.md).
+Reports: [5G-NIDD](results/final_gap_campaign/nidd_score_20261225/FINAL_SCIENTIFIC_REPORT.md), [IoT-23](results/final_gap_campaign/iot23_score_20261227/FINAL_SCIENTIFIC_REPORT.md), [ToN-IoT](results/final_gap_campaign/toniot_score_20261227/FINAL_SCIENTIFIC_REPORT.md), [HIKARI-2021](results/final_gap_campaign/hikari_score_20261227/FINAL_SCIENTIFIC_REPORT.md).
+
+## Status by scope
+
+Nine of eleven gaps are addressed: four as first defined, four under narrower claims and one weakly. G1 and G8 are open. The narrower claims were chosen after earlier results were known. This summary does not change the statuses above.
+
+| Gap | Status by scope |
+|---|---|
+| G1 | Open |
+| G2 | Filled, narrower claim: network model on 5G-NIDD with 500 labels |
+| G3 | Filled as first defined (within a dataset) |
+| G4 | Filled as first defined (joint-loss network) |
+| G5 | Filled, narrower claim: entropy, not SHAP, within a dataset |
+| G6 | Filled, narrower claim: within a dataset |
+| G7 | Filled as first defined |
+| G8 | Open |
+| G9 | Filled as first defined (within a dataset) |
+| G10 | Weak pass: IoT-23 only, where never retraining passes too |
+| G11 | Filled, narrower claim: with 500 labels of the new network |
 
 ## Notes
 

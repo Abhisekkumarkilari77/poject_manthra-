@@ -1,0 +1,31 @@
+{
+ "status": "Approved by the user on 2026-12-27. Locked before any HIKARI-2021 label was read.",
+ "purpose": "One-time test of narrower G1 and G8 claims on HIKARI-2021. These marks are easier than the earlier ones and were chosen after seeing earlier results. Every report says so.",
+ "not_tested": "G10: HIKARI-2021 has no timestamps.",
+ "data": {
+  "source": "Zenodo 6463389, ALLFLOWMETER_HIKARI2021.csv.zip, CC BY 4.0",
+  "protocol_rule": "tcp if any SYN or ACK flag; udp if no such flag and the larger smallest header is 8 bytes; otherwise left out",
+  "bytes": "payload + transport header + IP header per packet (20 bytes for IPv4, 40 for IPv6)",
+  "cleaning": "src.xids.data.build rules: 46-byte smallest packet, at most 20 copies of a flow, all flows kept otherwise",
+  "label_pool": "3 tenths of flow groups, by hash. The rest is the test set.",
+  "test_sets": ["near copies of pool flows removed", "near copies kept"],
+  "rule": "A gap passes only if it passes on both test sets."
+ },
+ "seeds": [11, 22, 42, 101, 202, 303],
+ "gaps": {
+  "G1": {
+   "claim": "500 labelled flows from a new network give a usable detector there",
+   "method": "the adapted detector of the earlier tests: mean of random forest, extra trees and LightGBM on 5000 flows of each of CIC, UNSW, 5G-NIDD and IoT-23 (weight 0.2 each) plus 500 labelled HIKARI flows; alarm threshold = 4% of out-of-fold labelled normal flows",
+   "pass": "mean over 6 runs: attack recall >= 0.80 and false alarms <= 0.05",
+   "earlier_mark": "every run",
+   "invalid": "a run with fewer than 20 attacks or 20 normal flows among the 500; any invalid run fails the gap"
+  },
+  "G8": {
+   "claim": "100 labelled flows choose features that beat all 13",
+   "method": "the frozen forward selector with 50 attacks and 50 normal flows, unchanged; sources CIC and UNSW separately (12 runs)",
+   "pass": "mean macro-F1 gain over all 13 features > 0.01, and in at least 9 of 12 runs the 95% interval is above zero",
+   "earlier_mark": "every run"
+  }
+ },
+ "once": "Code is rehearsed on source data, then protocol, code and features are hashed. Predictions are saved before test labels are read. A failed gap is not changed and tested again."
+}

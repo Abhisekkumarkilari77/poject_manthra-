@@ -24,3 +24,7 @@ configs/gap_round3/** -text
 scripts/gap_round3/*.py -text
 results/final_gap_campaign/toniot_*/** -text
 results/final_gap_campaign/round3_*/** -text
+# HIKARI-2021 test: locked code, configs and hashed results
+configs/narrow_hikari/** -text
+scripts/narrow_hikari/*.py -text
+results/final_gap_campaign/hikari_*/** -text

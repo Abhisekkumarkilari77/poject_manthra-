@@ -1,12 +1,12 @@
-id,external_5g_nidd,external_iot23,external_toniot
-G1,Not confirmed (0 of 12 runs),Not confirmed (0 of 6 on both test sets),Not tested
-G2,Confirmed for a narrower claim (10 and 12 of 12 runs),Not tested,Not tested
-G3,Not tested,Not tested,Not tested
-G4,Not tested,Not tested,Not tested
-G5,Not tested,Not confirmed (0 of 6; 3 of 6 with near copies),Not tested
-G6,Not tested,Not confirmed (0 of 6; 6 of 6 with near copies),Not confirmed (5 of 6; 6 of 6 with near copies)
-G7,Not tested,Not tested,Not tested
-G8,Not confirmed (0 of 12 runs),Not confirmed (5 of 12; 11 of 12 with near copies),Not confirmed (10 of 12 on both test sets)
-G9,Not tested,Not tested,Not tested
-G10,Not tested,"Mark met, but never retraining meets it too",Not confirmed (limit missed by both models)
-G11,Not tested,Not confirmed (0 of 6 on both test sets),Not tested
+id,external_5g_nidd,external_iot23,external_toniot,external_hikari,status_by_scope
+G1,Not confirmed (0 of 12 runs),Not confirmed (0 of 6 on both test sets),Not tested,Not confirmed (recall 0.20 and 0.19 against 0.80),Open
+G2,Confirmed for a narrower claim (10 and 12 of 12 runs),Not tested,Not tested,Not tested,"Filled, narrower claim: network model on 5G-NIDD with 500 labels"
+G3,Not tested,Not tested,Not tested,Not tested,Filled as first defined (within a dataset)
+G4,Not tested,Not tested,Not tested,Not tested,Filled as first defined (joint-loss network)
+G5,Not tested,Not confirmed (0 of 6; 3 of 6 with near copies),Not tested,Not tested,"Filled, narrower claim: entropy, not SHAP, within a dataset"
+G6,Not tested,Not confirmed (0 of 6; 6 of 6 with near copies),Not confirmed (5 of 6; 6 of 6 with near copies),Not tested,"Filled, narrower claim: within a dataset"
+G7,Not tested,Not tested,Not tested,Not tested,Filled as first defined
+G8,Not confirmed (0 of 12 runs),Not confirmed (5 of 12; 11 of 12 with near copies),Not confirmed (10 of 12 on both test sets),Not confirmed (5 of 12; 6 of 12 with near copies),Open
+G9,Not tested,Not tested,Not tested,Not tested,Filled as first defined (within a dataset)
+G10,Not tested,"Mark met, but never retraining meets it too",Not confirmed (limit missed by both models),Not tested,"Weak pass: IoT-23 only, where never retraining passes too"
+G11,Not tested,Not confirmed (0 of 6 on both test sets),Not tested,Not tested,"Filled, narrower claim: with 500 labels of the new network"

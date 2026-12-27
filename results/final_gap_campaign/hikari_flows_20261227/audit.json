@@ -1,0 +1,14 @@
+{
+ "labels_parsed": false,
+ "rows": 555278,
+ "other_protocol": 231,
+ "no_duration": 0,
+ "no_packets_or_bytes": 0,
+ "invalid": 0,
+ "usable": 555047,
+ "udp": 264404,
+ "bytes_below_headers": 0,
+ "flows": 429964,
+ "udp_kept": 215114,
+ "signatures": 284887
+}

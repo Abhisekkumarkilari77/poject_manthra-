@@ -22,6 +22,22 @@
 | cc0d938 | 2026-12-25 12:05 | Describe the project as a completed two-dataset study |
 | cfd083a | 2026-12-25 12:05 | Record completion study results: G5, G6 and G11 revised claims pass, G1, G2, G8 and G10 do not |
 | 8d02d27 | 2026-12-25 12:07 | Report revised claims next to the original gap results |
+| 70c2382 | 2026-12-25 12:07 | Update gap table, reports and paper with the completion study |
+| 5ac5dd4 | 2026-12-25 12:09 | Keep Windows line endings of locked model files on every system |
+| c1a0347 | 2026-12-25 12:26 | Update architecture with the final and completion studies |
+| 810b5e9 | 2026-12-25 12:38 | Declare exploratory recovery study for G1, G2, G8 and G10 before running it |
+| 23ea5ee | 2026-12-25 12:45 | Add recovery methods, runner and tests before the full runs |
+| ed711e0 | 2026-12-25 13:46 | Freeze recovery choices from inner groups before scoring outer groups |
+| b73b40d | 2026-12-25 14:08 | Add recovery reports, near-copy check and result tests |
+| f6cdc7f | 2026-12-25 14:08 | Record recovery results: G1, G8 and G10 meet the development target, G2 does not |
+| e90eae8 | 2026-12-25 14:09 | Report the exploratory recovery study without changing any gap status |
+| 1acb752 | 2026-12-25 16:12 | Add exploratory G5, G6 and G11 study: no claim meets its limits across datasets |
+| 2ee12e7 | 2026-12-25 22:42 | Add Review 1 presentation in short and full versions |
+| aec79c1 | 2026-12-25 23:17 | Add one-time 5G-NIDD test: G2 passes, G1 and G8 do not |
+| d1bbd21 | 2026-12-25 23:17 | Add 5G-NIDD audits, results and report |
+| 68220b0 | 2026-12-27 07:22 | Add one-time IoT-23 test: only G10 passes, and weakly |
+| 5da91b0 | 2026-12-27 09:22 | Add one-time ToN-IoT test: G6, G8 and G10 not confirmed |
+| 490a0a2 | 2026-12-27 09:32 | Add the three external tests to the paper and gap files |
 
 The protocol was committed before any run. Models, thresholds and hashes were committed before the final labels were read.
 

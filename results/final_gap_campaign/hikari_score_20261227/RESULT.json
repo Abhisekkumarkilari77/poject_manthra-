@@ -1,0 +1,42 @@
+{
+ "G1": {
+  "status": "NOT_CONFIRMED"
+ },
+ "G8": {
+  "status": "NOT_CONFIRMED"
+ },
+ "test_sets": {
+  "near_copies_removed": {
+   "flows": 54445,
+   "attacks": 5460,
+   "G1": {
+    "status": "NOT_CONFIRMED",
+    "mean_recall": 0.20006105006105002,
+    "mean_false_alarms": 0.030978871082984586,
+    "runs": 6
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "mean_gain": 0.008381699909963139,
+    "clearly_better": 5,
+    "runs": 12
+   }
+  },
+  "near_copies_kept": {
+   "flows": 300468,
+   "attacks": 25909,
+   "G1": {
+    "status": "NOT_CONFIRMED",
+    "mean_recall": 0.18809422723120664,
+    "mean_false_alarms": 0.029953489049712446,
+    "runs": 6
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "mean_gain": 0.0010398209401096998,
+    "clearly_better": 6,
+    "runs": 12
+   }
+  }
+ }
+}
