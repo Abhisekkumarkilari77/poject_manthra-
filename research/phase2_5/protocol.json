@@ -1,0 +1,41 @@
+{
+ "status": "exploratory. Open development flows only. All of them were used in earlier studies, so nothing here can fill a gap.",
+ "written": "2026-12-27, before any run of this study. Not changed after results.",
+ "condition": "runs only if Phase 1 reproduces the frozen models",
+ "directions": [["cic", "unsw"], ["unsw", "cic"]],
+ "seeds": [11, 22, 42, 101, 202, 303],
+ "parts": {
+  "source": "train 40,000 and validation 20,000 rows of the final study",
+  "target_unlabelled": "target train rows, labels never read",
+  "target_labelled": "500 random target validation rows: 250 to fit, 250 to set the cut-off",
+  "scored": "target dev rows, 20,000, no signature group shared with any other part"
+ },
+ "network": {"hidden": 64, "epochs": 12, "batch": 1024, "learning_rate": 0.002, "weight_decay": 0.0001},
+ "loss": "class + l1 domain + l2 adversarial + l3 calibration; every weight is 1, or 0 when the part is off. The domain weight grows from 0 to 1 as in Ganin et al. A second domain weight of 0.1 is reported as a sensitivity check only.",
+ "arms": {
+  "plain": {},
+  "own_scaling": {"own_scaling": true},
+  "coral": {"domain": "coral"},
+  "mmd": {"domain": "mmd"},
+  "dann": {"domain": "dann"},
+  "adversarial": {"adversarial": 1},
+  "dann_adversarial": {"domain": "dann", "adversarial": 1},
+  "full": {"domain": "dann", "adversarial": 1, "calibration": 1}
+ },
+ "weak_arms": {"coral_0.1": {"domain": "coral", "l1": 0.1}, "mmd_0.1": {"domain": "mmd", "l1": 0.1}, "dann_0.1": {"domain": "dann", "l1": 0.1}},
+ "adversarial_search_steps": 12,
+ "label_settings": {"0": "cut-off with the best macro-F1 on source validation", "500": "cut-off that flags 4% of the normal flows among the 250 cut-off labels"},
+ "controls": ["target_only: the same network on the 250 target labels alone"],
+ "marks": {
+  "phase2_no_labels": "recall >= 0.80 and false alarms <= 0.05 and macro-F1 above plain, in 12 of 12 runs",
+  "phase2_labels": "the same, and also above target_only, in 12 of 12 runs",
+  "phase5": "full: mean macro-F1 gain over plain >= 0.01 in both directions, source macro-F1 loss <= 0.01, and mean recall after attack not below plain; judged once per label setting"
+ },
+ "phase3": {
+  "model": "LightGBM, 63 leaves, source cut-off, no target label",
+  "size": 6,
+  "random_sets": 5,
+  "selectors": ["js: lowest Jensen-Shannon distance between networks", "psi: lowest population stability index", "mutual_information: highest on source", "permutation: highest loss of source validation AUROC", "shap: highest mean absolute SHAP on source validation", "stability: most often kept by an L1 logistic model on 50 half samples of source", "domain_stable: best sum of the mutual_information and js ranks"],
+  "mark": "95% interval of the macro-F1 gain over all 13 features above 0 in 12 of 12 runs, 300 resamples of signature groups"
+ }
+}

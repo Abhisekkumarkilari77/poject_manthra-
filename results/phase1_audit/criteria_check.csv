@@ -1,0 +1,56 @@
+gap,item,value,passed,reported_value,reported_pass,agrees
+G5,E01 lightgbm: wrong decisions flagged,0.39100264979243987,False,0.39100264979243987,False,True
+G5,E01 lightgbm: correct decisions flagged,0.18316666666666667,True,0.18316666666666667,True,True
+G5,E01 lightgbm: error-detection AUROC,0.7493710631222431,False,0.749371063122243,False,True
+G5,E01 net_full: wrong decisions flagged,0.2904789363326431,False,0.29047893633264305,False,True
+G5,E01 net_full: correct decisions flagged,0.18075,True,0.18075,True,True
+G5,E01 net_full: error-detection AUROC,0.5178635547132912,False,0.5178635547132912,False,True
+G5,E02 lightgbm: wrong decisions flagged,0.9955644908543192,True,0.9955644908543192,True,True
+G5,E02 lightgbm: correct decisions flagged,0.17825,True,0.17825,True,True
+G5,E02 lightgbm: error-detection AUROC,0.96233185925856,True,0.96233185925856,True,True
+G5,E02 net_full: wrong decisions flagged,0.3075326700205196,False,0.3075326700205196,False,True
+G5,E02 net_full: correct decisions flagged,0.17124999999999999,True,0.17124999999999999,True,True
+G5,E02 net_full: error-detection AUROC,0.7230840194310124,False,0.7230840194310124,False,True
+G5,E03 lightgbm: wrong decisions flagged,0.056333333333333326,False,0.05633333333333334,False,True
+G5,E03 lightgbm: correct decisions flagged,0.0395,True,0.0395,True,True
+G5,E03 lightgbm: error-detection AUROC,0.38568405555555557,False,0.3856840555555556,False,True
+G5,E03 net_full: wrong decisions flagged,0.6001111111111112,False,0.6001111111111112,False,True
+G5,E03 net_full: correct decisions flagged,0.244,False,0.244,False,True
+G5,E03 net_full: error-detection AUROC,0.7270207222222221,False,0.7270207222222224,False,True
+G5,E04 lightgbm: wrong decisions flagged,0.9703333333333334,True,0.9703333333333335,True,True
+G5,E04 lightgbm: correct decisions flagged,0.7360000000000001,False,0.7360000000000001,False,True
+G5,E04 lightgbm: error-detection AUROC,0.8377506388888888,True,0.837750638888889,True,True
+G5,E04 net_full: wrong decisions flagged,0.23122222222222222,False,0.23122222222222222,False,True
+G5,E04 net_full: correct decisions flagged,0.33749999999999997,False,0.33749999999999997,False,True
+G5,E04 net_full: error-detection AUROC,0.3350167777777778,False,0.3350167777777778,False,True
+G9,E01 adv_atk_pair: recall after the strongest attack,0.8844444444444445,True,0.8844444444444445,True,True
+G9,E01 adv_atk_pair: macro-F1 drop from net_full,-0.011787927286402877,True,-0.011787927286402952,True,True
+G11,E01 within_long: macro-F1 loss from net_base,-0.010644945062813216,True,-0.010644945062813105,True,True
+G9,E02 adv_atk_pair: recall after the strongest attack,0.8061111111111111,True,0.806111111111111,True,True
+G9,E02 adv_atk_pair: macro-F1 drop from net_full,-0.034189173226218506,True,-0.03418917322621867,True,True
+G11,E02 within_long: macro-F1 loss from net_base,-0.023510428790308957,True,-0.02351042879030892,True,True
+G11,E03 within_long: macro-F1 gain over net_base,0.15104026140945565,True,0.1510402614094557,True,True
+G11,E04 within_long: macro-F1 gain over net_base,-0.12863377153677613,False,-0.1286337715367761,False,True
+G1 revised,lowest recall of 12 runs,0.9639219934994584,True,0.9639219934994584,True,True
+G1 revised,highest false alarm rate of 12 runs,0.05110831630246817,False,0.05110831630246817,False,True
+G5 revised,E01 lightgbm: auroc,0.9739755346908169,True,0.9739755346908169,True,True
+G5 revised,E01 lightgbm: flagged_wrong,0.965018493479799,True,0.965018493479799,True,True
+G5 revised,E01 lightgbm: flagged_correct,0.14008435325488375,True,0.14008435325488375,True,True
+G5 revised,E01 net_full: auroc,0.9552141813143122,True,0.9552141813143122,True,True
+G5 revised,E01 net_full: flagged_wrong,0.9460874858538658,True,0.9460874858538658,True,True
+G5 revised,E01 net_full: flagged_correct,0.16652447991458502,True,0.16652447991458502,True,True
+G5 revised,E02 lightgbm: auroc,0.9874197237971277,True,0.9874197237971277,True,True
+G5 revised,E02 lightgbm: flagged_wrong,0.9992936829904376,True,0.9992936829904376,True,True
+G5 revised,E02 lightgbm: flagged_correct,0.19352121366393185,True,0.19352121366393185,True,True
+G5 revised,E02 net_full: auroc,0.970950858216855,True,0.970950858216855,True,True
+G5 revised,E02 net_full: flagged_wrong,0.9906843302563925,True,0.9906843302563925,True,True
+G5 revised,E02 net_full: flagged_correct,0.19301929153801967,True,0.19301929153801967,True,True
+G6 revised,smallest time saved,0.5411988227256669,True,0.5411988227256669,True,True
+G6 revised,smallest share of errors explained,0.974025974025974,True,0.974025974025974,True,True
+G8 revised,runs clearly better than all features,9.0,False,9.0,False,True
+G11 revised,cic to cic: change from net_base,0.005616876269110782,True,0.005616876269110782,True,True
+G11 revised,unsw to unsw: change from net_base,0.00905612788708432,True,0.00905612788708432,True,True
+G11 revised,cic to unsw: change from net_base,0.2826418239833458,True,0.2826418239833458,True,True
+G11 revised,cic to unsw: above the control,0.004908568528810053,True,0.004908568528810053,True,True
+G11 revised,unsw to cic: change from net_base,0.23759465933089108,True,0.23759465933089108,True,True
+G11 revised,unsw to cic: above the control,0.03540382184980373,True,0.03540382184980373,True,True
