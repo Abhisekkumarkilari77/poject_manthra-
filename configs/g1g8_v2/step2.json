@@ -1,0 +1,16 @@
+{
+  "written_before": "any step 2 model was trained",
+  "status": "EXPLORATORY development on flows already used. Chosen after seeing explore.json results. Nothing here can fill G1.",
+  "baseline": "anomaly_500 of explore.json: LightGBM, all new features plus isolation score, 250 random + 250 least-sure labels, threshold at the 0.95 quantile of out-of-fold normal scores",
+  "ways": {
+    "w1_margin": "threshold at the 0.96 quantile",
+    "w2_cautious": "lowest threshold whose one-sided 80% Clopper-Pearson upper bound on the false-alarm rate is at most 0.05",
+    "w3_ensemble": "mean score of LightGBM and a random forest (200 trees, min leaf 2)",
+    "w4_two_rounds": "the 250 least-sure labels are picked in two rounds of 125 with the adapted model"
+  },
+  "combine": "join every way that meets the mark in more runs than the baseline; if both thresholds qualify use the one with more runs, then lower mean false alarms; if none qualifies there is no combined run",
+  "time_check": "baseline and combined: labels only from flows at or before the median start time of each capture, test only on later flows, isolation forest fitted on the earlier flows",
+  "seeds": [11, 22, 42, 101, 202, 303],
+  "mark": "in every one of 12 runs: recall at least 0.80 and false alarms at most 0.05",
+  "stop": "one pass; no further changes after these results"
+}
