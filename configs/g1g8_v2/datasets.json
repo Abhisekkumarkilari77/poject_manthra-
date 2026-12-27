@@ -1,0 +1,34 @@
+{
+ "frozen_on": "2026-12-27",
+ "decision": "User: the CIC-IDS2017 Friday capture is the final dataset. Nothing else is downloaded or added after it.",
+ "data_sets_entries": [
+  "5G-NIDD",
+  "CIC-IDS2017.zip",
+  "Combined.zip",
+  "GeneratedLabelledFlows.md5",
+  "GeneratedLabelledFlows.zip",
+  "HIKARI-2021",
+  "IoT-23",
+  "Microsoft.Services.Store.winmd",
+  "Original_PCAP",
+  "QACS-IDS_CSV_dataset_analysis.pdf",
+  "ToN-IoT-Processed-Network.zip",
+  "UNSW-NB15.zip",
+  "iot_23_datasets_small.tar.gz"
+ ],
+ "raw_v2_files": [
+  "cic_download/Friday-WorkingHours.pcap",
+  "flows/1.parquet",
+  "flows/10.parquet",
+  "flows/11.parquet",
+  "flows/12.parquet",
+  "flows/13.parquet",
+  "flows/14.parquet",
+  "flows/15.parquet",
+  "flows/16.parquet",
+  "flows/cic_friday.parquet",
+  "flow_attack_categories.npy",
+  "cic_friday_attack_flows.npy"
+ ],
+ "consequence": "No never-used network is left, so G1 and G8 can get development results only, never a confirmed pass."
+}

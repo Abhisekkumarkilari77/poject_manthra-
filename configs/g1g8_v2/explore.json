@@ -1,0 +1,21 @@
+{
+  "written_before": "any model was trained on the rebuilt flows",
+  "status": "EXPLORATORY. The CIC Friday labelling gate failed, and no never-used network is left. Nothing here can fill G1 or G8.",
+  "labels": {"cic": "attack: matched an attack row and no other label; normal: matched a BENIGN row only; conflicting and unmatched flows are left out",
+             "unsw": "attack: matched a ground-truth event; normal: all other TCP and UDP flows"},
+  "identical_flow_cap": 20,
+  "header_bytes_removed_per_packet": {"cic": 14, "unsw": 16},
+  "host_window_seconds": 60,
+  "seeds": [11, 22, 42, 101, 202, 303],
+  "directions": [["unsw", "cic"], ["cic", "unsw"]],
+  "source_rows": {"train": 40000, "validation": 20000},
+  "model": {"name": "lightgbm", "n_estimators": 200, "num_leaves": 63, "learning_rate": 0.05},
+  "target_labels": {"random": 250, "least_sure": 250, "weight": 20},
+  "threshold": "zero labels: false-alarm rate 0.05 on source validation normals; with labels: false-alarm rate 0.05 on out-of-fold scores of the 250 random target labels",
+  "runs": {"old_0": "old 13 features, no target labels", "new_0": "all new features, no target labels",
+           "old_500": "old 13 features, 500 labels", "new_500": "all new features, 500 labels",
+           "stable_500": "new features whose direction of attack-vs-normal AUC agrees between source training rows and the 500 labels",
+           "anomaly_500": "all new features plus an isolation-forest score fitted on each network's own unlabelled flows"},
+  "marks": {"g1": "in every one of 12 runs: recall at least 0.80 and false alarms at most 0.05",
+            "g8": "stable_500 beats new_500 by macro-F1 more than 0.01 in every one of 12 runs"}
+}

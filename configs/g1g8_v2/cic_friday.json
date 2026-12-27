@@ -1,0 +1,16 @@
+{
+  "written_before": "any flow extraction or label matching for CIC-IDS2017; only column names, timestamp text, protocol and label counts of the CSVs had been looked at",
+  "source": {"url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/main/pcap/Friday-WorkingHours.pcap",
+             "note": "third-party mirror, used because the official CIC host did not resolve; approved by the user",
+             "bytes": 8839309056, "sha256": "beff0dcce1eebc9b2454582f4dc8ed0ba0112b2c619a710bf03af93147254cd0"},
+  "extractor": {"tool": "nfstream", "statistical_analysis": true, "n_dissections": 0, "idle_timeout": 120, "active_timeout": 1800},
+  "label_files": "Friday CSVs inside Data_sets/GeneratedLabelledFlows.zip",
+  "csv_time": {"utc_offset_hours": -3, "hours_1_to_7_are_afternoon": true, "resolution_seconds": 60},
+  "event_window": "from the listed minute (in UTC) to that minute plus 60 seconds plus the listed duration; negative durations count as 0",
+  "protocols": [6, 17],
+  "match": "same protocol and same two address:port endpoints in either direction, with time overlap",
+  "time_tolerance_seconds": 1,
+  "gate": {"matched_event_share_min": 0.90, "conflicting_flow_share_max": 0.01},
+  "denominator": "distinct TCP and UDP attack-labelled rows that overlap the time span of the capture",
+  "conflict": "a flow matched to an attack row that also overlaps a row with a different label, BENIGN included (stricter than the UNSW pilot, whose list held attacks only)"
+}

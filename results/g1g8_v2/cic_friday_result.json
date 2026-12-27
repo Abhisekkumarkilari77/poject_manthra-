@@ -1,0 +1,34 @@
+{
+ "capture_span_utc": [
+  "2017-07-07 11:59:50.315000057",
+  "2017-07-07 20:02:41.168999910"
+ ],
+ "tcp_udp_flows": 501012,
+ "attack_flows": 222988,
+ "attack_events": 288917,
+ "matched_event_share": 1.0,
+ "conflicting_flow_share": 0.11754892639962689,
+ "by_category": {
+  "Bot": {
+   "events": 1966,
+   "matched_share": 1.0
+  },
+  "DDoS": {
+   "events": 128027,
+   "matched_share": 1.0
+  },
+  "PortScan": {
+   "events": 158924,
+   "matched_share": 1.0
+  }
+ },
+ "placebo_matched_share_when_events_are_moved_by_seconds": {
+  "-3600": 0.00010383604979976948,
+  "-600": 0.11841116998999712,
+  "600": 0.14143508343226602,
+  "3600": 0.00011075845311975412
+ },
+ "gate_matched_passed": true,
+ "gate_conflict_passed": false,
+ "gate_passed": false
+}

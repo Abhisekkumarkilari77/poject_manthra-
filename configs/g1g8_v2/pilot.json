@@ -1,0 +1,13 @@
+{
+  "written_before": "any flow extraction or label matching",
+  "captures": [1, 10, 11, 12, 13, 14, 15, 16],
+  "capture_day": "17-2-2015",
+  "extractor": {"tool": "nfstream", "statistical_analysis": true, "n_dissections": 0, "idle_timeout": 120, "active_timeout": 1800},
+  "protocols": {"tcp": 6, "udp": 17},
+  "match": "same protocol and same two address:port endpoints in either direction, with time overlap",
+  "time_tolerance_seconds": 1,
+  "gate": {"matched_event_share_min": 0.90, "conflicting_flow_share_max": 0.01},
+  "denominator": "distinct TCP and UDP ground-truth events that overlap the time span of an available capture",
+  "denominator_note": "The plan said 'events on that day'. Only part of the day is in the truncated archive, so events outside every capture's time span cannot match. Fixed before any matching. The whole-day share is also reported.",
+  "conflict": "a matched flow that overlaps events of two or more attack categories"
+}
