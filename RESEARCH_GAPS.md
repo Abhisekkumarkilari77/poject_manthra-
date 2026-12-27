@@ -60,6 +60,8 @@ Four one-time tests, each with its own pass marks, locked before that network's 
 | G10 | Not tested | Mark met, but never retraining meets it too | Not confirmed (limit missed by both models) | Not tested |
 | G11 | Not tested | Not confirmed (0 of 6 on both test sets) | Not tested | Not tested |
 
+**Not a fifth dataset.** A separate test used 1,000 labelled flows of the new network, drawn from CIC-IDS2017 and UNSW-NB15 themselves, which are not new data. G5 and G6 were run in both directions with six seeds and two detectors, and each run had to meet all limits. G5 (wrong decisions flagged, with SHAP signals) met them in 14 of 24 runs, and G6 (40% of flows explained) in 16 of 24. Both are not met. Status is unchanged. The narrower within-dataset claims stand. See [Section VI-N of the paper](docs/PAPER_IEEE_PROVISIONAL.pdf) and [results/g5_g6_v2/report.md](results/g5_g6_v2/report.md).
+
 - **G2** passed on 5G-NIDD only for the network model, with 500 labels from that network.
 - **G10** shows no benefit: the mark was met on IoT-23, where never retraining also met it, and missed on ToN-IoT.
 - ToN-IoT was not new to the project. An earlier three-dataset phase trained and tested on it, although this study had not read its labels.

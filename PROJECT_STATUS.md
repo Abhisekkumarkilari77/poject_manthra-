@@ -147,6 +147,8 @@ G11; only G10 met its mark, and never retraining met it too. ToN-IoT tested G6, 
 checks). An earlier project phase had used ToN-IoT, so it was not new to the project. The table of all three external tests is in
 [RESEARCH_GAPS.md](RESEARCH_GAPS.md). The IoT-23 and ToN-IoT labels are now used.
 
+**New-network test of G5 and G6 (27 December, one time, locked first).** Using 1,000 labelled flows of the new network, drawn from CIC and UNSW themselves, G5 met its limits in 14 of 24 runs and G6 in 16 of 24. Both are not met, and status is unchanged. The report is [results/g5_g6_v2/report.md](results/g5_g6_v2/report.md).
+
 **HIKARI-2021 test (27 December, one time, locked first).** Easier marks for G1 and G8, chosen after seeing earlier results. Both were
 missed: G1 mean recall 0.19-0.20 (needed 0.80); G8 gain 0.001-0.008 with 5-6 of 12 runs better (needed 0.01 and 9). The
 [report](results/final_gap_campaign/hikari_score_20261227/FINAL_SCIENTIFIC_REPORT.md) has the limits. The labels are now used.
