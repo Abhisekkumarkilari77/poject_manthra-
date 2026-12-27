@@ -19,3 +19,8 @@ configs/external_iot23/** -text
 scripts/external_iot23/*.py -text
 src/xids/external/iot23.py -text
 results/final_gap_campaign/iot23_*/** -text
+# ToN-IoT test: locked code, configs and hashed results
+configs/gap_round3/** -text
+scripts/gap_round3/*.py -text
+results/final_gap_campaign/toniot_*/** -text
+results/final_gap_campaign/round3_*/** -text

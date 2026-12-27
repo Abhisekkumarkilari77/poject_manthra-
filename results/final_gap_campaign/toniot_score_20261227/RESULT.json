@@ -1,0 +1,47 @@
+{
+ "G6": {
+  "status": "NOT_CONFIRMED"
+ },
+ "G8": {
+  "status": "NOT_CONFIRMED"
+ },
+ "G10": {
+  "status": "NOT_CONFIRMED"
+ },
+ "test_sets": {
+  "near_copies_removed": {
+   "G6": {
+    "status": "NOT_CONFIRMED",
+    "passed": 5,
+    "of": 6
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "passed": 10,
+    "of": 12
+   },
+   "G10": {
+    "status": "NOT_CONFIRMED",
+    "passed": 3,
+    "of": 5
+   }
+  },
+  "near_copies_kept": {
+   "G6": {
+    "status": "CONFIRMED",
+    "passed": 6,
+    "of": 6
+   },
+   "G8": {
+    "status": "NOT_CONFIRMED",
+    "passed": 10,
+    "of": 12
+   },
+   "G10": {
+    "status": "NOT_CONFIRMED",
+    "passed": 3,
+    "of": 5
+   }
+  }
+ }
+}

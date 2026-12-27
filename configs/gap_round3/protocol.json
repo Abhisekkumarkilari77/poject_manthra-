@@ -1,0 +1,60 @@
+{
+ "status": "Approved by the user on 2026-12-27. Locked before any ToN-IoT label was read.",
+ "purpose": "Last one-time test of G6, G8 and G10 on ToN-IoT. G1, G5 and G11 are reported as open and are not tested.",
+ "independence": "ToN-IoT comes from the same university lab as UNSW-NB15, which is a source here. Every report says so.",
+ "sources": [
+  "CIC-IDS2017",
+  "UNSW-NB15",
+  "5G-NIDD",
+  "IoT-23 (its own one-time test is finished; its labels are development data now)"
+ ],
+ "data": {
+  "cleaning": "src.xids.data.build rules, as in the label-free check",
+  "per_file_cap": 20000,
+  "label_pool": "3 tenths of flow groups, by hash. The rest is the test set.",
+  "test_sets": [
+   "near copies of pool flows removed",
+   "near copies kept"
+  ],
+  "rule": "A gap passes only if it passes on both test sets."
+ },
+ "seeds": [
+  11,
+  22,
+  42,
+  101,
+  202,
+  303
+ ],
+ "labels_per_run": 500,
+ "gaps": {
+  "G6": {
+   "method": "explain only the 45% of flows ranked highest by an error model (small LightGBM fitted on the out-of-fold mistakes of the adapted detector on the 500 labelled flows; entropy if fewer than 5 mistakes)",
+   "pass": "every run: time saved >= 0.50 including scoring, and >= 0.80 of wrong decisions explained, the 45% counted within each test set",
+   "scope": "a new network with 500 labelled flows",
+   "development": "9 of 12 runs; misses on IoT-23 and UNSW. No method passed all 12",
+   "expected": "uncertain"
+  },
+  "G8": {
+   "method": "the frozen forward selector with 100 labels, unchanged; sources CIC and UNSW separately",
+   "pass": "every run (12): chosen features beat all 13 in macro-F1, 95% interval above zero",
+   "development": "better by more than 0.01 in 11 of 18 runs; no alternative was better",
+   "expected": "fail"
+  },
+  "G10": {
+   "method": "the frozen recovery drift policy, unchanged, on time-ordered windows",
+   "pass": "both models: macro-F1 within 0.01 of retraining on every window, alarms in at most half of the windows, AND never retraining does not meet the same 0.01 limit",
+   "added_after_iot23": "the last condition, because never retraining also passed there. It makes the mark stricter",
+   "development": "the mark without the new condition was met on CIC, UNSW and IoT-23",
+   "expected": "uncertain; depends on whether ToN-IoT traffic changes over time"
+  }
+ },
+ "once": "Code is rehearsed on source data, then protocol, code and features are hashed. Predictions are saved before test labels are read. A failed gap is not changed and tested again.",
+ "details_fixed_when_coding": [
+  "G6: one run per seed (6). The adapted detector takes 5000 training flows of each of the four sources; 50 flows of each are the Shapley background, 20 permutations.",
+  "G6: time is the median of 5 repeats on 2000 test flows, one thread, after other programs use at most 25% of the CPU.",
+  "G8: source CIC and source UNSW for each seed (12 runs).",
+  "G10: one time line for the whole dataset (rank by timestamp). Reference = first 40%, stream = the rest in 12 windows. Training and policy labels come from the label pool; scoring uses test flows. Alarm share is averaged over both models and all seeds. 'Never retraining' is model 0 of the same runs.",
+  "The labels of the whole label pool are read before prediction: G8 draws 50 attacks and 50 normal flows from it and G10 trains on it. Test labels are read once, after all predictions are saved."
+ ]
+}

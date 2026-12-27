@@ -1,0 +1,30 @@
+{
+ "labels_parsed": false,
+ "usable": {
+  "Network_dataset_1.csv": 878156,
+  "Network_dataset_2.csv": 998714,
+  "Network_dataset_3.csv": 999003,
+  "Network_dataset_4.csv": 998003,
+  "Network_dataset_5.csv": 998941,
+  "Network_dataset_6.csv": 999620,
+  "Network_dataset_7.csv": 999747,
+  "Network_dataset_8.csv": 999913,
+  "Network_dataset_9.csv": 1000000,
+  "Network_dataset_10.csv": 1000000,
+  "Network_dataset_11.csv": 999994,
+  "Network_dataset_12.csv": 999220,
+  "Network_dataset_13.csv": 1000000,
+  "Network_dataset_14.csv": 1000000,
+  "Network_dataset_15.csv": 1000000,
+  "Network_dataset_16.csv": 999999,
+  "Network_dataset_17.csv": 999949,
+  "Network_dataset_18.csv": 999519,
+  "Network_dataset_19.csv": 999999,
+  "Network_dataset_20.csv": 999988,
+  "Network_dataset_21.csv": 999995,
+  "Network_dataset_22.csv": 995292,
+  "Network_dataset_23.csv": 338779
+ },
+ "flows": 380670,
+ "signatures": 286727
+}
