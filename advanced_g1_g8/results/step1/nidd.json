@@ -1,0 +1,266 @@
+[
+ {
+  "network": "nidd",
+  "seed": 11,
+  "model": "forest",
+  "recall": 0.6971930462511013,
+  "false_alarms": 0.04996666549703498,
+  "train": 27633,
+  "train_attacks": 19697,
+  "scored": 100000,
+  "scored_attacks": 71501,
+  "equal_input_limit": 0.8648830086292499,
+  "new_share": 0.99501,
+  "recall_new": 0.698357615521868,
+  "by_type": {
+   "HTTPFlood": [
+    16706,
+    0.9998802825332216
+   ],
+   "SYNFlood": [
+    2916,
+    1.0
+   ],
+   "SYNScan": [
+    32,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7389,
+    1.0
+   ],
+   "TCPConnectScan": [
+    92,
+    0.5978260869565217
+   ],
+   "UDPFlood": [
+    44239,
+    0.512375957865232
+   ],
+   "UDPScan": [
+    127,
+    0.6850393700787402
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "model": "lightgbm",
+  "recall": 0.6987314862729193,
+  "false_alarms": 0.047580616863749606,
+  "train": 27633,
+  "train_attacks": 19697,
+  "scored": 100000,
+  "scored_attacks": 71501,
+  "equal_input_limit": 0.8648830086292499,
+  "new_share": 0.99501,
+  "recall_new": 0.7007741264734395,
+  "by_type": {
+   "HTTPFlood": [
+    16706,
+    0.999700706333054
+   ],
+   "SYNFlood": [
+    2916,
+    1.0
+   ],
+   "SYNScan": [
+    32,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7389,
+    1.0
+   ],
+   "TCPConnectScan": [
+    92,
+    0.6630434782608695
+   ],
+   "UDPFlood": [
+    44239,
+    0.5150432875969168
+   ],
+   "UDPScan": [
+    127,
+    0.5984251968503937
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "model": "forest",
+  "recall": 0.6980836261321164,
+  "false_alarms": 0.04995973812274621,
+  "train": 27679,
+  "train_attacks": 19803,
+  "scored": 100000,
+  "scored_attacks": 71437,
+  "equal_input_limit": 0.8646499713033862,
+  "new_share": 0.99512,
+  "recall_new": 0.6991481346116,
+  "by_type": {
+   "HTTPFlood": [
+    16599,
+    0.9997590216278089
+   ],
+   "SYNFlood": [
+    2856,
+    1.0
+   ],
+   "SYNScan": [
+    25,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7284,
+    1.0
+   ],
+   "TCPConnectScan": [
+    72,
+    0.875
+   ],
+   "UDPFlood": [
+    44498,
+    0.5163827587756753
+   ],
+   "UDPScan": [
+    103,
+    0.6601941747572816
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "model": "lightgbm",
+  "recall": 0.7002953651469127,
+  "false_alarms": 0.04992472779469943,
+  "train": 27679,
+  "train_attacks": 19803,
+  "scored": 100000,
+  "scored_attacks": 71437,
+  "equal_input_limit": 0.8646499713033862,
+  "new_share": 0.99512,
+  "recall_new": 0.7013129410441676,
+  "by_type": {
+   "HTTPFlood": [
+    16599,
+    0.9995782878486655
+   ],
+   "SYNFlood": [
+    2856,
+    1.0
+   ],
+   "SYNScan": [
+    25,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7284,
+    1.0
+   ],
+   "TCPConnectScan": [
+    72,
+    0.9305555555555556
+   ],
+   "UDPFlood": [
+    44498,
+    0.5203155197986427
+   ],
+   "UDPScan": [
+    103,
+    0.4854368932038835
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "model": "forest",
+  "recall": 0.6993138215936143,
+  "false_alarms": 0.04998251136761105,
+  "train": 26976,
+  "train_attacks": 19250,
+  "scored": 100000,
+  "scored_attacks": 71410,
+  "equal_input_limit": 0.8650889231200112,
+  "new_share": 0.99512,
+  "recall_new": 0.7006989269993953,
+  "by_type": {
+   "HTTPFlood": [
+    16513,
+    0.9998788833040635
+   ],
+   "SYNFlood": [
+    2976,
+    1.0
+   ],
+   "SYNScan": [
+    28,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7268,
+    0.999724821133737
+   ],
+   "TCPConnectScan": [
+    88,
+    0.8181818181818182
+   ],
+   "UDPFlood": [
+    44431,
+    0.5179266728185276
+   ],
+   "UDPScan": [
+    106,
+    0.6886792452830188
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "model": "lightgbm",
+  "recall": 0.7007001820473323,
+  "false_alarms": 0.048653375306051065,
+  "train": 26976,
+  "train_attacks": 19250,
+  "scored": 100000,
+  "scored_attacks": 71410,
+  "equal_input_limit": 0.8650889231200112,
+  "new_share": 0.99512,
+  "recall_new": 0.7020770929136959,
+  "by_type": {
+   "HTTPFlood": [
+    16513,
+    0.9999394416520317
+   ],
+   "SYNFlood": [
+    2976,
+    1.0
+   ],
+   "SYNScan": [
+    28,
+    1.0
+   ],
+   "SlowrateDoS": [
+    7268,
+    0.999724821133737
+   ],
+   "TCPConnectScan": [
+    88,
+    0.7386363636363636
+   ],
+   "UDPFlood": [
+    44431,
+    0.5205599693907407
+   ],
+   "UDPScan": [
+    106,
+    0.5754716981132075
+   ]
+  }
+ }
+]

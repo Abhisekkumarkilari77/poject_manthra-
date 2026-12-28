@@ -1,0 +1,7 @@
+env/
+data/
+models/
+__pycache__/
+*.npz
+*.npy
+results/project_*.json

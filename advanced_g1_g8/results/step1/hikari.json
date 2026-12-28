@@ -1,0 +1,122 @@
+[
+ {
+  "network": "hikari",
+  "seed": 11,
+  "model": "forest",
+  "recall": 0.46445497630331756,
+  "false_alarms": 0.049995073837699376,
+  "train": 40000,
+  "train_attacks": 3386,
+  "scored": 100000,
+  "scored_attacks": 8651,
+  "equal_input_limit": 1.0,
+  "new_share": 0.9992,
+  "recall_new": 0.4643393827303202,
+  "by_type": {
+   "attack": [
+    8651,
+    0.46445497630331756
+   ]
+  }
+ },
+ {
+  "network": "hikari",
+  "seed": 11,
+  "model": "lightgbm",
+  "recall": 0.4952028667206103,
+  "false_alarms": 0.049995073837699376,
+  "train": 40000,
+  "train_attacks": 3386,
+  "scored": 100000,
+  "scored_attacks": 8651,
+  "equal_input_limit": 1.0,
+  "new_share": 0.9992,
+  "recall_new": 0.49450930528262627,
+  "by_type": {
+   "attack": [
+    8651,
+    0.4952028667206103
+   ]
+  }
+ },
+ {
+  "network": "hikari",
+  "seed": 22,
+  "model": "forest",
+  "recall": 0.47188292233233464,
+  "false_alarms": 0.04999890497360986,
+  "train": 40000,
+  "train_attacks": 3387,
+  "scored": 100000,
+  "scored_attacks": 8678,
+  "equal_input_limit": 1.0,
+  "new_share": 0.99946,
+  "recall_new": 0.47176768840746713,
+  "by_type": {
+   "attack": [
+    8678,
+    0.47188292233233464
+   ]
+  }
+ },
+ {
+  "network": "hikari",
+  "seed": 22,
+  "model": "lightgbm",
+  "recall": 0.4907812860106015,
+  "false_alarms": 0.0499879547097085,
+  "train": 40000,
+  "train_attacks": 3387,
+  "scored": 100000,
+  "scored_attacks": 8678,
+  "equal_input_limit": 1.0,
+  "new_share": 0.99946,
+  "recall_new": 0.49055081816086654,
+  "by_type": {
+   "attack": [
+    8678,
+    0.4907812860106015
+   ]
+  }
+ },
+ {
+  "network": "hikari",
+  "seed": 42,
+  "model": "forest",
+  "recall": 0.471161564040821,
+  "false_alarms": 0.04998959234873301,
+  "train": 40000,
+  "train_attacks": 3460,
+  "scored": 100000,
+  "scored_attacks": 8721,
+  "equal_input_limit": 1.0,
+  "new_share": 0.99927,
+  "recall_new": 0.471161564040821,
+  "by_type": {
+   "attack": [
+    8721,
+    0.471161564040821
+   ]
+  }
+ },
+ {
+  "network": "hikari",
+  "seed": 42,
+  "model": "lightgbm",
+  "recall": 0.49959866987730767,
+  "false_alarms": 0.049934815236801454,
+  "train": 40000,
+  "train_attacks": 3460,
+  "scored": 100000,
+  "scored_attacks": 8721,
+  "equal_input_limit": 1.0,
+  "new_share": 0.99927,
+  "recall_new": 0.49959866987730767,
+  "by_type": {
+   "attack": [
+    8721,
+    0.49959866987730767
+   ]
+  }
+ }
+]
