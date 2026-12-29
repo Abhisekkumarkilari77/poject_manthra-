@@ -40,7 +40,7 @@ All 12 runs had to catch at least 80% of attacks with at most 5% false alarms. W
 Labels arrived in time order, up to 2,000 per run. Over 98% of attacks were caught in every run, but false alarms were too high, so only 1 of 12 runs passed.
 
 **12. Why is G8 not filled?**
-We looked for a smaller set of features that works on every network. No choice passed in every run, and in the five-network test the chosen features made results worse.
+We looked for a smaller set of features that works on every network. One follow-up method beat all 13 features in 12 of 12 runs, but it caught only 9.4% of attacks from CIC to UNSW, so it is not usable. It was not confirmed on any new network, and in the five-network test the chosen features made results worse on every one.
 
 **13. Why did you use 500 labels?**
 Someone has to label these flows by hand, so the number must stay small to be practical. We also tried 0, 100, 1,000, 2,000 and up to 40,000 in different studies.
