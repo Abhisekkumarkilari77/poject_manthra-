@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"qacs-ids","runtimeExecutable":"python","runtimeArgs":["-m","src.xids.api"],"port":8017}]}
+{"version":"0.0.1","configurations":[{"name":"qacs-ids","runtimeExecutable":"py","runtimeArgs":["-3.11","-m","src.xids.api"],"port":8017}]}
