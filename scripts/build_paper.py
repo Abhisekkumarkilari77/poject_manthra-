@@ -75,11 +75,12 @@ t_rev = table("TABLE IX<br>Revised claims, tested once on unscored flows", ["Rev
     ["G5: entropy flags errors", yes("G5"), f"AUROC ≥ {r5.auroc.min():.3f}"], ["G6: fewer explanations", yes("G6"), f"≥ {pc(r6.time_saved.min())} time saved"],
     ["G8: features from 100 labels", yes("G8"), f"{int(r8.passed.sum())} of 12 runs"], ["G10: retrain on alarm", yes("G10"), "3 of 4 cases"], ["G11: loss over two networks", yes("G11"), "All limits"]])
 met = lambda k: f"{int(v[v.gap == k].passed.sum())} of {int((v.gap == k).sum())}"
-t_gap = table("TABLE VIII<br>Status of the eleven gaps", ["Gap", "Status", "Basis"], [
-    ["G1 Cross-dataset", "Unsupported", "No variant passes with 100 labels"], ["G2 Risk fusion", "Unsupported", "Better in 9, worse in 15 of 24 runs"], ["G3 Abstention", "Verified", "No accepted run breaks a limit"],
-    ["G4 Sensor errors", "Verified", "Joint-loss network only"], ["G5 Explanations", "Unsupported", f"{met('G5')} limits met"], ["G6 Explanation cost", "Partial", "Within a dataset only"],
-    ["G7 Leakage", "Verified", "No shared flow group"], ["G8 Features", "Partial", "Feature choice used target labels"], ["G9 Robustness", "Verified", f"{met('G9')} limits met, within a dataset"],
-    ["G10 Drift", "Partial", "Limit missed when fixed first"], ["G11 Joint loss", "Unsupported", f"{met('G11')} limits met"]])
+t_gap = table("TABLE VIII<br>Status of the eleven gaps", ["Gap", "First result", "Current", "Basis of first result"], [
+    ["G1 Cross-dataset", "Unsupported", "Open", "No variant passes with 100 labels"], ["G2 Risk fusion", "Unsupported", "Narrower", "Better in 9, worse in 15 of 24 runs"], ["G3 Abstention", "Verified", "Filled", "No accepted run breaks a limit"],
+    ["G4 Sensor errors", "Verified", "Filled", "Joint-loss network only"], ["G5 Explanations", "Unsupported", "Narrower", f"{met('G5')} limits met"], ["G6 Explanation cost", "Partial", "Narrower", "Within a dataset only"],
+    ["G7 Leakage", "Verified", "Filled", "No shared flow group"], ["G8 Features", "Partial", "Open", "Feature choice used target labels"], ["G9 Robustness", "Verified", "Filled", f"{met('G9')} limits met, within a dataset"],
+    ["G10 Drift", "Partial", "Weak pass", "Limit missed when fixed first"], ["G11 Joint loss", "Unsupported", "Narrower", f"{met('G11')} limits met"]])
+t_gap += '<p class="note" style="text-indent:0">First result: outcome for the claim as first defined. Current: status after all later tests (Table XI). Narrower = filled for a narrower claim only, chosen after earlier results. Weak pass = met on IoT-23, where never retraining met it too.</p>'
 
 t_ext = table("TABLE X<br>One-time tests on other networks. Runs passed without/with near copies", ["Gap", "NIDD", "IoT-23", "ToN", "HIKARI"], [
     ["G1", "0, 0 of 12", "0, 0 of 6", "–", "fail*"], ["G2", "10, 12 of 12†", "–", "–", "–"], ["G5", "–", "0, 3 of 6", "–", "–"],
@@ -287,7 +288,7 @@ td {{ padding: 1.1pt 2pt; }} th:not(:first-child), td:not(:first-child) {{ white
 figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width: 100%; display: block; }} figcaption {{ font-size: 8pt; text-align: left; margin-top: 3pt; }}
 .wide {{ column-span: all; margin: 8pt 0; }} .wide img {{ width: 86%; margin: 0 auto; }} .refs p {{ font-size: 8pt; text-indent: -1.6em; padding-left: 1.6em; margin-bottom: 1.5pt; line-height: 1.12; }}
 </style></head><body>
-<h1>Verified and Unsupported Claims in Robust, Explainable Network Intrusion Detection: A Pre-Declared Two-Dataset Study</h1>
+<h1>Trustworthy Network Intrusion Detection Within and Across Networks: Robustness, Abstention, Explanations and Drift</h1>
 <p class="au" style="text-indent:0">[Author One], [Author Two], [Author Three]<br><i>[Department], [College], [City, Country]</i><br>[email placeholders]</p>
 <p class="note" style="text-indent:0">Draft manuscript. Authors and venue are to be added. The two-dataset claims are limited to CIC-IDS2017 and UNSW-NB15; Section VI-J reports later tests on four other networks.</p>
 <div class="cols">
@@ -393,7 +394,7 @@ figure {{ margin: 7pt 0; break-inside: avoid; }} figure img, figure svg {{ width
 <p><i>G2</i> passed on 5G-NIDD: fusing risk signals with 500 target labels ranks the errors of the network better than the signal chosen on the source. The detector being ranked is poor there. <i>G10</i> met its mark on IoT-23, but never retraining met it too. On ToN-IoT, where never retraining fails the mark, the policy also missed it. <i>G6</i> saved 55–57% of the time on IoT-23 and 54–56% on ToN-IoT. It failed on the share of errors explained; Section VI-N gives the reasons. All other tests failed.</p>
 <p>The HIKARI-2021 test came last. Its marks for G1 and G8 were easier than before and were chosen after the earlier results were known: an average recall of 80% with at most 5% false alarms, and better features in 9 of 12 runs. Both were missed. The detector raised few false alarms but caught only about one attack in five.</p>
 <p>IoT-23 and 5G-NIDD served as sources in later tests, and the studies of Sections VI-O to VI-R used these networks for development. ToN-IoT was not new to this project: an earlier phase had trained and tested on it, although this study had not read its labels and developed no method on it.</p>
-<p>Table XI summarizes all gaps by the scope of the claim that passed. The narrower claims were chosen after earlier results were known, so they are weaker evidence than the claims fixed at the start. Table VIII is unchanged.</p>
+<p>Table XI summarizes all gaps by the scope of the claim that passed. The narrower claims were chosen after earlier results were known, so they are weaker evidence than the claims fixed at the start. The first results in Table VIII are unchanged; its column “Current” repeats this summary.</p>
 {t_scope}
 
 <h3>K. Exploratory: features from raw captures (G1, G8)</h3>
