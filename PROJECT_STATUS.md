@@ -1,6 +1,6 @@
 # QACS-IDS — Project Status
 
-_Last updated: 2026-12-27. Sections 1 to 4 describe the clean-up of 24 December and are kept as history._
+_Last updated: 2026-12-29. Sections 1 to 4 describe the clean-up of 24 December and are kept as history._
 
 This file records what was done to clean up, merge, and verify the project in
 this round of work. It covers branch state, what was removed, how the merge
@@ -157,6 +157,17 @@ See the [report](results/g1g8_v2/c2/REPORT.md).
 **G1 and G8 with richer inputs (27 December, plan approved first).** Eight more inputs (packet sizes and timing spread) were added to the 13.
 On HIKARI-2021, G1 recall was 0.231 (0.80 needed) and the chosen inputs changed macro-F1 by -0.005 (more than +0.01 needed). Both missed, so
 the final 12 runs were not made. Both stay open. See the [report](results/g1g8_v2/c3/REPORT.md).
+
+**G1 with more labels and traffic history (28 and 29 December, each locked first).** Three short studies on networks used before. The
+threshold was set on the scored flows, so recall is an upper limit. G1 and G8 stay open.
+- 13 inputs, up to 40,000 labels: recall 0.700 on 5G-NIDD and 0.495 on HIKARI-2021 (0.75 needed), so it stopped. [Report](advanced_g1_g8/results/REPORT.md).
+- 12 more inputs that count recent traffic: IoT-23 reached 0.876, but 5G-NIDD only 0.462 (0.80 needed), so it stopped. [Report](context_g1_g8/results/REPORT.md).
+- 2,000 labels with these counts: the mark was met on ToN-IoT, IoT-23 and 5G-NIDD, but only as a weak pass. On ToN-IoT, remembering which
+  hosts attacked works as well, and 2 of 6 runs on IoT-23 stayed below 0.80. Spread labels were no better than random ones. [Report](label_choice_g1/results/REPORT.md).
+
+**G1 with labels in time order (29 December, one run, locked first).** On CIC and UNSW with up to 2,000 labels, **1 of 12 runs passed** (all 12
+needed). Recall was at least 0.989 in every run, but false alarms were 0.064 to 0.078 on CIC and 0.023 to 0.065 on UNSW (0.05 allowed). G1
+stays open; G8 was not tested here. The reserved network (InSDN) was not opened. See the [report](time_order_g1/results/REPORT.md).
 
 **HIKARI-2021 test (27 December, one time, locked first).** Easier marks for G1 and G8, chosen after seeing earlier results. Both were
 missed: G1 mean recall 0.19-0.20 (needed 0.80); G8 gain 0.001-0.008 with 5-6 of 12 runs better (needed 0.01 and 9). The
