@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>QACS-IDS project audit report</title>
+<style>@page{size:A4;margin:13mm 14mm}body{font:10pt/1.34 Calibri,sans-serif;color:#1a1a1a;margin:0}
+h1{font-size:19pt;margin:0;color:#1f4e86}h2{break-after:avoid;font-size:12.5pt;margin:7pt 0 2pt;color:#1f4e86}
+h3{break-after:avoid;font-size:11pt;margin:6pt 0 2pt}p:has(+ul),p:has(+ol),p:has(+table){break-after:avoid}p{margin:0 0 4pt}table{border-collapse:collapse;width:100%;margin:2pt 0 6pt}th{background:#1f4e86;color:#fff;text-align:left}th,td{border:1px solid #b9c4d0;padding:1.5pt 5pt;vertical-align:top}
+tr{break-inside:avoid}ul,ol{margin:0 0 5pt;padding-left:14pt}li{break-inside:avoid;margin-bottom:1pt}.n{white-space:nowrap}.r td:not(:first-child),.r th:not(:first-child){text-align:right}small{color:#555;font-size:8.6pt}</style>
+<div class="p"><h1>QACS-IDS: Project Audit Report</h1><small>Network intrusion detection study. Status on 29 December 2026.</small>
+<h2>1. What the project is</h2>
+<p>QACS-IDS is an <b>intrusion detection system</b>: software that looks for attacks in network traffic. It reads traffic records called flows and decides whether each one is <b>normal</b> or an <b>attack</b>. A flow is a summary of one conversation between two computers: how long it lasted, how many packets and bytes were sent each way, and whether it used TCP or UDP.</p>
+<p><b>Why it is needed.</b> Many detectors score very well on the dataset they were trained on. That does not show that they work on another network, that their explanations can be trusted, or that they know when they are unsure. This project tests those questions directly.</p>
+<p><b>How it works, step by step</b></p>
+<ol><li><b>Read:</b> flow records are loaded and cleaned. Broken records are removed and repeated ones are reduced.</li>
+<li><b>Prepare:</b> each flow is turned into 13 numbers, such as duration, packet counts, mean packet size and byte rate.</li>
+<li><b>Detect:</b> a trained model gives each flow a probability of being an attack. A threshold turns it into a decision.</li>
+<li><b>Measure risk:</b> the system checks how uncertain the decision is, how unfamiliar the flow looks and whether the models disagree.</li>
+<li><b>Explain:</b> SHAP values show which of the 13 numbers pushed the decision toward attack or normal.</li>
+<li><b>Accept or refuse:</b> if the error limits cannot be kept, automatic use is refused and a person should decide.</li>
+<li><b>Watch for change:</b> drift checks compare new traffic with the training traffic and can suggest retraining.</li></ol>
+<p><b>What was built</b></p>
+<ul><li>Trained models of six types, from logistic regression to a small neural network.</li>
+<li>A local web dashboard with 11 pages. It shows the results, scores flows from an uploaded CSV file and explains single decisions. An online copy, without training, is at qacs-ids.vercel.app.</li>
+<li>Test programs, reports for each study, a paper draft and slides.</li></ul>
+<p><b>What is studied.</b> The work is organised around 11 research gaps, G1 to G11. For each gap a pass mark was written down, and misses are reported as well as passes. For the final and outside tests, the marks were fixed before the test labels were opened.</p>
+<p><b>What it is not.</b> It is a research prototype. It was tested on recorded datasets and not on a live network, and it does not block traffic.</p>
+<p><b>GitHub commits (main branch): 114</b></p>
+<h2>2. Datasets</h2>
+<table class="r"><tr><th>Dataset</th><th>Normal</th><th>Attack</th><th>Total flows</th><th>Main use</th></tr>
+<tr><td>CIC-IDS2017</td><td>1,771,880</td><td>342,916</td><td>2,114,796</td><td>Main study</td></tr><tr><td>UNSW-NB15</td><td>1,588,025</td><td>65,750</td><td>1,653,775</td><td>Main study</td></tr>
+<tr><td>HIKARI-2021</td><td>392,892</td><td>37,072</td><td>429,964</td><td>Outside test</td></tr><tr><td>ToN-IoT</td><td>33,568</td><td>347,102</td><td>380,670</td><td>Outside test</td></tr>
+<tr><td>5G-NIDD</td><td>78,729</td><td>196,675</td><td>275,404</td><td>Outside test</td></tr><tr><td>IoT-23</td><td>72,807</td><td>151,774</td><td>224,581</td><td>Outside test</td></tr></table>
+<small>CIC and UNSW are counted after cleaning. The other four are the flows prepared for this project, not always the full dataset. Later studies also used them for training.</small>
+<h2>3. How training was done</h2>
+<ul><li><b>Labels:</b> two classes, normal and attack. The data also names 8 attack types in CIC and 9 in UNSW.</li>
+<li><b>Inputs:</b> 13 features that both datasets can supply, built from duration, packets, bytes and protocol. IP addresses are not inputs.</li>
+<li><b>Split:</b> per dataset and seed, 40,000 flows for training, 20,000 for validation and 40,000 for testing. Identical flows always stay in the same part.</li>
+<li><b>Repeats:</b> seeds 11, 22 and 42 in the first study, six seeds in most later ones. Settings and thresholds were chosen on validation data only.</li></ul>
+<h2>4. Training results (macro-F1, no labels from the new network)</h2>
+<table class="r"><tr><th>Model</th><th>CIC → CIC</th><th>UNSW → UNSW</th><th>CIC → UNSW</th><th>UNSW → CIC</th></tr>
+<tr><td>Random Forest</td><td><b>0.989</b></td><td><b>0.909</b></td><td>0.489</td><td>0.392</td></tr><tr><td>XGBoost</td><td>0.989</td><td>0.908</td><td>0.489</td><td>0.368</td></tr><tr><td>LightGBM</td><td>0.989</td><td>0.907</td><td>0.489</td><td>0.392</td></tr>
+<tr><td>Decision Tree</td><td>0.986</td><td>0.897</td><td><b>0.506</b></td><td>0.364</td></tr><tr><td>Logistic Regression</td><td>0.949</td><td>0.771</td><td>0.491</td><td>0.589</td></tr><tr><td>Neural network, full loss</td><td>0.951</td><td>0.837</td><td>0.501</td><td><b>0.632</b></td></tr></table>
+<small>Left of the arrow: training dataset. Right: test dataset. Means of three seeds. Macro-F1 counts both classes equally; 1 is perfect.</small>
+<p style="margin-top:5pt"><b>Finding:</b> detection is strong on the network used for training and weak on a new one. From CIC to UNSW, no model in this table catches more than 15.5% of attacks. This is the main problem of the project.</p></div>
+
+<div class="p"><h2>5. Results for all 11 gaps</h2>
+<p>Nine of 11 gaps have a result that can be claimed: <b>4 filled as first defined, 4 filled with a narrower claim, 1 weak pass. 2 are open.</b></p>
+<table><tr><th>Gap</th><th>Topic</th><th>Status</th><th>Main result</th></tr>
+<tr><td>G1</td><td>New network</td><td class="n"><b>Open</b></td><td>With 500 labels, 11 of 12 runs passed (12 needed). With labels in time order, 1 of 12.</td></tr>
+<tr><td>G2</td><td>Combined risk score</td><td class="n">Narrower claim</td><td>Passed on 5G-NIDD for the neural network, with 500 labels. The first claim failed: better in 9 of 24 runs, worse in 15.</td></tr>
+<tr><td>G3</td><td>Refusing to decide</td><td class="n">Filled</td><td>10 of 12 same-network runs were accepted and none broke a limit. New-network runs were refused.</td></tr>
+<tr><td>G4</td><td>Sensor errors</td><td class="n">Filled</td><td>The joint-loss network stays within limits with 5% time error and up to 5% lost packets. The other 7 models do not.</td></tr>
+<tr><td>G5</td><td>Trust in explanations</td><td class="n">Narrower claim</td><td>Entropy flags wrong decisions (AUROC 0.955 to 0.987) on the same network. SHAP strength does not.</td></tr>
+<tr><td>G6</td><td>Cost of explanations</td><td class="n">Narrower claim</td><td>On the same network, at least 54.1% of the time is saved and 97.4% of errors are still explained.</td></tr>
+<tr><td>G7</td><td>Data leakage</td><td class="n">Filled</td><td>No flow group is shared between parts. All 192 checked scores were reproduced.</td></tr>
+<tr><td>G8</td><td>Features that transfer</td><td class="n"><b>Open</b></td><td>Chosen features were clearly better in 9 of 12 runs (all 12 needed). With five source networks, they were worse on all four networks tested.</td></tr>
+<tr><td>G9</td><td>Attacker who changes flows</td><td class="n">Filled</td><td>After the strongest attack, the final network still catches 88.4% on CIC and 80.6% on UNSW (70% needed).</td></tr>
+<tr><td>G10</td><td>Change over time</td><td class="n">Weak pass</td><td>Passed on IoT-23, but never retraining passed too. Missed on ToN-IoT.</td></tr>
+<tr><td>G11</td><td>Joint training</td><td class="n">Narrower claim</td><td>With 500 labels, macro-F1 on the new network rises by 0.283 and 0.238. Most of the gain comes from the labels.</td></tr></table>
+<small>Narrower claims were chosen after earlier results were known, so they are weaker evidence than the first definitions.</small>
+<h2>6. Labels of the new network and what they gave</h2>
+<table><tr><th>Labels</th><th>Test</th><th>Result</th></tr>
+<tr><td>0 and 100</td><td>G1, first tests</td><td>Failed</td></tr><tr><td>500</td><td>G1, main claim</td><td>Failed: 11 of 12 runs. One run had 5.11% false alarms; the limit is 5%</td></tr><tr><td>500</td><td>G2 (5G-NIDD) and G11</td><td>Passed as narrower claims</td></tr>
+<tr><td>1,000</td><td>G5 and G6 on a new network</td><td>Failed: 14 and 16 of 24 runs</td></tr><tr><td>2,000, whole recording</td><td>G1, label choice</td><td>Weak pass on three networks used before</td></tr><tr><td>2,000, in time order</td><td>G1, last study</td><td>Failed: 1 of 12 runs</td></tr>
+<tr><td>Up to 40,000</td><td>G1, two upper-limit studies</td><td>Failed. With the 13 features: HIKARI-2021 49.5% and 5G-NIDD 70.0% of attacks caught</td></tr></table>
+<h2>7. Tests on outside networks</h2>
+<table><tr><th>Network</th><th>Passed</th><th>Failed</th></tr><tr><td>5G-NIDD</td><td>G2 (narrower claim)</td><td>G1, G8</td></tr><tr><td>IoT-23</td><td>G10 (weak)</td><td>G1, G5, G6, G8, G11</td></tr><tr><td>ToN-IoT</td><td>None</td><td>G6, G8, G10</td></tr><tr><td>HIKARI-2021</td><td>None</td><td>G1, G8 (with easier marks)</td></tr></table>
+<p>Each test was locked first and scored once. Most claims are therefore shown only on the two main datasets.</p></div>
+
+<div class="p"><h2>8. What is the main problem of the open and narrow gaps</h2>
+<p><b>In one line:</b> the detector works well on the network it was trained on, but not reliably on a new network. Most of the problems below come from this.</p>
+<h3>Open gaps</h3>
+<p><b>G1: detect attacks on a new network</b></p>
+<ul><li><b>Aim:</b> train on one network and use the detector on another. Every one of 12 runs must catch at least 80% of attacks with at most 5% false alarms.</li>
+<li><b>Problem without labels:</b> trained on CIC and tested on UNSW, the models in section 4 catch at most 15.5% of attacks. In the other direction, the same models raise false alarms on 22% to 45% of normal flows.</li>
+<li><b>Problem with 500 labels:</b> 11 of 12 runs pass. The last run has 5.11% false alarms, just over the limit. The rule needs all 12, so the gap is missed.</li>
+<li><b>Problem on other networks:</b> with 500 labels, no run passes on 5G-NIDD or IoT-23. On HIKARI-2021 only about 20% of attacks are caught.</li>
+<li><b>Problem in real time order:</b> with up to 2,000 labels that arrive as time passes, at least 98.9% of attacks are caught. But false alarms reach 7.8% on CIC and 6.5% on UNSW, so only 1 of 12 runs passes.</li>
+<li><b>What this means:</b> the detector can find the attacks, but it also calls too much normal traffic an attack.</li></ul>
+<p><b>G8: find features that work on every network</b></p>
+<ul><li><b>Aim:</b> choose a set of features that transfers better than all 13, in every run.</li>
+<li><b>Problem in one direction:</b> with 100 labels, the chosen features are better in 6 of 6 runs from UNSW to CIC, but in only 3 of 6 from CIC to UNSW. There, both versions catch almost no attacks (at most 0.3%).</li>
+<li><b>Problem with more networks:</b> with five source networks, the chosen features lower macro-F1 on all four networks tested, by 0.018 to 0.118.</li>
+<li><b>Problem with new inputs:</b> 20 more inputs were tried, such as packet sizes and times between packets. Only 8 were measured alike by both flow programs, and the chosen set still scored 0.005 lower.</li>
+<li><b>What this means:</b> a feature that helps on one pair of networks may not help on the next pair.</li></ul>
+<h3>Narrow gaps</h3>
+<p><b>G2: combine several risk signals into one score</b></p>
+<ul><li><b>First aim:</b> the combined score ranks wrong decisions better than the best single signal, in at least 9 of 12 runs for each detector.</li>
+<li><b>Problem:</b> it was clearly better in only 9 of 24 runs and clearly worse in 15. A second version, learned from ordinary errors, was better in 30 of 48 runs (62.5%), but 75% was needed.</li>
+<li><b>What we can claim:</b> on 5G-NIDD, with 500 labels and for the neural network only, it won 10 of 12 and 12 of 12 runs on the two test sets.</li>
+<li><b>What is still missing:</b> the detector itself is poor on 5G-NIDD. Ranking its mistakes better does not make it usable there.</li></ul>
+<p><b>G5: use explanations to find wrong decisions</b></p>
+<ul><li><b>First aim:</b> the strength of a SHAP explanation shows whether a decision is right or wrong, in all 8 cases (AUROC of at least 0.80).</li>
+<li><b>Problem:</b> it did so in only 2 of 8 cases, with AUROC from 0.34 to 0.96. A value of 0.5 is no better than guessing.</li>
+<li><b>What we can claim:</b> on the same network, entropy finds wrong decisions very well (AUROC 0.955 to 0.987). Entropy measures how unsure the model is. It is not an explanation.</li>
+<li><b>What is still missing:</b> on a new network with 1,000 labels, a checker using entropy and SHAP passed 14 of 24 runs. All 24 were needed.</li></ul>
+<p><b>G6: make explanations cheaper</b></p>
+<ul><li><b>First aim:</b> explain only the risky flows, save at least half of the time and still explain 80% of wrong decisions.</li>
+<li><b>Problem:</b> only 3 of 24 runs met both marks at first.</li>
+<li><b>What we can claim:</b> on the same network all 24 runs pass. At least 54.1% of the time is saved and at least 97.4% of errors are explained.</li>
+<li><b>What is still missing:</b> on a new network with 1,000 labels, 16 of 24 runs passed. Two runs explained too few errors and seven saved too little time (43.2% to 49.95%, with 50% needed). One run missed both.</li></ul>
+<p><b>G11: train one network with a joint loss</b></p>
+<ul><li><b>First aim:</b> a joint loss improves detection on a new network without labels from it, and does not harm the network's own results.</li>
+<li><b>Problem:</b> from CIC to UNSW, macro-F1 rose by 0.151, but from UNSW to CIC it fell by 0.129. Both directions had to improve.</li>
+<li><b>What we can claim:</b> with 500 labels from the new network, both directions improve, by 0.283 and 0.238.</li>
+<li><b>What is still missing:</b> it did not work on IoT-23, where 0 of 6 runs passed.</li></ul>
+<h3>Weak pass</h3>
+<p><b>G10: retrain only when traffic changes</b></p>
+<ul><li><b>First aim:</b> retrain only after a drift alarm, and stay within 0.01 macro-F1 of a model that is retrained every time.</li>
+<li><b>Problem:</b> three of four cases passed. In the fourth, the network on UNSW, no alarm came although retraining would have helped.</li>
+<li><b>What we can claim:</b> the mark was met on IoT-23, but a model that was never retrained met it too. It was missed on ToN-IoT.</li></ul>
+
+<h2>9. Why these problems exist</h2>
+<h3>Reasons for the open gaps (G1 and G8)</h3>
+<ul><li><b>The same feature points in different directions.</b> 8 of the 13 features point toward attack in one dataset and toward normal in the other. The model learns a rule that is right on its own network and can be wrong on the next one. This affects G1 and G8 alike.</li>
+<li><b>Each network has its own traffic and attacks.</b> Attacks are about 16% of the flows in CIC, 4% in UNSW, 68% in IoT-23 and 91% in ToN-IoT. A threshold that suits one mix may not suit another.</li>
+<li><b>The 13 inputs hold too little information.</b> On 5G-NIDD, attacks and normal flows often have the same 13 values, and no model can separate those. Even the best possible rule would catch only about 86% of attacks there within the false alarm limit.</li>
+<li><b>More labels do not solve it everywhere.</b> Even with up to 40,000 labels, the 13 inputs catch 49.5% of attacks on HIKARI-2021 and 70.0% on 5G-NIDD.</li>
+<li><b>Normal traffic changes with time.</b> On UNSW, 57% of the false alarms come from one stretch of 75 minutes, when normal traffic grew quickly. Labels collected earlier did not show this traffic.</li>
+<li><b>Some labels are hard to follow.</b> On CIC, 31% to 37% of the false alarms are replies sent back to an attacker. The dataset labels them as normal, but they belong to an attack conversation.</li>
+<li><b>Old training data can do harm.</b> In the time-order study, leaving out the other network gave fewer false alarms in 11 of 12 runs, but it also caught fewer attacks on CIC.</li>
+<li><b>Flow programs measure differently.</b> Only 8 of 20 new inputs agreed between the two programs that build flows. Many useful details therefore cannot be shared across datasets.</li></ul>
+<h3>Reasons for the narrow gaps and the weak pass</h3>
+<ul><li><b>G2:</b> no single way of combining the signals worked everywhere. The first score helped from UNSW to CIC and hurt within a dataset. The second did the opposite: it helped within a dataset and failed from CIC to UNSW. The version that passed needed 500 labels from the new network.</li>
+<li><b>G5:</b> SHAP answers "which features pushed this decision?" and not "is this decision correct?". A model can be wrong and still have a strong explanation. Adding SHAP to the error checker clearly helped in 7 of 24 runs, hurt in 4 and made no clear difference in 13.</li>
+<li><b>G6:</b> the saving comes from skipping flows that look safe. In the first study, most flows from UNSW to CIC looked risky, so 85.8% were explained and little time was saved. On IoT-23 the opposite happened: time was saved, but only 47% to 62% of errors were explained once near copies were removed.</li>
+<li><b>G11:</b> most of the gain comes from the 500 labels and not from the joint loss. Compared with a network that has the same labels, the joint loss adds only 0.005 and 0.035.</li>
+<li><b>G10:</b> on IoT-23 there was little to gain from retraining. The policy caught only 1 of 69 useful moments to retrain, so the pass does not show that the alarms help.</li></ul>
+<h3>Limits of the evidence</h3>
+<ul><li>Narrower claims were chosen after earlier results were known, so they are weaker evidence.</li>
+<li>CIC and UNSW were used many times in this project, so they are no longer unseen data.</li>
+<li>The G9 attacks were simulated on flow records, not on a live network.</li></ul>
+<h2>10. Technology and algorithms</h2>
+<table><tr><th style="width:27%">Area</th><th>Used</th></tr>
+<tr><td>Language and data</td><td>Python, NumPy, pandas, PyArrow (Parquet), SciPy</td></tr><tr><td>Machine learning</td><td>scikit-learn, XGBoost, LightGBM, PyTorch</td></tr><tr><td>Application</td><td>FastAPI and Uvicorn server; HTML, CSS and JavaScript dashboard</td></tr><tr><td>Quality</td><td>pytest, Git and GitHub, SHA-256 locks on code, settings and predictions</td></tr>
+<tr><td>Detection algorithms</td><td>Logistic Regression, Decision Tree, Random Forest, XGBoost, LightGBM, and a small neural network (two hidden layers of 64)</td></tr>
+<tr><td>Joint loss (G11)</td><td>Classification + generalization (V-REx style) + robustness + explanation stability</td></tr><tr><td>Explanations</td><td>SHAP values by permutation sampling</td></tr><tr><td>Uncertainty and refusal</td><td>Entropy, unfamiliar-traffic score, model disagreement, Platt calibration</td></tr>
+<tr><td>Drift</td><td>PSI, Jensen-Shannon distance, Kolmogorov-Smirnov test, ADWIN</td></tr><tr><td>Domain adaptation tried</td><td>CORAL, MMD, DANN</td></tr></table>
+<h2>11. Audit conclusion</h2>
+<p>The project works as a tested research prototype. Detection on a known network is strong, and four gaps are filled as first defined. Detection on a new network is not solved, so G1 and G8 should stay open as future work. One dataset, InSDN, is reserved and unopened for a final test. The system should not be used to block traffic on a real network yet.</p></div></html>
