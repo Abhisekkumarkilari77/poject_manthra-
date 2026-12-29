@@ -1,0 +1,1569 @@
+{
+ "network": "unsw",
+ "seed": 101,
+ "version": "D1",
+ "arms": {
+  "A": {
+   "counts": [
+    40280,
+    68562,
+    991184,
+    68
+   ],
+   "without_copies": [
+    35562,
+    29629,
+    336364,
+    68
+   ],
+   "labels": 1544,
+   "label_attacks": 56,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      394,
+      394
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      228
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      941,
+      941
+     ],
+     "not_yet": [
+      1467,
+      1466
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      17412,
+      17403
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      11085,
+      11046
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      3052,
+      3052
+     ],
+     "not_yet": [
+      22,
+      15
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      4719,
+      4711
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      920,
+      916
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      108
+     ]
+    }
+   },
+   "type_labelled": [
+    38129,
+    38069
+   ],
+   "type_not_yet": [
+    2219,
+    2211
+   ],
+   "new_attackers": [
+    0,
+    0
+   ],
+   "days": {
+    "2015-01-22": [
+     481,
+     43966,
+     458228,
+     65
+    ],
+    "2015-01-23": [
+     0,
+     167,
+     19415,
+     0
+    ],
+    "2015-02-18": [
+     39799,
+     24429,
+     513541,
+     3
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 200,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.3136773463551002,
+     "counts": [
+      481,
+      56,
+      46446,
+      65
+     ]
+    },
+    {
+     "begins": "2015-01-22 14:38:16",
+     "labels": 312,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.2747563626938617,
+     "counts": [
+      0,
+      1,
+      87016,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 16:38:18",
+     "labels": 424,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.2731274831193299,
+     "counts": [
+      0,
+      42287,
+      51068,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 17:53:42",
+     "labels": 536,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.07442124642124542,
+     "counts": [
+      0,
+      637,
+      78178,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 19:50:50",
+     "labels": 648,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.05483686495571641,
+     "counts": [
+      0,
+      734,
+      102824,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 22:01:07",
+     "labels": 760,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.05642857242857144,
+     "counts": [
+      0,
+      249,
+      86193,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 23:54:18",
+     "labels": 872,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.0456031756031746,
+     "counts": [
+      4470,
+      3498,
+      85089,
+      3
+     ]
+    },
+    {
+     "begins": "2015-02-18 02:16:19",
+     "labels": 984,
+     "label_attacks": 20,
+     "refitted": true,
+     "threshold": 0.025000001,
+     "counts": [
+      6439,
+      3528,
+      80609,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 04:04:24",
+     "labels": 1096,
+     "label_attacks": 29,
+     "refitted": true,
+     "threshold": 0.03497222322222222,
+     "counts": [
+      6335,
+      4240,
+      78483,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 05:52:36",
+     "labels": 1208,
+     "label_attacks": 35,
+     "refitted": true,
+     "threshold": 0.031742425242424245,
+     "counts": [
+      6547,
+      3301,
+      81639,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 07:40:22",
+     "labels": 1320,
+     "label_attacks": 42,
+     "refitted": true,
+     "threshold": 0.030375001,
+     "counts": [
+      5912,
+      3147,
+      79777,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 09:24:13",
+     "labels": 1432,
+     "label_attacks": 51,
+     "refitted": true,
+     "threshold": 0.030000001,
+     "counts": [
+      6025,
+      4270,
+      80631,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 11:11:48",
+     "labels": 1544,
+     "label_attacks": 56,
+     "refitted": true,
+     "threshold": 0.027500001,
+     "counts": [
+      4071,
+      2614,
+      53231,
+      0
+     ]
+    }
+   ]
+  },
+  "B": {
+   "counts": [
+    37328,
+    25431,
+    1034315,
+    3020
+   ],
+   "without_copies": [
+    32736,
+    16194,
+    349799,
+    2894
+   ],
+   "labels": 1544,
+   "label_attacks": 56,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      394,
+      378
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      219
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      941,
+      884
+     ],
+     "not_yet": [
+      1467,
+      1271
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      17412,
+      16027
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      11085,
+      10459
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      3052,
+      2631
+     ],
+     "not_yet": [
+      22,
+      6
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      4719,
+      4575
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      920,
+      783
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      95
+     ]
+    }
+   },
+   "type_labelled": [
+    38129,
+    35359
+   ],
+   "type_not_yet": [
+    2219,
+    1969
+   ],
+   "new_attackers": [
+    0,
+    0
+   ],
+   "days": {
+    "2015-01-22": [
+     302,
+     2290,
+     499904,
+     244
+    ],
+    "2015-01-23": [
+     0,
+     221,
+     19361,
+     0
+    ],
+    "2015-02-18": [
+     37026,
+     22920,
+     515050,
+     2776
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 200,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.680391415141414,
+     "counts": [
+      302,
+      231,
+      46271,
+      244
+     ]
+    },
+    {
+     "begins": "2015-01-22 14:38:16",
+     "labels": 312,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.6386850219506872,
+     "counts": [
+      0,
+      239,
+      86778,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 16:38:18",
+     "labels": 424,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.6332063276176623,
+     "counts": [
+      0,
+      267,
+      93088,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 17:53:42",
+     "labels": 536,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.43689083769505,
+     "counts": [
+      0,
+      461,
+      78354,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 19:50:50",
+     "labels": 648,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.3972128460552288,
+     "counts": [
+      0,
+      482,
+      103076,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 22:01:07",
+     "labels": 760,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.3069149255063879,
+     "counts": [
+      0,
+      576,
+      85866,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 23:54:18",
+     "labels": 872,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.2668659971889636,
+     "counts": [
+      3714,
+      2955,
+      85632,
+      759
+     ]
+    },
+    {
+     "begins": "2015-02-18 02:16:19",
+     "labels": 984,
+     "label_attacks": 20,
+     "refitted": true,
+     "threshold": 0.20181139039776005,
+     "counts": [
+      6031,
+      3639,
+      80498,
+      408
+     ]
+    },
+    {
+     "begins": "2015-02-18 04:04:24",
+     "labels": 1096,
+     "label_attacks": 29,
+     "refitted": true,
+     "threshold": 0.20469981425863681,
+     "counts": [
+      5998,
+      4480,
+      78243,
+      337
+     ]
+    },
+    {
+     "begins": "2015-02-18 05:52:36",
+     "labels": 1208,
+     "label_attacks": 35,
+     "refitted": true,
+     "threshold": 0.23759635987974287,
+     "counts": [
+      5946,
+      3082,
+      81858,
+      601
+     ]
+    },
+    {
+     "begins": "2015-02-18 07:40:22",
+     "labels": 1320,
+     "label_attacks": 42,
+     "refitted": true,
+     "threshold": 0.20587547585630542,
+     "counts": [
+      5641,
+      3166,
+      79758,
+      271
+     ]
+    },
+    {
+     "begins": "2015-02-18 09:24:13",
+     "labels": 1432,
+     "label_attacks": 51,
+     "refitted": true,
+     "threshold": 0.20591969078390632,
+     "counts": [
+      5779,
+      3396,
+      81505,
+      246
+     ]
+    },
+    {
+     "begins": "2015-02-18 11:11:48",
+     "labels": 1544,
+     "label_attacks": 56,
+     "refitted": true,
+     "threshold": 0.19304349916849822,
+     "counts": [
+      3917,
+      2457,
+      53388,
+      154
+     ]
+    }
+   ]
+  },
+  "C": {
+   "counts": [
+    39083,
+    237131,
+    822615,
+    1265
+   ],
+   "without_copies": [
+    35646,
+    136490,
+    432276,
+    1220
+   ],
+   "labels": 386,
+   "label_attacks": 16,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      394,
+      394
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      225
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      2408,
+      2299
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      17412,
+      17005
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      11085,
+      10791
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      1287,
+      1203
+     ],
+     "not_yet": [
+      1787,
+      1704
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      4719,
+      4576
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      920,
+      781
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      105
+     ]
+    }
+   },
+   "type_labelled": [
+    34503,
+    33575
+   ],
+   "type_not_yet": [
+    5845,
+    5508
+   ],
+   "new_attackers": [
+    11360,
+    10845
+   ],
+   "days": {
+    "2015-01-22": [
+     67,
+     215536,
+     286658,
+     479
+    ],
+    "2015-01-23": [
+     0,
+     23,
+     19559,
+     0
+    ],
+    "2015-02-18": [
+     39016,
+     21572,
+     516398,
+     786
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 50,
+     "label_attacks": 5,
+     "refitted": false,
+     "threshold": 0.1775466676666666,
+     "counts": [
+      67,
+      43480,
+      3022,
+      479
+     ]
+    },
+    {
+     "begins": "2015-01-22 14:38:16",
+     "labels": 78,
+     "label_attacks": 6,
+     "refitted": false,
+     "threshold": 0.1775466676666666,
+     "counts": [
+      0,
+      80969,
+      6048,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 16:38:18",
+     "labels": 106,
+     "label_attacks": 6,
+     "refitted": false,
+     "threshold": 0.1775466676666666,
+     "counts": [
+      0,
+      91042,
+      2313,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 17:53:42",
+     "labels": 134,
+     "label_attacks": 6,
+     "refitted": true,
+     "threshold": 0.8095833343333334,
+     "counts": [
+      0,
+      0,
+      78815,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 19:50:50",
+     "labels": 162,
+     "label_attacks": 6,
+     "refitted": true,
+     "threshold": 0.24366666766666667,
+     "counts": [
+      0,
+      33,
+      103525,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 22:01:07",
+     "labels": 190,
+     "label_attacks": 6,
+     "refitted": true,
+     "threshold": 0.21991666766666665,
+     "counts": [
+      0,
+      12,
+      86430,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 23:54:18",
+     "labels": 218,
+     "label_attacks": 6,
+     "refitted": true,
+     "threshold": 0.17856060706060606,
+     "counts": [
+      4293,
+      3114,
+      85473,
+      180
+     ]
+    },
+    {
+     "begins": "2015-02-18 02:16:19",
+     "labels": 246,
+     "label_attacks": 7,
+     "refitted": true,
+     "threshold": 0.14816666766666667,
+     "counts": [
+      6393,
+      3307,
+      80830,
+      46
+     ]
+    },
+    {
+     "begins": "2015-02-18 04:04:24",
+     "labels": 274,
+     "label_attacks": 9,
+     "refitted": true,
+     "threshold": 0.10538888988888888,
+     "counts": [
+      6334,
+      4224,
+      78499,
+      1
+     ]
+    },
+    {
+     "begins": "2015-02-18 05:52:36",
+     "labels": 302,
+     "label_attacks": 10,
+     "refitted": true,
+     "threshold": 0.19750000099999995,
+     "counts": [
+      6428,
+      2964,
+      81976,
+      119
+     ]
+    },
+    {
+     "begins": "2015-02-18 07:40:22",
+     "labels": 330,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.25581180071988796,
+     "counts": [
+      5661,
+      2468,
+      80456,
+      251
+     ]
+    },
+    {
+     "begins": "2015-02-18 09:24:13",
+     "labels": 358,
+     "label_attacks": 14,
+     "refitted": true,
+     "threshold": 0.21541666766666667,
+     "counts": [
+      5837,
+      3147,
+      81754,
+      188
+     ]
+    },
+    {
+     "begins": "2015-02-18 11:11:48",
+     "labels": 386,
+     "label_attacks": 16,
+     "refitted": true,
+     "threshold": 0.13166666766666665,
+     "counts": [
+      4070,
+      2371,
+      53474,
+      1
+     ]
+    }
+   ]
+  },
+  "D": {
+   "counts": [
+    40348,
+    30049,
+    1029697,
+    0
+   ],
+   "without_copies": [
+    35630,
+    18264,
+    347729,
+    0
+   ],
+   "labels": 1544,
+   "label_attacks": 56,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      394,
+      394
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      228
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      941,
+      941
+     ],
+     "not_yet": [
+      1467,
+      1467
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      17412,
+      17412
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      11085,
+      11085
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      3052,
+      3052
+     ],
+     "not_yet": [
+      22,
+      22
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      4719,
+      4719
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      920,
+      920
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      108
+     ]
+    }
+   },
+   "type_labelled": [
+    38129,
+    38129
+   ],
+   "type_not_yet": [
+    2219,
+    2219
+   ],
+   "new_attackers": [
+    0,
+    0
+   ],
+   "days": {
+    "2015-01-22": [
+     546,
+     1766,
+     500428,
+     0
+    ],
+    "2015-01-23": [
+     0,
+     67,
+     19515,
+     0
+    ],
+    "2015-02-18": [
+     39802,
+     28216,
+     509754,
+     0
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 200,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.3645303734053724,
+     "counts": [
+      546,
+      355,
+      46147,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 14:38:16",
+     "labels": 312,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.3956896060650341,
+     "counts": [
+      0,
+      256,
+      86761,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 16:38:18",
+     "labels": 424,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.24616007499463277,
+     "counts": [
+      0,
+      369,
+      92986,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 17:53:42",
+     "labels": 536,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.20722092138396384,
+     "counts": [
+      0,
+      381,
+      78434,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 19:50:50",
+     "labels": 648,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.09778989239515457,
+     "counts": [
+      0,
+      237,
+      103321,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 22:01:07",
+     "labels": 760,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.02358522827272727,
+     "counts": [
+      0,
+      167,
+      86275,
+      0
+     ]
+    },
+    {
+     "begins": "2015-01-22 23:54:18",
+     "labels": 872,
+     "label_attacks": 18,
+     "refitted": true,
+     "threshold": 0.009654762904761905,
+     "counts": [
+      4473,
+      6798,
+      81789,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 02:16:19",
+     "labels": 984,
+     "label_attacks": 20,
+     "refitted": true,
+     "threshold": 0.01830141847308164,
+     "counts": [
+      6439,
+      3389,
+      80748,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 04:04:24",
+     "labels": 1096,
+     "label_attacks": 29,
+     "refitted": true,
+     "threshold": 0.041784726078842725,
+     "counts": [
+      6335,
+      4460,
+      78263,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 05:52:36",
+     "labels": 1208,
+     "label_attacks": 35,
+     "refitted": true,
+     "threshold": 0.02807444994287,
+     "counts": [
+      6547,
+      3399,
+      81541,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 07:40:22",
+     "labels": 1320,
+     "label_attacks": 42,
+     "refitted": true,
+     "threshold": 0.03723684310526316,
+     "counts": [
+      5912,
+      3175,
+      79749,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 09:24:13",
+     "labels": 1432,
+     "label_attacks": 51,
+     "refitted": true,
+     "threshold": 0.046014320014319016,
+     "counts": [
+      6025,
+      4425,
+      80476,
+      0
+     ]
+    },
+    {
+     "begins": "2015-02-18 11:11:48",
+     "labels": 1544,
+     "label_attacks": 56,
+     "refitted": true,
+     "threshold": 0.03728205228205128,
+     "counts": [
+      4071,
+      2638,
+      53207,
+      0
+     ]
+    }
+   ]
+  },
+  "E": {
+   "counts": [
+    40348,
+    39894,
+    1019852,
+    0
+   ],
+   "without_copies": [
+    35118,
+    21938,
+    279550,
+    0
+   ],
+   "labels": 2000,
+   "label_attacks": 69,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      394,
+      394
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      228
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      2408,
+      2408
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      17412,
+      17412
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      11085,
+      11085
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      3074,
+      3074
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      4719,
+      4719
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      920,
+      920
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      108
+     ]
+    }
+   },
+   "type_labelled": [
+    37604,
+    37604
+   ],
+   "type_not_yet": [
+    2744,
+    2744
+   ],
+   "new_attackers": [
+    0,
+    0
+   ],
+   "days": {
+    "2015-01-22": [
+     546,
+     11717,
+     490477,
+     0
+    ],
+    "2015-01-23": [
+     0,
+     684,
+     18898,
+     0
+    ],
+    "2015-02-18": [
+     39802,
+     27493,
+     510477,
+     0
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 2000,
+     "label_attacks": 69,
+     "refitted": true,
+     "threshold": 0.024761905761904762,
+     "counts": [
+      40348,
+      39894,
+      1019852,
+      0
+     ]
+    }
+   ]
+  },
+  "F": {
+   "counts": [
+    8732,
+    979798,
+    79948,
+    31616
+   ],
+   "without_copies": [
+    8732,
+    979798,
+    79948,
+    31616
+   ],
+   "labels": 0,
+   "label_attacks": 0,
+   "types": {
+    "Analysis": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      394,
+      299
+     ]
+    },
+    "Backdoor": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      228,
+      69
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      2408,
+      364
+     ]
+    },
+    "Exploits": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      17412,
+      3087
+     ]
+    },
+    "Fuzzers": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      11085,
+      2552
+     ]
+    },
+    "Generic": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3074,
+      973
+     ]
+    },
+    "Reconnaissance": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      4719,
+      1251
+     ]
+    },
+    "Shellcode": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      920,
+      121
+     ]
+    },
+    "Worms": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      108,
+      16
+     ]
+    }
+   },
+   "type_labelled": [
+    0,
+    0
+   ],
+   "type_not_yet": [
+    40348,
+    8732
+   ],
+   "new_attackers": [
+    40348,
+    8732
+   ],
+   "days": {
+    "2015-01-22": [
+     67,
+     472356,
+     29838,
+     479
+    ],
+    "2015-01-23": [
+     0,
+     18518,
+     1064,
+     0
+    ],
+    "2015-02-18": [
+     8665,
+     488924,
+     49046,
+     31137
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2015-01-22 13:38:16",
+     "labels": 0,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": 0.1775466676666666,
+     "counts": [
+      8732,
+      979798,
+      79948,
+      31616
+     ]
+    }
+   ]
+  }
+ },
+ "F_without_copies_of_A": [
+  6990,
+  350816,
+  15177,
+  28640
+ ],
+ "host_rule_recall": 1.0,
+ "seconds": 667
+}

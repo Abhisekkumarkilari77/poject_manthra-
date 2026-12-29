@@ -1,0 +1,11 @@
+{
+ "networks": ["iot23", "toniot", "nidd"],
+ "seeds": [11, 22, 42, 101, 202, 303],
+ "labels": 2000,
+ "groups": 400,
+ "false_alarms": 0.05,
+ "needed_on_every_network": 0.80,
+ "deciding_views": ["plain", "relative"],
+ "name_tag_margin": 0.01,
+ "new_attackers_needed": 0.80
+}

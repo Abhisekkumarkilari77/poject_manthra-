@@ -1,0 +1,15 @@
+{
+ "written": "2026-12-27, before any detector of this campaign was trained. Fills in details the approved plan left open; no mark is changed.",
+ "plan": "docs/G1_G8_PLAN_C3.md",
+ "correction_before_any_training": "The first agreement check kept 4 of 20 inputs, which meant stop. Its cause was partly a coding error: UDP packet sizes used the CSV header column, although src/data/ip_bytes.py sets 8 bytes because that column is wrong for UDP. Only that was corrected; the limits stayed. The corrected check keeps 8, exactly the minimum. First result and code: results/g1g8_v2/c3/agreement_first.json and data_first.py.txt.",
+ "not_used": "Rounding CSV gaps to the capture's whole milliseconds would have kept five more inputs. It was seen only after the result, so it is not used.",
+ "pairing_for_agreement": "same endpoints in the same direction, protocol and both packet counts, unique in both tools",
+ "values": "sizes in IP bytes, gaps in milliseconds, both as log(1 + value); 0 where a flow has too few packets",
+ "unsw_link": "same endpoints and protocol, start within -1 to +2 s of the whole-second table time, closest packet counts first; the 13 old inputs come from the official table",
+ "source_sample": "2,500 attack and 2,500 normal flows of each source network; the source-only threshold uses 1,250 + 1,250 others of each",
+ "weights": "labelled target flows together weigh five times the source flows together, as in campaigns c1 and c2",
+ "unlike_normal_R2": "isolation forest, 100 trees, per network on 5,000 of its own unlabelled flows; the score is one more column. These flows can contain attacks",
+ "selection": {"seeds": [11, 22, 42], "labels": 500, "lane": "1 tenth of flow groups", "scored": "100,000 random flows outside the lane"},
+ "g8_direction": "AUC on 20,000 random flows of each source network",
+ "too_few_labels": "until 20 normal flows are labelled, or if no cautious cut exists, the source-only detector decides"
+}

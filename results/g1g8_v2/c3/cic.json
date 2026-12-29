@@ -1,0 +1,14 @@
+{
+ "flows": 1690543,
+ "attacks": 273878,
+ "medians": {
+  "fwd_size_min": 53.142857142857146,
+  "fwd_size_max": 75.0,
+  "bwd_size_min": 53.333333333333336,
+  "bwd_size_max": 152.0,
+  "bwd_size_std": 0.0,
+  "fwd_gap_std": 0.0,
+  "bwd_gap_std": 0.0,
+  "flow_gap_std": 23.52332129
+ }
+}

@@ -1,0 +1,248 @@
+[
+ {
+  "network": "toniot",
+  "seed": 11,
+  "scored_normal": 5196,
+  "blocks_context_study": 664,
+  "attack_blocks_context_study": 156,
+  "random": {
+   "recall": 0.9937366904672429,
+   "blocks": 475,
+   "attack_blocks": 341,
+   "same_receiver_10_min": [
+    23633,
+    0.9982651377311387
+   ],
+   "same_recording_10_min": [
+    13980,
+    0.9854792560801144
+   ],
+   "neither": [
+    18268,
+    0.9941975038318371
+   ]
+  },
+  "spread": {
+   "recall": 0.9983715395214832,
+   "blocks": 585,
+   "attack_blocks": 355,
+   "same_receiver_10_min": [
+    21181,
+    0.999386242387045
+   ],
+   "same_recording_10_min": [
+    23536,
+    0.997493201903467
+   ],
+   "neither": [
+    11164,
+    0.9982981010390541
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "scored_normal": 6872,
+  "blocks_context_study": 661,
+  "attack_blocks_context_study": 174,
+  "random": {
+   "recall": 0.9791808662246732,
+   "blocks": 527,
+   "attack_blocks": 375,
+   "same_receiver_10_min": [
+    37675,
+    0.9829860650298606
+   ],
+   "same_recording_10_min": [
+    17389,
+    0.9711886825004313
+   ],
+   "neither": [
+    9492,
+    0.9787189211967973
+   ]
+  },
+  "spread": {
+   "recall": 0.9920379205650908,
+   "blocks": 595,
+   "attack_blocks": 353,
+   "same_receiver_10_min": [
+    38334,
+    0.9892262743256639
+   ],
+   "same_recording_10_min": [
+    15331,
+    0.9951079512099668
+   ],
+   "neither": [
+    10891,
+    0.9976127077403361
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "scored_normal": 6543,
+  "blocks_context_study": 693,
+  "attack_blocks_context_study": 143,
+  "random": {
+   "recall": 0.986202178954569,
+   "blocks": 472,
+   "attack_blocks": 333,
+   "same_receiver_10_min": [
+    31550,
+    0.9935023771790809
+   ],
+   "same_recording_10_min": [
+    15622,
+    0.9644731788503392
+   ],
+   "neither": [
+    12765,
+    0.9947512730121426
+   ]
+  },
+  "spread": {
+   "recall": 0.9935932729365834,
+   "blocks": 587,
+   "attack_blocks": 342,
+   "same_receiver_10_min": [
+    29750,
+    0.9952268907563026
+   ],
+   "same_recording_10_min": [
+    19122,
+    0.9882857441690199
+   ],
+   "neither": [
+    11065,
+    0.9983732489832806
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "scored_normal": 7129,
+  "blocks_context_study": 607,
+  "attack_blocks_context_study": 135,
+  "random": {
+   "recall": 0.9891798220587924,
+   "blocks": 489,
+   "attack_blocks": 354,
+   "same_receiver_10_min": [
+    29942,
+    0.9977957384276267
+   ],
+   "same_recording_10_min": [
+    12165,
+    0.9735306206329635
+   ],
+   "neither": [
+    5212,
+    0.9762087490406753
+   ]
+  },
+  "spread": {
+   "recall": 0.9975485534351952,
+   "blocks": 600,
+   "attack_blocks": 363,
+   "same_receiver_10_min": [
+    28630,
+    0.9988473629060426
+   ],
+   "same_recording_10_min": [
+    12680,
+    0.9965299684542587
+   ],
+   "neither": [
+    6009,
+    0.9935097353969047
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "scored_normal": 6594,
+  "blocks_context_study": 524,
+  "attack_blocks_context_study": 130,
+  "random": {
+   "recall": 0.9924514801896074,
+   "blocks": 507,
+   "attack_blocks": 363,
+   "same_receiver_10_min": [
+    31441,
+    0.996469577939633
+   ],
+   "same_recording_10_min": [
+    17306,
+    0.9849763087946377
+   ],
+   "neither": [
+    7158,
+    0.9928751047778709
+   ]
+  },
+  "spread": {
+   "recall": 0.9971380019676237,
+   "blocks": 611,
+   "attack_blocks": 383,
+   "same_receiver_10_min": [
+    36194,
+    0.9977620600099464
+   ],
+   "same_recording_10_min": [
+    13813,
+    0.9950771012814016
+   ],
+   "neither": [
+    5898,
+    0.9981349610037301
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "scored_normal": 6593,
+  "blocks_context_study": 450,
+  "attack_blocks_context_study": 122,
+  "random": {
+   "recall": 0.9898927798544167,
+   "blocks": 474,
+   "attack_blocks": 355,
+   "same_receiver_10_min": [
+    24722,
+    0.9951460237844835
+   ],
+   "same_recording_10_min": [
+    12556,
+    0.9850270786874801
+   ],
+   "neither": [
+    3386,
+    0.9695806261075015
+   ]
+  },
+  "spread": {
+   "recall": 0.9837940192799528,
+   "blocks": 585,
+   "attack_blocks": 371,
+   "same_receiver_10_min": [
+    22773,
+    0.988012119615334
+   ],
+   "same_recording_10_min": [
+    12596,
+    0.9751508415369958
+   ],
+   "neither": [
+    5295,
+    0.9862134088762984
+   ]
+  }
+ }
+]

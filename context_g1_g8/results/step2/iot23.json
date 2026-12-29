@@ -1,0 +1,3346 @@
+[
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6137799952482775,
+  "false_alarms": 0.04999754191042722,
+  "recall_new_attackers": 0.6811023622047244,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9770253929866989
+   ],
+   "C&C": [
+    2900,
+    0.55
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.306672760511883
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.3333333333333333
+   ],
+   "DDoS": [
+    9667,
+    0.006310127236991828
+   ],
+   "FileDownload": [
+    10,
+    0.0
+   ],
+   "Okiru": [
+    3258,
+    0.3032535297728668
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9355603448275862
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.6241625089094797,
+  "false_alarms": 0.04862101174966816,
+  "recall_new_attackers": 0.6791338582677166,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9879081015719468
+   ],
+   "C&C": [
+    2900,
+    0.5255172413793103
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.26782449725776963
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.3333333333333333
+   ],
+   "DDoS": [
+    9667,
+    0.00899968966587359
+   ],
+   "FileDownload": [
+    10,
+    0.2
+   ],
+   "Okiru": [
+    3258,
+    0.33026396562308163
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9556896551724138
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.7725350439534331,
+  "false_alarms": 0.049948380118971535,
+  "recall_new_attackers": 0.9507874015748031,
+  "by_type": {
+   "Attack": [
+    827,
+    1.0
+   ],
+   "C&C": [
+    2900,
+    0.9986206896551724
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.32142857142857145
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9954296160877514
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    1.0
+   ],
+   "DDoS": [
+    9667,
+    0.030723078514533982
+   ],
+   "FileDownload": [
+    10,
+    0.9
+   ],
+   "Okiru": [
+    3258,
+    0.9481276856967464
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9999568965517242
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.772392492278451,
+  "false_alarms": 0.04999754191042722,
+  "recall_new_attackers": 0.9291338582677166,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9891172914147521
+   ],
+   "C&C": [
+    2900,
+    0.9927586206896551
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.14285714285714285
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9853747714808044
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.6666666666666666
+   ],
+   "DDoS": [
+    9667,
+    0.034550532740250335
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    3258,
+    0.952731737262124
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9998706896551725
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.764552150154431,
+  "false_alarms": 0.04999754191042722,
+  "recall_new_attackers": 0.937007874015748,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9975816203143894
+   ],
+   "C&C": [
+    2900,
+    0.9972413793103448
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.10714285714285714
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9862888482632541
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    1.0
+   ],
+   "DDoS": [
+    9667,
+    0.01427536981483397
+   ],
+   "FileDownload": [
+    10,
+    0.0
+   ],
+   "Okiru": [
+    3258,
+    0.9094536525475752
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9995689655172414
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.7588263245426468,
+  "false_alarms": 0.04999754191042722,
+  "recall_new_attackers": 0.33070866141732286,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9951632406287787
+   ],
+   "C&C": [
+    2900,
+    0.9886206896551725
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.03571428571428571
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9830895795246801
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.8333333333333334
+   ],
+   "DDoS": [
+    9667,
+    0.01862004758456605
+   ],
+   "FileDownload": [
+    10,
+    0.3
+   ],
+   "Okiru": [
+    3258,
+    0.9229588704726827
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9868965517241379
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.9737467331907816,
+  "false_alarms": 0.049948380118971535,
+  "recall_new_attackers": 0.9271653543307087,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9588875453446191
+   ],
+   "C&C": [
+    2900,
+    0.9610344827586207
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.5357142857142857
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9881170018281535
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.0
+   ],
+   "DDoS": [
+    9667,
+    0.9649322437157339
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    3258,
+    0.8686310620012277
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9937931034482759
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "train": 40000,
+  "train_attacks": 27874,
+  "scored": 62431,
+  "scored_attacks": 42090,
+  "new_attacker_flows": 508,
+  "name_tag": 0.5454502257068187,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.9732715609408411,
+  "false_alarms": 0.04989921832751586,
+  "recall_new_attackers": 0.8385826771653543,
+  "by_type": {
+   "Attack": [
+    827,
+    0.9310761789600968
+   ],
+   "C&C": [
+    2900,
+    0.9503448275862069
+   ],
+   "C&C-FileDownload": [
+    28,
+    0.32142857142857145
+   ],
+   "C&C-HeartBeat": [
+    2188,
+    0.9853747714808044
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.0
+   ],
+   "DDoS": [
+    9667,
+    0.9698975897382849
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    3258,
+    0.8738489871086557
+   ],
+   "PartOfAHorizontalPortScan": [
+    23200,
+    0.9929741379310345
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6093689242663373,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.07692307692307693,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9778024417314095
+   ],
+   "C&C": [
+    1990,
+    0.6125628140703517
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.05263157894736842
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.3213582677165354
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.16666666666666666
+   ],
+   "DDoS": [
+    15893,
+    0.3159881708928459
+   ],
+   "FileDownload": [
+    8,
+    0.0
+   ],
+   "Okiru": [
+    3630,
+    0.28236914600550966
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9272084438205168
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.639790480111622,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.23076923076923078,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9889012208657048
+   ],
+   "C&C": [
+    1990,
+    0.6085427135678392
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.21052631578947367
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.2824803149606299
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.16666666666666666
+   ],
+   "DDoS": [
+    15893,
+    0.35751588749764046
+   ],
+   "FileDownload": [
+    8,
+    0.125
+   ],
+   "Okiru": [
+    3630,
+    0.3415977961432507
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9546612592939219
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.7823143255792676,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.9230769230769231,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9966703662597114
+   ],
+   "C&C": [
+    1990,
+    0.9979899497487437
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.7894736842105263
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9990157480314961
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.8333333333333334
+   ],
+   "DDoS": [
+    15893,
+    0.41672434405083997
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    3630,
+    0.9358126721763086
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.7824744390310849,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.3076923076923077,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9966703662597114
+   ],
+   "C&C": [
+    1990,
+    0.9979899497487437
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.3684210526315789
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9921259842519685
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.8333333333333334
+   ],
+   "DDoS": [
+    15893,
+    0.4169131063990436
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    3630,
+    0.9454545454545454
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9995320542817033
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.7828175392849791,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.6923076923076923,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9966703662597114
+   ],
+   "C&C": [
+    1990,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.631578947368421
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9965551181102362
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.8333333333333334
+   ],
+   "DDoS": [
+    15893,
+    0.41559176996161834
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    3630,
+    0.9493112947658402
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9997400301565018
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.7442073240467532,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.23076923076923078,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9933407325194229
+   ],
+   "C&C": [
+    1990,
+    0.9969849246231156
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.10526315789473684
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9876968503937008
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    1.0
+   ],
+   "DDoS": [
+    15893,
+    0.3123387654942428
+   ],
+   "FileDownload": [
+    8,
+    0.625
+   ],
+   "Okiru": [
+    3630,
+    0.9482093663911846
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9995320542817033
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.9829593540565886,
+  "false_alarms": 0.04969896004378763,
+  "recall_new_attackers": 0.6153846153846154,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9800221975582686
+   ],
+   "C&C": [
+    1990,
+    0.9899497487437185
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.6842105263157895
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9773622047244095
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    0.16666666666666666
+   ],
+   "DDoS": [
+    15893,
+    0.9942112879884226
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    3630,
+    0.8707988980716254
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9953725367857329
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "train": 40000,
+  "train_attacks": 26474,
+  "scored": 61989,
+  "scored_attacks": 43719,
+  "new_attacker_flows": 13,
+  "name_tag": 0.44657929046867495,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.9849264621789153,
+  "false_alarms": 0.04997263273125342,
+  "recall_new_attackers": 0.3076923076923077,
+  "by_type": {
+   "Attack": [
+    901,
+    0.9689234184239733
+   ],
+   "C&C": [
+    1990,
+    0.9773869346733668
+   ],
+   "C&C-FileDownload": [
+    19,
+    0.5263157894736842
+   ],
+   "C&C-HeartBeat": [
+    2032,
+    0.9773622047244095
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    6,
+    1.0
+   ],
+   "DDoS": [
+    15893,
+    0.9953438620776442
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    3630,
+    0.8983471074380165
+   ],
+   "PartOfAHorizontalPortScan": [
+    19233,
+    0.9954245307544325
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.7442394937917861,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9456384323640961
+   ],
+   "C&C": [
+    2270,
+    0.5590308370044053
+   ],
+   "C&C-FileDownload": [
+    8,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.38188976377952755
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    0.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.0
+   ],
+   "DDoS": [
+    4382,
+    0.9208124144226381
+   ],
+   "FileDownload": [
+    10,
+    0.0
+   ],
+   "Okiru": [
+    4609,
+    0.18246908223041874
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9112578515058786
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.7747134670487106,
+  "false_alarms": 0.049917929902481416,
+  "recall_new_attackers": 0.21052631578947367,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9936788874841972
+   ],
+   "C&C": [
+    2270,
+    0.541409691629956
+   ],
+   "C&C-FileDownload": [
+    8,
+    0.375
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.3192555476020043
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.0
+   ],
+   "DDoS": [
+    4382,
+    0.9383842994066636
+   ],
+   "FileDownload": [
+    10,
+    0.0
+   ],
+   "Okiru": [
+    4609,
+    0.2740290735517466
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9485155956407366
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9918815663801337,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9962073324905183
+   ],
+   "C&C": [
+    2270,
+    0.9982378854625551
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9953471725125268
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    1.0
+   ],
+   "DDoS": [
+    4382,
+    0.9883614787768142
+   ],
+   "FileDownload": [
+    10,
+    1.0
+   ],
+   "Okiru": [
+    4609,
+    0.9566066391842049
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9999463144897193
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9913443170964661,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 0.8947368421052632,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9987357774968394
+   ],
+   "C&C": [
+    2270,
+    0.9964757709251101
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9738725841088046
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    1.0
+   ],
+   "DDoS": [
+    4382,
+    0.9952076677316294
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    4609,
+    0.9607290084617054
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9997852579588768
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.988747612225406,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9962073324905183
+   ],
+   "C&C": [
+    2270,
+    0.9986784140969163
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9899785254115963
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    1.0
+   ],
+   "DDoS": [
+    4382,
+    0.9806024646280237
+   ],
+   "FileDownload": [
+    10,
+    1.0
+   ],
+   "Okiru": [
+    4609,
+    0.9455413321761771
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9996778869383154
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.987225405921681,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 0.8421052631578947,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9962073324905183
+   ],
+   "C&C": [
+    2270,
+    0.9960352422907489
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9770937723693629
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    1.0
+   ],
+   "DDoS": [
+    4382,
+    0.9769511638521223
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    4609,
+    0.9490128010414407
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9992484028560692
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.9684515281757402,
+  "false_alarms": 0.04996620643043352,
+  "recall_new_attackers": 0.5789473684210527,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9608091024020228
+   ],
+   "C&C": [
+    2270,
+    0.9559471365638766
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9742304939155333
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.375
+   ],
+   "DDoS": [
+    4382,
+    0.9365586490187129
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    4609,
+    0.9080060750705142
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9922156010092876
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "train": 40000,
+  "train_attacks": 28147,
+  "scored": 54218,
+  "scored_attacks": 33504,
+  "new_attacker_flows": 19,
+  "name_tag": 0.5601122254059216,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.9661234479465138,
+  "false_alarms": 0.04982137684657719,
+  "recall_new_attackers": 0.5789473684210527,
+  "by_type": {
+   "Attack": [
+    791,
+    0.9481668773704172
+   ],
+   "C&C": [
+    2270,
+    0.9462555066079296
+   ],
+   "C&C-FileDownload": [
+    8,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    2794,
+    0.9710093056549749
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.375
+   ],
+   "DDoS": [
+    4382,
+    0.9445458694659973
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    4609,
+    0.8884790627034064
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    18627,
+    0.9932356257046223
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.7265058031386727,
+  "false_alarms": 0.04994801093695845,
+  "recall_new_attackers": 0.18181818181818182,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9490196078431372
+   ],
+   "C&C": [
+    2854,
+    0.4684653118430273
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.6923076923076923
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.2817932296431839
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.09090909090909091
+   ],
+   "DDoS": [
+    504,
+    0.11507936507936507
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4897,
+    0.31917500510516644
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.893773466833542
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.7557965888548298,
+  "false_alarms": 0.049716948434551544,
+  "recall_new_attackers": 0.6363636363636364,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.996078431372549
+   ],
+   "C&C": [
+    2854,
+    0.45409950946040645
+   ],
+   "C&C-FileDownload": [
+    13,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.2415370539798719
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.36363636363636365
+   ],
+   "DDoS": [
+    504,
+    0.19444444444444445
+   ],
+   "FileDownload": [
+    11,
+    0.9090909090909091
+   ],
+   "Okiru": [
+    4897,
+    0.3432713906473351
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.935779098873592
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.972621761115041,
+  "false_alarms": 0.049986521354026266,
+  "recall_new_attackers": 0.5454545454545454,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9833333333333333
+   ],
+   "C&C": [
+    2854,
+    0.9971969166082691
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.8461538461538461
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9987801158889905
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.8181818181818182
+   ],
+   "DDoS": [
+    504,
+    0.28174603174603174
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4897,
+    0.8846232387175822
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9967537546933667
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9647095810736461,
+  "false_alarms": 0.049986521354026266,
+  "recall_new_attackers": 0.5454545454545454,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9803921568627451
+   ],
+   "C&C": [
+    2854,
+    0.9954449894884373
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.7692307692307693
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9951204635559622
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.9090909090909091
+   ],
+   "DDoS": [
+    504,
+    0.15674603174603174
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4897,
+    0.87380028588932
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9902612640801002
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9682988812911001,
+  "false_alarms": 0.049986521354026266,
+  "recall_new_attackers": 0.36363636363636365,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9833333333333333
+   ],
+   "C&C": [
+    2854,
+    0.9985984583041345
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.7692307692307693
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9993900579444953
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.7272727272727273
+   ],
+   "DDoS": [
+    504,
+    0.19246031746031747
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4897,
+    0.8537880334898917
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9978097622027534
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.966595928633184,
+  "false_alarms": 0.049986521354026266,
+  "recall_new_attackers": 0.36363636363636365,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9764705882352941
+   ],
+   "C&C": [
+    2854,
+    0.9929922915206727
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.7692307692307693
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9963403476669717
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.7272727272727273
+   ],
+   "DDoS": [
+    504,
+    0.19047619047619047
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4897,
+    0.8672656728609353
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9940550688360451
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.933611045612932,
+  "false_alarms": 0.049408865098009014,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.8950980392156863
+   ],
+   "C&C": [
+    2854,
+    0.9032936229852838
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.07692307692307693
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9792619701128393
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.0
+   ],
+   "DDoS": [
+    504,
+    0.10714285714285714
+   ],
+   "FileDownload": [
+    11,
+    0.2727272727272727
+   ],
+   "Okiru": [
+    4897,
+    0.8419440473759444
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9678113266583229
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "train": 40000,
+  "train_attacks": 31821,
+  "scored": 64136,
+  "scored_attacks": 38169,
+  "new_attacker_flows": 11,
+  "name_tag": 0.7988419921926171,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.9486756268175744,
+  "false_alarms": 0.049986521354026266,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    1020,
+    0.9450980392156862
+   ],
+   "C&C": [
+    2854,
+    0.9411352487736511
+   ],
+   "C&C-FileDownload": [
+    13,
+    0.07692307692307693
+   ],
+   "C&C-HeartBeat": [
+    3279,
+    0.9823116803903629
+   ],
+   "C&C-HeartBeat-Attack": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    11,
+    0.09090909090909091
+   ],
+   "DDoS": [
+    504,
+    0.11507936507936507
+   ],
+   "FileDownload": [
+    11,
+    0.2727272727272727
+   ],
+   "Okiru": [
+    4897,
+    0.8617520931182356
+   ],
+   "PartOfAHorizontalPortScan": [
+    25568,
+    0.9797011889862328
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    4,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.5578630472497194,
+  "false_alarms": 0.04987998079692751,
+  "recall_new_attackers": 0.14285714285714285,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9797979797979798
+   ],
+   "C&C": [
+    2500,
+    0.5488
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.2518983162759987
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    0.75
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.125
+   ],
+   "DDoS": [
+    9711,
+    0.016682113067655237
+   ],
+   "FileDownload": [
+    11,
+    0.0
+   ],
+   "Okiru": [
+    4212,
+    0.2725546058879392
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9323852823006978
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.567124196346566,
+  "false_alarms": 0.04959193470955353,
+  "recall_new_attackers": 0.5714285714285714,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9835858585858586
+   ],
+   "C&C": [
+    2500,
+    0.528
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.6666666666666666
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.1977550346649059
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.25
+   ],
+   "DDoS": [
+    9711,
+    0.01977139326536917
+   ],
+   "FileDownload": [
+    11,
+    0.09090909090909091
+   ],
+   "Okiru": [
+    4212,
+    0.2777777777777778
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9596637766969761
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.7505357689560159,
+  "false_alarms": 0.0499759961593855,
+  "recall_new_attackers": 0.2857142857142857,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9987373737373737
+   ],
+   "C&C": [
+    2500,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.875
+   ],
+   "DDoS": [
+    9711,
+    0.02914220986510143
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4212,
+    0.9195156695156695
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9999471347007824
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.7512501275640372,
+  "false_alarms": 0.0499759961593855,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9974747474747475
+   ],
+   "C&C": [
+    2500,
+    0.9972
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.9993397160779135
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.875
+   ],
+   "DDoS": [
+    9711,
+    0.030789825970548863
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4212,
+    0.9254510921177588
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9998414041023472
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.7433666700683743,
+  "false_alarms": 0.0499759961593855,
+  "recall_new_attackers": 0.2857142857142857,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9974747474747475
+   ],
+   "C&C": [
+    2500,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    1.0
+   ],
+   "DDoS": [
+    9711,
+    0.012872000823808053
+   ],
+   "FileDownload": [
+    11,
+    0.8181818181818182
+   ],
+   "Okiru": [
+    4212,
+    0.8912630579297246
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.999735673503912
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.7478569241759363,
+  "false_alarms": 0.0499759961593855,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9974747474747475
+   ],
+   "C&C": [
+    2500,
+    0.9972
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.9996698580389568
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.75
+   ],
+   "DDoS": [
+    9711,
+    0.028009473792606324
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4212,
+    0.9028964862298196
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9992598858109537
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.9684406572099193,
+  "false_alarms": 0.049831973115698515,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9722222222222222
+   ],
+   "C&C": [
+    2500,
+    0.984
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.9996698580389568
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.0
+   ],
+   "DDoS": [
+    9711,
+    0.9585006693440429
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4212,
+    0.8672839506172839
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9896912666525692
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "train": 40000,
+  "train_attacks": 28359,
+  "scored": 60026,
+  "scored_attacks": 39196,
+  "new_attacker_flows": 7,
+  "name_tag": 0.46946116950709255,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.962062455352587,
+  "false_alarms": 0.04992798847815651,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    792,
+    0.9343434343434344
+   ],
+   "C&C": [
+    2500,
+    0.9728
+   ],
+   "C&C-FileDownload": [
+    6,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    3029,
+    0.997358864311654
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    8,
+    0.25
+   ],
+   "DDoS": [
+    9711,
+    0.9588095973638142
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4212,
+    0.8383190883190883
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    18916,
+    0.9860964263057729
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    3,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.7087305699481865,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.5494362532523851,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9863731656184487
+   ],
+   "C&C": [
+    2988,
+    0.5455153949129853
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.03333333333333333
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.3163412870571222
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.5
+   ],
+   "DDoS": [
+    6811,
+    0.5519013360739979
+   ],
+   "FileDownload": [
+    11,
+    0.0
+   ],
+   "Okiru": [
+    4346,
+    0.22940635066728027
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9258256370581693
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.7861658031088082,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.8580514599595259,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9937106918238994
+   ],
+   "C&C": [
+    2988,
+    0.5194109772423026
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.03333333333333333
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.27295733911785974
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.5
+   ],
+   "DDoS": [
+    6811,
+    0.8732932021729555
+   ],
+   "FileDownload": [
+    11,
+    0.0
+   ],
+   "Okiru": [
+    4346,
+    0.276806258628624
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9637348290701611
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9837046632124352,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.997398091934085,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9989517819706499
+   ],
+   "C&C": [
+    2988,
+    0.9983266398929049
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.9
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.9992769342010123
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    6811,
+    0.9854646894729114
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.8815002300966406
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9999516464387602
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9860103626943005,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.9962416883492339,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9979035639412998
+   ],
+   "C&C": [
+    2988,
+    0.9852744310575636
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.7333333333333333
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.9996384671005062
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    6811,
+    0.9906034356188519
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.9052001840773125
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9997098786325613
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9840932642487047,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.9979762937265105,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9968553459119497
+   ],
+   "C&C": [
+    2988,
+    0.9979919678714859
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.9
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    6811,
+    0.9710762002642783
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.9077312471237919
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.985,
+  "false_alarms": 0.04998989082086534,
+  "recall_new_attackers": 0.996675339693553,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9989517819706499
+   ],
+   "C&C": [
+    2988,
+    0.9805890227576974
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.7333333333333333
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    6811,
+    0.9788577301424167
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.9171652093879429
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9997582321938011
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "new_only",
+  "model": "forest",
+  "recall": 0.9683678756476684,
+  "false_alarms": 0.04983825313384553,
+  "recall_new_attackers": 0.9945070829719572,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9675052410901468
+   ],
+   "C&C": [
+    2988,
+    0.9892904953145917
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.43333333333333335
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.9978308026030369
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    6811,
+    0.9597709587432095
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.8458352508053383
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9910545911706398
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "train": 40000,
+  "train_attacks": 29048,
+  "scored": 58384,
+  "scored_attacks": 38600,
+  "new_attacker_flows": 6918,
+  "name_tag": 0.6125129533678757,
+  "view": "new_only",
+  "model": "lightgbm",
+  "recall": 0.9713471502590674,
+  "false_alarms": 0.04978770723817226,
+  "recall_new_attackers": 0.9919051749060422,
+  "by_type": {
+   "Attack": [
+    954,
+    0.9622641509433962
+   ],
+   "C&C": [
+    2988,
+    0.9621820615796519
+   ],
+   "C&C-FileDownload": [
+    30,
+    0.43333333333333335
+   ],
+   "C&C-HeartBeat": [
+    2766,
+    0.9963846710050615
+   ],
+   "C&C-HeartBeat-Attack": [
+    4,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    6811,
+    0.9751871971810306
+   ],
+   "FileDownload": [
+    11,
+    0.7272727272727273
+   ],
+   "Okiru": [
+    4346,
+    0.8635526921306949
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    20681,
+    0.9921667230791548
+   ]
+  }
+ }
+]

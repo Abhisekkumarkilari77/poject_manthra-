@@ -1,0 +1,24 @@
+{
+ "written": "2026-12-28, before any model of this study was trained",
+ "decisions": {
+  "insdn": "A full G1 pass alone (12 of 12) may open InSDN once, after everything is locked and the user approves the download. InSDN can then not be used for G8. This replaces the 'G1 and G8 both pass' condition in configs/g1g8_v2/reserved.json for this study only; that file is not edited.",
+  "extra_g8_claim": "At most 6 inputs do as well as all 13, within 0.01 macro-F1, in 12 of 12 runs. New claim, reported apart from G8."
+ },
+ "step1": {
+  "purpose": "diagnosis only: can recall 0.80 at 5% false alarms be reached with the 13 inputs? Never a result for G1",
+  "networks": ["nidd", "iot23", "toniot", "hikari"],
+  "seeds": [11, 22, 42],
+  "lane": "1 tenth of flow groups, by hash and seed, as in study c2",
+  "train_flows": 40000,
+  "scored_flows": 100000,
+  "models": {
+   "forest": "random forest, 200 trees, at least 2 flows per leaf, balanced classes",
+   "lightgbm": "300 rounds, 63 leaves, learning rate 0.05, at least 20 flows per leaf, one thread, balanced classes"
+  },
+  "recall_measure": "highest recall over all thresholds whose false alarm rate on the scored flows is at most 0.05. The threshold sees the scored labels, so this is an upper limit, better than any real detector of the same kind",
+  "network_value": "the better model's mean recall over the three seeds",
+  "too_low": 0.75,
+  "stop_if_networks_too_low": 2,
+  "described_but_not_deciding": ["recall per attack type", "recall without flows whose inputs equal a training flow", "best possible recall when flows with equal inputs must get the same answer"]
+ }
+}

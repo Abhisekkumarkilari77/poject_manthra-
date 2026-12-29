@@ -1,0 +1,46 @@
+turn 11
+turn 42
+turn 22
+{
+ "method": "R2",
+ "mean_macro_f1": {
+  "R1": 0.608021745810834,
+  "R2": 0.6150258524091141
+ },
+ "recall": 0.23080582211670034,
+ "fpr": 0.03608666917635637,
+ "g8_gain": -0.004617558204473182,
+ "g1_ok": false,
+ "g8_ok": false,
+ "go_on": false
+}
+                             recall    fpr  macro_f1
+method features arm                                 
+R1     all      labelled      0.213  0.033     0.608
+                labels_only   0.271  0.039     0.631
+                zero          0.163  0.142     0.504
+       chosen   labelled      0.213  0.033     0.610
+                labels_only   0.336  0.052     0.648
+                zero          0.052  0.077     0.486
+       old13    labelled      0.225  0.038     0.609
+                labels_only   0.269  0.039     0.627
+                zero          0.620  0.219     0.587
+R2     all      labelled      0.231  0.036     0.615
+                labels_only   0.255  0.037     0.624
+                zero          0.145  0.133     0.502
+       chosen   labelled      0.217  0.034     0.610
+                labels_only   0.296  0.044     0.639
+                zero          0.097  0.084     0.506
+       old13    labelled      0.244  0.038     0.619
+                labels_only   0.273  0.040     0.626
+                zero          0.243  0.120     0.530
+    seed method features  labelled_attacks  fallback                                                                     columns
+0     11     R1      all                49     False  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+3     11     R1   chosen                49     False                                               [0, 7, 8, 13, 15, 18, 19, 20]
+6     11     R1    old13                49     False                                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+18    22     R1      all                36     False  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+21    22     R1   chosen                36     False                                               [0, 7, 8, 13, 15, 18, 19, 20]
+24    22     R1    old13                36     False                                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+36    42     R1      all                52     False  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+39    42     R1   chosen                52     False                                               [0, 7, 8, 13, 15, 18, 19, 20]
+42    42     R1    old13                52     False                                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]

@@ -1,0 +1,15 @@
+{
+ "written": "2026-12-27, before any detector of this campaign was trained. Fills in details the approved plan left open; no mark is changed.",
+ "plan": "docs/G1_G8_PLAN_C2.md",
+ "source_sample": "2,500 attack and 2,500 normal flows of each source network, drawn at random with the seed; the source-only threshold uses 1,250 + 1,250 other flows of each",
+ "correction_before_any_training": "The first start stopped at once: the 40,000 training rows of UNSW hold fewer than 3,750 attacks. CIC and UNSW now give flows from all their open groups. No detector had been trained.",
+ "pooling": "engine.fit_pooled of campaign c1, unchanged: the labelled target flows together weigh five times the source flows together",
+ "scaling_M2": "columns 1-11: minus the median, divided by the interquartile range (at least 0.001), clipped at 10; flags stay. Source: own sample. Target: flows finished before the block, unlabelled, at most 20,000",
+ "unlike_normal_M3": "isolation forest, 100 trees, on normal source flows and labelled normal target flows (both sides 2,000 draws); its score is a 14th column. Refitted inside every fold, so a held-out flow never shapes its own score",
+ "threshold": "cautious cut of campaign c1 (alpha 0.2); source-only: 4% of normal source validation flows",
+ "too_few_normal_labels": "until 20 normal flows are labelled, or if no cautious cut exists, the source-only detector decides",
+ "selection": {"seeds": [11, 22, 42], "labels": 500, "lane": "1 tenth of flow groups", "scored": "at most 100,000 random flows outside the lane",
+               "rule": "highest worst-network macro-F1 (mean of three seeds per network); a tie goes to the simpler method"},
+ "g8_direction": "AUROC of each feature on at most 20,000 random flows of each source network",
+ "g8_random_sets": 5
+}

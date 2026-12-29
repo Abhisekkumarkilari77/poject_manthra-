@@ -1,0 +1,28 @@
+ataset_1.csv 4
+ataset_2.csv 6
+ataset_3.csv 9
+ataset_4.csv 11
+ataset_5.csv 14
+ataset_6.csv 16
+ataset_7.csv 19
+ataset_8.csv 22
+ataset_9.csv 24
+taset_10.csv 27
+taset_11.csv 31
+taset_12.csv 34
+taset_13.csv 37
+taset_14.csv 41
+taset_15.csv 44
+taset_16.csv 47
+taset_17.csv 50
+taset_18.csv 54
+taset_19.csv 57
+taset_20.csv 60
+taset_21.csv 63
+taset_22.csv 65
+taset_23.csv 66
+toniot {"flows": 22204831, "with_time_and_hosts": 22204831, "open": 18848751, "old_flows_not_found": 0, "recounted": 2000, "largest_recount_difference": 4.7552111936965957e-07, "also_in_old_table": 304686, "old_inputs_equal": true, "sampled": 304686, "seconds": 179, "address_share": 1.0, "open_share": 0.8488581156055635}
+
+real	3m0.285s
+user	0m0.015s
+sys	0m0.000s

@@ -1,0 +1,180 @@
+{
+ "rule": "rank correlation >= 0.90 and at least 80% of flows within 10%, 1 ms or 1 byte",
+ "csv_flows": 702938,
+ "capture_flows": 501012,
+ "paired": 254348,
+ "kept": [
+  "fwd_size_min",
+  "fwd_size_max",
+  "bwd_size_min",
+  "bwd_size_max",
+  "bwd_size_std",
+  "fwd_gap_std",
+  "bwd_gap_std",
+  "flow_gap_std"
+ ],
+ "go_on": true,
+ "inputs": {
+  "fwd_size_min": {
+   "flows": 254348,
+   "rank_correlation": 0.9975825487196012,
+   "close_share": 0.9934145344174123,
+   "keep": true,
+   "median_csv": 60.0,
+   "median_capture": 60.0
+  },
+  "fwd_size_max": {
+   "flows": 254348,
+   "rank_correlation": 0.9983986388532431,
+   "close_share": 0.9999213675751333,
+   "keep": true,
+   "median_csv": 60.0,
+   "median_capture": 60.0
+  },
+  "fwd_size_std": {
+   "flows": 96159,
+   "rank_correlation": 0.8278357954311898,
+   "close_share": 0.970018407013384,
+   "keep": false,
+   "median_csv": 0.0,
+   "median_capture": 0.0
+  },
+  "bwd_size_min": {
+   "flows": 253324,
+   "rank_correlation": 0.9886702548605365,
+   "close_share": 0.993111588321675,
+   "keep": true,
+   "median_csv": 46.0,
+   "median_capture": 46.0
+  },
+  "bwd_size_max": {
+   "flows": 253324,
+   "rank_correlation": 0.9999637617103445,
+   "close_share": 0.9985117872763734,
+   "keep": true,
+   "median_csv": 46.0,
+   "median_capture": 46.0
+  },
+  "bwd_size_std": {
+   "flows": 94206,
+   "rank_correlation": 0.9960758172222253,
+   "close_share": 0.9950746236970044,
+   "keep": true,
+   "median_csv": 0.0,
+   "median_capture": 0.0
+  },
+  "fwd_gap_mean": {
+   "flows": 96159,
+   "rank_correlation": 0.7263957219365974,
+   "close_share": 0.9947378820495222,
+   "keep": false,
+   "median_csv": 0.004,
+   "median_capture": 0.0
+  },
+  "fwd_gap_std": {
+   "flows": 19458,
+   "rank_correlation": 0.9910601495409682,
+   "close_share": 0.9719395621338267,
+   "keep": true,
+   "median_csv": 19.15850266,
+   "median_capture": 19.05255888325765
+  },
+  "fwd_gap_max": {
+   "flows": 96159,
+   "rank_correlation": 0.7266283936875357,
+   "close_share": 0.9946338876236234,
+   "keep": false,
+   "median_csv": 0.004,
+   "median_capture": 0.0
+  },
+  "bwd_gap_mean": {
+   "flows": 94206,
+   "rank_correlation": 0.5535349556891637,
+   "close_share": 0.9947137125023884,
+   "keep": false,
+   "median_csv": 0.004,
+   "median_capture": 0.0
+  },
+  "bwd_gap_std": {
+   "flows": 9519,
+   "rank_correlation": 0.9931979878052153,
+   "close_share": 0.9420107154112827,
+   "keep": true,
+   "median_csv": 56.64218958,
+   "median_capture": 52.68301434048739
+  },
+  "bwd_gap_max": {
+   "flows": 94206,
+   "rank_correlation": 0.5536908178852927,
+   "close_share": 0.9946924824321168,
+   "keep": false,
+   "median_csv": 0.004,
+   "median_capture": 0.0
+  },
+  "flow_gap_mean": {
+   "flows": 254348,
+   "rank_correlation": 0.684735964629383,
+   "close_share": 0.9979909415446554,
+   "keep": false,
+   "median_csv": 0.05833333333,
+   "median_capture": 0.0
+  },
+  "flow_gap_std": {
+   "flows": 96101,
+   "rank_correlation": 0.9246756042829121,
+   "close_share": 0.994630649004693,
+   "keep": true,
+   "median_csv": 10.21237055,
+   "median_capture": 10.183319694480772
+  },
+  "flow_gap_max": {
+   "flows": 254348,
+   "rank_correlation": 0.6998087259130044,
+   "close_share": 0.9979712834384387,
+   "keep": false,
+   "median_csv": 0.065,
+   "median_capture": 0.0
+  },
+  "syn_share": {
+   "flows": 254348,
+   "rank_correlation": -0.016566905705019133,
+   "close_share": 0.3492223253180682,
+   "keep": false,
+   "median_csv": 0.0,
+   "median_capture": 1.0
+  },
+  "fin_share": {
+   "flows": 254348,
+   "rank_correlation": -0.0027703120649833156,
+   "close_share": 0.9944013713494897,
+   "keep": false,
+   "median_csv": 0.0,
+   "median_capture": 0.0
+  },
+  "rst_share": {
+   "flows": 254348,
+   "rank_correlation": -0.010209502123058314,
+   "close_share": 0.35243052825263027,
+   "keep": false,
+   "median_csv": 0.0,
+   "median_capture": 1.0
+  },
+  "psh_share": {
+   "flows": 254348,
+   "rank_correlation": -0.08582629969443216,
+   "close_share": 0.35298881846918395,
+   "keep": false,
+   "median_csv": 1.0,
+   "median_capture": 0.0
+  },
+  "ack_share": {
+   "flows": 254348,
+   "rank_correlation": 0.09100735861995929,
+   "close_share": 0.35416044159969806,
+   "keep": false,
+   "median_csv": 0.0,
+   "median_capture": 1.0
+  }
+ },
+ "labels_read": false
+}

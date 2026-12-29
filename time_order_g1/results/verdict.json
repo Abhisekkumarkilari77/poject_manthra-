@@ -1,0 +1,30 @@
+{
+ "passed": false,
+ "weak": null,
+ "runs_passed": {
+  "A": 1,
+  "B": 6,
+  "C": 0,
+  "D": 7,
+  "E": 12
+ },
+ "by_network": {
+  "cic": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 1,
+   "E": 6
+  },
+  "unsw": {
+   "A": 1,
+   "B": 6,
+   "C": 0,
+   "D": 6,
+   "E": 6
+  }
+ },
+ "passed_without_copies": 1,
+ "host_rule_passes": 12,
+ "meaning": "works only when labels cover the whole period"
+}

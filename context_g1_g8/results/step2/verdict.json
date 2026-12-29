@@ -1,0 +1,35 @@
+{
+ "networks": {
+  "iot23": {
+   "recall": 0.8755988548660545,
+   "view": "plain",
+   "model": "forest",
+   "old_inputs": 0.691292174063336,
+   "name_tag": 0.5721596427748334,
+   "new_attackers": 0.7837385412924404,
+   "weak": true
+  },
+  "toniot": {
+   "recall": 0.9954584576139833,
+   "view": "plain",
+   "model": "forest",
+   "old_inputs": 0.9952978962193243,
+   "name_tag": 0.9999480529118198,
+   "new_attackers": 0.3189437824120049,
+   "weak": true
+  },
+  "nidd": {
+   "recall": 0.4617885981006009,
+   "view": "relative",
+   "model": "forest",
+   "old_inputs": 0.27750609570626716,
+   "name_tag": 0.00247023940905546,
+   "new_attackers": 0.46038192669036976,
+   "weak": true
+  }
+ },
+ "too_low": [
+  "nidd"
+ ],
+ "go_on": false
+}

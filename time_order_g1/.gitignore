@@ -1,0 +1,6 @@
+__pycache__/
+data/
+trial/
+*.npz
+*.npy
+*.log

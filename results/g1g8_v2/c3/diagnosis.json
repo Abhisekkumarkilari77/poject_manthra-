@@ -1,0 +1,105 @@
+{
+ "note": "after the result; not a decision",
+ "whole_ms": {
+  "fwd_size_min": {
+   "rank_correlation": 0.9141426999728632,
+   "close_share": 0.6475340871561798,
+   "keep": false
+  },
+  "fwd_size_max": {
+   "rank_correlation": 0.9154350058378983,
+   "close_share": 0.6541588689512007,
+   "keep": false
+  },
+  "fwd_size_std": {
+   "rank_correlation": 0.8278357954311898,
+   "close_share": 0.970018407013384,
+   "keep": false
+  },
+  "bwd_size_min": {
+   "rank_correlation": 0.9879685150113275,
+   "close_share": 0.7692164974499061,
+   "keep": false
+  },
+  "bwd_size_max": {
+   "rank_correlation": 0.9991694685410517,
+   "close_share": 0.7777865500307906,
+   "keep": false
+  },
+  "bwd_size_std": {
+   "rank_correlation": 0.9960758172222253,
+   "close_share": 0.9950746236970044,
+   "keep": true
+  },
+  "fwd_gap_mean": {
+   "rank_correlation": 0.9774255116201531,
+   "close_share": 0.9947378820495222,
+   "keep": true
+  },
+  "fwd_gap_std": {
+   "rank_correlation": 0.9935930664405225,
+   "close_share": 0.9734299516908212,
+   "keep": true
+  },
+  "fwd_gap_max": {
+   "rank_correlation": 0.9714917070007092,
+   "close_share": 0.9946338876236234,
+   "keep": true
+  },
+  "bwd_gap_mean": {
+   "rank_correlation": 0.9332947765452628,
+   "close_share": 0.9947243275375242,
+   "keep": true
+  },
+  "bwd_gap_std": {
+   "rank_correlation": 0.9929113829125464,
+   "close_share": 0.9470532618972581,
+   "keep": true
+  },
+  "bwd_gap_max": {
+   "rank_correlation": 0.9291962002461667,
+   "close_share": 0.9947030974672526,
+   "keep": true
+  },
+  "flow_gap_mean": {
+   "rank_correlation": 0.9446756012476648,
+   "close_share": 0.9979909415446554,
+   "keep": true
+  },
+  "flow_gap_std": {
+   "rank_correlation": 0.9991735990207211,
+   "close_share": 0.9946410547236761,
+   "keep": true
+  },
+  "flow_gap_max": {
+   "rank_correlation": 0.8866517098296492,
+   "close_share": 0.9979712834384387,
+   "keep": false
+  },
+  "syn_share": {
+   "rank_correlation": -0.016566905705019133,
+   "close_share": 0.3492223253180682,
+   "keep": false
+  },
+  "fin_share": {
+   "rank_correlation": -0.0027703120649833156,
+   "close_share": 0.9944013713494897,
+   "keep": false
+  },
+  "rst_share": {
+   "rank_correlation": -0.010209502123058314,
+   "close_share": 0.35243052825263027,
+   "keep": false
+  },
+  "psh_share": {
+   "rank_correlation": -0.08582629969443216,
+   "close_share": 0.35298881846918395,
+   "keep": false
+  },
+  "ack_share": {
+   "rank_correlation": 0.09100735861995929,
+   "close_share": 0.35416044159969806,
+   "keep": false
+  }
+ }
+}

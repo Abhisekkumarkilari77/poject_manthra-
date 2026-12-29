@@ -28,3 +28,14 @@ results/final_gap_campaign/round3_*/** -text
 configs/narrow_hikari/** -text
 scripts/narrow_hikari/*.py -text
 results/final_gap_campaign/hikari_*/** -text
+# G1 and G8 development studies: locked plans, code and hashed results
+advanced_g1_g8/** -text
+context_g1_g8/** -text
+label_choice_g1/** -text
+time_order_g1/** -text
+research/g1_g8_c2/** -text
+research/g1_g8_c3/** -text
+results/g1g8_v2/c2/** -text
+results/g1g8_v2/c3/** -text
+docs/G1_G8_PLAN_C2.md -text
+docs/G1_G8_PLAN_C3.md -text

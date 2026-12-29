@@ -1,0 +1,18 @@
+{
+ "reserved_on": "2026-12-27",
+ "decision": "User: reserve InSDN as the one unused network for the final G1 and G8 test.",
+ "status": "sealed: not downloaded, not opened",
+ "dataset": "InSDN (University College Dublin, 2020)",
+ "file": "https://aseados.ucd.ie/datasets/SDN/InSDN_DatasetCSV.zip",
+ "bytes_reported_by_server": 19302607,
+ "flows_stated_by_authors": {"normal": 68424, "attack": 275515},
+ "licence": "CC BY-NC 4.0; cite doi 10.1109/ACCESS.2020.3022633",
+ "open_only_if": [
+  "G1 and G8 both pass their development tests on CIC-IDS2017 and UNSW-NB15, with marks fixed before the run",
+  "the code, models, thresholds and pass marks are locked first",
+  "the user approves the download"
+ ],
+ "use": "one test, once. No training, tuning, feature choice or threshold choice on it.",
+ "not_checked": "Whether the 13 features can be built from its columns. The authors say it was made with CICFlowMeter. Column names may be checked after the download, before any label is read.",
+ "known_limits": ["about 80% attack flows", "many DoS, DDoS and scan flows, so near copies are likely", "lab network of virtual machines"]
+}

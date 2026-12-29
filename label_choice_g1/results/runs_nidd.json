@@ -1,0 +1,3368 @@
+[
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9723228142783239,
+  "false_alarms": 0.04943642475776152,
+  "recall_new_attackers": 0.9722859468659809,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9655510675129833
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    0.3717948717948718
+   ],
+   "UDPScan": [
+    144,
+    0.2847222222222222
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9278323848939473,
+  "false_alarms": 0.04943642475776152,
+  "recall_new_attackers": 0.9290683045955747,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9008078476630121
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.9947052089295936
+   ],
+   "TCPConnectScan": [
+    78,
+    0.05128205128205128
+   ],
+   "UDPScan": [
+    144,
+    0.14583333333333334
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9940876505801493,
+  "false_alarms": 0.04409729088392327,
+  "recall_new_attackers": 0.9954118256493747,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.994848311390956
+   ],
+   "TCPConnectScan": [
+    78,
+    0.9871794871794872
+   ],
+   "UDPScan": [
+    144,
+    0.14583333333333334
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9910945236863499,
+  "false_alarms": 0.04884318766066838,
+  "recall_new_attackers": 0.9924147117590468,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.994848311390956
+   ],
+   "TCPConnectScan": [
+    78,
+    0.0
+   ],
+   "UDPScan": [
+    144,
+    0.11805555555555555
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.6976572315423841,
+  "false_alarms": 0.03974688550524026,
+  "recall_new_attackers": 0.6972544956708355,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.7477207155222159
+   ],
+   "SYNFlood": [
+    2522,
+    0.06582077716098335
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.8236977676016027
+   ],
+   "TCPConnectScan": [
+    78,
+    0.0
+   ],
+   "UDPScan": [
+    144,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 57,
+  "label_types": {
+   "HTTPFlood": 75,
+   "SYNFlood": 44,
+   "SlowrateDoS": 97,
+   "UDPFlood": 1684
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.7031631069396201,
+  "false_alarms": 0.04943642475776152,
+  "recall_new_attackers": 0.7027677051727965,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.618869013271783
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.8238408700629651
+   ],
+   "TCPConnectScan": [
+    78,
+    0.05128205128205128
+   ],
+   "UDPScan": [
+    144,
+    0.14583333333333334
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9662257039391028,
+  "false_alarms": 0.03460549733043306,
+  "recall_new_attackers": 0.966180714867165,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9545297172533179
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    0.9615384615384616
+   ],
+   "UDPScan": [
+    144,
+    0.14583333333333334
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9388810878722933,
+  "false_alarms": 0.04963417045679257,
+  "recall_new_attackers": 0.9387996743876267,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9109636468551644
+   ],
+   "SYNFlood": [
+    2522,
+    0.9976209357652657
+   ],
+   "SlowrateDoS": [
+    6988,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    0.9743589743589743
+   ],
+   "UDPScan": [
+    144,
+    0.2847222222222222
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9933116547187939,
+  "false_alarms": 0.03500098872849516,
+  "recall_new_attackers": 0.9946347961222527,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    2522,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.994848311390956
+   ],
+   "TCPConnectScan": [
+    78,
+    0.8717948717948718
+   ],
+   "UDPScan": [
+    144,
+    0.0625
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9810065774887295,
+  "false_alarms": 0.03697844571880562,
+  "recall_new_attackers": 0.9823133279064604,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    2522,
+    0.964710547184774
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.9613623354321694
+   ],
+   "TCPConnectScan": [
+    78,
+    0.8589743589743589
+   ],
+   "UDPScan": [
+    144,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.8191929643041904,
+  "false_alarms": 0.03322127743721574,
+  "recall_new_attackers": 0.8189521201805668,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.7687824581650318
+   ],
+   "SYNFlood": [
+    2522,
+    0.8774781919111816
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.9417572982255294
+   ],
+   "TCPConnectScan": [
+    78,
+    0.48717948717948717
+   ],
+   "UDPScan": [
+    144,
+    0.09722222222222222
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1872,
+  "hosts_in_labels": 91,
+  "label_types": {
+   "HTTPFlood": 96,
+   "SYNFlood": 55,
+   "SYNScan": 2,
+   "SlowrateDoS": 199,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1516
+  },
+  "scored": 32119,
+  "scored_attacks": 27062,
+  "new_attacker_flows": 27026,
+  "name_tag": 0.0013302786194664105,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9351858694848866,
+  "false_alarms": 0.042515325291674906,
+  "recall_new_attackers": 0.9350995337822837,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    2522,
+    0.49762093576526567
+   ],
+   "SlowrateDoS": [
+    6988,
+    0.9417572982255294
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPScan": [
+    144,
+    0.4444444444444444
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9836267605633803,
+  "false_alarms": 0.044897959183673466,
+  "recall_new_attackers": 0.9836267605633803,
+  "by_type": {
+   "SYNScan": [
+    22,
+    0.2727272727272727
+   ],
+   "SlowrateDoS": [
+    5582,
+    0.9998208527409531
+   ],
+   "TCPConnectScan": [
+    66,
+    0.0
+   ],
+   "UDPScan": [
+    10,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9830985915492958,
+  "false_alarms": 0.04789115646258504,
+  "recall_new_attackers": 0.9830985915492958,
+  "by_type": {
+   "SYNScan": [
+    22,
+    0.2727272727272727
+   ],
+   "SlowrateDoS": [
+    5582,
+    0.9992834109638122
+   ],
+   "TCPConnectScan": [
+    66,
+    0.0
+   ],
+   "UDPScan": [
+    10,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04979591836734694,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9994718309859155,
+  "false_alarms": 0.02312925170068027,
+  "recall_new_attackers": 0.9994718309859155,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    0.9848484848484849
+   ],
+   "UDPScan": [
+    10,
+    0.8
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9998239436619718,
+  "false_alarms": 0.04979591836734694,
+  "recall_new_attackers": 0.9998239436619718,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    0.9848484848484849
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1393,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "HTTPFlood": 296,
+   "SYNFlood": 48,
+   "SlowrateDoS": 40,
+   "UDPFlood": 1009
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04598639455782313,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9917253521126761,
+  "false_alarms": 0.04979591836734694,
+  "recall_new_attackers": 0.9917253521126761,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    0.9998208527409531
+   ],
+   "TCPConnectScan": [
+    66,
+    0.30303030303030304
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9917253521126761,
+  "false_alarms": 0.04979591836734694,
+  "recall_new_attackers": 0.9917253521126761,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    0.9998208527409531
+   ],
+   "TCPConnectScan": [
+    66,
+    0.30303030303030304
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04925170068027211,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9991197183098591,
+  "false_alarms": 0.04380952380952381,
+  "recall_new_attackers": 0.9991197183098591,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    0.9848484848484849
+   ],
+   "UDPScan": [
+    10,
+    0.6
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04353741496598639,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    1.0
+   ],
+   "TCPConnectScan": [
+    66,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1484,
+  "hosts_in_labels": 87,
+  "label_types": {
+   "HTTPFlood": 493,
+   "SYNFlood": 96,
+   "SYNScan": 3,
+   "SlowrateDoS": 81,
+   "TCPConnectScan": 1,
+   "UDPFlood": 805,
+   "UDPScan": 5
+  },
+  "scored": 9355,
+  "scored_attacks": 5680,
+  "new_attacker_flows": 5680,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9855633802816901,
+  "false_alarms": 0.04517006802721089,
+  "recall_new_attackers": 0.9855633802816901,
+  "by_type": {
+   "SYNScan": [
+    22,
+    1.0
+   ],
+   "SlowrateDoS": [
+    5582,
+    0.9863848083124328
+   ],
+   "TCPConnectScan": [
+    66,
+    0.9848484848484849
+   ],
+   "UDPScan": [
+    10,
+    0.5
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6389190579627301,
+  "false_alarms": 0.03855721393034826,
+  "recall_new_attackers": 0.6303600427194125,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9872475476053088
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    0.38461538461538464
+   ],
+   "SlowrateDoS": [
+    1623,
+    0.9993838570548367
+   ],
+   "TCPConnectScan": [
+    67,
+    0.0
+   ],
+   "UDPFlood": [
+    47777,
+    0.4777194047344957
+   ],
+   "UDPScan": [
+    10,
+    0.1
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.7035555047444838,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 0.6967799511360145,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9827466820542412
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    0.38461538461538464
+   ],
+   "SlowrateDoS": [
+    1623,
+    0.988909426987061
+   ],
+   "TCPConnectScan": [
+    67,
+    0.0
+   ],
+   "UDPFlood": [
+    47777,
+    0.5743977227536262
+   ],
+   "UDPScan": [
+    10,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.3168800731679433,
+  "false_alarms": 0.04767827529021559,
+  "recall_new_attackers": 0.3006598101034336,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    0.8076923076923077
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    0.7761194029850746
+   ],
+   "UDPFlood": [
+    47777,
+    0.0
+   ],
+   "UDPScan": [
+    10,
+    0.5
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1166,
+  "hosts_in_labels": 61,
+  "label_types": {
+   "HTTPFlood": 318,
+   "SYNFlood": 29,
+   "SlowrateDoS": 96,
+   "UDPFlood": 722,
+   "UDPScan": 1
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.31690865439579285,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 0.3006890699749828,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    0.8076923076923077
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    0.7910447761194029
+   ],
+   "UDPFlood": [
+    47777,
+    0.0
+   ],
+   "UDPScan": [
+    10,
+    0.6
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.36058077054990284,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 0.34555908299562565,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9841892671667628
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    0.38461538461538464
+   ],
+   "SlowrateDoS": [
+    1623,
+    0.9932224276032039
+   ],
+   "TCPConnectScan": [
+    67,
+    0.0
+   ],
+   "UDPFlood": [
+    47777,
+    0.07139418548674048
+   ],
+   "UDPScan": [
+    10,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.38776151823482335,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 0.37334133103155676,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    0.9831506058857472
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    0.9950708564386938
+   ],
+   "TCPConnectScan": [
+    67,
+    0.9104477611940298
+   ],
+   "UDPFlood": [
+    47777,
+    0.10969713460451681
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9999285469303761,
+  "false_alarms": 0.04477611940298507,
+  "recall_new_attackers": 0.999926850321127,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    0.9850746268656716
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    0.6
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    10,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1235,
+  "hosts_in_labels": 78,
+  "label_types": {
+   "HTTPFlood": 358,
+   "SYNFlood": 56,
+   "SYNScan": 2,
+   "SlowrateDoS": 170,
+   "TCPConnectScan": 2,
+   "UDPFlood": 642,
+   "UDPScan": 5
+  },
+  "scored": 72388,
+  "scored_attacks": 69976,
+  "new_attacker_flows": 68353,
+  "name_tag": 0.02319366639990854,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.31735166342746085,
+  "false_alarms": 0.04975124378109453,
+  "recall_new_attackers": 0.30114259798399484,
+  "by_type": {
+   "HTTPFlood": [
+    17330,
+    1.0
+   ],
+   "SYNFlood": [
+    3143,
+    1.0
+   ],
+   "SYNScan": [
+    26,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1623,
+    1.0
+   ],
+   "TCPConnectScan": [
+    67,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    0.0002511668794608284
+   ],
+   "UDPScan": [
+    10,
+    0.6
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9965844909174172,
+  "false_alarms": 0.048219045311364186,
+  "recall_new_attackers": 0.9965742938069356,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    0.9569142388182191
+   ],
+   "TCPConnectScan": [
+    78,
+    0.05128205128205128
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9966035719737445,
+  "false_alarms": 0.04943057911315726,
+  "recall_new_attackers": 0.9965934318303605,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    0.9569142388182191
+   ],
+   "TCPConnectScan": [
+    78,
+    0.0641025641025641
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9999236757746909,
+  "false_alarms": 0.007026896050399806,
+  "recall_new_attackers": 0.9999234479063003,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    0.5555555555555556
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.024472982796220014,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.049915192633874485,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1897,
+  "hosts_in_labels": 54,
+  "label_types": {
+   "HTTPFlood": 671,
+   "SYNFlood": 74,
+   "SYNScan": 2,
+   "SlowrateDoS": 184,
+   "TCPConnectScan": 1,
+   "UDPFlood": 964,
+   "UDPScan": 1
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04434213714562636,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9982063807052358,
+  "false_alarms": 0.049915192633874485,
+  "recall_new_attackers": 0.9982010257980556,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    0.9811243331965531
+   ],
+   "TCPConnectScan": [
+    78,
+    0.38461538461538464
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9990841092962907,
+  "false_alarms": 0.04434213714562636,
+  "recall_new_attackers": 0.9990813748756029,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    0.38461538461538464
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9992558388032361,
+  "false_alarms": 0.002907681124303368,
+  "recall_new_attackers": 0.9992536170864273,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    0.9852277390233894
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    0.6666666666666666
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9991604335215998,
+  "false_alarms": 0.014296098861158226,
+  "recall_new_attackers": 0.9991579269693026,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    0.9852277390233894
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    0.1111111111111111
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.049915192633874485,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1789,
+  "hosts_in_labels": 111,
+  "label_types": {
+   "HTTPFlood": 722,
+   "SYNFlood": 75,
+   "SYNScan": 3,
+   "SlowrateDoS": 211,
+   "TCPConnectScan": 2,
+   "UDPFlood": 771,
+   "UDPScan": 5
+  },
+  "scored": 56535,
+  "scored_attacks": 52408,
+  "new_attacker_flows": 52252,
+  "name_tag": 0.0029766447870554114,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.049915192633874485,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "SYNFlood": [
+    156,
+    1.0
+   ],
+   "SlowrateDoS": [
+    2437,
+    1.0
+   ],
+   "TCPConnectScan": [
+    78,
+    1.0
+   ],
+   "UDPFlood": [
+    49728,
+    1.0
+   ],
+   "UDPScan": [
+    9,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.19398436900546975,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 0.19398436900546975,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    0.00021615779519048906
+   ],
+   "SYNScan": [
+    41,
+    0.24390243902439024
+   ],
+   "SlowrateDoS": [
+    6388,
+    0.9963994990607389
+   ],
+   "UDPFlood": [
+    47777,
+    0.23680850618498442
+   ],
+   "UDPScan": [
+    13,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.5444650275679882,
+  "false_alarms": 0.04911032028469751,
+  "recall_new_attackers": 0.5444650275679882,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    0.1007025128343691
+   ],
+   "SYNScan": [
+    41,
+    0.24390243902439024
+   ],
+   "SlowrateDoS": [
+    6388,
+    0.9989041953663118
+   ],
+   "UDPFlood": [
+    47777,
+    0.8278669652761789
+   ],
+   "UDPScan": [
+    13,
+    0.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04412811387900356,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1067,
+  "hosts_in_labels": 63,
+  "label_types": {
+   "SYNFlood": 97,
+   "SlowrateDoS": 106,
+   "TCPConnectScan": 3,
+   "UDPFlood": 858,
+   "UDPScan": 3
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.538008747218538,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 0.538008747218538,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    0.10237773574709538
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    0.9995303694427051
+   ],
+   "UDPFlood": [
+    47777,
+    0.8132364945475856
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.637691961985772,
+  "false_alarms": 0.04875444839857651,
+  "recall_new_attackers": 0.637691961985772,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    0.18970548500405296
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    0.9987476518472135
+   ],
+   "UDPFlood": [
+    47777,
+    0.9360361680306424
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04875444839857651,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.027402135231316727,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.0498220640569395,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1046,
+  "hosts_in_labels": 99,
+  "label_types": {
+   "SYNFlood": 138,
+   "SlowrateDoS": 133,
+   "TCPConnectScan": 3,
+   "UDPFlood": 766,
+   "UDPScan": 6
+  },
+  "scored": 94039,
+  "scored_attacks": 91229,
+  "new_attacker_flows": 91229,
+  "name_tag": 0.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.049466192170818504,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    37010,
+    1.0
+   ],
+   "SYNScan": [
+    41,
+    1.0
+   ],
+   "SlowrateDoS": [
+    6388,
+    1.0
+   ],
+   "UDPFlood": [
+    47777,
+    1.0
+   ],
+   "UDPScan": [
+    13,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.992721096688099,
+  "false_alarms": 0.04043600562587905,
+  "recall_new_attackers": 0.9926323114076379,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    0.9927337398373983
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    0.9802455953016551
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9631202232197016,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 0.9641029839138799,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    0.9861788617886179
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    0.6583021890016018
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04922644163150492,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1900,
+  "hosts_in_labels": 65,
+  "label_types": {
+   "HTTPFlood": 47,
+   "SYNFlood": 7,
+   "SlowrateDoS": 200,
+   "TCPConnectScan": 4,
+   "UDPFlood": 1639,
+   "UDPScan": 3
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.998503780985887,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 0.9984855306782366,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    0.99994918699187
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    0.9807794981313401
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9945408225160742,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 0.9944742335557284,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    0.99994918699187
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    0.9284570208222104
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "plain",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04992967651195499,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04781997187060478,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "relative",
+  "model": "forest",
+  "recall": 1.0,
+  "false_alarms": 0.04781997187060478,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "nidd",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1696,
+  "hosts_in_labels": 119,
+  "label_types": {
+   "HTTPFlood": 110,
+   "SYNFlood": 11,
+   "SlowrateDoS": 232,
+   "TCPConnectScan": 8,
+   "UDPFlood": 1330,
+   "UDPScan": 5
+  },
+  "scored": 27573,
+  "scored_attacks": 24729,
+  "new_attacker_flows": 24431,
+  "name_tag": 0.012050628816369445,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 1.0,
+  "false_alarms": 0.04922644163150492,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "HTTPFlood": [
+    19680,
+    1.0
+   ],
+   "SYNFlood": [
+    3112,
+    1.0
+   ],
+   "SYNScan": [
+    64,
+    1.0
+   ],
+   "SlowrateDoS": [
+    1873,
+    1.0
+   ]
+  }
+ }
+]

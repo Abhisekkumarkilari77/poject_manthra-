@@ -1,0 +1,16 @@
+{
+ "flows": 429964,
+ "attacks": 37072,
+ "medians": {
+  "fwd_size_min": 59.0,
+  "fwd_size_max": 81.0,
+  "bwd_size_min": 53.6,
+  "bwd_size_max": 202.0,
+  "bwd_size_std": 34.648232,
+  "fwd_gap_std": 0.0,
+  "bwd_gap_std": 0.0,
+  "flow_gap_std": 15.1814155875
+ },
+ "gap_total_over_duration": 1000000.3408402328,
+ "ipv6_share": 0.008696076880855141
+}

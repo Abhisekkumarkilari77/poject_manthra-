@@ -149,6 +149,15 @@ checks). An earlier project phase had used ToN-IoT, so it was not new to the pro
 
 **New-network test of G5 and G6 (27 December, one time, locked first).** Using 1,000 labelled flows of the new network, drawn from CIC and UNSW themselves, G5 met its limits in 14 of 24 runs and G6 in 16 of 24. Both are not met, and status is unchanged. The report is [results/g5_g6_v2/report.md](results/g5_g6_v2/report.md).
 
+**G1 and G8 with five source networks (27 December, plan approved first).** Neither met its limits on any of the four external
+networks (three were needed), so the final 12 runs on CIC and UNSW were not made. G1 mean recall was 0.20 to 0.76 (0.80 needed),
+and the chosen features lowered macro-F1 on every network. Both stay open. The four networks can no longer be independent tests.
+See the [report](results/g1g8_v2/c2/REPORT.md).
+
+**G1 and G8 with richer inputs (27 December, plan approved first).** Eight more inputs (packet sizes and timing spread) were added to the 13.
+On HIKARI-2021, G1 recall was 0.231 (0.80 needed) and the chosen inputs changed macro-F1 by -0.005 (more than +0.01 needed). Both missed, so
+the final 12 runs were not made. Both stay open. See the [report](results/g1g8_v2/c3/REPORT.md).
+
 **HIKARI-2021 test (27 December, one time, locked first).** Easier marks for G1 and G8, chosen after seeing earlier results. Both were
 missed: G1 mean recall 0.19-0.20 (needed 0.80); G8 gain 0.001-0.008 with 5-6 of 12 runs better (needed 0.01 and 9). The
 [report](results/final_gap_campaign/hikari_score_20261227/FINAL_SCIENTIFIC_REPORT.md) has the limits. The labels are now used.

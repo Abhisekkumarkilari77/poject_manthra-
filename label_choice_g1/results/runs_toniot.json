@@ -1,0 +1,4742 @@
+[
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9710456147885685,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.12030075187969924,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9936747917309472
+   ],
+   "dos": [
+    3207,
+    0.892422825070159
+   ],
+   "injection": [
+    5240,
+    0.9557251908396946
+   ],
+   "mitm": [
+    122,
+    0.07377049180327869
+   ],
+   "password": [
+    7149,
+    0.9689467058329836
+   ],
+   "ransomware": [
+    24,
+    0.0
+   ],
+   "scanning": [
+    14222,
+    0.9715229925467586
+   ],
+   "xss": [
+    12609,
+    0.9847727813466571
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9755909879923409,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.12030075187969924,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9916692378895403
+   ],
+   "dos": [
+    3207,
+    0.9507327720611163
+   ],
+   "injection": [
+    5240,
+    0.95
+   ],
+   "mitm": [
+    122,
+    0.319672131147541
+   ],
+   "password": [
+    7149,
+    0.9762204504126452
+   ],
+   "ransomware": [
+    24,
+    0.0
+   ],
+   "scanning": [
+    14222,
+    0.9716636197440585
+   ],
+   "xss": [
+    12609,
+    0.9878658101356174
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9974052003364292,
+  "false_alarms": 0.049268668206312545,
+  "recall_new_attackers": 0.9849624060150376,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9796511627906976
+   ],
+   "ddos": [
+    12964,
+    1.0
+   ],
+   "dos": [
+    3207,
+    0.9993763642033052
+   ],
+   "injection": [
+    5240,
+    0.998854961832061
+   ],
+   "mitm": [
+    122,
+    0.16393442622950818
+   ],
+   "password": [
+    7149,
+    0.99972024059309
+   ],
+   "ransomware": [
+    24,
+    0.08333333333333333
+   ],
+   "scanning": [
+    14222,
+    0.9997187456054001
+   ],
+   "xss": [
+    12609,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9987473380934486,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.9473684210526315,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9825581395348837
+   ],
+   "ddos": [
+    12964,
+    1.0
+   ],
+   "dos": [
+    3207,
+    0.9996881821016527
+   ],
+   "injection": [
+    5240,
+    0.9990458015267175
+   ],
+   "mitm": [
+    122,
+    0.6147540983606558
+   ],
+   "password": [
+    7149,
+    1.0
+   ],
+   "ransomware": [
+    24,
+    0.9166666666666666
+   ],
+   "scanning": [
+    14222,
+    0.9993671776121502
+   ],
+   "xss": [
+    12609,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9864175658989639,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.06766917293233082,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9923634680654119
+   ],
+   "dos": [
+    3207,
+    0.9653882132834425
+   ],
+   "injection": [
+    5240,
+    0.9904580152671756
+   ],
+   "mitm": [
+    122,
+    0.3360655737704918
+   ],
+   "password": [
+    7149,
+    0.9942649321583438
+   ],
+   "ransomware": [
+    24,
+    0.0
+   ],
+   "scanning": [
+    14222,
+    0.9772887076360568
+   ],
+   "xss": [
+    12609,
+    0.9978586723768736
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1822,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 35,
+   "ddos": 617,
+   "dos": 126,
+   "injection": 75,
+   "mitm": 2,
+   "password": 175,
+   "ransomware": 3,
+   "scanning": 615,
+   "xss": 174
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 133,
+  "name_tag": 0.997942055439237,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9937366904672429,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.09022556390977443,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9964517124344339
+   ],
+   "dos": [
+    3207,
+    0.9915809167446211
+   ],
+   "injection": [
+    5240,
+    0.9979007633587786
+   ],
+   "mitm": [
+    122,
+    0.5655737704918032
+   ],
+   "password": [
+    7149,
+    0.9988809623723598
+   ],
+   "ransomware": [
+    24,
+    0.125
+   ],
+   "scanning": [
+    14222,
+    0.9885388834200535
+   ],
+   "xss": [
+    12609,
+    0.9985724482512491
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9804763694278914,
+  "false_alarms": 0.04907621247113164,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.990280777537797
+   ],
+   "dos": [
+    3207,
+    0.946990957280948
+   ],
+   "injection": [
+    5240,
+    0.9782442748091603
+   ],
+   "mitm": [
+    122,
+    0.4918032786885246
+   ],
+   "password": [
+    7149,
+    0.9769198489299202
+   ],
+   "ransomware": [
+    24,
+    0.0
+   ],
+   "scanning": [
+    14222,
+    0.9748277316833075
+   ],
+   "xss": [
+    12609,
+    0.9945277182964549
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9835364435138956,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9888151804998457
+   ],
+   "dos": [
+    3207,
+    0.9513564078578111
+   ],
+   "injection": [
+    5240,
+    0.9799618320610687
+   ],
+   "mitm": [
+    122,
+    0.5573770491803278
+   ],
+   "password": [
+    7149,
+    0.9693663449433487
+   ],
+   "ransomware": [
+    24,
+    0.20833333333333334
+   ],
+   "scanning": [
+    14222,
+    0.9893123330052032
+   ],
+   "xss": [
+    12609,
+    0.9946863351574272
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9992484028560692,
+  "false_alarms": 0.049461123941493455,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    1.0
+   ],
+   "dos": [
+    3207,
+    0.9996881821016527
+   ],
+   "injection": [
+    5240,
+    0.999236641221374
+   ],
+   "mitm": [
+    122,
+    0.8278688524590164
+   ],
+   "password": [
+    7149,
+    0.9998601202965449
+   ],
+   "ransomware": [
+    24,
+    0.75
+   ],
+   "scanning": [
+    14222,
+    0.9995781184081002
+   ],
+   "xss": [
+    12609,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.998246273330828,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    1.0
+   ],
+   "dos": [
+    3207,
+    0.9996881821016527
+   ],
+   "injection": [
+    5240,
+    0.999618320610687
+   ],
+   "mitm": [
+    122,
+    0.319672131147541
+   ],
+   "password": [
+    7149,
+    1.0
+   ],
+   "ransomware": [
+    24,
+    0.9166666666666666
+   ],
+   "scanning": [
+    14222,
+    0.9995078048094501
+   ],
+   "xss": [
+    12609,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9938798518279917,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.9912790697674418
+   ],
+   "ddos": [
+    12964,
+    0.9995371798827523
+   ],
+   "dos": [
+    3207,
+    0.9840972871842844
+   ],
+   "injection": [
+    5240,
+    0.9977099236641221
+   ],
+   "mitm": [
+    122,
+    0.6311475409836066
+   ],
+   "password": [
+    7149,
+    0.9990208420758148
+   ],
+   "ransomware": [
+    24,
+    0.0
+   ],
+   "scanning": [
+    14222,
+    0.986429475460554
+   ],
+   "xss": [
+    12609,
+    0.9999206915695138
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1669,
+  "hosts_in_labels": 48,
+  "label_types": {
+   "backdoor": 24,
+   "ddos": 456,
+   "dos": 75,
+   "injection": 103,
+   "mitm": 6,
+   "password": 141,
+   "ransomware": 9,
+   "scanning": 705,
+   "xss": 150
+  },
+  "scored": 61077,
+  "scored_attacks": 55881,
+  "new_attacker_flows": 2,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9983715395214832,
+  "false_alarms": 0.049846035411855276,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "backdoor": [
+    344,
+    0.997093023255814
+   ],
+   "ddos": [
+    12964,
+    1.0
+   ],
+   "dos": [
+    3207,
+    0.9953227315247896
+   ],
+   "injection": [
+    5240,
+    0.999618320610687
+   ],
+   "mitm": [
+    122,
+    0.680327868852459
+   ],
+   "password": [
+    7149,
+    0.9990208420758148
+   ],
+   "ransomware": [
+    24,
+    0.4166666666666667
+   ],
+   "scanning": [
+    14222,
+    0.9990859232175503
+   ],
+   "xss": [
+    12609,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9751998265072186,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.8888888888888888,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9861878453038674
+   ],
+   "ddos": [
+    26683,
+    0.987670052093093
+   ],
+   "dos": [
+    2132,
+    0.8447467166979362
+   ],
+   "injection": [
+    1606,
+    0.9887920298879203
+   ],
+   "mitm": [
+    42,
+    0.38095238095238093
+   ],
+   "password": [
+    5009,
+    0.9780395288480734
+   ],
+   "ransomware": [
+    39,
+    0.0
+   ],
+   "scanning": [
+    21971,
+    0.9709162077283692
+   ],
+   "xss": [
+    6712,
+    0.9845053635280095
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9788555672594337,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.8333333333333334,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9861878453038674
+   ],
+   "ddos": [
+    26683,
+    0.991380279578758
+   ],
+   "dos": [
+    2132,
+    0.8832082551594747
+   ],
+   "injection": [
+    1606,
+    0.9869240348692403
+   ],
+   "mitm": [
+    42,
+    0.5714285714285714
+   ],
+   "password": [
+    5009,
+    0.9858255140746656
+   ],
+   "ransomware": [
+    39,
+    0.0
+   ],
+   "scanning": [
+    21971,
+    0.9734195075326567
+   ],
+   "xss": [
+    6712,
+    0.9779499404052443
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9878709957246422,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.05555555555555555,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9668508287292817
+   ],
+   "ddos": [
+    26683,
+    0.9934415170707941
+   ],
+   "dos": [
+    2132,
+    0.9348030018761726
+   ],
+   "injection": [
+    1606,
+    0.9445828144458281
+   ],
+   "mitm": [
+    42,
+    0.0
+   ],
+   "password": [
+    5009,
+    0.9728488720303454
+   ],
+   "ransomware": [
+    39,
+    0.05128205128205128
+   ],
+   "scanning": [
+    21971,
+    0.9932638477993719
+   ],
+   "xss": [
+    6712,
+    0.9992550655542313
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9893580767085941,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.05555555555555555,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9696132596685083
+   ],
+   "ddos": [
+    26683,
+    0.9977513772814152
+   ],
+   "dos": [
+    2132,
+    0.9202626641651032
+   ],
+   "injection": [
+    1606,
+    0.9576587795765878
+   ],
+   "mitm": [
+    42,
+    0.0
+   ],
+   "password": [
+    5009,
+    0.9742463565581952
+   ],
+   "ransomware": [
+    39,
+    0.3333333333333333
+   ],
+   "scanning": [
+    21971,
+    0.9918984115424878
+   ],
+   "xss": [
+    6712,
+    0.9995530393325387
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.972442530516141,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.05555555555555555,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9723756906077348
+   ],
+   "ddos": [
+    26683,
+    0.9864333095978713
+   ],
+   "dos": [
+    2132,
+    0.9202626641651032
+   ],
+   "injection": [
+    1606,
+    0.9869240348692403
+   ],
+   "mitm": [
+    42,
+    0.0
+   ],
+   "password": [
+    5009,
+    0.9275304451986425
+   ],
+   "ransomware": [
+    39,
+    0.0
+   ],
+   "scanning": [
+    21971,
+    0.9669109280415092
+   ],
+   "xss": [
+    6712,
+    0.9932955899880811
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1794,
+  "hosts_in_labels": 30,
+  "label_types": {
+   "backdoor": 56,
+   "ddos": 526,
+   "dos": 161,
+   "injection": 144,
+   "password": 214,
+   "ransomware": 2,
+   "scanning": 415,
+   "xss": 276
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 36,
+  "name_tag": 0.9997831340231736,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9791808662246732,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.027777777777777776,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9723756906077348
+   ],
+   "ddos": [
+    26683,
+    0.9904058764007045
+   ],
+   "dos": [
+    2132,
+    0.9535647279549718
+   ],
+   "injection": [
+    1606,
+    0.9632627646326276
+   ],
+   "mitm": [
+    42,
+    0.023809523809523808
+   ],
+   "password": [
+    5009,
+    0.977041325613895
+   ],
+   "ransomware": [
+    39,
+    0.07692307692307693
+   ],
+   "scanning": [
+    21971,
+    0.9679577625051203
+   ],
+   "xss": [
+    6712,
+    0.9964243146603099
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9903339736043125,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.9142857142857143,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9834254143646409
+   ],
+   "ddos": [
+    26683,
+    0.9934415170707941
+   ],
+   "dos": [
+    2132,
+    0.9737335834896811
+   ],
+   "injection": [
+    1606,
+    0.99813200498132
+   ],
+   "mitm": [
+    42,
+    0.7142857142857143
+   ],
+   "password": [
+    5009,
+    0.9966061090037932
+   ],
+   "ransomware": [
+    39,
+    0.0
+   ],
+   "scanning": [
+    21971,
+    0.9863456374311592
+   ],
+   "xss": [
+    6712,
+    0.9976162097735399
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9899467129314083,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.8571428571428571,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.988950276243094
+   ],
+   "ddos": [
+    26683,
+    0.9940786268410599
+   ],
+   "dos": [
+    2132,
+    0.9737335834896811
+   ],
+   "injection": [
+    1606,
+    0.99813200498132
+   ],
+   "mitm": [
+    42,
+    0.6190476190476191
+   ],
+   "password": [
+    5009,
+    0.9892194050708725
+   ],
+   "ransomware": [
+    39,
+    0.23076923076923078
+   ],
+   "scanning": [
+    21971,
+    0.9867552683082245
+   ],
+   "xss": [
+    6712,
+    0.9944874851013111
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9931687217299708,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.02857142857142857,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9723756906077348
+   ],
+   "ddos": [
+    26683,
+    0.9978638084173443
+   ],
+   "dos": [
+    2132,
+    0.9254221388367729
+   ],
+   "injection": [
+    1606,
+    0.9782067247820673
+   ],
+   "mitm": [
+    42,
+    0.0
+   ],
+   "password": [
+    5009,
+    0.9900179676582153
+   ],
+   "ransomware": [
+    39,
+    0.3076923076923077
+   ],
+   "scanning": [
+    21971,
+    0.9972236129443357
+   ],
+   "xss": [
+    6712,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9958640560133837,
+  "false_alarms": 0.04962165308498254,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9696132596685083
+   ],
+   "ddos": [
+    26683,
+    0.9982011018251321
+   ],
+   "dos": [
+    2132,
+    0.949343339587242
+   ],
+   "injection": [
+    1606,
+    0.9993773349937733
+   ],
+   "mitm": [
+    42,
+    0.35714285714285715
+   ],
+   "password": [
+    5009,
+    0.998003593531643
+   ],
+   "ransomware": [
+    39,
+    0.6153846153846154
+   ],
+   "scanning": [
+    21971,
+    0.9978608165308817
+   ],
+   "xss": [
+    6712,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.995895036867216,
+  "false_alarms": 0.04962165308498254,
+  "recall_new_attackers": 0.05714285714285714,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9806629834254144
+   ],
+   "ddos": [
+    26683,
+    0.9987632575047783
+   ],
+   "dos": [
+    2132,
+    0.99812382739212
+   ],
+   "injection": [
+    1606,
+    0.9993773349937733
+   ],
+   "mitm": [
+    42,
+    0.8095238095238095
+   ],
+   "password": [
+    5009,
+    0.9976043122379716
+   ],
+   "ransomware": [
+    39,
+    0.28205128205128205
+   ],
+   "scanning": [
+    21971,
+    0.9923990715033453
+   ],
+   "xss": [
+    6712,
+    0.9992550655542313
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1668,
+  "hosts_in_labels": 45,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 396,
+   "dos": 92,
+   "injection": 176,
+   "mitm": 10,
+   "password": 181,
+   "ransomware": 7,
+   "scanning": 582,
+   "xss": 196
+  },
+  "scored": 71428,
+  "scored_attacks": 64556,
+  "new_attacker_flows": 35,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9920379205650908,
+  "false_alarms": 0.04991268917345751,
+  "recall_new_attackers": 0.05714285714285714,
+  "by_type": {
+   "backdoor": [
+    362,
+    0.9779005524861878
+   ],
+   "ddos": [
+    26683,
+    0.9982760559157516
+   ],
+   "dos": [
+    2132,
+    0.9953095684803002
+   ],
+   "injection": [
+    1606,
+    0.9993773349937733
+   ],
+   "mitm": [
+    42,
+    0.6904761904761905
+   ],
+   "password": [
+    5009,
+    0.9978039528848074
+   ],
+   "ransomware": [
+    39,
+    0.9487179487179487
+   ],
+   "scanning": [
+    21971,
+    0.9807473487779346
+   ],
+   "xss": [
+    6712,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.8977926823164323,
+  "false_alarms": 0.0453920220082531,
+  "recall_new_attackers": 0.5073529411764706,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9841269841269841
+   ],
+   "ddos": [
+    26962,
+    0.9545656850382019
+   ],
+   "dos": [
+    2868,
+    0.46617852161785217
+   ],
+   "injection": [
+    5252,
+    0.7838918507235338
+   ],
+   "mitm": [
+    27,
+    0.18518518518518517
+   ],
+   "password": [
+    7512,
+    0.8522364217252396
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9248160535117057
+   ],
+   "xss": [
+    9336,
+    0.9430162810625535
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.8914860603633815,
+  "false_alarms": 0.04982423964542259,
+  "recall_new_attackers": 0.5220588235294118,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9841269841269841
+   ],
+   "ddos": [
+    26962,
+    0.946257696016616
+   ],
+   "dos": [
+    2868,
+    0.349721059972106
+   ],
+   "injection": [
+    5252,
+    0.8185453160700685
+   ],
+   "mitm": [
+    27,
+    0.2222222222222222
+   ],
+   "password": [
+    7512,
+    0.8772630457933972
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9272240802675585
+   ],
+   "xss": [
+    9336,
+    0.9206298200514139
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9962126899911574,
+  "false_alarms": 0.04982423964542259,
+  "recall_new_attackers": 0.5441176470588235,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9781746031746031
+   ],
+   "ddos": [
+    26962,
+    0.9998887322898895
+   ],
+   "dos": [
+    2868,
+    0.9961645746164575
+   ],
+   "injection": [
+    5252,
+    0.9948591012947449
+   ],
+   "mitm": [
+    27,
+    0.1111111111111111
+   ],
+   "password": [
+    7512,
+    0.9968051118210862
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9831438127090301
+   ],
+   "xss": [
+    9336,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9983315814939019,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.9411764705882353,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9801587301587301
+   ],
+   "ddos": [
+    26962,
+    0.9999258215265929
+   ],
+   "dos": [
+    2868,
+    0.9888423988842399
+   ],
+   "injection": [
+    5252,
+    0.9984767707539984
+   ],
+   "mitm": [
+    27,
+    0.25925925925925924
+   ],
+   "password": [
+    7512,
+    0.9990681576144835
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9973244147157191
+   ],
+   "xss": [
+    9336,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9790446635634082,
+  "false_alarms": 0.049060064190738197,
+  "recall_new_attackers": 0.5183823529411765,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9880952380952381
+   ],
+   "ddos": [
+    26962,
+    0.9861657147095912
+   ],
+   "dos": [
+    2868,
+    0.9323570432357043
+   ],
+   "injection": [
+    5252,
+    0.9773419649657273
+   ],
+   "mitm": [
+    27,
+    0.25925925925925924
+   ],
+   "password": [
+    7512,
+    0.9609957401490948
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9759197324414716
+   ],
+   "xss": [
+    9336,
+    0.9925021422450728
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1828,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "backdoor": 44,
+   "ddos": 556,
+   "dos": 133,
+   "injection": 70,
+   "mitm": 3,
+   "password": 176,
+   "ransomware": 3,
+   "scanning": 642,
+   "xss": 201
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 272,
+  "name_tag": 0.9969968466890234,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.986202178954569,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.1948529411764706,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9880952380952381
+   ],
+   "ddos": [
+    26962,
+    0.9929530450263333
+   ],
+   "dos": [
+    2868,
+    0.9738493723849372
+   ],
+   "injection": [
+    5252,
+    0.9918126428027418
+   ],
+   "mitm": [
+    27,
+    0.37037037037037035
+   ],
+   "password": [
+    7512,
+    0.9756389776357828
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9634782608695652
+   ],
+   "xss": [
+    9336,
+    0.9958226221079691
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9734721457530406,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.041666666666666664,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9841269841269841
+   ],
+   "ddos": [
+    26962,
+    0.9870558563904754
+   ],
+   "dos": [
+    2868,
+    0.9769874476987448
+   ],
+   "injection": [
+    5252,
+    0.9607768469154607
+   ],
+   "mitm": [
+    27,
+    0.8518518518518519
+   ],
+   "password": [
+    7512,
+    0.9041533546325878
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9780602006688963
+   ],
+   "xss": [
+    9336,
+    0.9922879177377892
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9850676543704223,
+  "false_alarms": 0.049060064190738197,
+  "recall_new_attackers": 0.9333333333333333,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9880952380952381
+   ],
+   "ddos": [
+    26962,
+    0.9898004599065351
+   ],
+   "dos": [
+    2868,
+    0.9944211994421199
+   ],
+   "injection": [
+    5252,
+    0.9504950495049505
+   ],
+   "mitm": [
+    27,
+    0.9259259259259259
+   ],
+   "password": [
+    7512,
+    0.9701810436634718
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9937123745819398
+   ],
+   "xss": [
+    9336,
+    0.9931448157669237
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9980312661628042,
+  "false_alarms": 0.04936573437261195,
+  "recall_new_attackers": 0.9666666666666667,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9781746031746031
+   ],
+   "ddos": [
+    26962,
+    0.9997774645797789
+   ],
+   "dos": [
+    2868,
+    0.9853556485355649
+   ],
+   "injection": [
+    5252,
+    0.9979055597867479
+   ],
+   "mitm": [
+    27,
+    0.0
+   ],
+   "password": [
+    7512,
+    0.998269435569755
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9990635451505017
+   ],
+   "xss": [
+    9336,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9992992642274389,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.975,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9861111111111112
+   ],
+   "ddos": [
+    26962,
+    0.9998887322898895
+   ],
+   "dos": [
+    2868,
+    0.99721059972106
+   ],
+   "injection": [
+    5252,
+    0.9994287890327495
+   ],
+   "mitm": [
+    27,
+    0.6296296296296297
+   ],
+   "password": [
+    7512,
+    0.9992012779552716
+   ],
+   "ransomware": [
+    1,
+    1.0
+   ],
+   "scanning": [
+    7475,
+    0.9993311036789297
+   ],
+   "xss": [
+    9336,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9917746967649366,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.041666666666666664,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9861111111111112
+   ],
+   "ddos": [
+    26962,
+    0.995994362436021
+   ],
+   "dos": [
+    2868,
+    0.9832635983263598
+   ],
+   "injection": [
+    5252,
+    0.991051028179741
+   ],
+   "mitm": [
+    27,
+    0.4074074074074074
+   ],
+   "password": [
+    7512,
+    0.9930777422790202
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.979933110367893
+   ],
+   "xss": [
+    9336,
+    0.9931448157669237
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 395,
+   "dos": 78,
+   "injection": 95,
+   "mitm": 12,
+   "password": 129,
+   "ransomware": 8,
+   "scanning": 738,
+   "xss": 192
+  },
+  "scored": 66480,
+  "scored_attacks": 59937,
+  "new_attacker_flows": 120,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9935932729365834,
+  "false_alarms": 0.04997707473635947,
+  "recall_new_attackers": 0.041666666666666664,
+  "by_type": {
+   "backdoor": [
+    504,
+    0.9920634920634921
+   ],
+   "ddos": [
+    26962,
+    0.9947333283881018
+   ],
+   "dos": [
+    2868,
+    0.99581589958159
+   ],
+   "injection": [
+    5252,
+    0.9967631378522468
+   ],
+   "mitm": [
+    27,
+    0.5555555555555556
+   ],
+   "password": [
+    7512,
+    0.9921458998935038
+   ],
+   "ransomware": [
+    1,
+    0.0
+   ],
+   "scanning": [
+    7475,
+    0.9819397993311036
+   ],
+   "xss": [
+    9336,
+    0.9997857754927164
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9840021978486443,
+  "false_alarms": 0.04979660541450414,
+  "recall_new_attackers": 0.7647058823529411,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9781420765027322
+   ],
+   "ddos": [
+    17242,
+    0.985616517805359
+   ],
+   "dos": [
+    1217,
+    0.9482333607230896
+   ],
+   "injection": [
+    3131,
+    0.9702970297029703
+   ],
+   "mitm": [
+    25,
+    0.4
+   ],
+   "password": [
+    7538,
+    0.9912443618997081
+   ],
+   "ransomware": [
+    37,
+    0.0
+   ],
+   "scanning": [
+    11748,
+    0.984508001361934
+   ],
+   "xss": [
+    6015,
+    0.9925187032418953
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9798178321604429,
+  "false_alarms": 0.04713143498386871,
+  "recall_new_attackers": 0.21568627450980393,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9781420765027322
+   ],
+   "ddos": [
+    17242,
+    0.9829486138499014
+   ],
+   "dos": [
+    1217,
+    0.9671322925225966
+   ],
+   "injection": [
+    3131,
+    0.9687000958160332
+   ],
+   "mitm": [
+    25,
+    0.4
+   ],
+   "password": [
+    7538,
+    0.9824887237994163
+   ],
+   "ransomware": [
+    37,
+    0.1891891891891892
+   ],
+   "scanning": [
+    11748,
+    0.9784644194756554
+   ],
+   "xss": [
+    6015,
+    0.9858686616791354
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9960903653923371,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.29411764705882354,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9998840041758497
+   ],
+   "dos": [
+    1217,
+    0.9646672144617913
+   ],
+   "injection": [
+    3131,
+    0.9916959437879271
+   ],
+   "mitm": [
+    25,
+    0.0
+   ],
+   "password": [
+    7538,
+    0.9977447598832582
+   ],
+   "ransomware": [
+    37,
+    0.4594594594594595
+   ],
+   "scanning": [
+    11748,
+    0.9965100442628533
+   ],
+   "xss": [
+    6015,
+    0.999833748960931
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9960058327521715,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.29411764705882354,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9989560375826471
+   ],
+   "dos": [
+    1217,
+    0.952341824157765
+   ],
+   "injection": [
+    3131,
+    0.9990418396678378
+   ],
+   "mitm": [
+    25,
+    0.04
+   ],
+   "password": [
+    7538,
+    0.9990713717166357
+   ],
+   "ransomware": [
+    37,
+    0.9459459459459459
+   ],
+   "scanning": [
+    11748,
+    0.9943820224719101
+   ],
+   "xss": [
+    6015,
+    0.999833748960931
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.993321921426911,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.23529411764705882,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.997912075165294
+   ],
+   "dos": [
+    1217,
+    0.9975349219391948
+   ],
+   "injection": [
+    3131,
+    0.9952091983391887
+   ],
+   "mitm": [
+    25,
+    0.44
+   ],
+   "password": [
+    7538,
+    0.9945608914831521
+   ],
+   "ransomware": [
+    37,
+    0.02702702702702703
+   ],
+   "scanning": [
+    11748,
+    0.9868062648961525
+   ],
+   "xss": [
+    6015,
+    0.999002493765586
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1823,
+  "hosts_in_labels": 31,
+  "label_types": {
+   "backdoor": 40,
+   "ddos": 593,
+   "dos": 153,
+   "injection": 87,
+   "mitm": 1,
+   "password": 135,
+   "ransomware": 4,
+   "scanning": 567,
+   "xss": 243
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 51,
+  "name_tag": 0.998393879836852,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9891798220587924,
+  "false_alarms": 0.04979660541450414,
+  "recall_new_attackers": 0.21568627450980393,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9906623361558984
+   ],
+   "dos": [
+    1217,
+    0.9884963023829088
+   ],
+   "injection": [
+    3131,
+    0.9763653784733312
+   ],
+   "mitm": [
+    25,
+    0.36
+   ],
+   "password": [
+    7538,
+    0.9970814539665693
+   ],
+   "ransomware": [
+    37,
+    0.4864864864864865
+   ],
+   "scanning": [
+    11748,
+    0.9836567926455567
+   ],
+   "xss": [
+    6015,
+    0.999334995843724
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9937023183076565,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.994535519125683
+   ],
+   "ddos": [
+    17242,
+    0.9957081545064378
+   ],
+   "dos": [
+    1217,
+    0.9769926047658176
+   ],
+   "injection": [
+    3131,
+    0.9929734908974769
+   ],
+   "mitm": [
+    25,
+    0.96
+   ],
+   "password": [
+    7538,
+    0.9977447598832582
+   ],
+   "ransomware": [
+    37,
+    0.0
+   ],
+   "scanning": [
+    11748,
+    0.9907218249914879
+   ],
+   "xss": [
+    6015,
+    0.9986699916874481
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9922441302647985,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9918032786885246
+   ],
+   "ddos": [
+    17242,
+    0.9953601670339868
+   ],
+   "dos": [
+    1217,
+    0.9737058340180772
+   ],
+   "injection": [
+    3131,
+    0.9964867454487384
+   ],
+   "mitm": [
+    25,
+    0.96
+   ],
+   "password": [
+    7538,
+    0.9960201644998673
+   ],
+   "ransomware": [
+    37,
+    0.13513513513513514
+   ],
+   "scanning": [
+    11748,
+    0.9859550561797753
+   ],
+   "xss": [
+    6015,
+    0.9978387364921031
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9974640207950295,
+  "false_alarms": 0.04979660541450414,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    1.0
+   ],
+   "dos": [
+    1217,
+    0.9753492193919474
+   ],
+   "injection": [
+    3131,
+    1.0
+   ],
+   "mitm": [
+    25,
+    0.08
+   ],
+   "password": [
+    7538,
+    0.9994693552666489
+   ],
+   "ransomware": [
+    37,
+    0.5405405405405406
+   ],
+   "scanning": [
+    11748,
+    0.9969356486210419
+   ],
+   "xss": [
+    6015,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9975274202751537,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9994780187913235
+   ],
+   "dos": [
+    1217,
+    0.9893179950698439
+   ],
+   "injection": [
+    3131,
+    1.0
+   ],
+   "mitm": [
+    25,
+    0.36
+   ],
+   "password": [
+    7538,
+    0.9996020164499867
+   ],
+   "ransomware": [
+    37,
+    0.2702702702702703
+   ],
+   "scanning": [
+    11748,
+    0.9966802860061287
+   ],
+   "xss": [
+    6015,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9966609607134554,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9998260062637745
+   ],
+   "dos": [
+    1217,
+    0.9884963023829088
+   ],
+   "injection": [
+    3131,
+    0.9996806132226126
+   ],
+   "mitm": [
+    25,
+    0.92
+   ],
+   "password": [
+    7538,
+    0.9997346776333245
+   ],
+   "ransomware": [
+    37,
+    0.21621621621621623
+   ],
+   "scanning": [
+    11748,
+    0.9917432754511406
+   ],
+   "xss": [
+    6015,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1664,
+  "hosts_in_labels": 43,
+  "label_types": {
+   "backdoor": 28,
+   "ddos": 402,
+   "dos": 74,
+   "injection": 139,
+   "mitm": 8,
+   "password": 128,
+   "ransomware": 7,
+   "scanning": 656,
+   "xss": 222
+  },
+  "scored": 54448,
+  "scored_attacks": 47319,
+  "new_attacker_flows": 9,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9975485534351952,
+  "false_alarms": 0.04993687754243232,
+  "recall_new_attackers": 0.2222222222222222,
+  "by_type": {
+   "backdoor": [
+    366,
+    0.9726775956284153
+   ],
+   "ddos": [
+    17242,
+    0.9998840041758497
+   ],
+   "dos": [
+    1217,
+    0.9893179950698439
+   ],
+   "injection": [
+    3131,
+    0.9996806132226126
+   ],
+   "mitm": [
+    25,
+    0.72
+   ],
+   "password": [
+    7538,
+    0.9998673388166622
+   ],
+   "ransomware": [
+    37,
+    0.35135135135135137
+   ],
+   "scanning": [
+    11748,
+    0.9951481103166496
+   ],
+   "xss": [
+    6015,
+    0.999833748960931
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9750827296306234,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.8217821782178217,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9847222222222223
+   ],
+   "ddos": [
+    13570,
+    0.9821665438467208
+   ],
+   "dos": [
+    1250,
+    0.8848
+   ],
+   "injection": [
+    5254,
+    0.946516939474686
+   ],
+   "mitm": [
+    54,
+    0.24074074074074073
+   ],
+   "password": [
+    7187,
+    0.9841380269931821
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9825957466610824
+   ],
+   "xss": [
+    6374,
+    0.9719171634766238
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9785886772202844,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.8118811881188119,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9916666666666667
+   ],
+   "ddos": [
+    13570,
+    0.9882829771554901
+   ],
+   "dos": [
+    1250,
+    0.9656
+   ],
+   "injection": [
+    5254,
+    0.953939855348306
+   ],
+   "mitm": [
+    54,
+    0.5740740740740741
+   ],
+   "password": [
+    7187,
+    0.9927647140670656
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9732886593140677
+   ],
+   "xss": [
+    6374,
+    0.9857232507059931
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9948126285663179,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.6732673267326733,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9791666666666666
+   ],
+   "ddos": [
+    13570,
+    0.9972733971997052
+   ],
+   "dos": [
+    1250,
+    0.9856
+   ],
+   "injection": [
+    5254,
+    0.9845831747240198
+   ],
+   "mitm": [
+    54,
+    0.0
+   ],
+   "password": [
+    7187,
+    0.9962432169194378
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9976732281632463
+   ],
+   "xss": [
+    6374,
+    0.9998431126451208
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9945443162507825,
+  "false_alarms": 0.049287230815893236,
+  "recall_new_attackers": 0.504950495049505,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9777777777777777
+   ],
+   "ddos": [
+    13570,
+    0.9966101694915255
+   ],
+   "dos": [
+    1250,
+    0.9728
+   ],
+   "injection": [
+    5254,
+    0.9870574800152265
+   ],
+   "mitm": [
+    54,
+    0.0
+   ],
+   "password": [
+    7187,
+    0.9970780576040073
+   ],
+   "ransomware": [
+    7,
+    0.42857142857142855
+   ],
+   "scanning": [
+    21489,
+    0.9971148029224254
+   ],
+   "xss": [
+    6374,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9859225471782488,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.4752475247524752,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9875
+   ],
+   "ddos": [
+    13570,
+    0.987030213706706
+   ],
+   "dos": [
+    1250,
+    0.964
+   ],
+   "injection": [
+    5254,
+    0.9910544347164065
+   ],
+   "mitm": [
+    54,
+    0.4444444444444444
+   ],
+   "password": [
+    7187,
+    0.9753721998052038
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9874819675182651
+   ],
+   "xss": [
+    6374,
+    0.9957640414182617
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1804,
+  "hosts_in_labels": 34,
+  "label_types": {
+   "backdoor": 55,
+   "ddos": 722,
+   "dos": 183,
+   "injection": 61,
+   "mitm": 2,
+   "password": 183,
+   "ransomware": 3,
+   "scanning": 340,
+   "xss": 255
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 101,
+  "name_tag": 0.9978713889634201,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9924514801896074,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.12871287128712872,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9875
+   ],
+   "ddos": [
+    13570,
+    0.9943994104642594
+   ],
+   "dos": [
+    1250,
+    0.9856
+   ],
+   "injection": [
+    5254,
+    0.9973353635325466
+   ],
+   "mitm": [
+    54,
+    0.5370370370370371
+   ],
+   "password": [
+    7187,
+    0.9913733129261166
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9904602354693098
+   ],
+   "xss": [
+    6374,
+    0.9990586758707248
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9891244074769698,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.6470588235294118,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9902777777777778
+   ],
+   "ddos": [
+    13570,
+    0.9883566691230656
+   ],
+   "dos": [
+    1250,
+    0.98
+   ],
+   "injection": [
+    5254,
+    0.9859154929577465
+   ],
+   "mitm": [
+    54,
+    0.6851851851851852
+   ],
+   "password": [
+    7187,
+    0.9858077083623209
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9917166922611569
+   ],
+   "xss": [
+    6374,
+    0.9937245058048322
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9840443609695019,
+  "false_alarms": 0.049590536851683346,
+  "recall_new_attackers": 0.5882352941176471,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9819444444444444
+   ],
+   "ddos": [
+    13570,
+    0.9871039056742815
+   ],
+   "dos": [
+    1250,
+    0.972
+   ],
+   "injection": [
+    5254,
+    0.9828701941377997
+   ],
+   "mitm": [
+    54,
+    0.5555555555555556
+   ],
+   "password": [
+    7187,
+    0.9805203840267149
+   ],
+   "ransomware": [
+    7,
+    0.14285714285714285
+   ],
+   "scanning": [
+    21489,
+    0.9832937782121085
+   ],
+   "xss": [
+    6374,
+    0.9921556322560402
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9978892764511225,
+  "false_alarms": 0.048983924780103126,
+  "recall_new_attackers": 0.5882352941176471,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9791666666666666
+   ],
+   "ddos": [
+    13570,
+    0.9993367722918202
+   ],
+   "dos": [
+    1250,
+    0.9968
+   ],
+   "injection": [
+    5254,
+    0.9992386752950133
+   ],
+   "mitm": [
+    54,
+    0.14814814814814814
+   ],
+   "password": [
+    7187,
+    0.9984694587449562
+   ],
+   "ransomware": [
+    7,
+    0.7142857142857143
+   ],
+   "scanning": [
+    21489,
+    0.9987435432081531
+   ],
+   "xss": [
+    6374,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.998676325910026,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.5882352941176471,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9875
+   ],
+   "ddos": [
+    13570,
+    1.0
+   ],
+   "dos": [
+    1250,
+    0.9984
+   ],
+   "injection": [
+    5254,
+    1.0
+   ],
+   "mitm": [
+    54,
+    0.7592592592592593
+   ],
+   "password": [
+    7187,
+    0.9980520384026715
+   ],
+   "ransomware": [
+    7,
+    0.8571428571428571
+   ],
+   "scanning": [
+    21489,
+    0.9983712597142724
+   ],
+   "xss": [
+    6374,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9966192648242554,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.47058823529411764,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9875
+   ],
+   "ddos": [
+    13570,
+    0.9972733971997052
+   ],
+   "dos": [
+    1250,
+    0.9824
+   ],
+   "injection": [
+    5254,
+    0.99885801294252
+   ],
+   "mitm": [
+    54,
+    0.7222222222222222
+   ],
+   "password": [
+    7187,
+    0.9981911785167664
+   ],
+   "ransomware": [
+    7,
+    0.0
+   ],
+   "scanning": [
+    21489,
+    0.9963702359346642
+   ],
+   "xss": [
+    6374,
+    0.9996862252902416
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1670,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "backdoor": 25,
+   "ddos": 508,
+   "dos": 94,
+   "injection": 110,
+   "mitm": 14,
+   "password": 157,
+   "ransomware": 8,
+   "scanning": 519,
+   "xss": 235
+  },
+  "scored": 62499,
+  "scored_attacks": 55905,
+  "new_attacker_flows": 17,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9971380019676237,
+  "false_alarms": 0.049893842887473464,
+  "recall_new_attackers": 0.5882352941176471,
+  "by_type": {
+   "backdoor": [
+    720,
+    0.9875
+   ],
+   "ddos": [
+    13570,
+    0.9958732498157701
+   ],
+   "dos": [
+    1250,
+    0.9992
+   ],
+   "injection": [
+    5254,
+    0.9992386752950133
+   ],
+   "mitm": [
+    54,
+    0.5370370370370371
+   ],
+   "password": [
+    7187,
+    0.9986085988590511
+   ],
+   "ransomware": [
+    7,
+    0.7142857142857143
+   ],
+   "scanning": [
+    21489,
+    0.9975801572897761
+   ],
+   "xss": [
+    6374,
+    0.9998431126451208
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9506934880975801,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.18181818181818182,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9803370786516854
+   ],
+   "ddos": [
+    15326,
+    0.9742268041237113
+   ],
+   "dos": [
+    3063,
+    0.8801828272935031
+   ],
+   "injection": [
+    3155,
+    0.9362916006339144
+   ],
+   "mitm": [
+    81,
+    0.04938271604938271
+   ],
+   "password": [
+    5492,
+    0.9020393299344501
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9610958015885881
+   ],
+   "xss": [
+    6970,
+    0.981635581061693
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9758262836907338,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.36363636363636365,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9859550561797753
+   ],
+   "ddos": [
+    15326,
+    0.9892339814693984
+   ],
+   "dos": [
+    3063,
+    0.9523343127652628
+   ],
+   "injection": [
+    3155,
+    0.9660855784469097
+   ],
+   "mitm": [
+    81,
+    0.09876543209876543
+   ],
+   "password": [
+    5492,
+    0.9701383831026948
+   ],
+   "ransomware": [
+    52,
+    0.019230769230769232
+   ],
+   "scanning": [
+    6169,
+    0.9756848759928676
+   ],
+   "xss": [
+    6970,
+    0.9824964131994262
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9533002164076333,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.09090909090909091,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9662921348314607
+   ],
+   "ddos": [
+    15326,
+    0.9903432076210361
+   ],
+   "dos": [
+    3063,
+    0.8674502122102514
+   ],
+   "injection": [
+    3155,
+    0.8272583201267829
+   ],
+   "mitm": [
+    81,
+    0.0
+   ],
+   "password": [
+    5492,
+    0.9289876183539694
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9620684065488734
+   ],
+   "xss": [
+    6970,
+    0.9955523672883788
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9648337595907929,
+  "false_alarms": 0.049446382526922496,
+  "recall_new_attackers": 0.15151515151515152,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9662921348314607
+   ],
+   "ddos": [
+    15326,
+    0.9956935925877594
+   ],
+   "dos": [
+    3063,
+    0.8991185112634672
+   ],
+   "injection": [
+    3155,
+    0.8735340729001585
+   ],
+   "mitm": [
+    81,
+    0.0
+   ],
+   "password": [
+    5492,
+    0.9553896576839038
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9632031123358729
+   ],
+   "xss": [
+    6970,
+    0.9944045911047346
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9729490458390714,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.15151515151515152,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9803370786516854
+   ],
+   "ddos": [
+    15326,
+    0.9862977945974162
+   ],
+   "dos": [
+    3063,
+    0.9673522690173033
+   ],
+   "injection": [
+    3155,
+    0.9797147385103011
+   ],
+   "mitm": [
+    81,
+    0.037037037037037035
+   ],
+   "password": [
+    5492,
+    0.9362709395484341
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9654725239098719
+   ],
+   "xss": [
+    6970,
+    0.9962697274031563
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1864,
+  "hosts_in_labels": 27,
+  "label_types": {
+   "backdoor": 42,
+   "ddos": 572,
+   "dos": 123,
+   "injection": 81,
+   "mitm": 3,
+   "password": 191,
+   "scanning": 630,
+   "xss": 222
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 33,
+  "name_tag": 0.9995819397993311,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9898927798544167,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.21212121212121213,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9691011235955056
+   ],
+   "ddos": [
+    15326,
+    0.9975205533081039
+   ],
+   "dos": [
+    3063,
+    0.9742082925236696
+   ],
+   "injection": [
+    3155,
+    0.989540412044374
+   ],
+   "mitm": [
+    81,
+    0.1111111111111111
+   ],
+   "password": [
+    5492,
+    0.9949016751638747
+   ],
+   "ransomware": [
+    52,
+    0.019230769230769232
+   ],
+   "scanning": [
+    6169,
+    0.9870319338628627
+   ],
+   "xss": [
+    6970,
+    0.9972740315638451
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.9849252409994098,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9859550561797753
+   ],
+   "ddos": [
+    15326,
+    0.9887772412893123
+   ],
+   "dos": [
+    3063,
+    0.9392752203721841
+   ],
+   "injection": [
+    3155,
+    0.9949286846275753
+   ],
+   "mitm": [
+    81,
+    0.7160493827160493
+   ],
+   "password": [
+    5492,
+    0.9874362709395484
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9897876479170044
+   ],
+   "xss": [
+    6970,
+    0.9961262553802008
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.9838432028329727,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.4375,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9887640449438202
+   ],
+   "ddos": [
+    15326,
+    0.9869502805689677
+   ],
+   "dos": [
+    3063,
+    0.9826967025791707
+   ],
+   "injection": [
+    3155,
+    0.9822503961965134
+   ],
+   "mitm": [
+    81,
+    0.5185185185185185
+   ],
+   "password": [
+    5492,
+    0.9837946103423161
+   ],
+   "ransomware": [
+    52,
+    0.1346153846153846
+   ],
+   "scanning": [
+    6169,
+    0.982006808234722
+   ],
+   "xss": [
+    6970,
+    0.9913916786226685
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9562020460358056,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.375,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9662921348314607
+   ],
+   "ddos": [
+    15326,
+    0.9954325981991388
+   ],
+   "dos": [
+    3063,
+    0.7433888344760039
+   ],
+   "injection": [
+    3155,
+    0.8621236133122029
+   ],
+   "mitm": [
+    81,
+    0.0
+   ],
+   "password": [
+    5492,
+    0.9590313182811362
+   ],
+   "ransomware": [
+    52,
+    0.0
+   ],
+   "scanning": [
+    6169,
+    0.9841141189820068
+   ],
+   "xss": [
+    6970,
+    0.9968436154949785
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9622024395042298,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.3125,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9634831460674157
+   ],
+   "ddos": [
+    15326,
+    0.9960198355735351
+   ],
+   "dos": [
+    3063,
+    0.8099902056807052
+   ],
+   "injection": [
+    3155,
+    0.8805071315372425
+   ],
+   "mitm": [
+    81,
+    0.0
+   ],
+   "password": [
+    5492,
+    0.9552075746540423
+   ],
+   "ransomware": [
+    52,
+    0.21153846153846154
+   ],
+   "scanning": [
+    6169,
+    0.9816826065812936
+   ],
+   "xss": [
+    6970,
+    0.996700143472023
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.98485146566988,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.1875,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9775280898876404
+   ],
+   "ddos": [
+    15326,
+    0.9953021010048284
+   ],
+   "dos": [
+    3063,
+    0.9653934051583415
+   ],
+   "injection": [
+    3155,
+    0.9920760697305864
+   ],
+   "mitm": [
+    81,
+    0.16049382716049382
+   ],
+   "password": [
+    5492,
+    0.9748725418790969
+   ],
+   "ransomware": [
+    52,
+    0.11538461538461539
+   ],
+   "scanning": [
+    6169,
+    0.9779542875668666
+   ],
+   "xss": [
+    6970,
+    0.9975609756097561
+   ]
+  }
+ },
+ {
+  "network": "toniot",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1724,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "backdoor": 23,
+   "ddos": 404,
+   "dos": 73,
+   "injection": 100,
+   "mitm": 12,
+   "password": 177,
+   "ransomware": 8,
+   "scanning": 724,
+   "xss": 203
+  },
+  "scored": 47257,
+  "scored_attacks": 40664,
+  "new_attacker_flows": 16,
+  "name_tag": 1.0,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9837940192799528,
+  "false_alarms": 0.049901410586986196,
+  "recall_new_attackers": 0.3125,
+  "by_type": {
+   "backdoor": [
+    356,
+    0.9775280898876404
+   ],
+   "ddos": [
+    15326,
+    0.9948453608247423
+   ],
+   "dos": [
+    3063,
+    0.9823702252693438
+   ],
+   "injection": [
+    3155,
+    0.9803486529318542
+   ],
+   "mitm": [
+    81,
+    0.12345679012345678
+   ],
+   "password": [
+    5492,
+    0.9630371449380918
+   ],
+   "ransomware": [
+    52,
+    0.2692307692307692
+   ],
+   "scanning": [
+    6169,
+    0.9781163883935808
+   ],
+   "xss": [
+    6970,
+    0.9987087517934002
+   ]
+  }
+ }
+]

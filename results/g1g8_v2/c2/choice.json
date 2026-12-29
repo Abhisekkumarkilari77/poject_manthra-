@@ -1,0 +1,23 @@
+{
+ "method": "M1",
+ "worst_network_macro_f1": {
+  "M1": 0.5875334720113562,
+  "M2": 0.5313689013211397,
+  "M3": 0.524299943021283
+ },
+ "g1_networks": {
+  "hikari": false,
+  "iot23": false,
+  "nidd": false,
+  "toniot": false
+ },
+ "g8_gain": {
+  "hikari": -0.018076731914599686,
+  "iot23": -0.05550914759031211,
+  "nidd": -0.11818576489724542,
+  "toniot": -0.10605272165717727
+ },
+ "g1_ok": false,
+ "g8_ok": false,
+ "go_on": false
+}

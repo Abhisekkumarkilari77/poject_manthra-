@@ -1,0 +1,151 @@
+"""Flow tables of campaign c3: the 13 old inputs plus up to 20 richer ones. usage: data.py agree|cic|unsw|hikari
+
+Plan: docs/G1_G8_PLAN_C3.md. No step here reads a label of a sealed flow group. `agree` and `unsw_link` read no label.
+"""
+from __future__ import annotations
+
+import io
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+from src.xids import data as base  # noqa: E402
+from src.xids.features import features  # noqa: E402
+
+OUT = ROOT / "results/g1g8_v2/c3"
+SHARED, RAW = OUT / "data", ROOT / "Data_sets/raw_v2/flows"
+IP = 20
+SIZE = [f"{s}_size_{k}" for s in ("fwd", "bwd") for k in ("min", "max", "std")]
+GAP = [f"{s}_gap_{k}" for s in ("fwd", "bwd", "flow") for k in ("mean", "std", "max")]
+FLAG = [f"{f}_share" for f in ("syn", "fin", "rst", "psh", "ack")]
+ADDED = SIZE + GAP + FLAG  # IP bytes, milliseconds, share of all packets
+HOW_MANY = {"min": 1, "max": 1, "std": 2}  # packets needed before a size value means anything
+
+
+def needs(name):
+    """(side, packets) a flow must have for this input to be defined."""
+    side, kind, *rest = name.split("_")
+    if kind == "size":
+        return side, HOW_MANY[rest[0]]
+    if kind == "gap":
+        return side, 3 if rest[0] == "std" else 2
+    return "flow", 1
+
+
+def blank_undefined(d, packets):
+    """0 where the flow has too few packets, in every tool the same way."""
+    for c in ADDED:
+        side, n = needs(c)
+        d[c] = np.where(packets[side] >= n, np.nan_to_num(d[c].to_numpy(float), nan=0.0, posinf=0.0, neginf=0.0), 0).clip(min=0)
+    return d
+
+
+def packet_counts(fwd, bwd):
+    fwd, bwd = np.asarray(fwd, float), np.asarray(bwd, float)
+    return dict(fwd=fwd, bwd=bwd, flow=fwd + bwd)
+
+
+def from_payload(c, sizes, gaps, flags, header, packets):
+    """CICFlowMeter-style columns (payload bytes, microseconds, counts) to the common units."""
+    out = {}
+    for s in ("fwd", "bwd"):
+        mean_header = np.clip(np.divide(header[s], packets[s], out=np.zeros(len(c)), where=packets[s] > 0), 8, 60)
+        for k in ("min", "max"):
+            out[f"{s}_size_{k}"] = c[sizes[s, k]].to_numpy(float) + IP + mean_header
+        out[f"{s}_size_std"] = c[sizes[s, "std"]].to_numpy(float)
+    for s in ("fwd", "bwd", "flow"):
+        for k in ("mean", "std", "max"):
+            out[f"{s}_gap_{k}"] = c[gaps[s, k]].to_numpy(float) / 1000
+    for f, columns in flags.items():
+        out[f"{f}_share"] = c[columns].sum(axis=1).to_numpy(float) / np.maximum(packets["flow"], 1)
+    return blank_undefined(pd.DataFrame(out)[ADDED], packets)
+
+
+CIC = dict(
+    sizes={(s, k): f"{t} Packet Length {k.title()}" for s, t in (("fwd", "Fwd"), ("bwd", "Bwd")) for k in ("min", "max", "std")},
+    gaps={(s, k): f"{t} IAT {k.title()}" for s, t in (("fwd", "Fwd"), ("bwd", "Bwd"), ("flow", "Flow")) for k in ("mean", "std", "max")},
+    flags={f: [f"{f.upper()} Flag Count"] for f in ("syn", "fin", "rst", "psh", "ack")})
+CIC_COLUMNS = [*CIC["sizes"].values(), *CIC["gaps"].values(), *(c for v in CIC["flags"].values() for c in v)]
+CIC_KEYS = {"Source IP": "src_ip", "Source Port": "src_port", "Destination IP": "dst_ip", "Destination Port": "dst_port",
+            "Protocol": "protocol", "Total Fwd Packets": "fwd_packets", "Total Backward Packets": "bwd_packets",
+            "Fwd Header Length": "fh", "Bwd Header Length": "bh"}
+
+
+def cic_added(d):
+    packets = packet_counts(d.fwd_packets, d.bwd_packets)
+    head = {s: np.maximum(d[c].to_numpy(float), 0) for s, c in (("fwd", "fh"), ("bwd", "bh"))}
+    return from_payload(d, CIC["sizes"], CIC["gaps"], CIC["flags"], head, packets)
+
+
+def nf_added(d, link):
+    """NFStream columns to the common units. `link`: bytes of the capture's link header."""
+    packets = packet_counts(d.src2dst_packets, d.dst2src_packets)
+    out = {}
+    for s, t in (("fwd", "src2dst"), ("bwd", "dst2src")):
+        for k in ("min", "max"):
+            out[f"{s}_size_{k}"] = d[f"{t}_{k}_ps"].to_numpy(float) - link
+        out[f"{s}_size_std"] = d[f"{t}_stddev_ps"].to_numpy(float)
+    for s, t in (("fwd", "src2dst"), ("bwd", "dst2src"), ("flow", "bidirectional")):
+        for k, n in (("mean", "mean"), ("std", "stddev"), ("max", "max")):
+            out[f"{s}_gap_{k}"] = d[f"{t}_{n}_piat_ms"].to_numpy(float)
+    for f in ("syn", "fin", "rst", "psh", "ack"):
+        out[f"{f}_share"] = d[f"bidirectional_{f}_packets"].to_numpy(float) / np.maximum(packets["flow"], 1)
+    return blank_undefined(pd.DataFrame(out)[ADDED], packets)
+
+
+# Agreement of the two tools on CIC Friday, without labels ---------------------------------------------------------
+def compare(a, b, packets):
+    rows = {}
+    for c in ADDED:
+        side, n = needs(c)
+        use = packets[side] >= n
+        u, v = a[c].to_numpy(float)[use], b[c].to_numpy(float)[use]
+        scale = packets["flow"][use] if c.endswith("share") else 1
+        slack = np.maximum(0.10 * np.maximum(np.abs(u), np.abs(v)), 1e-9 if c.endswith("share") else 1.0)
+        rho = float(spearmanr(u, v).statistic) if len(np.unique(u)) > 1 and len(np.unique(v)) > 1 else 0.0
+        close = float((np.abs(u - v) <= slack).mean())
+        rows[c] = dict(flows=int(use.sum()), rank_correlation=rho, close_share=close, keep=bool(rho >= 0.90 and close >= 0.80),
+                       median_csv=float(np.median(u * scale)), median_capture=float(np.median(v * scale)))
+    return rows
+
+
+def agree():
+    z = zipfile.ZipFile(ROOT / "Data_sets/GeneratedLabelledFlows.zip")
+    want = set(CIC_KEYS) | set(CIC_COLUMNS)
+    parts = []
+    for name in z.namelist():
+        if "Friday" in name:
+            d = pd.read_csv(z.open(name), encoding="latin1", low_memory=False, usecols=lambda c: c.strip() in want)
+            d.columns = d.columns.str.strip()
+            parts.append(d.dropna(subset=["Source IP"]).rename(columns=CIC_KEYS))
+    csv = pd.concat(parts, ignore_index=True)
+    nf = pd.read_parquet(RAW / "cic_friday.parquet").rename(columns={"src2dst_packets": "fwd_packets", "dst2src_packets": "bwd_packets"})
+    nf = nf[nf.protocol.isin([6, 17])]
+    key = ["src_ip", "src_port", "dst_ip", "dst_port", "protocol", "fwd_packets", "bwd_packets"]
+    for t in (csv, nf):
+        for c in key:
+            t[c] = t[c].astype(str) if c.endswith("ip") else t[c].astype(np.int64)
+    csv, nf = csv[csv.protocol.isin([6, 17])], nf.copy()
+    total = len(csv), len(nf)
+    one = lambda t: t[~t.duplicated(key, keep=False)]
+    both = one(csv)[key].assign(i=one(csv).index).merge(one(nf)[key].assign(j=one(nf).index), on=key)
+    a, b = csv.loc[both.i].reset_index(drop=True), nf.loc[both.j].reset_index(drop=True)
+    packets = packet_counts(a.fwd_packets, a.bwd_packets)
+    rows = compare(cic_added(a), nf_added(b.rename(columns={"fwd_packets": "src2dst_packets", "bwd_packets": "dst2src_packets"}), 14), packets)
+    kept = [c for c in ADDED if rows[c]["keep"]]
+    out = dict(rule="rank correlation >= 0.90 and at least 80% of flows within 10%, 1 ms or 1 byte", csv_flows=total[0], capture_flows=total[1],
+               paired=len(both), kept=kept, go_on=len(kept) >= 8, inputs=rows, labels_read=False)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "agreement.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(pd.DataFrame(rows).T.to_string(), "\npaired", len(both), "of", total, "kept", len(kept), kept)
+
+
+if __name__ == "__main__":
+    {"agree": agree}[sys.argv[1]]()

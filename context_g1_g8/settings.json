@@ -1,0 +1,33 @@
+{
+ "written": "2026-12-28, before any table was built or model trained. Fills in details the approved plan left open; no mark is changed.",
+ "decisions": {
+  "hikari": "left out: its records have no start times. Every report says so; HIKARI counts as not solved.",
+  "insdn": "a full G1 pass alone (12 of 12) may open InSDN once, for this study only, after everything is locked and the user approves the download"
+ },
+ "tables": {
+  "finish_minute": "whole minute of start time plus duration; for CIC the start is already rounded down to the minute",
+  "scope": "hosts are counted within one capture for IoT-23 and 5G-NIDD (separate recordings), and across the whole recording for ToN-IoT, CIC and UNSW",
+  "open_groups": "hash rule and salt of configs/xids_final.yaml, for all five networks",
+  "iot23_rows": 10000000,
+  "sample": "ToN-IoT and 5G-NIDD: the flows of the existing tables that are in open groups. IoT-23: new sample with the old rule (20,000 per capture, 20 copies). CIC, UNSW: all open flows of the existing tables",
+  "relative_form": "share of the network's flows of the last 60 minutes with a smaller count, plus half of those with an equal one; counts are compared in steps of 1/8 of log(1 + count)",
+  "recount_flows": 2000
+ },
+ "step2": {
+  "networks": ["iot23", "toniot", "nidd"],
+  "seeds": [11, 22, 42, 101, 202, 303],
+  "lane": "whole units (sender, 10-minute block), in random order by hash and seed, until they hold train_flows flows",
+  "lane_correction": "Before the lock and before any real result, a trial with shuffled labels showed that one tenth of the units gave 1,109 to 40,000 labelled flows on 5G-NIDD. That would test too few labels, not what is reachable. The new rule uses no label.",
+  "left_out_of_scoring": "flows of a labelled sender within 5 minutes of its labelled block, and copies of labelled flows",
+  "train_flows": 40000,
+  "scored_flows": 100000,
+  "models": "forest and lightgbm as in advanced_g1_g8/settings.json",
+  "views": {"old": "13 old inputs", "plain": "13 + 12", "relative": "13 + 12, six counts as ranks", "new_only": "12 plain"},
+  "recall_measure": "highest recall with false alarms at most 0.05 on the scored flows; an upper limit",
+  "network_value": "best mean recall over the six seeds among both models and the views plain and relative",
+  "needed_on_every_network": 0.80,
+  "name_tag": "score = larger of the attack shares of the flow's sender and receiver among labelled flows; hosts without a label get the overall share",
+  "name_tag_margin": 0.01,
+  "new_attackers": "attacks from senders with no labelled attack, at the detector's own threshold; needed 0.80, else weak"
+ }
+}

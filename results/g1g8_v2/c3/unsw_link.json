@@ -1,0 +1,10 @@
+{
+ "raw_flows": 313829,
+ "linked": 286485,
+ "linked_share": 0.9128697475376718,
+ "reversed": 16,
+ "same_packet_count_share": 0.9991692409724767,
+ "limit": 0.9,
+ "ok": true,
+ "labels_read": false
+}

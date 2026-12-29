@@ -1,0 +1,1737 @@
+{
+ "network": "cic",
+ "seed": 22,
+ "version": "D1",
+ "arms": {
+  "A": {
+   "counts": [
+    245554,
+    89416,
+    1095571,
+    807
+   ],
+   "without_copies": [
+    212623,
+    58679,
+    680907,
+    293
+   ],
+   "labels": 1880,
+   "label_attacks": 200,
+   "types": {
+    "Bot": {
+     "labelled": [
+      49,
+      45
+     ],
+     "not_yet": [
+      840,
+      338
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      2183,
+      2181
+     ],
+     "not_yet": [
+      4096,
+      3830
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      92236,
+      92236
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      2,
+      2
+     ],
+     "not_yet": [
+      141749,
+      141746
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      8
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      24
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3712,
+      3685
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      1459,
+      1459
+     ]
+    }
+   },
+   "type_labelled": [
+    2234,
+    2228
+   ],
+   "type_not_yet": [
+    244127,
+    243326
+   ],
+   "new_attackers": [
+    4994,
+    4219
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     5869,
+     203982,
+     0
+    ],
+    "2017-07-04": [
+     6011,
+     11194,
+     236270,
+     268
+    ],
+    "2017-07-05": [
+     141756,
+     27458,
+     226425,
+     3
+    ],
+    "2017-07-06": [
+     1483,
+     14980,
+     212782,
+     3
+    ],
+    "2017-07-07": [
+     96304,
+     29915,
+     216112,
+     533
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 200,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.41342982556140356,
+     "counts": [
+      0,
+      2202,
+      44533,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 11:55:03",
+     "labels": 312,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.36411964385714296,
+     "counts": [
+      0,
+      1744,
+      76495,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 14:18:15",
+     "labels": 424,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.26692974690768717,
+     "counts": [
+      0,
+      1923,
+      82954,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 17:17:21",
+     "labels": 536,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.2599339143089133,
+     "counts": [
+      3830,
+      2111,
+      88631,
+      266
+     ]
+    },
+    {
+     "begins": "2017-07-04 11:10:00",
+     "labels": 648,
+     "label_attacks": 7,
+     "refitted": true,
+     "threshold": 0.21711417848917747,
+     "counts": [
+      1894,
+      4641,
+      89558,
+      2
+     ]
+    },
+    {
+     "begins": "2017-07-04 15:03:00",
+     "labels": 760,
+     "label_attacks": 8,
+     "refitted": true,
+     "threshold": 0.23764776010364144,
+     "counts": [
+      287,
+      4442,
+      58081,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-04 17:39:00",
+     "labels": 872,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.22637337762337661,
+     "counts": [
+      141746,
+      8130,
+      92073,
+      3
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:44:00",
+     "labels": 984,
+     "label_attacks": 25,
+     "refitted": true,
+     "threshold": 0.21211402691053752,
+     "counts": [
+      0,
+      253,
+      7286,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:56:00",
+     "labels": 1096,
+     "label_attacks": 133,
+     "refitted": true,
+     "threshold": 0.17334173769467787,
+     "counts": [
+      0,
+      2163,
+      49500,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 14:15:00",
+     "labels": 1208,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.181357504213487,
+     "counts": [
+      10,
+      16673,
+      65658,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 16:37:00",
+     "labels": 1320,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.17996290645203586,
+     "counts": [
+      1459,
+      2802,
+      85042,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-06 11:43:00",
+     "labels": 1432,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.16969246131746032,
+     "counts": [
+      20,
+      8428,
+      98331,
+      3
+     ]
+    },
+    {
+     "begins": "2017-07-06 15:35:00",
+     "labels": 1544,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.1578829375079365,
+     "counts": [
+      4,
+      5052,
+      82960,
+      37
+     ]
+    },
+    {
+     "begins": "2017-07-07 10:17:00",
+     "labels": 1656,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.15799206449206352,
+     "counts": [
+      338,
+      1982,
+      65943,
+      465
+     ]
+    },
+    {
+     "begins": "2017-07-07 12:45:00",
+     "labels": 1768,
+     "label_attacks": 197,
+     "refitted": true,
+     "threshold": 0.156500001,
+     "counts": [
+      95966,
+      26303,
+      97211,
+      31
+     ]
+    },
+    {
+     "begins": "2017-07-07 16:28:00",
+     "labels": 1880,
+     "label_attacks": 200,
+     "refitted": true,
+     "threshold": 0.14306776656776557,
+     "counts": [
+      0,
+      567,
+      11315,
+      0
+     ]
+    }
+   ]
+  },
+  "B": {
+   "counts": [
+    99490,
+    39347,
+    1145640,
+    146871
+   ],
+   "without_copies": [
+    94070,
+    16156,
+    723430,
+    118846
+   ],
+   "labels": 1880,
+   "label_attacks": 200,
+   "types": {
+    "Bot": {
+     "labelled": [
+      49,
+      0
+     ],
+     "not_yet": [
+      840,
+      56
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      2183,
+      73
+     ],
+     "not_yet": [
+      4096,
+      2912
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      92236,
+      88233
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      2,
+      0
+     ],
+     "not_yet": [
+      141749,
+      5239
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      0
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      9
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3712,
+      2965
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      1459,
+      3
+     ]
+    }
+   },
+   "type_labelled": [
+    2234,
+    73
+   ],
+   "type_not_yet": [
+    244127,
+    99417
+   ],
+   "new_attackers": [
+    4994,
+    2977
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     5694,
+     204157,
+     0
+    ],
+    "2017-07-04": [
+     2985,
+     8044,
+     239420,
+     3294
+    ],
+    "2017-07-05": [
+     5239,
+     8544,
+     245339,
+     136520
+    ],
+    "2017-07-06": [
+     12,
+     7789,
+     219973,
+     1474
+    ],
+    "2017-07-07": [
+     91254,
+     9276,
+     236751,
+     5583
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 200,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.9751938114444665,
+     "counts": [
+      0,
+      477,
+      46258,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 11:55:03",
+     "labels": 312,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.8145383173981223,
+     "counts": [
+      0,
+      3099,
+      75140,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 14:18:15",
+     "labels": 424,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.7865717384226351,
+     "counts": [
+      0,
+      2118,
+      82759,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 17:17:21",
+     "labels": 536,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.7346899172928576,
+     "counts": [
+      2912,
+      2537,
+      88205,
+      1184
+     ]
+    },
+    {
+     "begins": "2017-07-04 11:10:00",
+     "labels": 648,
+     "label_attacks": 7,
+     "refitted": true,
+     "threshold": 0.6980864399233955,
+     "counts": [
+      60,
+      3369,
+      90830,
+      1836
+     ]
+    },
+    {
+     "begins": "2017-07-04 15:03:00",
+     "labels": 760,
+     "label_attacks": 8,
+     "refitted": true,
+     "threshold": 0.6623068608068597,
+     "counts": [
+      13,
+      2138,
+      60385,
+      274
+     ]
+    },
+    {
+     "begins": "2017-07-04 17:39:00",
+     "labels": 872,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.6575036986911978,
+     "counts": [
+      5239,
+      3251,
+      96952,
+      136510
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:44:00",
+     "labels": 984,
+     "label_attacks": 25,
+     "refitted": true,
+     "threshold": 0.6124473893644811,
+     "counts": [
+      0,
+      277,
+      7262,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:56:00",
+     "labels": 1096,
+     "label_attacks": 133,
+     "refitted": true,
+     "threshold": 0.6404200038684539,
+     "counts": [
+      0,
+      1110,
+      50553,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 14:15:00",
+     "labels": 1208,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.5850579046368183,
+     "counts": [
+      0,
+      3665,
+      78666,
+      10
+     ]
+    },
+    {
+     "begins": "2017-07-05 16:37:00",
+     "labels": 1320,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.5749071632821625,
+     "counts": [
+      3,
+      2128,
+      85716,
+      1456
+     ]
+    },
+    {
+     "begins": "2017-07-06 11:43:00",
+     "labels": 1432,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.5471733700286322,
+     "counts": [
+      9,
+      4338,
+      102421,
+      14
+     ]
+    },
+    {
+     "begins": "2017-07-06 15:35:00",
+     "labels": 1544,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.5634182181314524,
+     "counts": [
+      1,
+      2780,
+      85232,
+      40
+     ]
+    },
+    {
+     "begins": "2017-07-07 10:17:00",
+     "labels": 1656,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.6072167590982237,
+     "counts": [
+      55,
+      1830,
+      66095,
+      748
+     ]
+    },
+    {
+     "begins": "2017-07-07 12:45:00",
+     "labels": 1768,
+     "label_attacks": 197,
+     "refitted": true,
+     "threshold": 0.5639198342983711,
+     "counts": [
+      91198,
+      5798,
+      117716,
+      4799
+     ]
+    },
+    {
+     "begins": "2017-07-07 16:28:00",
+     "labels": 1880,
+     "label_attacks": 200,
+     "refitted": true,
+     "threshold": 0.5622425524300514,
+     "counts": [
+      0,
+      432,
+      11450,
+      0
+     ]
+    }
+   ]
+  },
+  "C": {
+   "counts": [
+    240533,
+    146585,
+    1038402,
+    5828
+   ],
+   "without_copies": [
+    225174,
+    115649,
+    790996,
+    5156
+   ],
+   "labels": 470,
+   "label_attacks": 50,
+   "types": {
+    "Bot": {
+     "labelled": [
+      49,
+      38
+     ],
+     "not_yet": [
+      840,
+      154
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      2183,
+      2078
+     ],
+     "not_yet": [
+      4096,
+      0
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      92236,
+      92236
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      2,
+      2
+     ],
+     "not_yet": [
+      141749,
+      141071
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      2
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      21
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3712,
+      3541
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      1459,
+      1390
+     ]
+    }
+   },
+   "type_labelled": [
+    2234,
+    2118
+   ],
+   "type_not_yet": [
+    244127,
+    238415
+   ],
+   "new_attackers": [
+    5009,
+    212
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     95164,
+     114687,
+     0
+    ],
+    "2017-07-04": [
+     2078,
+     4128,
+     243336,
+     4201
+    ],
+    "2017-07-05": [
+     141075,
+     15710,
+     238173,
+     684
+    ],
+    "2017-07-06": [
+     1411,
+     7855,
+     219907,
+     75
+    ],
+    "2017-07-07": [
+     95969,
+     23728,
+     222299,
+     868
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 50,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": 0.24312555655555554,
+     "counts": [
+      0,
+      36353,
+      10382,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 11:55:03",
+     "labels": 78,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": 0.24312555655555554,
+     "counts": [
+      0,
+      58804,
+      19435,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 14:18:15",
+     "labels": 106,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.6999393071114703,
+     "counts": [
+      0,
+      7,
+      84870,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 17:17:21",
+     "labels": 134,
+     "label_attacks": 0,
+     "refitted": true,
+     "threshold": 0.780434635189593,
+     "counts": [
+      0,
+      21,
+      90721,
+      4096
+     ]
+    },
+    {
+     "begins": "2017-07-04 11:10:00",
+     "labels": 162,
+     "label_attacks": 1,
+     "refitted": true,
+     "threshold": 0.48953323359128226,
+     "counts": [
+      1818,
+      754,
+      93445,
+      78
+     ]
+    },
+    {
+     "begins": "2017-07-04 15:03:00",
+     "labels": 190,
+     "label_attacks": 1,
+     "refitted": true,
+     "threshold": 0.4207165366605055,
+     "counts": [
+      260,
+      3353,
+      59170,
+      27
+     ]
+    },
+    {
+     "begins": "2017-07-04 17:39:00",
+     "labels": 218,
+     "label_attacks": 4,
+     "refitted": true,
+     "threshold": 0.5211140254195163,
+     "counts": [
+      141071,
+      5323,
+      94880,
+      678
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:44:00",
+     "labels": 246,
+     "label_attacks": 7,
+     "refitted": true,
+     "threshold": 0.43329520089814116,
+     "counts": [
+      0,
+      102,
+      7437,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:56:00",
+     "labels": 274,
+     "label_attacks": 35,
+     "refitted": true,
+     "threshold": 0.3938154796794387,
+     "counts": [
+      0,
+      909,
+      50754,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 14:15:00",
+     "labels": 302,
+     "label_attacks": 47,
+     "refitted": true,
+     "threshold": 0.44432897837991114,
+     "counts": [
+      4,
+      9338,
+      72993,
+      6
+     ]
+    },
+    {
+     "begins": "2017-07-05 16:37:00",
+     "labels": 330,
+     "label_attacks": 47,
+     "refitted": true,
+     "threshold": 0.42514479582332493,
+     "counts": [
+      1390,
+      455,
+      87389,
+      69
+     ]
+    },
+    {
+     "begins": "2017-07-06 11:43:00",
+     "labels": 358,
+     "label_attacks": 48,
+     "refitted": true,
+     "threshold": 0.37891253969969046,
+     "counts": [
+      17,
+      4148,
+      102611,
+      6
+     ]
+    },
+    {
+     "begins": "2017-07-06 15:35:00",
+     "labels": 386,
+     "label_attacks": 48,
+     "refitted": true,
+     "threshold": 0.36540137415252255,
+     "counts": [
+      4,
+      3588,
+      84424,
+      37
+     ]
+    },
+    {
+     "begins": "2017-07-07 10:17:00",
+     "labels": 414,
+     "label_attacks": 48,
+     "refitted": true,
+     "threshold": 0.41754582935465195,
+     "counts": [
+      154,
+      167,
+      67758,
+      649
+     ]
+    },
+    {
+     "begins": "2017-07-07 12:45:00",
+     "labels": 442,
+     "label_attacks": 49,
+     "refitted": true,
+     "threshold": 0.39247790504040403,
+     "counts": [
+      95815,
+      23141,
+      100373,
+      182
+     ]
+    },
+    {
+     "begins": "2017-07-07 16:28:00",
+     "labels": 470,
+     "label_attacks": 50,
+     "refitted": true,
+     "threshold": 0.35239952588332596,
+     "counts": [
+      0,
+      122,
+      11760,
+      0
+     ]
+    }
+   ]
+  },
+  "D": {
+   "counts": [
+    241217,
+    63487,
+    1121500,
+    5144
+   ],
+   "without_copies": [
+    210031,
+    41355,
+    698231,
+    2885
+   ],
+   "labels": 1880,
+   "label_attacks": 200,
+   "types": {
+    "Bot": {
+     "labelled": [
+      49,
+      35
+     ],
+     "not_yet": [
+      840,
+      60
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      2183,
+      2041
+     ],
+     "not_yet": [
+      4096,
+      0
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      92236,
+      92236
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      2,
+      2
+     ],
+     "not_yet": [
+      141749,
+      141644
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      8
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      20
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3712,
+      3712
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      1459,
+      1459
+     ]
+    }
+   },
+   "type_labelled": [
+    2234,
+    2078
+   ],
+   "type_not_yet": [
+    244127,
+    239139
+   ],
+   "new_attackers": [
+    4994,
+    99
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     0,
+     209851,
+     0
+    ],
+    "2017-07-04": [
+     2041,
+     3749,
+     243715,
+     4238
+    ],
+    "2017-07-05": [
+     141654,
+     18682,
+     235201,
+     105
+    ],
+    "2017-07-06": [
+     1479,
+     11953,
+     215809,
+     7
+    ],
+    "2017-07-07": [
+     96043,
+     29103,
+     216924,
+     794
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 200,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": null,
+     "counts": [
+      0,
+      0,
+      46735,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 11:55:03",
+     "labels": 312,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": null,
+     "counts": [
+      0,
+      0,
+      78239,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 14:18:15",
+     "labels": 424,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": null,
+     "counts": [
+      0,
+      0,
+      84877,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-03 17:17:21",
+     "labels": 536,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": null,
+     "counts": [
+      0,
+      0,
+      90742,
+      4096
+     ]
+    },
+    {
+     "begins": "2017-07-04 11:10:00",
+     "labels": 648,
+     "label_attacks": 7,
+     "refitted": true,
+     "threshold": 0.0449074084074074,
+     "counts": [
+      1896,
+      2784,
+      91415,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-04 15:03:00",
+     "labels": 760,
+     "label_attacks": 8,
+     "refitted": true,
+     "threshold": 0.04436823845933916,
+     "counts": [
+      145,
+      965,
+      61558,
+      142
+     ]
+    },
+    {
+     "begins": "2017-07-04 17:39:00",
+     "labels": 872,
+     "label_attacks": 12,
+     "refitted": true,
+     "threshold": 0.03976461138961039,
+     "counts": [
+      141644,
+      2499,
+      97704,
+      105
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:44:00",
+     "labels": 984,
+     "label_attacks": 25,
+     "refitted": true,
+     "threshold": 0.05364477224183007,
+     "counts": [
+      0,
+      28,
+      7511,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 11:56:00",
+     "labels": 1096,
+     "label_attacks": 133,
+     "refitted": true,
+     "threshold": 0.0884900803650794,
+     "counts": [
+      0,
+      3381,
+      48282,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 14:15:00",
+     "labels": 1208,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.09466666766666666,
+     "counts": [
+      10,
+      12561,
+      69770,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-05 16:37:00",
+     "labels": 1320,
+     "label_attacks": 192,
+     "refitted": true,
+     "threshold": 0.09345833433333335,
+     "counts": [
+      1459,
+      1584,
+      86260,
+      0
+     ]
+    },
+    {
+     "begins": "2017-07-06 11:43:00",
+     "labels": 1432,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.08087896925396823,
+     "counts": [
+      18,
+      7334,
+      99425,
+      5
+     ]
+    },
+    {
+     "begins": "2017-07-06 15:35:00",
+     "labels": 1544,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.07163553213553114,
+     "counts": [
+      2,
+      4236,
+      83776,
+      39
+     ]
+    },
+    {
+     "begins": "2017-07-07 10:17:00",
+     "labels": 1656,
+     "label_attacks": 195,
+     "refitted": true,
+     "threshold": 0.06503571528571428,
+     "counts": [
+      60,
+      1764,
+      66161,
+      743
+     ]
+    },
+    {
+     "begins": "2017-07-07 12:45:00",
+     "labels": 1768,
+     "label_attacks": 197,
+     "refitted": true,
+     "threshold": 0.075500001,
+     "counts": [
+      95983,
+      25873,
+      97641,
+      14
+     ]
+    },
+    {
+     "begins": "2017-07-07 16:28:00",
+     "labels": 1880,
+     "label_attacks": 200,
+     "refitted": true,
+     "threshold": 0.08184722322222222,
+     "counts": [
+      0,
+      478,
+      11404,
+      0
+     ]
+    }
+   ]
+  },
+  "E": {
+   "counts": [
+    246243,
+    30836,
+    1154151,
+    118
+   ],
+   "without_copies": [
+    125824,
+    18786,
+    704044,
+    9
+   ],
+   "labels": 2000,
+   "label_attacks": 311,
+   "types": {
+    "Bot": {
+     "labelled": [
+      889,
+      802
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      6279,
+      6278
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      92236,
+      92234
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      141751,
+      141751
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      8
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      25
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      3712,
+      3686
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      1459,
+      1459
+     ],
+     "not_yet": [
+      0,
+      0
+     ]
+    }
+   },
+   "type_labelled": [
+    246326,
+    246210
+   ],
+   "type_not_yet": [
+    35,
+    33
+   ],
+   "new_attackers": [
+    766,
+    706
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     3711,
+     206140,
+     0
+    ],
+    "2017-07-04": [
+     6278,
+     4704,
+     242760,
+     1
+    ],
+    "2017-07-05": [
+     141759,
+     8930,
+     244953,
+     0
+    ],
+    "2017-07-06": [
+     1484,
+     8106,
+     219656,
+     2
+    ],
+    "2017-07-07": [
+     96722,
+     5385,
+     240642,
+     115
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 2000,
+     "label_attacks": 311,
+     "refitted": true,
+     "threshold": 0.15178373115873015,
+     "counts": [
+      246243,
+      30836,
+      1154151,
+      118
+     ]
+    }
+   ]
+  },
+  "F": {
+   "counts": [
+    245894,
+    848747,
+    336240,
+    467
+   ],
+   "without_copies": [
+    245894,
+    848747,
+    336240,
+    467
+   ],
+   "labels": 0,
+   "label_attacks": 0,
+   "types": {
+    "Bot": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      889,
+      712
+     ]
+    },
+    "BruteForce": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      6279,
+      6265
+     ]
+    },
+    "DDoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      92236,
+      92236
+     ]
+    },
+    "DoS": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      141751,
+      141643
+     ]
+    },
+    "Heartbleed": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      8,
+      0
+     ]
+    },
+    "Infiltration": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      27,
+      27
+     ]
+    },
+    "PortScan": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      3712,
+      3563
+     ]
+    },
+    "WebAttack": {
+     "labelled": [
+      0,
+      0
+     ],
+     "not_yet": [
+      1459,
+      1448
+     ]
+    }
+   },
+   "type_labelled": [
+    0,
+    0
+   ],
+   "type_not_yet": [
+    246361,
+    245894
+   ],
+   "new_attackers": [
+    246361,
+    245894
+   ],
+   "days": {
+    "2017-07-03": [
+     0,
+     154959,
+     54892,
+     0
+    ],
+    "2017-07-04": [
+     6265,
+     172777,
+     74687,
+     14
+    ],
+    "2017-07-05": [
+     141643,
+     180481,
+     73402,
+     116
+    ],
+    "2017-07-06": [
+     1475,
+     159565,
+     68197,
+     11
+    ],
+    "2017-07-07": [
+     96511,
+     180965,
+     65062,
+     326
+    ]
+   },
+   "parts": [
+    {
+     "begins": "2017-07-03 10:55:03",
+     "labels": 0,
+     "label_attacks": 0,
+     "refitted": false,
+     "threshold": 0.24312555655555554,
+     "counts": [
+      245894,
+      848747,
+      336240,
+      467
+     ]
+    }
+   ]
+  }
+ },
+ "F_without_copies_of_A": [
+  212835,
+  537327,
+  202259,
+  81
+ ],
+ "host_rule_recall": 0.9798466478054563,
+ "seconds": 848
+}

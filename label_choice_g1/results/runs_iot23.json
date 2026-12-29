@@ -1,0 +1,5354 @@
+[
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.677466251298027,
+  "false_alarms": 0.049609810479375696,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9558232931726908
+   ],
+   "C&C": [
+    1009,
+    0.5500495540138751
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.2520908004778972
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "DDoS": [
+    181,
+    0.16022099447513813
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.27698863636363635
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.8588988045125442
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.6670820353063344,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9437751004016064
+   ],
+   "C&C": [
+    1009,
+    0.5510406342913776
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.24850657108721624
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "DDoS": [
+    181,
+    0.287292817679558
+   ],
+   "FileDownload": [
+    1,
+    1.0
+   ],
+   "Okiru": [
+    1408,
+    0.18821022727272727
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.8594039400572487
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9657320872274143,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9678714859437751
+   ],
+   "C&C": [
+    1009,
+    0.9990089197224975
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.39779005524861877
+   ],
+   "FileDownload": [
+    1,
+    1.0
+   ],
+   "Okiru": [
+    1408,
+    0.8764204545454546
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.993601616433743
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9584631360332295,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9959839357429718
+   ],
+   "C&C": [
+    1009,
+    0.9881070366699702
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.40331491712707185
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.8700284090909091
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.9848459336588651
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9502596053997923,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.6666666666666666,
+  "by_type": {
+   "Attack": [
+    249,
+    1.0
+   ],
+   "C&C": [
+    1009,
+    0.9990089197224975
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.998805256869773
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.281767955801105
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.7982954545454546
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.9895605320761071
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1431,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 17,
+   "C&C": 77,
+   "C&C-FileDownload": 1,
+   "C&C-HeartBeat": 100,
+   "DDoS": 125,
+   "Okiru": 127,
+   "PartOfAHorizontalPortScan": 984
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.6138110072689512,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.952232606438214,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9839357429718876
+   ],
+   "C&C": [
+    1009,
+    0.9960356788899901
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.998805256869773
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.4143646408839779
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.8153409090909091
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.9866980973227816
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6498442367601246,
+  "false_alarms": 0.049609810479375696,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9558232931726908
+   ],
+   "C&C": [
+    1009,
+    0.5758176412289395
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.2939068100358423
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "DDoS": [
+    181,
+    0.1878453038674033
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.09872159090909091
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.8452601448055228
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.6546209761163032,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9879518072289156
+   ],
+   "C&C": [
+    1009,
+    0.5688800792864221
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.2891278375149343
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.27624309392265195
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.11221590909090909
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.8469439299545378
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9651090342679127,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    1.0
+   ],
+   "C&C": [
+    1009,
+    0.9960356788899901
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.18232044198895028
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.8742897727272727
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.9998316214850985
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9726895119418484,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9879518072289156
+   ],
+   "C&C": [
+    1009,
+    0.9940535183349851
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    837,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.4198895027624309
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.9005681818181818
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.9994948644552955
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9533748701973,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9919678714859438
+   ],
+   "C&C": [
+    1009,
+    0.9930624380574826
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    837,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.17679558011049723
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.7982954545454546
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.999326485940394
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 11,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1215,
+  "hosts_in_labels": 47,
+  "label_types": {
+   "Attack": 32,
+   "C&C": 89,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 87,
+   "C&C-HeartBeat-Attack": 3,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 6,
+   "DDoS": 120,
+   "FileDownload": 1,
+   "Okiru": 75,
+   "PartOfAHorizontalPortScan": 797
+  },
+  "scored": 16806,
+  "scored_attacks": 9630,
+  "new_attacker_flows": 3,
+  "name_tag": 0.5417445482866043,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9662512980269989,
+  "false_alarms": 0.049888517279821624,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    249,
+    0.9879518072289156
+   ],
+   "C&C": [
+    1009,
+    0.9930624380574826
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.4
+   ],
+   "C&C-HeartBeat": [
+    837,
+    0.997610513739546
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    181,
+    0.3756906077348066
+   ],
+   "FileDownload": [
+    1,
+    0.0
+   ],
+   "Okiru": [
+    1408,
+    0.8636363636363636
+   ],
+   "PartOfAHorizontalPortScan": [
+    5939,
+    0.999326485940394
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.4956308255659121,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.72,
+  "by_type": {
+   "Attack": [
+    454,
+    0.8612334801762115
+   ],
+   "C&C": [
+    956,
+    0.5993723849372385
+   ],
+   "C&C-FileDownload": [
+    17,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    0.1866840731070496
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    0.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    11864,
+    0.20996291301416048
+   ],
+   "FileDownload": [
+    8,
+    0.0
+   ],
+   "Okiru": [
+    1445,
+    0.3259515570934256
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9208269705156819
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.4694990013315579,
+  "false_alarms": 0.04967391304347826,
+  "recall_new_attackers": 0.6088888888888889,
+  "by_type": {
+   "Attack": [
+    454,
+    0.8061674008810573
+   ],
+   "C&C": [
+    956,
+    0.5784518828451883
+   ],
+   "C&C-FileDownload": [
+    17,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    0.2597911227154047
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    0.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.0
+   ],
+   "DDoS": [
+    11864,
+    0.19554956169925827
+   ],
+   "FileDownload": [
+    8,
+    0.125
+   ],
+   "Okiru": [
+    1445,
+    0.30519031141868513
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.8694937154939504
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.6054011318242344,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.9733333333333334,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9911894273127754
+   ],
+   "C&C": [
+    956,
+    0.9989539748953975
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.21544167228590694
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8837370242214533
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9997650651944086
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.5987849533954727,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.5288888888888889,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9845814977973568
+   ],
+   "C&C": [
+    956,
+    0.9947698744769874
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.75
+   ],
+   "DDoS": [
+    11864,
+    0.2146830748482805
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8830449826989619
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9832021614002114
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.5989097869507324,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.8711111111111111,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9889867841409692
+   ],
+   "C&C": [
+    956,
+    0.9989539748953975
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.21249157113958192
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8332179930795848
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9942440972630096
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1315,
+  "hosts_in_labels": 29,
+  "label_types": {
+   "Attack": 23,
+   "C&C": 88,
+   "C&C-HeartBeat": 109,
+   "DDoS": 129,
+   "Okiru": 115,
+   "PartOfAHorizontalPortScan": 851
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 225,
+  "name_tag": 0.7587799600532623,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.595331225033289,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.38222222222222224,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9823788546255506
+   ],
+   "C&C": [
+    956,
+    0.9926778242677824
+   ],
+   "C&C-FileDownload": [
+    17,
+    0.5882352941176471
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.21316587997302763
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8664359861591695
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9794432045107483
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.47120505992010653,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.1,
+  "by_type": {
+   "Attack": [
+    454,
+    0.8920704845814978
+   ],
+   "C&C": [
+    956,
+    0.6705020920502092
+   ],
+   "C&C-FileDownload": [
+    17,
+    0.058823529411764705
+   ],
+   "C&C-HeartBeat": [
+    766,
+    0.3289817232375979
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    11864,
+    0.20288267026298046
+   ],
+   "FileDownload": [
+    8,
+    0.0
+   ],
+   "Okiru": [
+    1445,
+    0.11072664359861592
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.8754845530365324
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.48235685752330226,
+  "false_alarms": 0.04869565217391304,
+  "recall_new_attackers": 0.1,
+  "by_type": {
+   "Attack": [
+    454,
+    0.973568281938326
+   ],
+   "C&C": [
+    956,
+    0.6589958158995816
+   ],
+   "C&C-FileDownload": [
+    17,
+    0.058823529411764705
+   ],
+   "C&C-HeartBeat": [
+    766,
+    0.3276762402088773
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    11864,
+    0.19740391099123397
+   ],
+   "FileDownload": [
+    8,
+    0.0
+   ],
+   "Okiru": [
+    1445,
+    0.1273356401384083
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9088452954305181
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.6054843541944075,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9955947136563876
+   ],
+   "C&C": [
+    956,
+    0.99581589958159
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.21510451786918408
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8871972318339101
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.6065246338215713,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 0.9,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9955947136563876
+   ],
+   "C&C": [
+    956,
+    0.99581589958159
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.2151888064733648
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.9065743944636678
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9995301303888171
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.6009903462050599,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9955947136563876
+   ],
+   "C&C": [
+    956,
+    0.9989539748953975
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.20920431557653404
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8622837370242215
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9994126629860214
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 22,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1245,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 21,
+   "C&C": 120,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 135,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 116,
+   "FileDownload": 2,
+   "Okiru": 91,
+   "PartOfAHorizontalPortScan": 753
+  },
+  "scored": 33232,
+  "scored_attacks": 24032,
+  "new_attacker_flows": 10,
+  "name_tag": 0.7599450732356857,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.6034454061251664,
+  "false_alarms": 0.05,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    454,
+    0.9845814977973568
+   ],
+   "C&C": [
+    956,
+    0.99581589958159
+   ],
+   "C&C-FileDownload": [
+    17,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    766,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    11864,
+    0.2134187457855698
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1445,
+    0.8885813148788927
+   ],
+   "PartOfAHorizontalPortScan": [
+    8513,
+    0.9969458475273112
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.670177031320926,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 0.038461538461538464,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9734513274336283
+   ],
+   "C&C": [
+    707,
+    0.3451202263083451
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.23872387238723872
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.0
+   ],
+   "DDoS": [
+    115,
+    0.4
+   ],
+   "FileDownload": [
+    9,
+    0.1111111111111111
+   ],
+   "Okiru": [
+    2086,
+    0.1486097794822627
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9088710896176515
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.677349069450749,
+  "false_alarms": 0.04969661947414042,
+  "recall_new_attackers": 0.6730769230769231,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9858407079646018
+   ],
+   "C&C": [
+    707,
+    0.49363507779349364
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.36853685368536854
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.5
+   ],
+   "DDoS": [
+    115,
+    0.16521739130434782
+   ],
+   "FileDownload": [
+    9,
+    0.1111111111111111
+   ],
+   "Okiru": [
+    2086,
+    0.1433365292425695
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.8914916125132235
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9725828415796641,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 0.11538461538461539,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9982300884955753
+   ],
+   "C&C": [
+    707,
+    0.9985855728429985
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9537953795379538
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.5565217391304348
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    2086,
+    0.9046021093000959
+   ],
+   "Okiru-Attack": [
+    2,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9989421187849479
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.958692691783931,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 0.038461538461538464,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9929203539823008
+   ],
+   "C&C": [
+    707,
+    0.9971711456859972
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9526952695269527
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    115,
+    0.5130434782608696
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    2086,
+    0.9151486097794823
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9747619767266132
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9648660916931457,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 0.6923076923076923,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9911504424778761
+   ],
+   "C&C": [
+    707,
+    0.9900990099009901
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9823982398239824
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.13043478260869565
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.8811121764141898
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9986398670092187
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1376,
+  "hosts_in_labels": 26,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 78,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 97,
+   "DDoS": 172,
+   "Okiru": 87,
+   "PartOfAHorizontalPortScan": 923,
+   "PartOfAHorizontalPortScan-Attack": 1
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 52,
+  "name_tag": 0.5800272355878348,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9532455742169769,
+  "false_alarms": 0.04984108639121641,
+  "recall_new_attackers": 0.07692307692307693,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9982300884955753
+   ],
+   "C&C": [
+    707,
+    0.9985855728429985
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9526952695269527
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.22608695652173913
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    2086,
+    0.8988494726749761
+   ],
+   "Okiru-Attack": [
+    2,
+    0.5
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9746108508387487
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6117113027689515,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9185840707964602
+   ],
+   "C&C": [
+    707,
+    0.5685997171145686
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.385038503850385
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.0
+   ],
+   "DDoS": [
+    115,
+    0.06086956521739131
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.010546500479386385
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.820311319329001
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.63921924648207,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9876106194690265
+   ],
+   "C&C": [
+    707,
+    0.5558698727015559
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.42244224422442245
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.25
+   ],
+   "DDoS": [
+    115,
+    0.2608695652173913
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.03211888782358581
+   ],
+   "Okiru-Attack": [
+    2,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.8460027202659816
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9715842033590558,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    565,
+    1.0
+   ],
+   "C&C": [
+    707,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9988998899889989
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    0.75
+   ],
+   "DDoS": [
+    115,
+    0.21739130434782608
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.8940556088207094
+   ],
+   "Okiru-Attack": [
+    2,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9753064003631412,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9982300884955753
+   ],
+   "C&C": [
+    707,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9658965896589659
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.28695652173913044
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.9261744966442953
+   ],
+   "Okiru-Attack": [
+    2,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9993954964485416
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9705855651384476,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    565,
+    1.0
+   ],
+   "C&C": [
+    707,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9911991199119912
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.11304347826086956
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.9026845637583892
+   ],
+   "Okiru-Attack": [
+    2,
+    0.5
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.9984887411213541
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 42,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1264,
+  "hosts_in_labels": 37,
+  "label_types": {
+   "Attack": 20,
+   "C&C": 169,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 102,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Mirai": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 3,
+   "DDoS": 174,
+   "FileDownload": 1,
+   "Okiru": 86,
+   "PartOfAHorizontalPortScan": 702
+  },
+  "scored": 17937,
+  "scored_attacks": 11015,
+  "new_attacker_flows": 2,
+  "name_tag": 0.4221516114389469,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9727644121652292,
+  "false_alarms": 0.0499855533082924,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    565,
+    0.9982300884955753
+   ],
+   "C&C": [
+    707,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    909,
+    0.9581958195819582
+   ],
+   "C&C-HeartBeat-Attack": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    4,
+    1.0
+   ],
+   "DDoS": [
+    115,
+    0.20869565217391303
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    2086,
+    0.9271332694151486
+   ],
+   "Okiru-Attack": [
+    2,
+    0.5
+   ],
+   "PartOfAHorizontalPortScan": [
+    6617,
+    0.997430859906302
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6925668776802124,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 0.14285714285714285,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9173728813559322
+   ],
+   "C&C": [
+    593,
+    0.42833052276559863
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.28152492668621704
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    0.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.2
+   ],
+   "DDoS": [
+    238,
+    0.1134453781512605
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.19370172311348782
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9069462647444299
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.6700020420665713,
+  "false_alarms": 0.04910152226164587,
+  "recall_new_attackers": 0.05714285714285714,
+  "by_type": {
+   "Attack": [
+    472,
+    0.8919491525423728
+   ],
+   "C&C": [
+    593,
+    0.38954468802698144
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.3196480938416422
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.2
+   ],
+   "DDoS": [
+    238,
+    0.24369747899159663
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.1556743909685086
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.8774574049803407
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9487441290586073,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 0.34285714285714286,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9936440677966102
+   ],
+   "C&C": [
+    593,
+    0.9342327150084317
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.9970674486803519
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.8
+   ],
+   "DDoS": [
+    238,
+    0.13865546218487396
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    1683,
+    0.8657159833630422
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9959043250327654
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9515009189299571,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 0.08571428571428572,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9745762711864406
+   ],
+   "C&C": [
+    593,
+    0.9679595278246206
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.9926686217008798
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.6
+   ],
+   "DDoS": [
+    238,
+    0.3067226890756303
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    1683,
+    0.8847296494355318
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9873853211009175
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9361854196446804,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 0.8285714285714286,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9830508474576272
+   ],
+   "C&C": [
+    593,
+    0.9291736930860034
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.9912023460410557
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.8
+   ],
+   "DDoS": [
+    238,
+    0.13445378151260504
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.8223410576351753
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9896788990825688
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1488,
+  "hosts_in_labels": 28,
+  "label_types": {
+   "Attack": 16,
+   "C&C": 77,
+   "C&C-HeartBeat": 80,
+   "DDoS": 349,
+   "Okiru": 88,
+   "PartOfAHorizontalPortScan": 878
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 35,
+  "name_tag": 0.7511741882785379,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.946293649172963,
+  "false_alarms": 0.04967380107588417,
+  "recall_new_attackers": 0.6285714285714286,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9766949152542372
+   ],
+   "C&C": [
+    593,
+    0.9949409780775716
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.9956011730205279
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    1.0
+   ],
+   "DDoS": [
+    238,
+    0.18487394957983194
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    1683,
+    0.8472964943553178
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9906618610747051
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6630590157239126,
+  "false_alarms": 0.04978825683873183,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    472,
+    0.923728813559322
+   ],
+   "C&C": [
+    593,
+    0.5109612141652614
+   ],
+   "C&C-FileDownload": [
+    3,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.4120234604105572
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.2
+   ],
+   "DDoS": [
+    238,
+    0.1092436974789916
+   ],
+   "FileDownload": [
+    9,
+    0.0
+   ],
+   "Okiru": [
+    1683,
+    0.023172905525846704
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.88564875491481
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.7058403103941189,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9088983050847458
+   ],
+   "C&C": [
+    593,
+    0.5497470489038786
+   ],
+   "C&C-FileDownload": [
+    3,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.41055718475073316
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.4
+   ],
+   "DDoS": [
+    238,
+    0.25210084033613445
+   ],
+   "FileDownload": [
+    9,
+    0.8888888888888888
+   ],
+   "Okiru": [
+    1683,
+    0.11289364230540701
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9197247706422018
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9678374515009189,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    472,
+    1.0
+   ],
+   "C&C": [
+    593,
+    0.9966273187183811
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.998533724340176
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.8
+   ],
+   "DDoS": [
+    238,
+    0.7184873949579832
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.8556149732620321
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9998361730013107
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9663059015723913,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    472,
+    0.989406779661017
+   ],
+   "C&C": [
+    593,
+    0.9966273187183811
+   ],
+   "C&C-FileDownload": [
+    3,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.9970674486803519
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    1.0
+   ],
+   "DDoS": [
+    238,
+    0.5966386554621849
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.8680926916221033
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9642638350010211,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9957627118644068
+   ],
+   "C&C": [
+    593,
+    0.9983136593591906
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    0.998533724340176
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    0.8
+   ],
+   "DDoS": [
+    238,
+    0.5504201680672269
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.8591800356506238
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9998361730013107
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 101,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1335,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 31,
+   "C&C": 110,
+   "C&C-FileDownload": 3,
+   "C&C-HeartBeat": 97,
+   "C&C-HeartBeat-Attack": 2,
+   "C&C-PartOfAHorizontalPortScan": 1,
+   "C&C-Torii": 2,
+   "DDoS": 287,
+   "FileDownload": 1,
+   "Okiru": 64,
+   "Okiru-Attack": 1,
+   "PartOfAHorizontalPortScan": 736
+  },
+  "scored": 18531,
+  "scored_attacks": 9794,
+  "new_attacker_flows": 1,
+  "name_tag": 0.7958954461915458,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9701858280579947,
+  "false_alarms": 0.04990271260157949,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    472,
+    0.9936440677966102
+   ],
+   "C&C": [
+    593,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    682,
+    1.0
+   ],
+   "C&C-HeartBeat-Attack": [
+    3,
+    1.0
+   ],
+   "C&C-HeartBeat-FileDownload": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    5,
+    1.0
+   ],
+   "DDoS": [
+    238,
+    0.680672268907563
+   ],
+   "FileDownload": [
+    9,
+    1.0
+   ],
+   "Okiru": [
+    1683,
+    0.8740344622697563
+   ],
+   "PartOfAHorizontalPortScan": [
+    6104,
+    0.9998361730013107
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    1,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.38751670543978617,
+  "false_alarms": 0.04982953055337005,
+  "recall_new_attackers": 0.9245283018867925,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9615384615384616
+   ],
+   "C&C": [
+    761,
+    0.5374507227332457
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.2725225225225225
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.0027580354301474487
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.22216547497446373
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9361702127659575
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.3822699599069445,
+  "false_alarms": 0.04668240230789405,
+  "recall_new_attackers": 0.7547169811320755,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9545454545454546
+   ],
+   "C&C": [
+    761,
+    0.5282522996057819
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.23198198198198197
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    0.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.003500583430571762
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.19356486210418794
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9347129116875547
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.5534821561154284,
+  "false_alarms": 0.04982953055337005,
+  "recall_new_attackers": 0.9622641509433962,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9755244755244755
+   ],
+   "C&C": [
+    761,
+    0.9973718791064389
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9977477477477478
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.0731940171846823
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8646578140960164
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9988341591372778
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.5132406078305202,
+  "false_alarms": 0.04982953055337005,
+  "recall_new_attackers": 0.20754716981132076,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9195804195804196
+   ],
+   "C&C": [
+    761,
+    0.9671484888304862
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9977477477477478
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.00901665429086666
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8636363636363636
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9747886913436316
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.5176458941741325,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 0.9811320754716981,
+  "by_type": {
+   "Attack": [
+    286,
+    0.993006993006993
+   ],
+   "C&C": [
+    761,
+    0.9842312746386334
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9977477477477478
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.004985679431420388
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8472931562819204
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9928592247158263
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1391,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 19,
+   "C&C": 68,
+   "C&C-HeartBeat": 99,
+   "DDoS": 172,
+   "Okiru": 93,
+   "PartOfAHorizontalPortScan": 940
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 53,
+  "name_tag": 0.3331683413354452,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.505518982329357,
+  "false_alarms": 0.04982953055337005,
+  "recall_new_attackers": 0.5660377358490566,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9125874125874126
+   ],
+   "C&C": [
+    761,
+    0.9921156373193167
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9977477477477478
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.005834305717619603
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.822267620020429
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9658991547653746
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.3620749393654408,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    286,
+    0.8146853146853147
+   ],
+   "C&C": [
+    761,
+    0.6228646517739816
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.34572072072072074
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.001803330858173332
+   ],
+   "FileDownload": [
+    8,
+    0.0
+   ],
+   "Okiru": [
+    1958,
+    0.018896833503575076
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9096473331390266
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.3732613968222541,
+  "false_alarms": 0.046157880933648046,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    286,
+    0.8671328671328671
+   ],
+   "C&C": [
+    761,
+    0.6149802890932983
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.27702702702702703
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.005940384003394505
+   ],
+   "FileDownload": [
+    8,
+    0.875
+   ],
+   "Okiru": [
+    1958,
+    0.10061287027579162
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9195569804721655
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.5228431421076077,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 1.0,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9895104895104895
+   ],
+   "C&C": [
+    761,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    5,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9988738738738738
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.007425480004243132
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8580183861082737
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9998542698921598
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.5245260604860664,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9895104895104895
+   ],
+   "C&C": [
+    761,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9988738738738738
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.008274106290442347
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8733401430030644
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9995628096764791
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.5236846012968371,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 0.0,
+  "by_type": {
+   "Attack": [
+    286,
+    0.986013986013986
+   ],
+   "C&C": [
+    761,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.6
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9988738738738738
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.0028641137159223506
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.891726251276813
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9994170795686389
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 202,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1170,
+  "hosts_in_labels": 44,
+  "label_types": {
+   "Attack": 27,
+   "C&C": 149,
+   "C&C-FileDownload": 2,
+   "C&C-HeartBeat": 75,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-Torii": 6,
+   "DDoS": 145,
+   "FileDownload": 1,
+   "Okiru": 60,
+   "PartOfAHorizontalPortScan": 704
+  },
+  "scored": 27829,
+  "scored_attacks": 20203,
+  "new_attacker_flows": 2,
+  "name_tag": 0.32940652378359647,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.5239815868930356,
+  "false_alarms": 0.04996066089693155,
+  "recall_new_attackers": 0.5,
+  "by_type": {
+   "Attack": [
+    286,
+    0.9895104895104895
+   ],
+   "C&C": [
+    761,
+    1.0
+   ],
+   "C&C-FileDownload": [
+    5,
+    0.8
+   ],
+   "C&C-HeartBeat": [
+    888,
+    0.9988738738738738
+   ],
+   "C&C-HeartBeat-Attack": [
+    2,
+    1.0
+   ],
+   "C&C-PartOfAHorizontalPortScan": [
+    1,
+    1.0
+   ],
+   "DDoS": [
+    9427,
+    0.006152540574944309
+   ],
+   "FileDownload": [
+    8,
+    1.0
+   ],
+   "Okiru": [
+    1958,
+    0.8764044943820225
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    6862,
+    0.9998542698921598
+   ],
+   "PartOfAHorizontalPortScan-Attack": [
+    2,
+    1.0
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.5186135009927201,
+  "false_alarms": 0.049773755656108594,
+  "recall_new_attackers": 0.2036401098901099,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9655172413793104
+   ],
+   "C&C": [
+    1092,
+    0.22985347985347984
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.20689655172413793
+   ],
+   "C&C-HeartBeat": [
+    813,
+    0.34071340713407133
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.0
+   ],
+   "DDoS": [
+    2632,
+    0.20364741641337386
+   ],
+   "FileDownload": [
+    10,
+    1.0
+   ],
+   "Okiru": [
+    1671,
+    0.13704368641532017
+   ],
+   "Okiru-Attack": [
+    3,
+    0.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.8426904848705796
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.5703176704169424,
+  "false_alarms": 0.04751131221719457,
+  "recall_new_attackers": 0.34958791208791207,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9655172413793104
+   ],
+   "C&C": [
+    1092,
+    0.3891941391941392
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.20689655172413793
+   ],
+   "C&C-HeartBeat": [
+    813,
+    0.2829028290282903
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.0
+   ],
+   "DDoS": [
+    2632,
+    0.3696808510638298
+   ],
+   "FileDownload": [
+    10,
+    0.5
+   ],
+   "Okiru": [
+    1671,
+    0.12627169359664872
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.8578199052132701
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9645929847782925,
+  "false_alarms": 0.04856711915535445,
+  "recall_new_attackers": 0.9948489010989011,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9827586206896551
+   ],
+   "C&C": [
+    1092,
+    0.9597069597069597
+   ],
+   "C&C-FileDownload": [
+    29,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.6666666666666666
+   ],
+   "DDoS": [
+    2632,
+    0.9601063829787234
+   ],
+   "FileDownload": [
+    10,
+    1.0
+   ],
+   "Okiru": [
+    1671,
+    0.8797127468581688
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.9870579657309515
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.9643448047650562,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.9622252747252747,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9080459770114943
+   ],
+   "C&C": [
+    1092,
+    0.9716117216117216
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.5517241379310345
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    0.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.0
+   ],
+   "DDoS": [
+    2632,
+    0.9756838905775076
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.9114302812687014
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.9750273423259205
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9053606882859033,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.7657967032967034,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9942528735632183
+   ],
+   "C&C": [
+    1092,
+    0.9597069597069597
+   ],
+   "C&C-FileDownload": [
+    29,
+    1.0
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    1.0
+   ],
+   "DDoS": [
+    2632,
+    0.7648176291793313
+   ],
+   "FileDownload": [
+    10,
+    1.0
+   ],
+   "Okiru": [
+    1671,
+    0.8545780969479354
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.957345971563981
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "random",
+  "labels": 2000,
+  "label_attacks": 1396,
+  "hosts_in_labels": 24,
+  "label_types": {
+   "Attack": 14,
+   "C&C": 62,
+   "C&C-HeartBeat": 130,
+   "DDoS": 228,
+   "Okiru": 79,
+   "PartOfAHorizontalPortScan": 883
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2912,
+  "name_tag": 0.5178689609530113,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9552448709463931,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.9292582417582418,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9396551724137931
+   ],
+   "C&C": [
+    1092,
+    0.9798534798534798
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.7586206896551724
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.0
+   ],
+   "DDoS": [
+    2632,
+    0.9650455927051672
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.8964691801316577
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.9600802041560336
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "old",
+  "model": "forest",
+  "recall": 0.6115982792852416,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.3973874183568237,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9626436781609196
+   ],
+   "C&C": [
+    1092,
+    0.4697802197802198
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.034482758620689655
+   ],
+   "C&C-HeartBeat": [
+    813,
+    0.4317343173431734
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.6666666666666666
+   ],
+   "DDoS": [
+    2632,
+    0.39893617021276595
+   ],
+   "FileDownload": [
+    10,
+    0.0
+   ],
+   "Okiru": [
+    1671,
+    0.23219628964691802
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.8660226029894277
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "old",
+  "model": "lightgbm",
+  "recall": 0.6512243547319656,
+  "false_alarms": 0.048265460030165915,
+  "recall_new_attackers": 0.57511172224132,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9454022988505747
+   ],
+   "C&C": [
+    1092,
+    0.48534798534798534
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.1724137931034483
+   ],
+   "C&C-HeartBeat": [
+    813,
+    0.4194341943419434
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.6666666666666666
+   ],
+   "DDoS": [
+    2632,
+    0.5794072948328267
+   ],
+   "FileDownload": [
+    10,
+    0.2
+   ],
+   "Okiru": [
+    1671,
+    0.1639736684619988
+   ],
+   "Okiru-Attack": [
+    3,
+    0.3333333333333333
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.8862559241706162
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "plain",
+  "model": "forest",
+  "recall": 0.9765056254136334,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.9941560673771055,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9885057471264368
+   ],
+   "C&C": [
+    1092,
+    0.9963369963369964
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.9310344827586207
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    1.0
+   ],
+   "DDoS": [
+    2632,
+    0.9604863221884499
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.9006582884500299
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.999635435654393
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "plain",
+  "model": "lightgbm",
+  "recall": 0.8632528127068166,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.534547954623582,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9798850574712644
+   ],
+   "C&C": [
+    1092,
+    0.967032967032967
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.7241379310344828
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    0.6666666666666666
+   ],
+   "DDoS": [
+    2632,
+    0.45098784194528874
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.9150209455415919
+   ],
+   "Okiru-Attack": [
+    3,
+    1.0
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.997812613926358
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "relative",
+  "model": "forest",
+  "recall": 0.9642620780939775,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.994843588862152,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9942528735632183
+   ],
+   "C&C": [
+    1092,
+    0.9963369963369964
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.7241379310344828
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    1.0
+   ],
+   "DDoS": [
+    2632,
+    0.9365501519756839
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.8833034111310593
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.9903390448414146
+   ]
+  }
+ },
+ {
+  "network": "iot23",
+  "seed": 303,
+  "way": "spread",
+  "labels": 2000,
+  "label_attacks": 1280,
+  "hosts_in_labels": 41,
+  "label_types": {
+   "Attack": 18,
+   "C&C": 81,
+   "C&C-HeartBeat": 95,
+   "C&C-HeartBeat-Attack": 1,
+   "C&C-PartOfAHorizontalPortScan": 2,
+   "C&C-Torii": 5,
+   "DDoS": 190,
+   "Okiru": 100,
+   "PartOfAHorizontalPortScan": 788
+  },
+  "scored": 18718,
+  "scored_attacks": 12088,
+  "new_attacker_flows": 2909,
+  "name_tag": 0.5057908669755129,
+  "view": "relative",
+  "model": "lightgbm",
+  "recall": 0.9683156849768365,
+  "false_alarms": 0.04992458521870287,
+  "recall_new_attackers": 0.9927810244070128,
+  "by_type": {
+   "Attack": [
+    348,
+    0.9626436781609196
+   ],
+   "C&C": [
+    1092,
+    0.989010989010989
+   ],
+   "C&C-FileDownload": [
+    29,
+    0.5862068965517241
+   ],
+   "C&C-HeartBeat": [
+    813,
+    1.0
+   ],
+   "C&C-Mirai": [
+    1,
+    1.0
+   ],
+   "C&C-Torii": [
+    3,
+    1.0
+   ],
+   "DDoS": [
+    2632,
+    0.9430091185410334
+   ],
+   "FileDownload": [
+    10,
+    0.8
+   ],
+   "Okiru": [
+    1671,
+    0.8886894075403949
+   ],
+   "Okiru-Attack": [
+    3,
+    0.6666666666666666
+   ],
+   "PartOfAHorizontalPortScan": [
+    5486,
+    0.9987240247903755
+   ]
+  }
+ }
+]

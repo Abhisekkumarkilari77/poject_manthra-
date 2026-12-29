@@ -1,0 +1,14 @@
+{
+ "flows": 2485509,
+ "with_time_and_hosts": 2485509,
+ "open": 1921033,
+ "old_flows_not_found": 0,
+ "recounted": 2000,
+ "largest_recount_difference": 2.3820699279752944e-07,
+ "also_in_old_table": 1322922,
+ "old_inputs_equal": true,
+ "sampled": 1322922,
+ "seconds": 59,
+ "address_share": 1.0,
+ "open_share": 0.772893198133662
+}
