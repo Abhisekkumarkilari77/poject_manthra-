@@ -20,3 +20,10 @@ Built on 1 January 2027, test-first.
 - All runs finished: five recipes in four settings, plus the whole-period and no-label arms, 5G-NIDD in time order and HIKARI, which later phases use.
 - Largest gap between recall and false-alarm rate: 0.001 (expected at most 0.03).
 - The time estimate for phases 2 to 5 was 46 hours, against 18 hours in phase 1. The same timing test ran 2.5 times slower this time.
+
+## The run on real labels
+
+- `run.py choose` finished once, without a restart: 12 recipe runs and 24 label-curve runs, in 56 minutes.
+- Winner: R2. Results and their limits are in `PHASE2_REPORT.md`.
+- CIC within a network has no threshold in 10 of 16 batches (seed 11 traced batch by batch). Not changed: the rule was fixed before the run.
+- Locks 1 and 2 still hold.

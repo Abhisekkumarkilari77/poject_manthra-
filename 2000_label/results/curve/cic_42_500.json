@@ -1,0 +1,67 @@
+{
+ "setting": "cic",
+ "seed": 42,
+ "budget": 500,
+ "labels": 500,
+ "recipes": {
+  "R1": {
+   "tp": 0,
+   "fp": 0,
+   "tn": 394881,
+   "fn": 82050,
+   "macro_f1": 0.45294283629956916,
+   "recall": 0.0,
+   "false_alarms": 0.0,
+   "train_seconds": 9.135,
+   "thresholds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pseudo_labelled": 0
+  },
+  "R2": {
+   "tp": 0,
+   "fp": 0,
+   "tn": 394881,
+   "fn": 82050,
+   "macro_f1": 0.45294283629956916,
+   "recall": 0.0,
+   "false_alarms": 0.0,
+   "train_seconds": 10.132,
+   "thresholds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "pseudo_labelled": 0
+  }
+ },
+ "seconds": 31.3
+}

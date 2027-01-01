@@ -1,0 +1,67 @@
+{
+ "setting": "cic",
+ "seed": 22,
+ "budget": 1000,
+ "labels": 1000,
+ "recipes": {
+  "R1": {
+   "tp": 31562,
+   "fp": 10217,
+   "tn": 384825,
+   "fn": 50091,
+   "macro_f1": 0.7193715863052923,
+   "recall": 0.3865381553647753,
+   "false_alarms": 0.02586307278719731,
+   "train_seconds": 9.92,
+   "thresholds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.1432762325487699,
+    0.1282279918199927,
+    0.0698936180212766,
+    0.1038948887273338,
+    0.09379584851101491
+   ],
+   "pseudo_labelled": 0
+  },
+  "R2": {
+   "tp": 30830,
+   "fp": 5530,
+   "tn": 389512,
+   "fn": 50823,
+   "macro_f1": 0.7275133227003516,
+   "recall": 0.3775733898325842,
+   "false_alarms": 0.013998511550670561,
+   "train_seconds": 6.329,
+   "thresholds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.1123883207491018,
+    0.07133318665449435,
+    0.06989128377613563,
+    0.029555328855235714,
+    0.02760813685912284
+   ],
+   "pseudo_labelled": 0
+  }
+ },
+ "seconds": 25.5
+}
