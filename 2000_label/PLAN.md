@@ -1,6 +1,6 @@
 # Gaps G1 to G11 with 2,000 labels: Step-by-Step Implementation Plan
 
-Status: **draft, version 3. Only this plan exists; no code has been written or run.**
+Status: **version 3. Phase 1 is built; no real label has been read.** Changes made while building it are in `results/PHASE1_LOG.md`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development or superpowers:executing-plans, step by step.
 
@@ -162,7 +162,7 @@ def load(name: str, relative: str) -> module # importlib from a file path under 
 - [ ] 1.1.2 Write `paths.py`. It sets `sys.dont_write_bytecode = True` before any project import, so nothing is written into `src/`.
 - [ ] 1.1.3 Write `settings.json` exactly as in 0.5.
 - [ ] 1.1.4 Copy `context_g1_g8/code/files.py` to `code/snapshot.py` (it already skips its own study folder name). Run:
-  `py -3.11 2000_label/code/snapshot.py snapshot 2000_label/results/project_before.json`
+  `py -3.11 2000_label/code/snapshot.py snapshot 2000_label/data/project_before.json` (kept local: it lists every file on this computer)
   Expected: a file count and `0 unreadable`.
 - [ ] 1.1.5 Publish "Phase 1: folder and settings".
 
@@ -222,7 +222,8 @@ timed network:
 hikari: warmup = u == 0, lane = u == 1, report = u >= 2
 
 labels_time:
-  start = minute * 60 ; ready = (minute + 1) * 60 (+ 60 on cic)
+  # `minute` is the minute in which a flow ENDED. A flow is scored when it ends, so the stream is in that order.
+  start = minute * 60 ; ready = (minute + 1) * 60 (+ 60 on cic, whose start times are cut to the minute)
   if start[-1] - start[len(warmup)] < delay_s: return None
   batches = engine.blocks(start, len(warmup), ceil((n - len(warmup)) / 16))
   broker  = engine.Broker(y, lane_mask, ready, budget, delay_s)
@@ -281,7 +282,7 @@ Verdicts: `Filled` (arm T passes), `Filled, whole period only` (T fails or is no
 py -3.11 2000_label/code/run.py  trial N | lock N | choose | robust | report | test | judge
 ```
 
-`run.py` never changes after lock 1: it loads `phase2.py` to `phase5.py` when asked. `lock N` writes `results/lock_N.json` with the SHA-256 of `settings.json`, `PLAN.md`, every file in `code/` and `checks/`, and every input table of step 1.2, and refuses if a file of an earlier lock changed.
+`run.py` never changes after lock 1: it loads `phase2.py` to `phase5.py` when asked. `lock N` writes `results/lock_N.json` with the SHA-256 of `settings.json`, `PLAN.md`, every file in `code/` and `checks/`, every input table of step 1.2 and every project file the study imports, and refuses if a file of an earlier lock changed.
 
 - [ ] 1.5.1 Write tests: `test_command_refused_without_lock`, `test_changed_file_stops`, `test_no_overwrite`.
 - [ ] 1.5.2 Write `run.py`.
@@ -567,7 +568,7 @@ def labelled_signals(folds) -> DataFrame    # per labelled flow, from the fold t
 - [ ] 5.3.1 Apply each mark to a network's 6 runs with the same share: "all runs" stays all; G2 and G3 need 5 of 6; G5 and G11 use the mean. Marks that say "within" apply to these 6 runs. G11 has no within loss here.
 - [ ] 5.3.2 A gap is **confirmed** when its mark holds on 3 of 4 networks (arm T: 2 of 3). A gap not filled on CIC and UNSW stays not filled whatever the test shows.
 - [ ] 5.3.3 `run.py judge`: `results/verdict.json` and `results/REPORT.md` with each gap's verdict on CIC and UNSW, networks confirmed, every failed run, and the limits below.
-- [ ] 5.3.4 `snapshot.py snapshot 2000_label/results/project_after.json`, then `snapshot.py compare 2000_label/results/project_before.json 2000_label/results/project_after.json`. Expected: `0 different`, apart from files you changed yourself since phase 1.
+- [ ] 5.3.4 `snapshot.py snapshot 2000_label/data/project_after.json`, then `snapshot.py compare 2000_label/data/project_before.json 2000_label/data/project_after.json`. Expected: `0 different`, apart from files you changed yourself since phase 1.
 - [ ] 5.3.5 Publish.
 
 **Stop 5.** Report the final table. Changing `RESEARCH_GAPS.md`, the dashboard or the paper is a separate decision.
@@ -583,4 +584,5 @@ def labelled_signals(folds) -> DataFrame    # per labelled flow, from the fold t
 - The threshold comes from models trained on earlier slices, applied to a model trained on all labels.
 - CIC attacks come mostly from one sender, so host counts help more there than in real use. Its warm-up is a day without attacks.
 - One hour of delay, the 10% lane and 16 batches are assumptions.
+- On 5G-NIDD the time-ordered arm reads at most 799 labels, not 2,000: many flows share a minute, which leaves 7 batches.
 - Pretraining reads unlabelled traffic of the judged network's warm-up, so arm Z means "no target labels", not "no target traffic".
