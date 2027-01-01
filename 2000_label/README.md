@@ -2,7 +2,7 @@
 
 All files of the 2,000-label work on gaps G1 to G11 go in this folder, and it is committed only to the branch `2000-label`.
 
-**Now:** phases 1 and 2 are done ([phase 2 result](results/PHASE2_REPORT.md)). Phase 3 has not started.
+**Now:** phases 1 to 3 are done ([phase 2 result](results/PHASE2_REPORT.md), [phase 3 result](results/PHASE3_REPORT.md)). Phase 4 has not started.
 
 **Running it later:** the code will import parts of the project that exist on `main` but not on `2000-label`. Work from a checkout of `main`, and bring the folder in with:
 

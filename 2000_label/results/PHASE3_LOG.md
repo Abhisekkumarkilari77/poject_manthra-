@@ -23,3 +23,9 @@ Built on 2 January 2027, test-first.
 - Largest gap between recall and false-alarm rate: 0.002 (expected at most 0.03). G8 kept no column, as it should with random labels.
 - One seed of the four settings took 18.5 minutes with 3 workers. The robust variant takes about 8 to 15 times as long to train as the plain one.
 - One test was added after the rehearsal: the joint loss changes the model when its weight is 0.3. All 171 tests pass.
+
+## The run on real labels
+
+- `run.py robust` finished once, without a restart: 12 runs in 41 minutes.
+- Final model: R2, robust variant. Results and their limits are in `PHASE3_REPORT.md`.
+- Plain R2 reproduced its phase 2 scores exactly. Locks 1 to 3 hold.
