@@ -61,7 +61,6 @@ def labels_time(net, part, seed, budget=None):
     batches = engine.blocks(start, warm, int(np.ceil((n - warm) / SETTINGS["batches"])))
     broker = engine.Broker(net.y, lane, ready, budget, delay)
     rng, asked_at = np.random.default_rng([seed, 31]), []
-    first, per = (round(SETTINGS[k] * budget / SETTINGS["labels"]) for k in ("first_batch", "batch"))
 
     def ask(count, now):
         pool = part["lane"][ready[part["lane"]] <= now]
@@ -70,14 +69,16 @@ def labels_time(net, part, seed, budget=None):
         broker.request(rng.choice(pool, count, replace=False), now)
         asked_at.extend([now] * count)
 
-    ask(first, start[batches[0][0]] - delay)
+    ask(round(SETTINGS["first_batch"] * budget / SETTINGS["labels"]), start[batches[0][0]] - delay)
     steps = []
     for k, (lo, hi) in enumerate(batches):
         labelled, _ = broker.released(start[lo])
         asked = np.array(asked_at[:len(labelled)])
         scored = {p: part[p][(part[p] >= lo) & (part[p] < hi)] for p in ("selection", "report")}
         steps.append(Step(k, float(start[lo]), labelled, asked, asked + delay, **scored))
-        ask(per, start[lo])
+        later = len(batches) - 1 - k  # batches that can still use a new label: what is left of the budget is spread over them
+        if later:
+            ask(-(-(budget - len(broker.queried)) // later), start[lo])
     return steps
 
 

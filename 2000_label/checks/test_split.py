@@ -51,7 +51,7 @@ def test_budget_and_steps():
     net = make_net()
     steps = split.labels_time(net, split.parts(net, 11), 11)
     sizes = [len(s.labelled) for s in steps]
-    assert len(steps) == 16 and sizes[0] == 200 and sizes[-1] == 200 + 15 * 112 and sizes == sorted(sizes)
+    assert len(steps) == 16 and sizes[0] == 200 and sizes[-1] == 2000 and sizes == sorted(sizes)
     assert all(len(np.unique(s.labelled)) == len(s.labelled) for s in steps)
 
 
@@ -59,7 +59,15 @@ def test_smaller_budget_scales():
     import split
     net = make_net()
     steps = split.labels_time(net, split.parts(net, 11), 11, budget=500)
-    assert len(steps[0].labelled) == 50 and len(steps[-1].labelled) == 50 + 15 * 28
+    assert len(steps[0].labelled) == 50 and len(steps[-1].labelled) == 500
+
+
+def test_crowded_minutes_still_get_the_whole_budget():
+    import split
+    net = make_net("nidd")  # two minutes hold two thirds of the flows, so there are fewer than 16 batches
+    net.minute = np.r_[np.linspace(0, 299, 10000), np.full(20000, 500), np.full(20000, 600), np.linspace(700, 1200, 10000)].astype(int)
+    steps = split.labels_time(net, split.parts(net, 11), 11)
+    assert len(steps) < 16 and len(steps[-1].labelled) == 2000
 
 
 def test_arrival_and_lane():

@@ -95,7 +95,7 @@ Names differ from those of earlier studies so that imports cannot collide. Code 
 ```json
 {"seeds": [11, 22, 42, 101, 202, 303], "choose_seeds": [11, 22, 42], "labels": 2000, "curve": [500, 1000, 2000],
  "source_per_class": 1000, "source_check_normals": 1000, "label_weight": 5, "workers": 3,
- "delay_s": 3600, "first_batch": 200, "batch": 112, "batches": 16, "warmup_share": 0.1, "warmup_max": 100000,
+ "delay_s": 3600, "first_batch": 200, "batches": 16, "warmup_share": 0.1, "warmup_max": 100000,
  "lane_share": 0.1, "selection_share": 0.3, "trust_flows": 40000,
  "encoder": {"hidden": 128, "corrupt": 0.3, "epochs": 10, "continue_epochs": 2, "batch": 1024, "lr": 0.002},
  "fine_tune": {"epochs": 30, "batch": 256, "lr_encoder": 0.0002, "lr_head": 0.002},
@@ -230,10 +230,11 @@ labels_time:
   ask first_batch random lane flows with ready <= start[first] - delay_s, at that time
   for each batch (lo, hi):
       labelled = broker.released(start[lo])
-      then ask `batch` more random, not yet asked lane flows with ready <= start[lo], at start[lo]
+      then, unless this is the last batch, ask at start[lo] for (budget - asked) / (batches after this one), rounded up,
+      more random, not yet asked lane flows with ready <= start[lo]
 ```
 
-For a smaller `budget`, `first_batch` and `batch` are scaled by `budget / 2000`.
+The budget is spread over the batches a network really has, so the last batch sees all of it. For a smaller `budget`, `first_batch` is scaled by `budget / 2000`.
 
 - [ ] 1.3.1 Write tests: `test_groups_disjoint` (lane, selection, report share no group), `test_warmup_not_scored`, `test_budget` (`len(labelled) <= 2000` in every step), `test_arrival` (every arrived time <= the batch start), `test_short_recording` (ten minutes of flows gives `None`), `test_repeatable`, `test_label_file_columns`.
 - [ ] 1.3.2 Write `parts`, then `labels_whole` (`choose.random_choice` of `label_choice_g1/code/choose.py` over the lane), then `labels_time`.
@@ -584,5 +585,5 @@ def labelled_signals(folds) -> DataFrame    # per labelled flow, from the fold t
 - The threshold comes from models trained on earlier slices, applied to a model trained on all labels.
 - CIC attacks come mostly from one sender, so host counts help more there than in real use. Its warm-up is a day without attacks.
 - One hour of delay, the 10% lane and 16 batches are assumptions.
-- On 5G-NIDD the time-ordered arm reads at most 799 labels, not 2,000: many flows share a minute, which leaves 7 batches.
+- On 5G-NIDD about a third of the report flows are scored with 127 labels only: three minutes hold two thirds of the flows, which leaves 7 batches, and few flows had finished an hour before scoring began.
 - Pretraining reads unlabelled traffic of the judged network's warm-up, so arm Z means "no target labels", not "no target traffic".

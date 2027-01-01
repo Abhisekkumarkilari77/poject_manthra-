@@ -1,6 +1,6 @@
 {"seeds": [11, 22, 42, 101, 202, 303], "choose_seeds": [11, 22, 42], "labels": 2000, "curve": [500, 1000, 2000],
  "source_per_class": 1000, "source_check_normals": 1000, "label_weight": 5, "workers": 3,
- "delay_s": 3600, "first_batch": 200, "batch": 112, "batches": 16, "warmup_share": 0.1, "warmup_max": 100000,
+ "delay_s": 3600, "first_batch": 200, "batches": 16, "warmup_share": 0.1, "warmup_max": 100000,
  "lane_share": 0.1, "selection_share": 0.3, "trust_flows": 40000,
  "encoder": {"hidden": 128, "corrupt": 0.3, "epochs": 10, "continue_epochs": 2, "batch": 1024, "lr": 0.002},
  "fine_tune": {"epochs": 30, "batch": 256, "lr_encoder": 0.0002, "lr_head": 0.002},
