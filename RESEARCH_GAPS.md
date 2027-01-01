@@ -2,8 +2,9 @@
 
 CIC-IDS2017 and UNSW-NB15, seeds 11, 22 and 42. Calculated by `scripts/gaps_xids.py`.
 
-**Original claims: 4 filled, 3 partly filled, 4 not filled.**
-**Revised claims: 3 of 7 filled** (G5, G6, G11). They are narrower or different from the original gaps and do not replace them.
+**As first defined: 4 filled, 3 partly filled, 4 not filled.**
+**By claim scope: 9 of 11 addressed** (4 as first defined, 4 narrower, 1 weak pass). G1 and G8 are open.
+**Completion study: 3 of 7 revised claims filled** (G5, G6, G11). They are narrower or different from the original gaps and do not replace them.
 
 ## Original claims
 

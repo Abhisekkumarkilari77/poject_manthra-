@@ -116,25 +116,25 @@ server restart).
 
 ## 5. Current research gap status (G1–G11)
 
-Updated 25 December 2026 after the 5G-NIDD test. This table: 5 filled, 3 partly filled, 3 not filled. G2 counts as filled
-for a narrower claim only (see below); [RESEARCH_GAPS.md](RESEARCH_GAPS.md) still records the original claims: 4, 3 and 4.
+**As first defined: 4 filled, 3 partly filled, 4 not filled.**
+**By claim scope: 9 of 11 addressed** (4 as first defined, 4 narrower, 1 weak pass). G1 and G8 are open.
 The scientific class is 4 verified, 3 partially verified, 4 unsupported.
 The last column is the completion study: revised claims, fixed first and tested once on flows the final study never scored.
 Three of seven are met. They do not replace the original results.
 
-| Gap | Table status | Scientific class | Summary | Revised claim |
-|---|---|---|---|---|
-| G1 Cross-dataset | Not filled | Unsupported | No variant (v1 to v6) passes with 100 labels. | Not met: 11 of 12 runs (one at 5.11% false alarms) |
-| G2 Risk fusion | **Filled (narrower claim)** | Unsupported for the original mark | On 5G-NIDD with 500 target labels the fusion beats the source-chosen signal in 10 and 12 of 12 runs. The original mark is still not met. | **Met** on 5G-NIDD, network only (completion study: not met, 30 of 48) |
-| G3 Abstention | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. | – |
-| G4 Sensor errors | Filled | Verified | Holds for the joint-loss network only. | – |
-| G5 Explanations | Not filled | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. | **Met** with entropy, within a dataset |
-| G6 Explanation cost | Partly filled | Partially verified | Works within a dataset in nearly all runs, not across datasets. | **Met** within a dataset, 24 of 24 runs |
-| G7 Leakage | Filled | Verified | No shared flow group, all hashes match. Copies that differ only in duration remain. | – |
-| G8 Features | Partly filled | Partially verified | Units match. The feature choice used labels of both datasets. | Not met: 9 of 12 runs |
-| G9 Robustness | Filled | Verified | 88.4% (CIC) and 80.6% (UNSW) of attacks kept after the strongest attack. Within a dataset only. | – |
-| G10 Drift | Partly filled | Partially verified | The mark was written after the results, then missed when it was fixed first. | Not met: 3 of 4 cases |
-| G11 Joint loss | Not filled | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. | **Met** with 500 target labels; most of the gain is from the labels |
+| Gap | As first defined | By claim scope | Scientific class | Summary | Revised claim |
+|---|---|---|---|---|---|
+| G1 Cross-dataset | Not filled | Open | Unsupported | No variant (v1 to v6) passes with 100 labels. | Not met: 11 of 12 runs (one at 5.11% false alarms) |
+| G2 Risk fusion | Not filled | Filled, narrower claim | Unsupported for the original mark | On 5G-NIDD with 500 target labels the fusion beats the source-chosen signal in 10 and 12 of 12 runs. The original mark is still not met. | **Met** on 5G-NIDD, network only (completion study: not met, 30 of 48) |
+| G3 Abstention | Filled | Filled | Verified | 10 of 12 within-dataset runs accepted, none breaks a limit. | – |
+| G4 Sensor errors | Filled | Filled | Verified | Holds for the joint-loss network only. | – |
+| G5 Explanations | Not filled | Filled, narrower claim | Unsupported | Explanation strength meets 9 of 24 limits. Entropy finds wrong decisions better. | **Met** with entropy, within a dataset |
+| G6 Explanation cost | Partly filled | Filled, narrower claim | Partially verified | Works within a dataset in nearly all runs, not across datasets. | **Met** within a dataset, 24 of 24 runs |
+| G7 Leakage | Filled | Filled | Verified | No shared flow group, all hashes match. Copies that differ only in duration remain. | – |
+| G8 Features | Partly filled | Open | Partially verified | Units match. The feature choice used labels of both datasets. | Not met: 9 of 12 runs |
+| G9 Robustness | Filled | Filled | Verified | 88.4% (CIC) and 80.6% (UNSW) of attacks kept after the strongest attack. Within a dataset only. | – |
+| G10 Drift | Partly filled | Weak pass | Partially verified | The mark was written after the results, then missed when it was fixed first. | Not met: 3 of 4 cases |
+| G11 Joint loss | Not filled | Filled, narrower claim | Unsupported | Meets 3 of 4 limits. Loses 0.129 macro-F1 from UNSW to CIC. | **Met** with 500 target labels; most of the gain is from the labels |
 
 **5G-NIDD test (one time, protocol locked first).** G2 passed on both test sets (14,150 and 192,906 flows; mean AURC difference
 -0.079 and -0.114, intervals below zero). G1 and G8 passed 0 of 12 runs and keep their statuses. Limits of the G2 claim: the fusion
@@ -174,7 +174,7 @@ missed: G1 mean recall 0.19-0.20 (needed 0.80); G8 gain 0.001-0.008 with 5-6 of 
 [report](results/final_gap_campaign/hikari_score_20261227/FINAL_SCIENTIFIC_REPORT.md) has the limits. The labels are now used.
 
 **Status by scope:** 9 of 11 addressed. As first defined: G3, G4, G7, G9. Narrower claims: G2, G5, G6, G11. Weak pass: G10
-(never retraining passes too). Open: G1, G8. The statuses in the table above are unchanged.
+(never retraining passes too). Open: G1, G8.
 
 **Exploratory follow-up for G1, G2, G8 and G10:** new methods met the development target for G1, G8 and G10 and missed it for G2.
 It changed no status, because no untouched CIC or UNSW data was left. The passes also have clear limits: near-copies help G1, a fixed
