@@ -2,7 +2,7 @@
 
 All files of the 2,000-label work on gaps G1 to G11 go in this folder, and it is committed only to the branch `2000-label`.
 
-**Now:** phase 1 is built ([PLAN.md](PLAN.md), [log](results/PHASE1_LOG.md)). No real label has been read.
+**Now:** phases 1 and 2 are built and locked ([PLAN.md](PLAN.md), logs [1](results/PHASE1_LOG.md) and [2](results/PHASE2_LOG.md)). The recipe choice is running.
 
 **Running it later:** the code will import parts of the project that exist on `main` but not on `2000-label`. Work from a checkout of `main`, and bring the folder in with:
 
